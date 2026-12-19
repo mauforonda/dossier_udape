@@ -1,0 +1,184 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "indices_valor_volumen_precios_exportaciones_productos_tradicionales_no__base_2012",
+  "title": "Índices de valor, volumen y precios de las exportaciones, según productos tradicionales y no tradicionales",
+  "description": "Datos anuales de 1980 a 2020, en base 2012. Desagregado por `concepto`, `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "externo",
+    "comercio_exterior"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01020604.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01020604",
+    "area": "macroeconomico",
+    "subarea": "externo",
+    "actividad": "COMERCIO EXTERIOR",
+    "titulo_fuente": "ÍNDICES DE VALOR, VOLUMEN Y PRECIOS DE LAS EXPORTACIONES, SEGÚN PRODUCTOS TRADICIONALES Y NO TRADICIONALES",
+    "detalle_fuente": "(Base 2012) (1980 - 2020)",
+    "actualizado_en_fuente": "2025-02-03",
+    "descargado": "2026-11-29T18:47:58Z",
+    "sha256_htm": "e06f8c37b2d9ca68eebb1b04eb6ce612c9daa3d4f69d91938018aec52338a912"
+  },
+  "x-periodo": {
+    "inicio": 1980,
+    "fin": 2020,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2019,
+      2020
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "Base 2012"
+  ],
+  "x-filas": 3198,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`, `concepto_ruta`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "La unidad es relativa (porcentaje, índice, tasa, precio o promedio): no sume los valores entre filas."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «ÍNDICE GENERAL» (PRECIO)",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/externo/indices_valor_volumen_precios_exportaciones_productos_tradicionales_no__base_2012/datos.parquet'\nwhere concepto_ruta = 'ÍNDICE GENERAL'\n  and medida = 'PRECIO'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto_ruta` en 2020",
+      "sql": "select concepto_ruta, valor\nfrom 'datos/macroeconomico/externo/indices_valor_volumen_precios_exportaciones_productos_tradicionales_no__base_2012/datos.parquet'\nwhere medida = 'PRECIO'\n  and not es_agregado\n  and concepto_ruta is not null\n  and anio = 2020\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/macroeconomico/externo/indices_valor_volumen_precios_exportaciones_productos_tradicionales_no__base_2012/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Instituto Nacional de Estadística (INE)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 12256,
+      "hash": "sha256:c673377e822dd4aa9cf256207462bbd835a95252a01d39276182c34e60586c74",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "ÍNDICE GENERAL",
+              "TRADICIONALES",
+              "Minerales",
+              "Estaño",
+              "Zinc",
+              "Wólfram",
+              "Plata",
+              "Antimonio",
+              "Plomo",
+              "Oro",
+              "Otros",
+              "Hidrocarburos",
+              "Gas natural",
+              "NO TRADICIONALES",
+              "Castaña",
+              "Café",
+              "Cacao",
+              "Bebidas",
+              "Cueros",
+              "Maderas",
+              "Soya",
+              "Algodón",
+              "Joyería",
+              "Joyería de oro importado"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "ÍNDICE GENERAL",
+              "ÍNDICE GENERAL > TRADICIONALES",
+              "ÍNDICE GENERAL > TRADICIONALES > Minerales",
+              "ÍNDICE GENERAL > TRADICIONALES > Minerales > Estaño",
+              "ÍNDICE GENERAL > TRADICIONALES > Minerales > Zinc",
+              "ÍNDICE GENERAL > TRADICIONALES > Minerales > Wólfram",
+              "ÍNDICE GENERAL > TRADICIONALES > Minerales > Plata",
+              "ÍNDICE GENERAL > TRADICIONALES > Minerales > Antimonio",
+              "ÍNDICE GENERAL > TRADICIONALES > Minerales > Plomo",
+              "ÍNDICE GENERAL > TRADICIONALES > Minerales > Oro",
+              "ÍNDICE GENERAL > TRADICIONALES > Minerales > Otros",
+              "ÍNDICE GENERAL > TRADICIONALES > Hidrocarburos",
+              "ÍNDICE GENERAL > TRADICIONALES > Hidrocarburos > Gas natural",
+              "ÍNDICE GENERAL > TRADICIONALES > Hidrocarburos > Otros",
+              "ÍNDICE GENERAL > NO TRADICIONALES",
+              "ÍNDICE GENERAL > NO TRADICIONALES > Castaña",
+              "ÍNDICE GENERAL > NO TRADICIONALES > Café",
+              "ÍNDICE GENERAL > NO TRADICIONALES > Cacao",
+              "ÍNDICE GENERAL > NO TRADICIONALES > Bebidas",
+              "ÍNDICE GENERAL > NO TRADICIONALES > Cueros",
+              "ÍNDICE GENERAL > NO TRADICIONALES > Maderas",
+              "ÍNDICE GENERAL > NO TRADICIONALES > Soya",
+              "ÍNDICE GENERAL > NO TRADICIONALES > Algodón",
+              "ÍNDICE GENERAL > NO TRADICIONALES > Joyería",
+              "ÍNDICE GENERAL > NO TRADICIONALES > Joyería de oro importado",
+              "ÍNDICE GENERAL > NO TRADICIONALES > Otros"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "PRECIO",
+              "VOLUMEN",
+              "VALOR"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (base 2012). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

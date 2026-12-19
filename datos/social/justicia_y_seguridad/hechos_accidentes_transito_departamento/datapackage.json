@@ -1,0 +1,141 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "hechos_accidentes_transito_departamento",
+  "title": "Hechos y accidentes de tránsito, según departamento",
+  "description": "Datos anuales de 2012 a 2025. Desagregado por `departamento`, `concepto`.",
+  "keywords": [
+    "social",
+    "justicia_y_seguridad",
+    "seguridad_ciudadana"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03080214.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03080214",
+    "area": "social",
+    "subarea": "justicia_y_seguridad",
+    "actividad": "SEGURIDAD CIUDADANA",
+    "titulo_fuente": "HECHOS Y ACCIDENTES DE TRÁNSITO, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(2012 - 2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:03Z",
+    "sha256_htm": "acc470b6f3b3e15c1917a1e849140e73faeb3b6ac661a91bbfca023178815e30"
+  },
+  "x-periodo": {
+    "inicio": 2012,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2025
+    ]
+  },
+  "x-territorio": "departamento",
+  "x-filas": 280,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas con `departamento` nulo son del ámbito nacional (total o promedio publicado por la fuente); no las sume con las de los departamentos."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Número de hechos y accidentes de tránsito»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/social/justicia_y_seguridad/hechos_accidentes_transito_departamento/datos.parquet'\nwhere departamento is null\n  and concepto = 'Número de hechos y accidentes de tránsito'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025",
+      "sql": "select departamento, valor\nfrom 'datos/social/justicia_y_seguridad/hechos_accidentes_transito_departamento/datos.parquet'\nwhere concepto = 'Número de hechos y accidentes de tránsito'\n  and departamento is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/justicia_y_seguridad/hechos_accidentes_transito_departamento/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Gobierno (MG), Observatorio Boliviano de Seguridad Ciudadana y Lucha Contra las Drogas (OBSCD)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    },
+    {
+      "id": "1",
+      "texto": "Incluye choques, colisiones, atropellos, vuelcos, encunetamientos, deslizamientos, caídas de pasajero y otros hechos de tránsito.",
+      "marca_filas": true
+    },
+    {
+      "id": "2",
+      "texto": "El denominador para el cálculo de la tasa hasta 2023 corresponde a la población proyectada por el INE, revisión 2020; para la gestión 2024, a los resultados del Censo de Población y Vivienda y; para la gestión 2025, a proyecciones poblacionales del INE.",
+      "marca_filas": true
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3647,
+      "hash": "sha256:de6a13bdac19e974ced06fbb11932f05fc1ff0e24c8048ed6f905b1af3d293aa",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Número de hechos y accidentes de tránsito",
+              "Tasa de hechos y accidentes de tránsito (por cien mil habitantes)"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

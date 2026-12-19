@@ -1,0 +1,244 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "volumen_valor_exportaciones_minerales",
+  "title": "Volumen y valor de exportaciones de minerales",
+  "description": "Datos anuales de 1987 a 2025, en Toneladas Métricas Finas y Miles de Dólares. Desagregado por `concepto`, `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "externo",
+    "balanza_comercial"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01020213.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01020213",
+    "area": "macroeconomico",
+    "subarea": "externo",
+    "actividad": "BALANZA COMERCIAL",
+    "titulo_fuente": "VOLUMEN Y VALOR DE EXPORTACIONES DE MINERALES",
+    "detalle_fuente": "(En toneladas métricas finas y valor en miles de dólares) (1987 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:47:55Z",
+    "sha256_htm": "e16e9ac1bae3206eabbf59743b3dbadca5b8089bb9a0096b231450e0d40b6488"
+  },
+  "x-periodo": {
+    "inicio": 1987,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En Toneladas Métricas Finas y Miles de Dólares"
+  ],
+  "x-filas": 2753,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`, `concepto_ruta`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Antimonio» (Valor)",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/externo/volumen_valor_exportaciones_minerales/datos.parquet'\nwhere concepto_ruta = 'Antimonio'\n  and medida = 'Valor'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto_ruta` en 2025",
+      "sql": "select concepto_ruta, valor\nfrom 'datos/macroeconomico/externo/volumen_valor_exportaciones_minerales/datos.parquet'\nwhere medida = 'Valor'\n  and not es_agregado\n  and concepto_ruta is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/macroeconomico/externo/volumen_valor_exportaciones_minerales/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Minería y Metalurgia (MMM)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "Datos actualizados desde la gestión 2010 por el Ministerio de Minería y Metalurgia.",
+      "marca_filas": false
+    },
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "n.d: no disponible."
+  ],
+  "x-advertencias": [
+    "En 1991 la fuente publica para «Plomo» un valor de 10.909,0, pero su detalle (concentrado 8.611,8 y metálico 74,0) suma 8.685,8. El volumen sí cuadra.",
+    "En «Plomo» el valor publicado difiere de la suma de su detalle en: 1991."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 16298,
+      "hash": "sha256:ae7f96b72a549822240e9a295e92cc55cafc9229fad6ebfaf10714a95a6ba4ee",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Estaño",
+              "Concentrado",
+              "Metálico",
+              "Plomo",
+              "Zinc",
+              "Plata",
+              "Concentrada",
+              "Metálica",
+              "Wólfram",
+              "Cobre",
+              "Antimonio",
+              "Aleación",
+              "Oro",
+              "Hierro",
+              "Azufre",
+              "Baritina",
+              "Trióxido Arsénico",
+              "Ulexita",
+              "Mármol",
+              "Piedra Pizarra",
+              "Tantalita",
+              "Ácido Bórico",
+              "Bórax",
+              "Piedra Caliza",
+              "Sal Natural",
+              "Otros",
+              "Total",
+              "Carbonato de Litio",
+              "Manganeso",
+              "Bismuto",
+              "Aleaciones",
+              "Trióxido de Arsénico",
+              "Sal",
+              "Amatista",
+              "Ametrino",
+              "Yeso",
+              "Cloruro de Potasio"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Estaño",
+              "Estaño > Concentrado",
+              "Estaño > Metálico",
+              "Plomo",
+              "Plomo > Concentrado",
+              "Plomo > Metálico",
+              "Zinc",
+              "Zinc > Concentrado",
+              "Zinc > Metálico",
+              "Plata",
+              "Plata > Concentrada",
+              "Plata > Metálica",
+              "Wólfram",
+              "Cobre",
+              "Cobre > Concentrado",
+              "Cobre > Metálico",
+              "Antimonio",
+              "Antimonio > Concentrado",
+              "Antimonio > Aleación",
+              "Oro",
+              "Oro > Concentrado",
+              "Oro > Metálico",
+              "Hierro",
+              "Azufre",
+              "Baritina",
+              "Trióxido Arsénico",
+              "Ulexita",
+              "Mármol",
+              "Piedra Pizarra",
+              "Tantalita",
+              "Ácido Bórico",
+              "Bórax",
+              "Piedra Caliza",
+              "Sal Natural",
+              "Otros",
+              "Total",
+              "Carbonato de Litio",
+              "Antimonio > Metálico",
+              "Manganeso",
+              "Bismuto",
+              "Aleaciones",
+              "Trióxido de Arsénico",
+              "Sal",
+              "Amatista",
+              "Ametrino",
+              "Yeso",
+              "Cloruro de Potasio"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "Volumen",
+              "Valor"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en Toneladas Métricas Finas y Miles de Dólares). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "guion",
+              "no disponible"
+            ]
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

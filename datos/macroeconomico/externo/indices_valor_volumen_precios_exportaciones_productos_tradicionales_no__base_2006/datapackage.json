@@ -1,0 +1,190 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "indices_valor_volumen_precios_exportaciones_productos_tradicionales_no__base_2006",
+  "title": "Índices de valor, volumen y precios de las exportaciones, según productos tradicionales y no tradicionales",
+  "description": "Datos anuales de 2000 a 2013, en base 2006. Desagregado por `concepto`, `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "externo",
+    "comercio_exterior"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01020602.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01020602",
+    "area": "macroeconomico",
+    "subarea": "externo",
+    "actividad": "COMERCIO EXTERIOR",
+    "titulo_fuente": "ÍNDICES DE VALOR, VOLUMEN Y PRECIOS DE LAS EXPORTACIONES, SEGÚN PRODUCTOS TRADICIONALES Y NO TRADICIONALES",
+    "detalle_fuente": "(Base 2006) (2000 - 2013)",
+    "actualizado_en_fuente": "2025-02-03",
+    "descargado": "2026-11-29T18:47:57Z",
+    "sha256_htm": "5e3fdbd13ad66e4f4acf6f7844c58a65d4293a3f29364fa2322aa104f7b0647e"
+  },
+  "x-periodo": {
+    "inicio": 2000,
+    "fin": 2013,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2012,
+      2013
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "Base 2006"
+  ],
+  "x-filas": 1092,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`, `concepto_ruta`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "La unidad es relativa (porcentaje, índice, tasa, precio o promedio): no sume los valores entre filas."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «ÍNDICE GENERAL» (PRECIO)",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/externo/indices_valor_volumen_precios_exportaciones_productos_tradicionales_no__base_2006/datos.parquet'\nwhere concepto_ruta = 'ÍNDICE GENERAL'\n  and medida = 'PRECIO'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto_ruta` en 2013",
+      "sql": "select concepto_ruta, valor\nfrom 'datos/macroeconomico/externo/indices_valor_volumen_precios_exportaciones_productos_tradicionales_no__base_2006/datos.parquet'\nwhere medida = 'PRECIO'\n  and not es_agregado\n  and concepto_ruta is not null\n  and anio = 2013\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/macroeconomico/externo/indices_valor_volumen_precios_exportaciones_productos_tradicionales_no__base_2006/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Instituto Nacional de Estadística (INE)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "Nota: A partir del año 2008, el INE realizó el cambio de año base para el cálculo éstos índices de 1990 a 2006.",
+    "Nota: A partir del año 2008, el INE realizó el cambio de año base para el cálculo estos índices de 1990=100 a 2006=100.",
+    "Nota: A partir del año 2008, el INE realizó el cambio de año base para el cálculo de estos índices de 1990=100 a 2006=100.",
+    "Los índices de los años 2012 y 2013, corresponden a los calculados por el Instituto Nacional de Estadística con información preliminar. Estos índices no fueron recalculados por el INE con las últimas estadísticas oficiales para los años 2012 y 2013."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6930,
+      "hash": "sha256:97454752fc16bfbba45f99da1a0f793acc28a3c59bd54851f90b627f329808ae",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "ÍNDICE GENERAL",
+              "TRADICIONALES",
+              "Minerales",
+              "Estaño",
+              "Zinc",
+              "Wólfram",
+              "Plata",
+              "Antimonio",
+              "Plomo",
+              "Oro",
+              "Otros",
+              "Hidrocarburos",
+              "Gas natural",
+              "NO TRADICIONALES",
+              "Castaña",
+              "Café",
+              "Cacao",
+              "Azúcar",
+              "Bebidas",
+              "Cueros",
+              "Maderas",
+              "Soya",
+              "Algodón",
+              "Joyería"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "ÍNDICE GENERAL",
+              "ÍNDICE GENERAL > TRADICIONALES",
+              "ÍNDICE GENERAL > TRADICIONALES > Minerales",
+              "ÍNDICE GENERAL > TRADICIONALES > Minerales > Estaño",
+              "ÍNDICE GENERAL > TRADICIONALES > Minerales > Zinc",
+              "ÍNDICE GENERAL > TRADICIONALES > Minerales > Wólfram",
+              "ÍNDICE GENERAL > TRADICIONALES > Minerales > Plata",
+              "ÍNDICE GENERAL > TRADICIONALES > Minerales > Antimonio",
+              "ÍNDICE GENERAL > TRADICIONALES > Minerales > Plomo",
+              "ÍNDICE GENERAL > TRADICIONALES > Minerales > Oro",
+              "ÍNDICE GENERAL > TRADICIONALES > Minerales > Otros",
+              "ÍNDICE GENERAL > TRADICIONALES > Hidrocarburos",
+              "ÍNDICE GENERAL > TRADICIONALES > Hidrocarburos > Gas natural",
+              "ÍNDICE GENERAL > TRADICIONALES > Hidrocarburos > Otros",
+              "ÍNDICE GENERAL > NO TRADICIONALES",
+              "ÍNDICE GENERAL > NO TRADICIONALES > Castaña",
+              "ÍNDICE GENERAL > NO TRADICIONALES > Café",
+              "ÍNDICE GENERAL > NO TRADICIONALES > Cacao",
+              "ÍNDICE GENERAL > NO TRADICIONALES > Azúcar",
+              "ÍNDICE GENERAL > NO TRADICIONALES > Bebidas",
+              "ÍNDICE GENERAL > NO TRADICIONALES > Cueros",
+              "ÍNDICE GENERAL > NO TRADICIONALES > Maderas",
+              "ÍNDICE GENERAL > NO TRADICIONALES > Soya",
+              "ÍNDICE GENERAL > NO TRADICIONALES > Algodón",
+              "ÍNDICE GENERAL > NO TRADICIONALES > Joyería",
+              "ÍNDICE GENERAL > NO TRADICIONALES > Otros"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "VALOR",
+              "VOLUMEN",
+              "PRECIO"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (base 2006). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

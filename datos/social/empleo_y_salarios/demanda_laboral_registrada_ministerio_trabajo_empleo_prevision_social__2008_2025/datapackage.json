@@ -1,0 +1,119 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "demanda_laboral_registrada_ministerio_trabajo_empleo_prevision_social__2008_2025",
+  "title": "Demanda laboral registrada en el ministerio de trabajo, empleo y previsión social, según sexo y departamento por trimestre",
+  "description": "Datos trimestrales de 2008 a 2025. Desagregado por `departamento`, `sexo`.",
+  "keywords": [
+    "social",
+    "empleo_y_salarios",
+    "trabajo_empleo_y_prevision_social"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03020405.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03020405",
+    "area": "social",
+    "subarea": "empleo_y_salarios",
+    "actividad": "TRABAJO EMPLEO Y PREVISIÓN SOCIAL",
+    "titulo_fuente": "DEMANDA LABORAL REGISTRADA EN EL MINISTERIO DE TRABAJO, EMPLEO Y PREVISIÓN SOCIAL, SEGÚN SEXO Y DEPARTAMENTO POR TRIMESTRE",
+    "detalle_fuente": "(2008 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:47Z",
+    "sha256_htm": "972be6b09d5ff3ecc16bf1bbe659f12311c0a63961a7c28d8a094c30a74e5772"
+  },
+  "x-periodo": {
+    "inicio": 2008,
+    "fin": 2025,
+    "frecuencia": "trimestral"
+  },
+  "x-territorio": "departamento",
+  "x-filas": 3216,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `trimestre`, `departamento`, `sexo`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas con `departamento` nulo son del ámbito nacional (total o promedio publicado por la fuente); no las sume con las de los departamentos.",
+    "Una fila con `sexo` nulo no distingue esa dimensión: es el total o el promedio de sus categorías.",
+    "Una fila con `trimestre` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Beni»",
+      "sql": "select anio, trimestre, valor\nfrom 'datos/social/empleo_y_salarios/demanda_laboral_registrada_ministerio_trabajo_empleo_prevision_social__2008_2025/datos.parquet'\nwhere departamento = 'Beni'\n  and sexo is null\n  and es_agregado = true\n  and trimestre is not null\norder by anio, trimestre;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025, trimestre 4",
+      "sql": "select departamento, valor\nfrom 'datos/social/empleo_y_salarios/demanda_laboral_registrada_ministerio_trabajo_empleo_prevision_social__2008_2025/datos.parquet'\nwhere sexo is null\n  and departamento is not null\n  and anio = 2025\n  and trimestre = 4\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Trabajo, Empleo y Previsión Social (MTEPS). Observatorio de Trabajo y Empleo de Bolivia.",
+    "Fuente: Ministerio de Trabajo, Empleo y Previsión Social (MTEPS)."
+  ],
+  "x-advertencias": [
+    "Algunos totales nacionales no coinciden con la suma de los departamentos; esos se conservan como filas con `departamento` nulo."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6638,
+      "hash": "sha256:7833ad239833c680b1a4006afe72793c64d8985e2b0b8024071c9bf1d14541f6",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "trimestre",
+            "type": "integer",
+            "description": "Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Sexo: Hombres o Mujeres.",
+            "categories": [
+              "Hombres",
+              "Mujeres",
+              "Sin especificar"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

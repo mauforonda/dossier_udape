@@ -1,0 +1,95 @@
+# Instituciones financieras de desarrollo - estados financieros (c01060405): borrador de codigo/plantillas/plantilla_financiera.py,
+# revisado contra el HTML.
+# bloque 2014–2025: 52 filas
+
+tablas:
+  - nombre: situacion_patrimonial
+    titulo: Estado de situación patrimonial
+    descripcion: >-
+      Activo, pasivo y patrimonio al cierre de cada año. La previsión para incobrabilidad se publica con signo negativo y se suma.
+    anios: [2014, 2100]
+    filas:
+      - ["ACTIVO", activo, "Activo"]  # rango 1
+      - ["DISPONIBILIDADES", disponibilidades, "Disponibilidades"]  # rango 2
+      - ["INVERSIONES TEMPORARIAS", inversiones_temporarias, "Inversiones temporarias"]  # rango 2
+      - ["CARTERA", cartera, "Cartera"]  # rango 2
+      - ["CARTERA VIGENTE", cartera_vigente, "Cartera vigente"]  # rango 3
+      - ["CARTERA VENCIDA", cartera_vencida, "Cartera vencida"]  # rango 3
+      - ["CARTERA EN EJECUCIÓN", cartera_ejecucion, "Cartera en ejecución"]  # rango 3
+      - ["PRODUCTOS DEVENGADOS POR COBRAR CARTERA", productos_devengados_cartera, "Productos devengados por cobrar de la cartera"]  # rango 3
+      - ["(PREVISIÓN PARA INCOBRABILIDAD DE CARTERA)", prevision_incobrabilidad, "Previsión para incobrabilidad de cartera (negativo)"]  # rango 3
+      - ["OTRAS CUENTAS POR COBRAR", otras_cuentas_cobrar, "Otras cuentas por cobrar"]  # rango 2
+      - ["BIENES REALIZABLES", bienes_realizables, "Bienes realizables"]  # rango 2
+      - ["INVERSIONES PERMANENTES", inversiones_permanentes, "Inversiones permanentes"]  # rango 2
+      - ["BIENES DE USO", bienes_uso, "Bienes de uso"]  # rango 2
+      - ["OTROS ACTIVOS", otros_activos, "Otros activos"]  # rango 2
+      - ["PASIVO", pasivo, "Pasivo"]  # rango 1
+      - ["OBLIGACIONES CON EL PÚBLICO", obligaciones_publico, "Obligaciones con el público"]  # rango 2
+      - ["OBLIGACIONES CON INSTITUCIONES FISCALES", obligaciones_instituciones_fiscales, "Obligaciones con instituciones fiscales"]  # rango 2
+      - ["OBLIGACIONES CON BANCOS Y ENTIDADES DE FINANCIAMIENTO", obligaciones_bancos, "Obligaciones con bancos y entidades de financiamiento"]  # rango 2
+      - ["OBLIGACIONES CON EMPRESAS CON PARTICIPACIÓN ESTATAL", obligaciones_empresas_estatales, "Obligaciones con empresas con participación estatal"]  # rango 2
+      - ["OTRAS CUENTAS POR PAGAR", otras_cuentas_pagar, "Otras cuentas por pagar"]  # rango 2
+      - ["PREVISIONES", previsiones, "Previsiones"]  # rango 2
+      - ["TÍTULOS DE DEUDA EN CIRCULACIÓN", titulos_deuda_circulacion, "Títulos de deuda en circulación"]  # rango 2
+      - ["OBLIGACIONES SUBORDINADAS", obligaciones_subordinadas, "Obligaciones subordinadas"]  # rango 2
+      - ["PATRIMONIO", patrimonio, "Patrimonio"]  # rango 1
+      - ["CAPITAL SOCIAL", capital_social, "Capital social"]  # rango 2
+      - ["APORTES NO CAPITALIZADOS", aportes_no_capitalizados, "Aportes no capitalizados"]  # rango 2
+      - ["AJUSTES AL PATRIMONIO", ajustes_patrimonio, "Ajustes al patrimonio"]  # rango 2
+      - ["RESERVAS", reservas, "Reservas"]  # rango 2
+      - ["RESULTADOS ACUMULADOS", resultados_acumulados, "Resultados acumulados"]  # rango 2
+      - ["PASIVO + PATRIMONIO", pasivo_patrimonio, "Pasivo + patrimonio"]  # rango 1
+    identidades:
+      - activo = disponibilidades + inversiones_temporarias + cartera + otras_cuentas_cobrar + bienes_realizables + inversiones_permanentes + bienes_uso + otros_activos
+      - pasivo = obligaciones_publico + obligaciones_instituciones_fiscales + obligaciones_bancos + obligaciones_empresas_estatales + otras_cuentas_pagar + previsiones + titulos_deuda_circulacion + obligaciones_subordinadas
+      - patrimonio = capital_social + aportes_no_capitalizados + ajustes_patrimonio + reservas + resultados_acumulados
+      - pasivo_patrimonio = pasivo + patrimonio
+      - activo = pasivo_patrimonio
+    partes:
+      - {parte: cartera_vigente, de: cartera}
+      - {parte: cartera_vencida, de: cartera}
+      - {parte: cartera_ejecucion, de: cartera}
+      - {parte: productos_devengados_cartera, de: cartera}
+      - {parte: prevision_incobrabilidad, de: cartera}
+  - nombre: estado_resultados
+    titulo: Estado de resultados
+    descripcion: >-
+      Resultados de la gestión en cadena: cada resultado es el anterior más los ingresos y menos los gastos. Los gastos se publican con signo negativo, así que las fórmulas suman.
+    anios: [2014, 2100]
+    filas:
+      - ["(+) INGRESOS FINANCIEROS", ingresos_financieros, "Ingresos financieros"]  # rango 2
+      - ["(-) GASTOS FINANCIEROS", gastos_financieros, "Gastos financieros (negativo)"]  # rango 2
+      - ["(=)RESULTADO FINANCIERO BRUTO", resultado_financiero_bruto, "Resultado financiero bruto"]  # rango 1
+      - ["(+) OTROS INGRESOS OPERATIVOS", otros_ingresos_operativos, "Otros ingresos operativos"]  # rango 2
+      - ["(-) OTROS GASTOS OPERATIVOS", otros_gastos_operativos, "Otros gastos operativos (negativo)"]  # rango 2
+      - ["(=)RESULTADO DE OPERACIÓN BRUTO", resultado_operacion_bruto, "Resultado de operación bruto"]  # rango 1
+      - ["(+) RECUPERACIÓN DE ACTIVOS FINANCIEROS", recuperacion_activos_financieros, "Recuperación de activos financieros"]  # rango 2
+      - ["(-) CARGOS POR INCOBRABILIDAD Y DESVALORIZACIÓN DE ACTIVOS FINANCIEROS", cargos_incobrabilidad, "Cargos por incobrabilidad y desvalorización de activos financieros (negativo)"]  # rango 2
+      - ["(=)RESULTADO DE OPERACIÓN DESPUÉS DE INCOBRABLES", resultado_despues_incobrables, "Resultado de operación después de incobrables"]  # rango 1
+      - ["(-) GASTOS DE ADMINISTRACIÓN", gastos_administracion, "Gastos de administración (negativo)"]  # rango 2
+      - ["(=)RESULTADO DE OPERACIÓN NETO", resultado_operacion_neto, "Resultado de operación neto"]  # rango 1
+      - ["(+) ABONOS POR DIFERENCIA DE CAMBIO Y MANTENIMIENTO DE VALOR", abonos_diferencia_cambio, "Abonos por diferencia de cambio y mantenimiento de valor"]  # rango 2
+      - ["(-) CARGOS POR DIFERENCIA DE CAMBIO Y MANTENIMIENTO DE VALOR", cargos_diferencia_cambio, "Cargos por diferencia de cambio y mantenimiento de valor"]  # rango 2
+      - ["(=)RESULTADO DESPUÉS DE AJUSTE POR DIF. DE CAMBIO Y MANTENIM. DE VALOR", resultado_despues_diferencia_cambio, "Resultado después de ajuste por diferencia de cambio"]  # rango 1
+      - ["(+/-) Ingresos (gastos) extraordinarios", extraordinarios, "Ingresos (gastos) extraordinarios"]  # rango 2
+      - ["(=)RESULTADO NETO DEL EJERCICIO ANTES DE AJUSTES DE GESTIONES ANTERIORES", resultado_antes_gestiones_anteriores, "Resultado neto antes de ajustes de gestiones anteriores"]  # rango 1
+      - ["(+/-) Ingresos (gastos) de gestiones anteriores", gestiones_anteriores, "Ingresos (gastos) de gestiones anteriores"]  # rango 2
+      - ["(=)RESULTADO ANTES DE IMPTOS. Y AJUSTE CONTABLE POR EFECTO DE INFLACIÓN", resultado_antes_impuestos_inflacion, "Resultado antes de impuestos y ajuste por inflación"]  # rango 1
+      - ["(+/-) Ajuste contable por efecto de la inflación", ajuste_inflacion, "Ajuste contable por efecto de la inflación"]  # rango 2
+      - ["(=)RESULTADO ANTES DE IMPUESTOS", resultado_antes_impuestos, "Resultado antes de impuestos"]  # rango 1
+      - ["(-) IMPUESTO SOBRE LAS UTILIDADES DE LAS EMPRESAS", impuesto_utilidades, "Impuesto sobre las utilidades (negativo)"]  # rango 2
+      - ["(=)RESULTADO NETO DE LA GESTIÓN", resultado_neto_gestion, "Resultado neto de la gestión"]  # rango 1
+    identidades:
+      - resultado_financiero_bruto = ingresos_financieros + gastos_financieros
+      - resultado_operacion_bruto = resultado_financiero_bruto + otros_ingresos_operativos + otros_gastos_operativos
+      - resultado_despues_incobrables = resultado_operacion_bruto + recuperacion_activos_financieros + cargos_incobrabilidad
+      - resultado_operacion_neto = resultado_despues_incobrables + gastos_administracion
+      - resultado_despues_diferencia_cambio = resultado_operacion_neto + abonos_diferencia_cambio + cargos_diferencia_cambio
+      - resultado_antes_gestiones_anteriores = resultado_despues_diferencia_cambio + extraordinarios
+      - resultado_antes_impuestos_inflacion = resultado_antes_gestiones_anteriores + gestiones_anteriores
+      - resultado_antes_impuestos = resultado_antes_impuestos_inflacion + ajuste_inflacion
+      - resultado_neto_gestion = resultado_antes_impuestos + impuesto_utilidades
+    cambio_signo:
+      - variables: [cargos_diferencia_cambio, cargos_incobrabilidad, gastos_administracion, gastos_financieros, impuesto_utilidades, otros_gastos_operativos]
+        anios: [2018, 2018]
+        motivo: En 2018 la fuente publica en positivo las partidas que se restan (-); en los demás años, en negativo. Con el signo invertido, todos los años cumplen las mismas fórmulas.

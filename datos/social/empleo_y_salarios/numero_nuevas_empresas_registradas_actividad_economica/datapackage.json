@@ -1,0 +1,118 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "numero_nuevas_empresas_registradas_actividad_economica",
+  "title": "Número de nuevas empresas registradas según actividad económica",
+  "description": "Datos anuales de 2006 a 2025, en número (según el título). Desagregado por `rama_actividad`.",
+  "keywords": [
+    "social",
+    "empleo_y_salarios",
+    "registro_de_empresas"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03020303.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03020303",
+    "area": "social",
+    "subarea": "empleo_y_salarios",
+    "actividad": "REGISTRO DE EMPRESAS",
+    "titulo_fuente": "NÚMERO DE NUEVAS EMPRESAS REGISTRADAS SEGÚN ACTIVIDAD ECONÓMICA",
+    "detalle_fuente": "(2009 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:46Z",
+    "sha256_htm": "2e3f867b0c04ae4f00815b573189d02df9f38bc12ff5fbba53d958a739bd6920"
+  },
+  "x-periodo": {
+    "inicio": 2006,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "Número (según el título)"
+  ],
+  "x-filas": 380,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `rama_actividad`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total»",
+      "sql": "select anio, valor\nfrom 'datos/social/empleo_y_salarios/numero_nuevas_empresas_registradas_actividad_economica/datos.parquet'\nwhere rama_actividad = 'Total'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `rama_actividad` en 2025",
+      "sql": "select rama_actividad, valor\nfrom 'datos/social/empleo_y_salarios/numero_nuevas_empresas_registradas_actividad_economica/datos.parquet'\nwhere not es_agregado\n  and rama_actividad is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `rama_actividad`",
+      "sql": "select distinct rama_actividad\nfrom 'datos/social/empleo_y_salarios/numero_nuevas_empresas_registradas_actividad_economica/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: FUNDEMPRESA (2006-2020).",
+    "Fuente:Unidad de Registro de Comercio (2021-2025)."
+  ],
+  "x-notas-generales": [
+    "Nota: Corresponde a las empresas inscritas en el Registro de Comercio de Bolivia."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3363,
+      "hash": "sha256:24fb0bf1745bc494f28d761235c345dabf575343ede420a35364a2c0b9cd16ad",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "rama_actividad",
+            "type": "string",
+            "description": "Rama actividad de la fila.",
+            "categories": [
+              "Agricultura, ganadería, caza, pesca y silvicultura",
+              "Explotación de minas y canteras",
+              "Industria manufacturera",
+              "Suministro de electricidad, gas, vapor y aire acondicionado",
+              "Suministro de agua: evacuación de aguas residuales, gestión de desechos y descontaminación",
+              "Construcción",
+              "Venta al por mayor y por menor; reparación de vehículos automotores y motocicletas",
+              "Transporte y almacenamiento",
+              "Actividades de alojamiento y servicios de comidas",
+              "Información y comunicaciones",
+              "Intermediación financiera y seguros",
+              "Actividades inmobiliarias",
+              "Servicios profesionales y técnicos",
+              "Actividades de servicios administrativos y de apoyo",
+              "Servicios de educación",
+              "Servicios de salud y de asistencia social",
+              "Actividades artísticas de entretenimiento y recreativas",
+              "Otras actividades de servicios",
+              "Total"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (número (según el título)). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

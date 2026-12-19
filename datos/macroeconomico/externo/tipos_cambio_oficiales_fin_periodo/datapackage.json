@@ -1,0 +1,148 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "tipos_cambio_oficiales_fin_periodo",
+  "title": "Tipos de cambio oficiales a fin de periodo",
+  "description": "Datos anuales de 1990 a 2025. Desagregado por `concepto`.",
+  "keywords": [
+    "macroeconomico",
+    "externo",
+    "tipo_de_cambio"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01020104.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01020104",
+    "area": "macroeconomico",
+    "subarea": "externo",
+    "actividad": "TIPO DE CAMBIO",
+    "titulo_fuente": "TIPOS DE CAMBIO OFICIALES A FIN DE PERIODO",
+    "detalle_fuente": "(Unidades monetarias por dólar) (1990 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:47:50Z",
+    "sha256_htm": "7692f89ea6b27d697a716b5f96ef8c35dec2ef4395be47756fa56390da1ae793"
+  },
+  "x-periodo": {
+    "inicio": 1990,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-filas": 888,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Argentina (Peso)»",
+      "sql": "select anio, valor\nfrom 'datos/macroeconomico/externo/tipos_cambio_oficiales_fin_periodo/datos.parquet'\nwhere concepto = 'Argentina (Peso)'\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto` en 2025",
+      "sql": "select concepto, valor\nfrom 'datos/macroeconomico/externo/tipos_cambio_oficiales_fin_periodo/datos.parquet'\nwhere concepto is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/macroeconomico/externo/tipos_cambio_oficiales_fin_periodo/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Fondo Monetario Internacional (FMI) y la Reserva Federal de los Estados Unidos de Norteamérica.",
+    "Fuente: Fondo Monetario Internacional (FMI)",
+    "Fuente: Fondo Monetario Internacional (FMI) n.d.: No disponible."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "El Euro entró en circulación desde el 1 de enero de 2002, aunque las cotizaciones irrevocables de las monedas de los países miembros se fijaron el 1 de enero de 1999.",
+      "marca_filas": true
+    },
+    {
+      "id": "2",
+      "texto": "El dólar rige desde el 1 de enero de 2000.",
+      "marca_filas": false
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 5443,
+      "hash": "sha256:9ca0b1d1a00bca4ddf5083d8358306974511214f5f0ad04128ea472cb41c08c1",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Argentina (Peso)",
+              "Brasil (Real)",
+              "Chile (Peso)",
+              "Colombia (Peso)",
+              "Ecuador (Sucre)",
+              "México (Peso)",
+              "Paraguay (Guaraní)",
+              "Perú (Sol)",
+              "Uruguay (Peso)",
+              "Venezuela (Bolívar)",
+              "Alemania (Marco)",
+              "Austria (Chelín)",
+              "Bélgica (Franco)",
+              "Canadá (Dólar)",
+              "Dinamarca (Corona)",
+              "España (Peseta)",
+              "Francia (Franco)",
+              "Holanda (Florín)",
+              "Inglaterra (Libra Esterlina)",
+              "Italia (Lira)",
+              "Noruega (Corona)",
+              "Suecia (Corona)",
+              "Suiza (Franco)",
+              "Australia (Dólar)",
+              "Japón (Yen)",
+              "Sudafrica (Rand)",
+              "Ecuador (Dólar)",
+              "Alemania (Euro)",
+              "Austria (Euro)",
+              "Bélgica (Euro)",
+              "España (Euro)",
+              "Francia (Euro)",
+              "Holanda (Euro)",
+              "Italia (Euro)",
+              "Corea del Sur (Won)"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

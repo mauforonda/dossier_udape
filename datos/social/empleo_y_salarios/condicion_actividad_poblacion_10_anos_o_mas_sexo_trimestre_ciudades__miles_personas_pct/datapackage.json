@@ -1,0 +1,182 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "condicion_actividad_poblacion_10_anos_o_mas_sexo_trimestre_ciudades__miles_personas_pct",
+  "title": "Condición de actividad de la población de 10 años o más, según sexo por trimestre en ciudades capitales",
+  "description": "Datos trimestrales de 2009 a 2025, en miles de personas y porcentaje. Desagregado por `sexo`, `concepto`.",
+  "keywords": [
+    "social",
+    "empleo_y_salarios",
+    "encuesta_de_hogares"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03020116.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03020116",
+    "area": "social",
+    "subarea": "empleo_y_salarios",
+    "actividad": "ENCUESTA DE HOGARES",
+    "titulo_fuente": "CONDICIÓN DE ACTIVIDAD DE LA POBLACIÓN DE 10 AÑOS O MÁS, SEGÚN SEXO POR TRIMESTRE EN CIUDADES CAPITALES",
+    "detalle_fuente": "(En miles de personas y porcentaje) (2009 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:44Z",
+    "sha256_htm": "159af26e823a12db4b0c89c7fef3514401ef5ebaa5c73f8c6bf3b66f2a4fd7bd"
+  },
+  "x-periodo": {
+    "inicio": 2009,
+    "fin": 2025,
+    "frecuencia": "trimestral",
+    "anios_sin_datos": [
+      2012,
+      2013,
+      2014,
+      2015
+    ]
+  },
+  "x-territorio": "ciudad",
+  "x-unidades": [
+    "En miles de personas y porcentaje"
+  ],
+  "x-filas": 1830,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `seccion`, `anio`, `trimestre`, `sexo`, `concepto`, `concepto_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "La unidad es relativa (porcentaje, índice, tasa, precio o promedio): no sume los valores entre filas.",
+    "Una fila con `sexo` nulo no distingue esa dimensión: es el total o el promedio de sus categorías."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Población Económicamente Activa (PEA)» (CONDICIÓN DE ACTIVIDAD DE LA POBLACIÓN DE 14 AÑOS O MÁS,…)",
+      "sql": "select anio, trimestre, valor\nfrom 'datos/social/empleo_y_salarios/condicion_actividad_poblacion_10_anos_o_mas_sexo_trimestre_ciudades__miles_personas_pct/datos.parquet'\nwhere seccion = 'CONDICIÓN DE ACTIVIDAD DE LA POBLACIÓN DE 14 AÑOS O MÁS, SEGÚN SEXO POR TRIMESTRE EN CIUDADES CAPITALES'\n  and sexo is null\n  and concepto_ruta = 'Población Económicamente Activa (PEA)'\n  and es_agregado = true\n  and trimestre is not null\norder by anio, trimestre;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/social/empleo_y_salarios/condicion_actividad_poblacion_10_anos_o_mas_sexo_trimestre_ciudades__miles_personas_pct/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Elaborado con datos del Instituto Nacional de Estadística (INE), Encuesta Trimestral de Empleo 2009 - 2011.",
+    "Fuente: Elaborado con datos del Instituto Nacional de Estadística INE, Encuesta Continua de Empleo (ECE).",
+    "Fuente: Elaborado con datos del Instituto Nacional de Estadística (INE), Encuesta Continua de Empleo (ECE)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "Incluye las ciudades capitales de Departamento y El Alto.",
+      "marca_filas": false
+    },
+    {
+      "id": "2",
+      "texto": "A partir del año 2016, las cifras oficiales de empleo provienen de la Encuesta Continua de Empleo.",
+      "marca_filas": false
+    },
+    {
+      "id": "3",
+      "texto": "Considera factores de expansión basados en las Estimaciones y Proyecciones de Población Revisión 2025.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "Nota: Existen casos que no se dispone información sobre el sexo de los entrevistados, por lo que la suma de los valores de los Hombres y Mujeres no corresponde al Total."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 9033,
+      "hash": "sha256:c022d9eb33a381b79354bb88f1a70de5522f00febccf91255d61ae52ed06e365",
+      "schema": {
+        "fields": [
+          {
+            "name": "seccion",
+            "type": "string",
+            "description": "Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.",
+            "categories": [
+              "CONDICIÓN DE ACTIVIDAD DE LA POBLACIÓN DE 10 AÑOS O MÁS, SEGÚN SEXO POR TRIMESTRE EN CIUDADES CAPITALES",
+              "CONDICIÓN DE ACTIVIDAD DE LA POBLACIÓN DE 14 AÑOS O MÁS, SEGÚN SEXO POR TRIMESTRE EN CIUDADES CAPITALES"
+            ]
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "trimestre",
+            "type": "integer",
+            "description": "Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular."
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Sexo: Hombres o Mujeres.",
+            "categories": [
+              "Hombres",
+              "Mujeres"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Población Total Ciudades Capitales",
+              "No Sabe/No Responde",
+              "Población en Edad de No Trabajar (PENT)",
+              "Población en Edad de Trabajar (PET)",
+              "Población Económicamente Activa (PEA)",
+              "Ocupados (PO)",
+              "Desocupados (PD)",
+              "Cesantes",
+              "Aspirantes",
+              "Población Económicamente Inactiva (PEI)",
+              "Temporales (PEIT)",
+              "Permanentes (PEIP)",
+              "Tasa de Desocupación Abierta (TDA) (%)"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Población Total Ciudades Capitales",
+              "No Sabe/No Responde",
+              "Población en Edad de No Trabajar (PENT)",
+              "Población en Edad de Trabajar (PET)",
+              "Población Económicamente Activa (PEA)",
+              "Población Económicamente Activa (PEA) > Ocupados (PO)",
+              "Población Económicamente Activa (PEA) > Desocupados (PD)",
+              "Población Económicamente Activa (PEA) > Desocupados (PD) > Cesantes",
+              "Población Económicamente Activa (PEA) > Desocupados (PD) > Aspirantes",
+              "Población Económicamente Inactiva (PEI)",
+              "Población Económicamente Inactiva (PEI) > Temporales (PEIT)",
+              "Población Económicamente Inactiva (PEI) > Permanentes (PEIP)",
+              "Tasa de Desocupación Abierta (TDA) (%)"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en miles de personas y porcentaje). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

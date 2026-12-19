@@ -1,0 +1,156 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "exportacion_gas_natural",
+  "title": "Exportación de gas natural",
+  "description": "Datos mensuales de 1987 a 2025, en volumen MMmc y MMPC. Desagregado por `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "externo",
+    "balanza_comercial"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01020209.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01020209",
+    "area": "macroeconomico",
+    "subarea": "externo",
+    "actividad": "BALANZA COMERCIAL",
+    "titulo_fuente": "EXPORTACIÓN DE GAS NATURAL",
+    "detalle_fuente": "(Volumen en MMmc y MMPC) (Precios dólares por MPC) (Valor en miles de dólares) (1987 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:47:54Z",
+    "sha256_htm": "bd760cb52598b6349b4868fe09f2309ca83514cae98f7cdfbf470050da64e1eb"
+  },
+  "x-periodo": {
+    "inicio": 1987,
+    "fin": 2025,
+    "frecuencia": "mensual",
+    "anios_preliminares": [
+      2024,
+      2025
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "Volumen en MMmc y MMPC"
+  ],
+  "x-filas": 2028,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `mes`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Una fila con `mes` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «PRECIO(*) ($us/MPC)»",
+      "sql": "select anio, mes, valor, preliminar\nfrom 'datos/macroeconomico/externo/exportacion_gas_natural/datos.parquet'\nwhere medida = 'PRECIO(*) ($us/MPC)'\n  and es_agregado = false\n  and mes is not null\norder by anio, mes;"
+    },
+    {
+      "titulo": "Comparar por `medida` en 2025, mes 12",
+      "sql": "select medida, valor\nfrom 'datos/macroeconomico/externo/exportacion_gas_natural/datos.parquet'\nwhere es_agregado = false\n  and medida is not null\n  and anio = 2025\n  and mes = 12\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Yacimientos Petrolíferos Fiscales Bolivianos, Gerencia de Planificación.",
+    "Fuente: Banco Central de Bolivia (BCB)."
+  ],
+  "x-notas": [
+    {
+      "id": "*.1",
+      "texto": "El precio fue calculado como un promedio del valor del mes y las respectivas correcciones. Para Agosto de 2000 el precio original es 1,667 y el de la corrección es 1,374. Para septiembre del mismo año el valor original es 1,667 y el de la corrección es 1,553. Para junio de 2001 el valor original es 1,750 y el de la correción es 1,899.",
+      "marca_filas": true
+    },
+    {
+      "id": "*.2",
+      "texto": "Precio calculado por el BCB de manera implícita. El promedio anual corresponde al promedio ponderado por el volumen en MMPC. No corresponde a información oficial de YPFB",
+      "marca_filas": false
+    },
+    {
+      "id": "**",
+      "texto": "Datos incluyen corrección de GTB de los días 19 y 20 de junio de 2002.",
+      "marca_filas": true
+    },
+    {
+      "id": "***",
+      "texto": "A partir de 2003 se considera las EXPORTACIÓNes a Argentina y Brasil.",
+      "marca_filas": true
+    },
+    {
+      "id": "****",
+      "texto": "Los precios a partir del año 2003 son el precio promedio ponderado de los contratos de exportación a Brasil y a la Argentina.",
+      "marca_filas": true
+    },
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "MMmc=Millones de metros cúbicos.",
+    "MPC=Miles de Pies Cúbicos.",
+    "MMPC= Millones de Pies Cúbicos.",
+    "El VOLUMEN y el valor es la suma de la cifra calculada para este mes más la corrección.",
+    "MPC=Miles de Pies Cúbicos .",
+    "MMPC= Millones de Pies Cúbicos ."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 11273,
+      "hash": "sha256:4a7170ff2bfa1b8f539469b7db0c79050fa31115c2556b9266c3863dfdae7138",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "VOLUMEN (MMmc)",
+              "VOLUMEN (MMPC)",
+              "PRECIO(*) ($us/MPC)",
+              "VALOR (Miles $us)"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (volumen en MMmc y MMPC). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

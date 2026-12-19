@@ -1,0 +1,106 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "casos_atendidos_servicio_plurinacional_defensa_publica",
+  "title": "Casos atendidos por el servicio plurinacional de defensa pública",
+  "description": "Datos anuales de 2010 a 2025. Desagregado por `departamento`, `concepto`.",
+  "keywords": [
+    "social",
+    "justicia_y_seguridad",
+    "justicia"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03080107.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03080107",
+    "area": "social",
+    "subarea": "justicia_y_seguridad",
+    "actividad": "JUSTICIA",
+    "titulo_fuente": "CASOS ATENDIDOS POR EL SERVICIO PLURINACIONAL DE DEFENSA PÚBLICA",
+    "detalle_fuente": "(2010-2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:02Z",
+    "sha256_htm": "ae9103ff2fbd65438c2d4e64da69966758254d356dc2151bf414dc18f5974e7e"
+  },
+  "x-periodo": {
+    "inicio": 2010,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "departamento",
+  "x-filas": 160,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas con `departamento` nulo son del ámbito nacional (total o promedio publicado por la fuente); no las sume con las de los departamentos."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total»",
+      "sql": "select anio, valor\nfrom 'datos/social/justicia_y_seguridad/casos_atendidos_servicio_plurinacional_defensa_publica/datos.parquet'\nwhere departamento is null\n  and concepto = 'Total'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/justicia_y_seguridad/casos_atendidos_servicio_plurinacional_defensa_publica/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de la Presidencia (MINPR)."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2263,
+      "hash": "sha256:53e6a431fc8ce2bf51b28fa38022eff8b3fb01afeb84973b6d68153020227f3c",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando",
+              "Total"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "personal_docente_administrativo_formado_manejo_uso_una_lengua",
+  "title": "Personal docente y administrativo formado en el manejo y uso de una lengua originaria, según departamento, nivel y sexo",
+  "description": "Datos anuales de 2000 a 2025. Desagregado por `departamento`, `sexo`, `concepto`.",
+  "keywords": [
+    "social",
+    "educacion",
+    "educacion_regular"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03030238.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03030238",
+    "area": "social",
+    "subarea": "educacion",
+    "actividad": "EDUCACIÓN REGULAR",
+    "titulo_fuente": "PERSONAL DOCENTE Y ADMINISTRATIVO FORMADO EN EL MANEJO Y USO DE UNA LENGUA ORIGINARIA, SEGÚN DEPARTAMENTO, NIVEL Y SEXO",
+    "detalle_fuente": "(2000 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:50Z",
+    "sha256_htm": "6f24d0c43988ce1b5c6aad546ace3e2802a6acb0570939f68546ec70ba7e34df"
+  },
+  "x-periodo": {
+    "inicio": 2000,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2025
+    ]
+  },
+  "x-territorio": "departamento",
+  "x-filas": 2808,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `sexo`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas de total de la fuente que coinciden con la suma de los departamentos se retiraron: obtenga el total sumando.",
+    "Una fila con `sexo` nulo no distingue esa dimensión: es el total o el promedio de sus categorías."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Inicial» (Beni)",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/social/educacion/personal_docente_administrativo_formado_manejo_uso_una_lengua/datos.parquet'\nwhere departamento = 'Beni'\n  and sexo is null\n  and concepto = 'Inicial'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025",
+      "sql": "select departamento, valor\nfrom 'datos/social/educacion/personal_docente_administrativo_formado_manejo_uso_una_lengua/datos.parquet'\nwhere sexo is null\n  and concepto = 'Inicial'\n  and departamento is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/educacion/personal_docente_administrativo_formado_manejo_uso_una_lengua/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Educación (ME)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "El personal docente y administrativo corresponde sólo al Sector Público.",
+      "marca_filas": false
+    },
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "Nota: Para el cálculo de la serie de docentes, se contabiliza a estos de manera independiente de acuerdo a los niveles en los que imparten clases."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6316,
+      "hash": "sha256:d4391f2157d1ed9c1685a46813881045d09f5eeb6948d692d52ae9cdbb030dc2",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Sexo: Hombres o Mujeres.",
+            "categories": [
+              "Hombres",
+              "Mujeres"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Inicial",
+              "Primaria",
+              "Secundaria",
+              "Total"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

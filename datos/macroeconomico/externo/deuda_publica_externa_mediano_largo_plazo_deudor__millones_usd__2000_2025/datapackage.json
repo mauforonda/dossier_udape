@@ -1,0 +1,544 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "deuda_publica_externa_mediano_largo_plazo_deudor__millones_usd__2000_2025",
+  "title": "Deuda pública externa de mediano y largo plazo según deudor",
+  "description": "Datos de 2000 a 2025, en millones de dólares. Cuadro contable en una tabla, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "externo",
+    "deuda_externa"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01020402.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01020402",
+    "area": "macroeconomico",
+    "subarea": "externo",
+    "actividad": "DEUDA EXTERNA",
+    "titulo_fuente": "DEUDA PÚBLICA EXTERNA DE MEDIANO Y LARGO PLAZO SEGÚN DEUDOR",
+    "detalle_fuente": "(En millones de dólares) (2000 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:47:56Z",
+    "sha256_htm": "79dfdf18ef9a065e57684a0477420188b848c86c4f10ba09237d2da416a28196"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En millones de dólares"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Banco Central de Bolivia (BCB)."
+  ],
+  "x-modelo": "codigo/modelos/c01020402.yaml",
+  "x-periodo": {
+    "inicio": 2000,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-filas": 3600,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-advertencias": [
+    "En «Deuda pública externa de mediano y largo plazo por deudor», la relación Saldo adeudado al final del año = Saldo adeudado al inicio del año + Desembolsos efectivos + Desembolsos por reprogramación − Amortizaciones pagadas − Amortizaciones reprogramadas o condonadas + Variaciones cambiarias no se cumple en 2008, 2009, 2015, 2017 y 2021. Es una diferencia de la fuente; el paquete conserva los valores publicados."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Sector público no financiero» en la tabla «Deuda pública externa de mediano y largo plazo por deudor»",
+      "sql": "select anio, concepto, valor, preliminar\nfrom 'datos/macroeconomico/externo/deuda_publica_externa_mediano_largo_plazo_deudor__millones_usd__2000_2025/deuda.parquet'\nwhere variable = 'sector_publico_no_financiero'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Saldo adeudado al final del año = Saldo adeudado al inicio del año + Desembolsos efectivos + Desembolsos por reprogramación − Amortizaciones pagadas − Amortizaciones reprogramadas o condonadas + Variaciones cambiarias",
+      "sql": "with t as (\n  pivot (select anio, variable, concepto, valor\n         from 'datos/macroeconomico/externo/deuda_publica_externa_mediano_largo_plazo_deudor__millones_usd__2000_2025/deuda.parquet')\n  on concepto using first(valor)\n)\nselect anio, variable, saldo_final as publicado, saldo_inicial + desembolsos_efectivos + desembolsos_reprogramacion - amortizaciones_pagadas - amortizaciones_reprogramadas + variaciones_cambiarias as calculado\nfrom t\norder by anio, variable;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "deuda",
+      "title": "Deuda pública externa de mediano y largo plazo por deudor",
+      "description": "Saldo de la deuda pública externa de mediano y largo plazo y sus movimientos en el año, en millones de dólares. La lista de filas cambia de un año a otro. Los intereses y comisiones se pagan pero no cambian el saldo. Por deudor.",
+      "path": "deuda.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 8183,
+      "hash": "sha256:f1212cac7901a08654aabf3a721a620cce928d45bc41b9ec1b071d55c3d26ee4",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "sector_publico_no_financiero",
+              "sector_publico_no_gobierno_central",
+              "sector_publico_no_gobiernos_locales",
+              "sector_publico_no_instituciones_publicas_no",
+              "sector_publico_no_empresas_publicas",
+              "sector_publico_no_comibol",
+              "sector_publico_no_elapas",
+              "sector_publico_no_ende",
+              "sector_publico_no_entel",
+              "sector_publico_no_samapa",
+              "sector_publico_no_semapa",
+              "sector_publico_no_ypfb",
+              "sector_publico_no_otros",
+              "sector_publico_financiero",
+              "sector_publico_banco_central_bolivia",
+              "sector_publico_otros",
+              "sector_privado",
+              "total"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Desglose por `concepto`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "amortizaciones_pagadas",
+                "label": "Amortizaciones pagadas"
+              },
+              {
+                "value": "amortizaciones_reprogramadas",
+                "label": "Amortizaciones reprogramadas o condonadas"
+              },
+              {
+                "value": "desembolsos_efectivos",
+                "label": "Desembolsos efectivos"
+              },
+              {
+                "value": "desembolsos_reprogramacion",
+                "label": "Desembolsos por reprogramación"
+              },
+              {
+                "value": "intereses_comisiones",
+                "label": "Intereses y comisiones pagados"
+              },
+              {
+                "value": "saldo_final",
+                "label": "Saldo adeudado al final del año"
+              },
+              {
+                "value": "saldo_inicial",
+                "label": "Saldo adeudado al inicio del año"
+              },
+              {
+                "value": "variaciones_cambiarias",
+                "label": "Variaciones cambiarias"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "concepto"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2000,
+        "fin": 2025,
+        "frecuencia": "anual",
+        "anios_preliminares": [
+          2022,
+          2023,
+          2024,
+          2025
+        ]
+      },
+      "x-filas": 3600,
+      "x-notas": [
+        "De acuerdo al Quinto Manual de Balanza de Pagos no incluye: i) Asignaciones DEG otorgadas por el FMI, ii) Asignaciones de Pesos Andinos (FLAR), iii) Depósitos de organismos internacionales que mantienen en el BCB.",
+        "El registro de la deuda pública externa de mediano y largo plazo se realiza en el marco de la implementación del Sexto Manual de Balanza de Pagos (MBP6).",
+        "Con garantía pública."
+      ],
+      "x-variables": [
+        {
+          "nombre": "sector_publico_no_financiero",
+          "rotulo": "Sector público no financiero",
+          "rotulo_fuente": "SECTOR PÚBLICO NO FINANCIERO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_publico_no_gobierno_central",
+          "rotulo": "Gobierno Central",
+          "rotulo_fuente": "Gobierno Central",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_publico_no_gobiernos_locales",
+          "rotulo": "Gobiernos Locales",
+          "rotulo_fuente": "Gobiernos Locales",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_publico_no_instituciones_publicas_no",
+          "rotulo": "Instituciones Públicas No Financieras",
+          "rotulo_fuente": "Instituciones Públicas No Financieras",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_publico_no_empresas_publicas",
+          "rotulo": "Empresas Públicas:",
+          "rotulo_fuente": "Empresas Públicas:",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_publico_no_comibol",
+          "rotulo": "COMIBOL",
+          "rotulo_fuente": "COMIBOL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_publico_no_elapas",
+          "rotulo": "Elapas",
+          "rotulo_fuente": "ELAPAS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_publico_no_ende",
+          "rotulo": "ENDE",
+          "rotulo_fuente": "ENDE",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_publico_no_entel",
+          "rotulo": "Entel",
+          "rotulo_fuente": "ENTEL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_publico_no_samapa",
+          "rotulo": "Samapa",
+          "rotulo_fuente": "SAMAPA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_publico_no_semapa",
+          "rotulo": "Semapa",
+          "rotulo_fuente": "SEMAPA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_publico_no_ypfb",
+          "rotulo": "YPFB",
+          "rotulo_fuente": "YPFB",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_publico_no_otros",
+          "rotulo": "Otros",
+          "rotulo_fuente": "Otros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_publico_financiero",
+          "rotulo": "Sector público financiero",
+          "rotulo_fuente": "SECTOR PÚBLICO FINANCIERO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_publico_banco_central_bolivia",
+          "rotulo": "Banco Central de Bolivia",
+          "rotulo_fuente": "Banco Central de Bolivia",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_publico_otros",
+          "rotulo": "Otros",
+          "rotulo_fuente": "Otros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_privado",
+          "rotulo": "Sector privado",
+          "rotulo_fuente": "SECTOR PRIVADO (2)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total",
+          "rotulo": "Total",
+          "rotulo_fuente": "TOTAL",
+          "tipo": "basica"
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "saldo_final = saldo_inicial + desembolsos_efectivos + desembolsos_reprogramacion - amortizaciones_pagadas - amortizaciones_reprogramadas + variaciones_cambiarias",
+          "entre": "concepto",
+          "comprobada_en": 450,
+          "no_cumple": [
+            {
+              "anio": 2008,
+              "variable": "sector_publico_no_financiero",
+              "publicado": 2336.8,
+              "calculado": 2334.9,
+              "diferencia": 1.9
+            },
+            {
+              "anio": 2008,
+              "variable": "sector_publico_no_gobierno_central",
+              "publicado": 1947.0,
+              "calculado": 1945.1,
+              "diferencia": 1.9
+            },
+            {
+              "anio": 2008,
+              "variable": "total",
+              "publicado": 2442.8,
+              "calculado": 2440.9,
+              "diferencia": 1.9
+            },
+            {
+              "anio": 2009,
+              "variable": "sector_publico_banco_central_bolivia",
+              "publicado": 317.8,
+              "calculado": 0.0,
+              "diferencia": 317.8
+            },
+            {
+              "anio": 2009,
+              "variable": "sector_publico_financiero",
+              "publicado": 391.0,
+              "calculado": 73.2,
+              "diferencia": 317.8
+            },
+            {
+              "anio": 2009,
+              "variable": "total",
+              "publicado": 2918.4,
+              "calculado": 2600.7,
+              "diferencia": 317.7
+            },
+            {
+              "anio": 2015,
+              "variable": "sector_publico_financiero",
+              "publicado": 329.2,
+              "calculado": 333.1,
+              "diferencia": -3.9
+            },
+            {
+              "anio": 2015,
+              "variable": "sector_publico_no_empresas_publicas",
+              "publicado": 273.9,
+              "calculado": 303.4,
+              "diferencia": -29.5
+            },
+            {
+              "anio": 2015,
+              "variable": "sector_publico_no_ende",
+              "publicado": 188.2,
+              "calculado": 172.3,
+              "diferencia": 15.9
+            },
+            {
+              "anio": 2015,
+              "variable": "sector_publico_no_financiero",
+              "publicado": 6268.1,
+              "calculado": 6264.2,
+              "diferencia": 3.9
+            },
+            {
+              "anio": 2015,
+              "variable": "sector_publico_no_gobierno_central",
+              "publicado": 5697.7,
+              "calculado": 5664.3,
+              "diferencia": 33.4
+            },
+            {
+              "anio": 2015,
+              "variable": "sector_publico_no_otros",
+              "publicado": 3.4,
+              "calculado": 48.6,
+              "diferencia": -45.2
+            },
+            {
+              "anio": 2015,
+              "variable": "sector_publico_otros",
+              "publicado": 47.6,
+              "calculado": 51.6,
+              "diferencia": -4.0
+            },
+            {
+              "anio": 2017,
+              "variable": "sector_privado",
+              "publicado": 13.1,
+              "calculado": 12.2,
+              "diferencia": 0.9
+            },
+            {
+              "anio": 2017,
+              "variable": "sector_publico_banco_central_bolivia",
+              "publicado": 281.1,
+              "calculado": 260.2,
+              "diferencia": 20.9
+            },
+            {
+              "anio": 2017,
+              "variable": "sector_publico_financiero",
+              "publicado": 327.0,
+              "calculado": 303.6,
+              "diferencia": 23.4
+            },
+            {
+              "anio": 2017,
+              "variable": "sector_publico_no_empresas_publicas",
+              "publicado": 312.5,
+              "calculado": 302.5,
+              "diferencia": 10.0
+            },
+            {
+              "anio": 2017,
+              "variable": "sector_publico_no_financiero",
+              "publicado": 9087.9,
+              "calculado": 8960.5,
+              "diferencia": 127.4
+            },
+            {
+              "anio": 2017,
+              "variable": "sector_publico_no_gobierno_central",
+              "publicado": 8411.4,
+              "calculado": 8300.1,
+              "diferencia": 111.3
+            },
+            {
+              "anio": 2017,
+              "variable": "sector_publico_no_gobiernos_locales",
+              "publicado": 356.6,
+              "calculado": 350.5,
+              "diferencia": 6.1
+            },
+            {
+              "anio": 2017,
+              "variable": "sector_publico_no_ypfb",
+              "publicado": 72.1,
+              "calculado": 62.4,
+              "diferencia": 9.7
+            },
+            {
+              "anio": 2017,
+              "variable": "sector_publico_otros",
+              "publicado": 45.9,
+              "calculado": 43.4,
+              "diferencia": 2.5
+            },
+            {
+              "anio": 2017,
+              "variable": "total",
+              "publicado": 9428.0,
+              "calculado": 9276.5,
+              "diferencia": 151.5
+            },
+            {
+              "anio": 2021,
+              "variable": "sector_privado",
+              "publicado": 0.0,
+              "calculado": 10.0,
+              "diferencia": -10.0
+            },
+            {
+              "anio": 2021,
+              "variable": "sector_publico_banco_central_bolivia",
+              "publicado": 0.0,
+              "calculado": 270.7,
+              "diferencia": -270.7
+            },
+            {
+              "anio": 2021,
+              "variable": "sector_publico_financiero",
+              "publicado": 29.3,
+              "calculado": 310.3,
+              "diferencia": -281.0
+            },
+            {
+              "anio": 2021,
+              "variable": "sector_publico_no_empresas_publicas",
+              "publicado": 664.2,
+              "calculado": 653.5,
+              "diferencia": 10.7
+            },
+            {
+              "anio": 2021,
+              "variable": "sector_publico_no_financiero",
+              "publicado": 12668.4,
+              "calculado": 12646.0,
+              "diferencia": 22.4
+            },
+            {
+              "anio": 2021,
+              "variable": "sector_publico_no_gobierno_central",
+              "publicado": 11658.8,
+              "calculado": 11645.3,
+              "diferencia": 13.5
+            },
+            {
+              "anio": 2021,
+              "variable": "sector_publico_no_gobiernos_locales",
+              "publicado": 345.4,
+              "calculado": 341.8,
+              "diferencia": 3.6
+            },
+            {
+              "anio": 2021,
+              "variable": "sector_publico_no_instituciones_publicas_no",
+              "publicado": 0.0,
+              "calculado": 5.2,
+              "diferencia": -5.2
+            },
+            {
+              "anio": 2021,
+              "variable": "sector_publico_no_otros",
+              "publicado": 204.7,
+              "calculado": 196.0,
+              "diferencia": 8.7
+            },
+            {
+              "anio": 2021,
+              "variable": "sector_publico_no_ypfb",
+              "publicado": 49.8,
+              "calculado": 47.7,
+              "diferencia": 2.1
+            },
+            {
+              "anio": 2021,
+              "variable": "sector_publico_otros",
+              "publicado": 29.3,
+              "calculado": 39.6,
+              "diferencia": -10.3
+            },
+            {
+              "anio": 2021,
+              "variable": "total",
+              "publicado": 12697.7,
+              "calculado": 12966.3,
+              "diferencia": -268.6
+            }
+          ],
+          "texto": "Saldo adeudado al final del año = Saldo adeudado al inicio del año + Desembolsos efectivos + Desembolsos por reprogramación − Amortizaciones pagadas − Amortizaciones reprogramadas o condonadas + Variaciones cambiarias"
+        }
+      ]
+    }
+  ]
+}

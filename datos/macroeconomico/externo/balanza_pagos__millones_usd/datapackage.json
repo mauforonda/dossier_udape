@@ -1,0 +1,965 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "balanza_pagos__millones_usd",
+  "title": "Balanza de pagos",
+  "description": "Datos de 1980 a 2025, en millones de dólares. Cuadro contable en dos tablas, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "externo",
+    "balanza_de_pagos"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01020501.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01020501",
+    "area": "macroeconomico",
+    "subarea": "externo",
+    "actividad": "BALANZA DE PAGOS",
+    "titulo_fuente": "BALANZA DE PAGOS",
+    "detalle_fuente": "(En millones de dólares) (1980 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:47:57Z",
+    "sha256_htm": "ba41401e5e2f91e62b78362df0687e66c0457ceb0df62d5d167ef793c1fa5857"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En millones de dólares"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Banco Central de Bolivia (BCB).",
+    "Elaboración: Asesoría de Política Económica - Sector Externo"
+  ],
+  "x-modelo": "codigo/modelos/c01020501.yaml",
+  "x-periodo": {
+    "inicio": 1980,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-filas": 1550,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-advertencias": [
+    "En «Balanza de pagos según el Sexto Manual (desde 2014)», la relación Saldo neto = Crédito − Débito no se cumple en 2024 y 2025. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Balanza de pagos según el Sexto Manual (desde 2014)», la relación Cuenta corriente = Bienes y servicios + Ingreso primario + Ingreso secundario no se cumple de 2023 a 2025. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Balanza de pagos según el Sexto Manual (desde 2014)», la relación Bienes y servicios = Bienes + Servicios no se cumple de 2023 a 2025. Es una diferencia de la fuente; el paquete conserva los valores publicados."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Cuenta corriente» en la tabla «Balanza de pagos según el Quinto Manual (1980–2013)»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/externo/balanza_pagos__millones_usd/mbp5.parquet'\nwhere variable = 'cuenta_corriente'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Cuenta corriente = Balanza comercial de bienes + Servicios factoriales (renta) + Servicios no factoriales + Transferencias unilaterales netas",
+      "sql": "with t as (\n  pivot (select anio, variable, valor\n         from 'datos/macroeconomico/externo/balanza_pagos__millones_usd/mbp5.parquet')\n  on variable using first(valor)\n)\nselect anio, cuenta_corriente as publicado, balanza_comercial + servicios_factoriales + servicios_no_factoriales + transferencias_unilaterales as calculado\nfrom t\norder by anio;"
+    },
+    {
+      "titulo": "Serie de «Cuenta corriente» en la tabla «Balanza de pagos según el Sexto Manual (desde 2014)»",
+      "sql": "select anio, asiento, valor, preliminar\nfrom 'datos/macroeconomico/externo/balanza_pagos__millones_usd/mbp6.parquet'\nwhere variable = 'cuenta_corriente'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Cuenta corriente = Bienes y servicios + Ingreso primario + Ingreso secundario",
+      "sql": "with t as (\n  pivot (select anio, variable, valor\n         from 'datos/macroeconomico/externo/balanza_pagos__millones_usd/mbp6.parquet'\n         where asiento = 'neto')\n  on variable using first(valor)\n)\nselect anio, cuenta_corriente as publicado, bienes_servicios + ingreso_primario + ingreso_secundario as calculado\nfrom t\norder by anio;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "mbp5",
+      "title": "Balanza de pagos según el Quinto Manual (1980–2013)",
+      "description": "Presentación analítica del Quinto Manual de Balanza de Pagos del FMI. Los débitos (importaciones, intereses debidos, amortizaciones) se publican con signo negativo, por lo que todas las identidades son sumas.",
+      "path": "mbp5.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 5986,
+      "hash": "sha256:76c45ab87c2928699d02e6fdec83edb3b7bb24b902faf588b611a90b6f81eb38",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "cuenta_corriente",
+              "balanza_comercial",
+              "exportaciones_fob",
+              "importaciones_cif",
+              "servicios_factoriales",
+              "intereses_netos",
+              "intereses_recibidos",
+              "intereses_debidos",
+              "otra_renta_inversion",
+              "renta_trabajo",
+              "servicios_no_factoriales",
+              "exportaciones_servicios",
+              "importaciones_servicios",
+              "transferencias_unilaterales",
+              "cuenta_capital",
+              "inversion_directa",
+              "inversion_cartera",
+              "endeudamiento_publico_mlp",
+              "desembolsos",
+              "amortizaciones",
+              "endeudamiento_publico_cp",
+              "endeudamiento_privado",
+              "bancos_comerciales_rin",
+              "transferencias_capital",
+              "errores_omisiones",
+              "resultado_global",
+              "financiamiento",
+              "financiamiento_excepcional",
+              "alivio_hipc",
+              "cambio_reservas_bcb"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1980,
+        "fin": 2013,
+        "frecuencia": "anual"
+      },
+      "x-filas": 1010,
+      "x-notas": [
+        "Desde 1993, según los lineamientos del Quinto Manual de Balanza de Pagos."
+      ],
+      "x-variables": [
+        {
+          "nombre": "cuenta_corriente",
+          "rotulo": "Cuenta corriente",
+          "rotulo_fuente": "I. CUENTA CORRIENTE (1+2+3+4)",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "balanza_comercial",
+          "rotulo": "Balanza comercial de bienes",
+          "rotulo_fuente": "1. Balanza Comercial de Bienes",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "exportaciones_fob",
+          "rotulo": "Exportaciones de bienes FOB",
+          "rotulo_fuente": "i) Exportaciones FOB",
+          "tipo": "basica",
+          "notas": [
+            "No incluye gastos de realización ni reexportaciones."
+          ]
+        },
+        {
+          "nombre": "importaciones_cif",
+          "rotulo": "Importaciones de bienes CIF ajustado (negativo)",
+          "rotulo_fuente": "ii) Importaciones CIF Ajustado",
+          "tipo": "basica",
+          "notas": [
+            "Valor CIF menos las importaciones temporales, considerando la venta de combustible a aerolíneas bolivianas en el exterior y otros."
+          ]
+        },
+        {
+          "nombre": "servicios_factoriales",
+          "rotulo": "Servicios factoriales (renta)",
+          "rotulo_fuente": "2. Servicios factoriales",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "intereses_netos",
+          "rotulo": "Intereses netos",
+          "rotulo_fuente": "2.1. Intereses Netos",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "intereses_recibidos",
+          "rotulo": "Intereses recibidos",
+          "rotulo_fuente": "i) Intereses Recibidos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "intereses_debidos",
+          "rotulo": "Intereses debidos (negativo)",
+          "rotulo_fuente": "ii) Intereses Debidos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otra_renta_inversion",
+          "rotulo": "Otra renta de la inversión (neta)",
+          "rotulo_fuente": "2.2. Otra renta de la inversión (neta)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "renta_trabajo",
+          "rotulo": "Renta del trabajo (neta)",
+          "rotulo_fuente": "2.3. Renta del Trabajo (neta)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "servicios_no_factoriales",
+          "rotulo": "Servicios no factoriales",
+          "rotulo_fuente": "3. Servicios no factoriales",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "exportaciones_servicios",
+          "rotulo": "Exportaciones de servicios",
+          "rotulo_fuente": "i) Exportaciones",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "importaciones_servicios",
+          "rotulo": "Importaciones de servicios (negativo)",
+          "rotulo_fuente": "ii) Importaciones",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "transferencias_unilaterales",
+          "rotulo": "Transferencias unilaterales netas",
+          "rotulo_fuente": "4. Transf. Unilaterales Netas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cuenta_capital",
+          "rotulo": "Cuenta capital y financiera",
+          "rotulo_fuente": "II. CUENTA CAPITAL (1+2+3+4+5+6+7)",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "inversion_directa",
+          "rotulo": "Inversión directa",
+          "rotulo_fuente": "1. Inversión Directa",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "inversion_cartera",
+          "rotulo": "Inversión de cartera",
+          "rotulo_fuente": "2. Inversión de Cartera",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "endeudamiento_publico_mlp",
+          "rotulo": "Endeudamiento público de mediano y largo plazo",
+          "rotulo_fuente": "3. Endeudamiento Público de Mediano y Largo Plazo",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "desembolsos",
+          "rotulo": "Desembolsos de deuda pública de mediano y largo plazo",
+          "rotulo_fuente": "i) Desembolsos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "amortizaciones",
+          "rotulo": "Amortizaciones de deuda pública de mediano y largo plazo (negativo)",
+          "rotulo_fuente": "ii) Amortizaciones",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "endeudamiento_publico_cp",
+          "rotulo": "Endeudamiento público de corto plazo (neto)",
+          "rotulo_fuente": "4. Endeudamiento Público de Corto Plazo (Neto)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "endeudamiento_privado",
+          "rotulo": "Endeudamiento privado neto",
+          "rotulo_fuente": "5. Endeudamiento Privado Neto",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bancos_comerciales_rin",
+          "rotulo": "Bancos comerciales (RIN)",
+          "rotulo_fuente": "6. Bancos comerciales - RIN",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "transferencias_capital",
+          "rotulo": "Transferencias de capital",
+          "rotulo_fuente": "7. Transferencias de capital",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "errores_omisiones",
+          "rotulo": "Errores y omisiones",
+          "rotulo_fuente": "III. ERRORES Y OMISIONES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "resultado_global",
+          "rotulo": "Superávit o déficit de la balanza de pagos",
+          "rotulo_fuente": "IV. SUPERÁVIT O DÉFICIT DE BdeP (I+II+III)",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "financiamiento",
+          "rotulo": "Financiamiento",
+          "rotulo_fuente": "V. FINANCIAMIENTO (1+2+3)",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "financiamiento_excepcional",
+          "rotulo": "Financiamiento excepcional",
+          "rotulo_fuente": "1. Financiamiento Excepcional",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "alivio_hipc",
+          "rotulo": "Alivio HIPC",
+          "rotulo_fuente": "2. Alivio HIPC",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cambio_reservas_bcb",
+          "rotulo": "Cambio de reservas netas del BCB",
+          "rotulo_fuente": "3. Cambio Reservas Netas BCB",
+          "tipo": "basica"
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "cuenta_corriente = balanza_comercial + servicios_factoriales + servicios_no_factoriales + transferencias_unilaterales",
+          "comprobada_en": 34,
+          "no_cumple": [],
+          "texto": "Cuenta corriente = Balanza comercial de bienes + Servicios factoriales (renta) + Servicios no factoriales + Transferencias unilaterales netas"
+        },
+        {
+          "formula": "balanza_comercial = exportaciones_fob + importaciones_cif",
+          "comprobada_en": 34,
+          "no_cumple": [],
+          "texto": "Balanza comercial de bienes = Exportaciones de bienes FOB + Importaciones de bienes CIF ajustado (negativo)"
+        },
+        {
+          "formula": "servicios_factoriales = intereses_netos + otra_renta_inversion + renta_trabajo",
+          "comprobada_en": 34,
+          "no_cumple": [],
+          "texto": "Servicios factoriales (renta) = Intereses netos + Otra renta de la inversión (neta) + Renta del trabajo (neta)"
+        },
+        {
+          "formula": "intereses_netos = intereses_recibidos + intereses_debidos",
+          "comprobada_en": 34,
+          "no_cumple": [],
+          "texto": "Intereses netos = Intereses recibidos + Intereses debidos (negativo)"
+        },
+        {
+          "formula": "servicios_no_factoriales = exportaciones_servicios + importaciones_servicios",
+          "comprobada_en": 34,
+          "no_cumple": [],
+          "texto": "Servicios no factoriales = Exportaciones de servicios + Importaciones de servicios (negativo)"
+        },
+        {
+          "formula": "cuenta_capital = inversion_directa + inversion_cartera + endeudamiento_publico_mlp + endeudamiento_publico_cp + endeudamiento_privado + bancos_comerciales_rin + transferencias_capital",
+          "comprobada_en": 34,
+          "no_cumple": [],
+          "texto": "Cuenta capital y financiera = Inversión directa + Inversión de cartera + Endeudamiento público de mediano y largo plazo + Endeudamiento público de corto plazo (neto) + Endeudamiento privado neto + Bancos comerciales (RIN) + Transferencias de capital"
+        },
+        {
+          "formula": "endeudamiento_publico_mlp = desembolsos + amortizaciones",
+          "comprobada_en": 34,
+          "no_cumple": [],
+          "texto": "Endeudamiento público de mediano y largo plazo = Desembolsos de deuda pública de mediano y largo plazo + Amortizaciones de deuda pública de mediano y largo plazo (negativo)"
+        },
+        {
+          "formula": "resultado_global = cuenta_corriente + cuenta_capital + errores_omisiones",
+          "comprobada_en": 34,
+          "no_cumple": [],
+          "texto": "Superávit o déficit de la balanza de pagos = Cuenta corriente + Cuenta capital y financiera + Errores y omisiones"
+        },
+        {
+          "formula": "financiamiento = financiamiento_excepcional + alivio_hipc + cambio_reservas_bcb",
+          "comprobada_en": 34,
+          "no_cumple": [],
+          "texto": "Financiamiento = Financiamiento excepcional + Alivio HIPC + Cambio de reservas netas del BCB"
+        },
+        {
+          "formula": "financiamiento = - resultado_global",
+          "comprobada_en": 34,
+          "no_cumple": [],
+          "texto": "Financiamiento = − Superávit o déficit de la balanza de pagos"
+        }
+      ]
+    },
+    {
+      "name": "mbp6",
+      "title": "Balanza de pagos según el Sexto Manual (desde 2014)",
+      "description": "Presentación del Sexto Manual de Balanza de Pagos del FMI. En bienes y servicios, el crédito son las exportaciones y el débito las importaciones. Créditos y débitos se publican en positivo; en la cuenta financiera el saldo es préstamo neto (+) o endeudamiento neto (-), igual a la adquisición neta de activos menos los pasivos netos incurridos.",
+      "path": "mbp6.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4681,
+      "hash": "sha256:bf07f7d81557fb0d7a18a4b01c2d046a3a24c6b3102864c0bb53ddaf40dd216d",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "cuenta_corriente",
+              "bienes_servicios",
+              "bienes",
+              "servicios",
+              "ingreso_primario",
+              "ingreso_secundario",
+              "cuenta_capital",
+              "capacidad_financiamiento",
+              "cuenta_financiera",
+              "inversion_directa",
+              "id_participaciones_capital",
+              "id_instrumentos_deuda",
+              "inversion_cartera",
+              "cartera_participaciones_capital",
+              "cartera_titulos_deuda",
+              "derivados_financieros",
+              "otra_inversion",
+              "oi_moneda_depositos",
+              "oi_creditos_comerciales",
+              "oi_prestamos",
+              "activos_reserva",
+              "errores_omisiones"
+            ]
+          },
+          {
+            "name": "asiento",
+            "type": "string",
+            "description": "Desglose de la partida por `asiento`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "neto",
+                "label": "Saldo neto"
+              },
+              {
+                "value": "credito",
+                "label": "Crédito"
+              },
+              {
+                "value": "debito",
+                "label": "Débito"
+              },
+              {
+                "value": "activos",
+                "label": "Adquisición neta de activos financieros"
+              },
+              {
+                "value": "pasivos",
+                "label": "Pasivos netos incurridos"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "asiento"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2014,
+        "fin": 2025,
+        "frecuencia": "anual",
+        "anios_preliminares": [
+          2023,
+          2024,
+          2025
+        ]
+      },
+      "x-filas": 540,
+      "x-notas": [
+        "A partir del 2016, el Banco Central de Bolivia adopta los lineamientos del Sexto Manual de Balanza de Pagos y Posición de Inversión Internacional (MBP6) del FMI. La serie remitida por el BCB bajo esta nueva metodología inicia en el año 2014."
+      ],
+      "x-variables": [
+        {
+          "nombre": "cuenta_corriente",
+          "rotulo": "Cuenta corriente",
+          "rotulo_fuente": "Cuenta Corriente",
+          "tipo": "compuesta",
+          "valores_asiento": [
+            "neto",
+            "credito",
+            "debito"
+          ]
+        },
+        {
+          "nombre": "bienes_servicios",
+          "rotulo": "Bienes y servicios",
+          "rotulo_fuente": "Bienes y Servicios",
+          "tipo": "compuesta",
+          "valores_asiento": [
+            "neto",
+            "credito",
+            "debito"
+          ]
+        },
+        {
+          "nombre": "bienes",
+          "rotulo": "Bienes",
+          "rotulo_fuente": "Bienes",
+          "tipo": "basica",
+          "valores_asiento": [
+            "neto",
+            "credito",
+            "debito"
+          ]
+        },
+        {
+          "nombre": "servicios",
+          "rotulo": "Servicios",
+          "rotulo_fuente": "Servicios",
+          "tipo": "basica",
+          "valores_asiento": [
+            "neto",
+            "credito",
+            "debito"
+          ]
+        },
+        {
+          "nombre": "ingreso_primario",
+          "rotulo": "Ingreso primario",
+          "rotulo_fuente": "Ingreso Primario",
+          "tipo": "basica",
+          "valores_asiento": [
+            "neto",
+            "credito",
+            "debito"
+          ]
+        },
+        {
+          "nombre": "ingreso_secundario",
+          "rotulo": "Ingreso secundario",
+          "rotulo_fuente": "Ingreso Secundario",
+          "tipo": "basica",
+          "valores_asiento": [
+            "neto",
+            "credito",
+            "debito"
+          ]
+        },
+        {
+          "nombre": "cuenta_capital",
+          "rotulo": "Cuenta capital",
+          "rotulo_fuente": "Cuenta Capital",
+          "tipo": "basica",
+          "valores_asiento": [
+            "neto",
+            "credito",
+            "debito"
+          ]
+        },
+        {
+          "nombre": "capacidad_financiamiento",
+          "rotulo": "Capacidad (+) o necesidad (-) de financiamiento",
+          "rotulo_fuente": "Capacidad (+) o necesidad (-) de financiamiento",
+          "tipo": "compuesta",
+          "valores_asiento": [
+            "neto"
+          ]
+        },
+        {
+          "nombre": "cuenta_financiera",
+          "rotulo": "Cuenta financiera (préstamo neto (+) / endeudamiento neto (-))",
+          "rotulo_fuente": "Cuenta Financiera (Préstamo neto (+)/Endeudamiento neto (-))",
+          "tipo": "compuesta",
+          "valores_asiento": [
+            "neto"
+          ]
+        },
+        {
+          "nombre": "inversion_directa",
+          "rotulo": "Inversión directa",
+          "rotulo_fuente": "Inversión Directa",
+          "tipo": "compuesta",
+          "valores_asiento": [
+            "neto",
+            "activos",
+            "pasivos"
+          ]
+        },
+        {
+          "nombre": "id_participaciones_capital",
+          "rotulo": "Inversión directa en participaciones de capital y reinversión de utilidades",
+          "rotulo_fuente": "Participaciones de capital y reinversión de utilidades",
+          "tipo": "parcial",
+          "parte_de": "inversion_directa",
+          "valores_asiento": [
+            "activos",
+            "pasivos"
+          ]
+        },
+        {
+          "nombre": "id_instrumentos_deuda",
+          "rotulo": "Inversión directa en instrumentos de deuda",
+          "rotulo_fuente": "Instrumentos de deuda",
+          "tipo": "basica",
+          "valores_asiento": [
+            "pasivos"
+          ]
+        },
+        {
+          "nombre": "inversion_cartera",
+          "rotulo": "Inversión de cartera",
+          "rotulo_fuente": "Inversión de cartera",
+          "tipo": "compuesta",
+          "valores_asiento": [
+            "neto",
+            "activos",
+            "pasivos"
+          ]
+        },
+        {
+          "nombre": "cartera_participaciones_capital",
+          "rotulo": "Inversión de cartera en participaciones de capital y fondos de inversión",
+          "rotulo_fuente": "Participaciones de capital y participaciones en fondos de inversión",
+          "tipo": "basica",
+          "valores_asiento": [
+            "activos"
+          ]
+        },
+        {
+          "nombre": "cartera_titulos_deuda",
+          "rotulo": "Inversión de cartera en títulos de deuda",
+          "rotulo_fuente": "Títulos de deuda",
+          "tipo": "basica",
+          "valores_asiento": [
+            "activos"
+          ]
+        },
+        {
+          "nombre": "derivados_financieros",
+          "rotulo": "Derivados financieros",
+          "rotulo_fuente": "Derivados Financieros",
+          "tipo": "basica",
+          "valores_asiento": [
+            "neto",
+            "activos",
+            "pasivos"
+          ]
+        },
+        {
+          "nombre": "otra_inversion",
+          "rotulo": "Otra inversión",
+          "rotulo_fuente": "Otra inversión",
+          "tipo": "basica",
+          "valores_asiento": [
+            "neto",
+            "activos",
+            "pasivos"
+          ]
+        },
+        {
+          "nombre": "oi_moneda_depositos",
+          "rotulo": "Otra inversión en moneda y depósitos",
+          "rotulo_fuente": "Moneda y depósitos",
+          "tipo": "parcial",
+          "parte_de": "otra_inversion",
+          "valores_asiento": [
+            "activos"
+          ]
+        },
+        {
+          "nombre": "oi_creditos_comerciales",
+          "rotulo": "Otra inversión en créditos comerciales",
+          "rotulo_fuente": "Créditos comerciales",
+          "tipo": "parcial",
+          "parte_de": "otra_inversion",
+          "valores_asiento": [
+            "activos"
+          ]
+        },
+        {
+          "nombre": "oi_prestamos",
+          "rotulo": "Otra inversión en préstamos",
+          "rotulo_fuente": "Préstamos",
+          "tipo": "parcial",
+          "parte_de": "otra_inversion",
+          "valores_asiento": [
+            "pasivos"
+          ]
+        },
+        {
+          "nombre": "activos_reserva",
+          "rotulo": "Activos de reserva",
+          "rotulo_fuente": "Activos de reserva",
+          "tipo": "basica",
+          "notas": [
+            "Las transacciones se valoran al precio de mercado de la fecha de operación, por lo que la variación de reservas en la balanza de pagos puede diferir de la diferencia de saldos de fin de periodo, valorados a precios de la fecha de referencia."
+          ],
+          "valores_asiento": [
+            "neto"
+          ]
+        },
+        {
+          "nombre": "errores_omisiones",
+          "rotulo": "Errores y omisiones",
+          "rotulo_fuente": "Errores y Omisiones",
+          "tipo": "compuesta",
+          "valores_asiento": [
+            "neto"
+          ]
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "neto = credito - debito",
+          "entre": "asiento",
+          "comprobada_en": 84,
+          "no_cumple": [
+            {
+              "anio": 2024,
+              "variable": "ingreso_secundario",
+              "publicado": 1110.3,
+              "calculado": 1113.9,
+              "diferencia": -3.6
+            },
+            {
+              "anio": 2025,
+              "variable": "ingreso_secundario",
+              "publicado": 1197.9,
+              "calculado": 1170.3,
+              "diferencia": 27.6
+            }
+          ],
+          "texto": "Saldo neto = Crédito − Débito"
+        },
+        {
+          "formula": "neto = activos - pasivos",
+          "entre": "asiento",
+          "comprobada_en": 48,
+          "no_cumple": [],
+          "texto": "Saldo neto = Adquisición neta de activos financieros − Pasivos netos incurridos"
+        },
+        {
+          "formula": "cuenta_corriente = bienes_servicios + ingreso_primario + ingreso_secundario",
+          "comprobada_en": 36,
+          "no_cumple": [
+            {
+              "anio": 2023,
+              "asiento": "credito",
+              "publicado": 14683.1,
+              "calculado": 13556.8,
+              "diferencia": 1126.3
+            },
+            {
+              "anio": 2023,
+              "asiento": "neto",
+              "publicado": -32.7,
+              "calculado": -1159.0,
+              "diferencia": 1126.3
+            },
+            {
+              "anio": 2024,
+              "asiento": "credito",
+              "publicado": 12633.4,
+              "calculado": 11684.9,
+              "diferencia": 948.5
+            },
+            {
+              "anio": 2024,
+              "asiento": "debito",
+              "publicado": 13335.8,
+              "calculado": 13091.3,
+              "diferencia": 244.5
+            },
+            {
+              "anio": 2024,
+              "asiento": "neto",
+              "publicado": -702.4,
+              "calculado": -1410.0,
+              "diferencia": 707.6
+            },
+            {
+              "anio": 2025,
+              "asiento": "credito",
+              "publicado": 13239.3,
+              "calculado": 12336.3,
+              "diferencia": 903.0
+            },
+            {
+              "anio": 2025,
+              "asiento": "debito",
+              "publicado": 13698.0,
+              "calculado": 13514.3,
+              "diferencia": 183.7
+            },
+            {
+              "anio": 2025,
+              "asiento": "neto",
+              "publicado": -458.6,
+              "calculado": -1150.5,
+              "diferencia": 691.9
+            }
+          ],
+          "texto": "Cuenta corriente = Bienes y servicios + Ingreso primario + Ingreso secundario"
+        },
+        {
+          "formula": "bienes_servicios = bienes + servicios",
+          "comprobada_en": 36,
+          "no_cumple": [
+            {
+              "anio": 2023,
+              "asiento": "credito",
+              "publicado": 11916.7,
+              "calculado": 13042.9,
+              "diferencia": -1126.2
+            },
+            {
+              "anio": 2023,
+              "asiento": "neto",
+              "publicado": -1105.5,
+              "calculado": 20.8,
+              "diferencia": -1126.3
+            },
+            {
+              "anio": 2024,
+              "asiento": "credito",
+              "publicado": 10081.3,
+              "calculado": 11029.8,
+              "diferencia": -948.5
+            },
+            {
+              "anio": 2024,
+              "asiento": "debito",
+              "publicado": 11455.9,
+              "calculado": 11700.3,
+              "diferencia": -244.4
+            },
+            {
+              "anio": 2024,
+              "asiento": "neto",
+              "publicado": -1374.6,
+              "calculado": -670.5,
+              "diferencia": -704.1
+            },
+            {
+              "anio": 2025,
+              "asiento": "credito",
+              "publicado": 10803.6,
+              "calculado": 11706.8,
+              "diferencia": -903.2
+            },
+            {
+              "anio": 2025,
+              "asiento": "debito",
+              "publicado": 11433.4,
+              "calculado": 11617.1,
+              "diferencia": -183.7
+            },
+            {
+              "anio": 2025,
+              "asiento": "neto",
+              "publicado": -629.9,
+              "calculado": 89.7,
+              "diferencia": -719.6
+            }
+          ],
+          "texto": "Bienes y servicios = Bienes + Servicios"
+        },
+        {
+          "formula": "capacidad_financiamiento = cuenta_corriente + cuenta_capital",
+          "comprobada_en": 12,
+          "no_cumple": [],
+          "texto": "Capacidad (+) o necesidad (-) de financiamiento = Cuenta corriente + Cuenta capital"
+        },
+        {
+          "formula": "cuenta_financiera = inversion_directa + inversion_cartera + derivados_financieros + otra_inversion + activos_reserva",
+          "comprobada_en": 12,
+          "no_cumple": [],
+          "texto": "Cuenta financiera (préstamo neto (+) / endeudamiento neto (-)) = Inversión directa + Inversión de cartera + Derivados financieros + Otra inversión + Activos de reserva"
+        },
+        {
+          "formula": "errores_omisiones = cuenta_financiera - capacidad_financiamiento",
+          "comprobada_en": 12,
+          "no_cumple": [],
+          "texto": "Errores y omisiones = Cuenta financiera (préstamo neto (+) / endeudamiento neto (-)) − Capacidad (+) o necesidad (-) de financiamiento"
+        },
+        {
+          "formula": "inversion_directa = id_participaciones_capital + id_instrumentos_deuda",
+          "donde": {
+            "asiento": "pasivos"
+          },
+          "comprobada_en": 12,
+          "no_cumple": [],
+          "texto": "Inversión directa = Inversión directa en participaciones de capital y reinversión de utilidades + Inversión directa en instrumentos de deuda"
+        },
+        {
+          "formula": "inversion_cartera = cartera_participaciones_capital + cartera_titulos_deuda",
+          "donde": {
+            "asiento": "activos"
+          },
+          "comprobada_en": 12,
+          "no_cumple": [],
+          "texto": "Inversión de cartera = Inversión de cartera en participaciones de capital y fondos de inversión + Inversión de cartera en títulos de deuda"
+        }
+      ],
+      "x-partes": [
+        {
+          "parte": "id_participaciones_capital",
+          "de": "inversion_directa",
+          "donde": {
+            "asiento": "activos"
+          },
+          "texto": "«Inversión directa en participaciones de capital y reinversión de utilidades» es parte de «Inversión directa»"
+        },
+        {
+          "parte": "oi_moneda_depositos",
+          "de": "otra_inversion",
+          "donde": {
+            "asiento": "activos"
+          },
+          "texto": "«Otra inversión en moneda y depósitos» es parte de «Otra inversión»"
+        },
+        {
+          "parte": "oi_creditos_comerciales",
+          "de": "otra_inversion",
+          "donde": {
+            "asiento": "activos"
+          },
+          "texto": "«Otra inversión en créditos comerciales» es parte de «Otra inversión»"
+        },
+        {
+          "parte": "oi_prestamos",
+          "de": "otra_inversion",
+          "donde": {
+            "asiento": "pasivos"
+          },
+          "texto": "«Otra inversión en préstamos» es parte de «Otra inversión»"
+        }
+      ]
+    }
+  ]
+}

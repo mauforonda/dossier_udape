@@ -1,0 +1,109 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "matricula_total_nueva_numero_titulados_universidades_privadas",
+  "title": "Matrícula total nueva y número de titulados en universidades privadas, por departamento",
+  "description": "Datos anuales de 2001 a 2016. Desagregado por `departamento`, `concepto`.",
+  "keywords": [
+    "social",
+    "educacion",
+    "educacion_superior"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03030509.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03030509",
+    "area": "social",
+    "subarea": "educacion",
+    "actividad": "EDUCACIÓN SUPERIOR",
+    "titulo_fuente": "MATRÍCULA TOTAL NUEVA Y NÚMERO DE TITULADOS EN UNIVERSIDADES PRIVADAS, POR DEPARTAMENTO",
+    "detalle_fuente": "(2001 - 2016)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:53Z",
+    "sha256_htm": "1eb5e75a9e86ed6ed470ae47d60de60fa1c830ea960be13cc0874f1507907ccc"
+  },
+  "x-periodo": {
+    "inicio": 2001,
+    "fin": 2016,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "departamento",
+  "x-filas": 432,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Las filas de total de la fuente que coinciden con la suma de los departamentos se retiraron: obtenga el total sumando."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Evolución de la matrícula nueva» (Beni)",
+      "sql": "select anio, valor\nfrom 'datos/social/educacion/matricula_total_nueva_numero_titulados_universidades_privadas/datos.parquet'\nwhere departamento = 'Beni'\n  and concepto = 'Evolución de la matrícula nueva'\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2016",
+      "sql": "select departamento, valor\nfrom 'datos/social/educacion/matricula_total_nueva_numero_titulados_universidades_privadas/datos.parquet'\nwhere concepto = 'Evolución de la matrícula nueva'\n  and departamento is not null\n  and anio = 2016\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/educacion/matricula_total_nueva_numero_titulados_universidades_privadas/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Educación (ME)."
+  ],
+  "x-notas-generales": [
+    "Nota: Datos actualizados a junio de 2017."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2849,
+      "hash": "sha256:6abc3f5404adcdd058ab61b662f012b5c54e4a1d1b221060071af5c438728bf5",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Evolución de la matrícula total",
+              "Evolución de la matrícula nueva",
+              "Número de titulados"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "casos_atendidos_conciliacion_extrajudicial_servicios_integrales",
+  "title": "Casos atendidos en conciliación extrajudicial por los servicios integrales de justicia plurinacional",
+  "description": "Datos anuales de 2012 a 2024. Desagregado por `departamento`, `concepto`.",
+  "keywords": [
+    "social",
+    "justicia_y_seguridad",
+    "justicia"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03080108.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03080108",
+    "area": "social",
+    "subarea": "justicia_y_seguridad",
+    "actividad": "JUSTICIA",
+    "titulo_fuente": "CASOS ATENDIDOS EN CONCILIACIÓN EXTRAJUDICIAL POR LOS SERVICIOS INTEGRALES DE JUSTICIA PLURINACIONAL",
+    "detalle_fuente": "(2012-2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:02Z",
+    "sha256_htm": "020da2c1f411034e46d12f628ee175def565fc5fc92e920fa715a40066e15dfc"
+  },
+  "x-periodo": {
+    "inicio": 2012,
+    "fin": 2024,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "departamento",
+  "x-filas": 130,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas con `departamento` nulo son del ámbito nacional (total o promedio publicado por la fuente); no las sume con las de los departamentos."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total»",
+      "sql": "select anio, valor\nfrom 'datos/social/justicia_y_seguridad/casos_atendidos_conciliacion_extrajudicial_servicios_integrales/datos.parquet'\nwhere departamento is null\n  and concepto = 'Total'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/justicia_y_seguridad/casos_atendidos_conciliacion_extrajudicial_servicios_integrales/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Justicia y Transparencia Institucional (MJTI)."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2103,
+      "hash": "sha256:13be9a4f19a4af4ae04f8f26f9329d32a66a93e3b36f1e3115f0d174a0311a27",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando",
+              "Total"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

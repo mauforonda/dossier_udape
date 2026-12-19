@@ -1,0 +1,46 @@
+# Stock de la deuda pública interna del TGN (millones de USD), 1993–2025.
+# Revisado contra descarga/htm/c01030901.htm.
+
+tablas:
+  - nombre: stock
+    titulo: Stock de la deuda pública interna del TGN
+    descripcion: >-
+      Saldo de la deuda interna del Tesoro al cierre de cada año, por acreedor (sector público y
+      sector privado) e instrumento, más la deuda garantizada por el TGN.
+    anios: [1993, 2100]
+    filas:
+      - [Sector Público, sector_publico, Deuda con el sector público]
+      - [Banco Central de Bolivia, bcb, Deuda con el Banco Central de Bolivia]
+      - [Letras y Pagarés, bcb_letras_pagares, Letras y pagarés del BCB]
+      - [Letra "A", bcb_letra_a, Letra A]
+      - [ME, bcb_letra_a_me, Letra A en moneda extranjera]
+      - [MN, bcb_letra_a_mn, Letra A en moneda nacional]
+      - [UFV, bcb_letra_a_ufv, Letra A en UFV]
+      - [Letra "B", bcb_letra_b, Letra B]
+      - [ME, bcb_letra_b_me, Letra B en moneda extranjera]
+      - [MN, bcb_letra_b_mn, Letra B en moneda nacional]
+      - [UFV, bcb_letra_b_ufv, Letra B en UFV]
+      - [Otros, bcb_letras_otros, Otras letras y pagarés del BCB]
+      - [Créditos de Liquidez, bcb_creditos_liquidez, Créditos de liquidez del BCB]
+      - [Bonos, bcb_bonos, Bonos en poder del BCB]
+      - [Créditos de Emergencia, bcb_creditos_emergencia, Créditos de emergencia del BCB]
+      - [Otros, sector_publico_otros, Deuda con otras entidades del sector público]
+      - [Sector Privado, sector_privado, Deuda con el sector privado]
+      - [Bonos, privado_bonos, Bonos en poder del sector privado]
+      - [AFP, privado_bonos_afp, Bonos en poder de las AFP]
+      - [Bonos "C", privado_bonos_c, Bonos C]
+      - [Letras "C", privado_letras_c, Letras C]
+      - [Otros, privado_otros, Otra deuda con el sector privado]
+      - [Fondos, privado_fondos, Deuda con fondos]
+      - [Bts-Extrabursátil, privado_bonos_tesoro_extrabursatil, Bonos del Tesoro extrabursátiles]
+      - [Deuda Garantizada del TGN, deuda_garantizada, Deuda garantizada por el TGN]
+      - [Total, total, Deuda pública interna total]
+    identidades:
+      - total = sector_publico + sector_privado + deuda_garantizada
+      - sector_publico = bcb + sector_publico_otros
+      - bcb = bcb_letras_pagares + bcb_creditos_liquidez + bcb_bonos + bcb_creditos_emergencia
+      - bcb_letras_pagares = bcb_letra_a + bcb_letra_b + bcb_letras_otros
+      - bcb_letra_a = bcb_letra_a_me + bcb_letra_a_mn + bcb_letra_a_ufv
+      - bcb_letra_b = bcb_letra_b_me + bcb_letra_b_mn + bcb_letra_b_ufv
+      - sector_privado = privado_bonos + privado_letras_c + privado_otros + privado_fondos + privado_bonos_tesoro_extrabursatil
+      - privado_bonos = privado_bonos_afp + privado_bonos_c

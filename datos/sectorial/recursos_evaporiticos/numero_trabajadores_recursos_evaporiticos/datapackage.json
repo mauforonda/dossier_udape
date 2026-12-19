@@ -1,0 +1,95 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "numero_trabajadores_recursos_evaporiticos",
+  "title": "Número de trabajadores en recursos evaporíticos",
+  "description": "Datos anuales de 2017 a 2025, en número (según el título). Desagregado por `medida`.",
+  "keywords": [
+    "sectorial",
+    "recursos_evaporiticos",
+    "recursos_evaporiticos"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c02090104.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c02090104",
+    "area": "sectorial",
+    "subarea": "recursos_evaporiticos",
+    "actividad": "RECURSOS EVAPORÍTICOS",
+    "titulo_fuente": "NÚMERO DE TRABAJADORES EN RECURSOS EVAPORÍTICOS",
+    "detalle_fuente": "(Por grupo ocupacional) (2017-2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:40Z",
+    "sha256_htm": "5311f1cc46a1e02f5e9b0e7adb8993cc391089c9fe7b43173a6d4e5891ecc030"
+  },
+  "x-periodo": {
+    "inicio": 2017,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "Número (según el título)"
+  ],
+  "x-filas": 36,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total»",
+      "sql": "select anio, valor\nfrom 'datos/sectorial/recursos_evaporiticos/numero_trabajadores_recursos_evaporiticos/datos.parquet'\nwhere medida = 'Total'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `medida` en 2025",
+      "sql": "select medida, valor\nfrom 'datos/sectorial/recursos_evaporiticos/numero_trabajadores_recursos_evaporiticos/datos.parquet'\nwhere es_agregado = true\n  and medida is not null\n  and anio = 2025\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Yacimientos de Litio Bolivianos (YLB)."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 1558,
+      "hash": "sha256:d5b780e38989f2db4a51d1136d508a1cbf81fdcf81e8f943c0c3a88c0326d2d1",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "DIRECTIVOS",
+              "PROFESIONALES TÉCNICOS Y ADMINISTRATIVOS",
+              "PERSONAL DE SERVICIO Y OBREROS",
+              "Total"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (número (según el título)). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "casos_patrocinio_legal_gratuito_atendidos_servicio_plurinacional",
+  "title": "Casos de patrocinio legal gratuito atendidos por el servicio plurinacional de asistencia a la víctima",
+  "description": "Datos anuales de 2015 a 2025. Desagregado por `departamento`, `concepto`.",
+  "keywords": [
+    "social",
+    "justicia_y_seguridad",
+    "justicia"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03080106.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03080106",
+    "area": "social",
+    "subarea": "justicia_y_seguridad",
+    "actividad": "JUSTICIA",
+    "titulo_fuente": "CASOS DE PATROCINIO LEGAL GRATUITO ATENDIDOS POR EL SERVICIO PLURINACIONAL DE ASISTENCIA A LA VÍCTIMA",
+    "detalle_fuente": "(2015-2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:02Z",
+    "sha256_htm": "f9fa81cab0cb0970beb88d5b5b5b9022a31531f22fb5c31dea2b007c2b7a8df1"
+  },
+  "x-periodo": {
+    "inicio": 2015,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "departamento",
+  "x-filas": 110,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas con `departamento` nulo son del ámbito nacional (total o promedio publicado por la fuente); no las sume con las de los departamentos."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total»",
+      "sql": "select anio, valor\nfrom 'datos/social/justicia_y_seguridad/casos_patrocinio_legal_gratuito_atendidos_servicio_plurinacional/datos.parquet'\nwhere departamento is null\n  and concepto = 'Total'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/justicia_y_seguridad/casos_patrocinio_legal_gratuito_atendidos_servicio_plurinacional/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de la Presidencia (MINPR)."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 1999,
+      "hash": "sha256:bcc09e61799b74793477a7919e74aabedde6bcac83769cf9e4deb4353223e181",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando",
+              "Total"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

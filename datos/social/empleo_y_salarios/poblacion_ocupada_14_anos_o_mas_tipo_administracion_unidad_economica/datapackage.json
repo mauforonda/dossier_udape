@@ -1,0 +1,157 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "poblacion_ocupada_14_anos_o_mas_tipo_administracion_unidad_economica",
+  "title": "Población ocupada de 14 años o más, según tipo de administración de la unidad económica en ciudades capitales",
+  "description": "Datos trimestrales de 1989 a 2025, en porcentaje. Desagregado por `sector`.",
+  "keywords": [
+    "social",
+    "empleo_y_salarios",
+    "encuesta_de_hogares"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03020113.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03020113",
+    "area": "social",
+    "subarea": "empleo_y_salarios",
+    "actividad": "ENCUESTA DE HOGARES",
+    "titulo_fuente": "POBLACIÓN OCUPADA DE 14 AÑOS O MÁS, SEGÚN TIPO DE ADMINISTRACIÓN DE LA UNIDAD ECONÓMICA EN CIUDADES CAPITALES",
+    "detalle_fuente": "(En porcentaje) (1989 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:44Z",
+    "sha256_htm": "1011f0b250fe3da4c49043a1f1fd251b9b50bac6c19c94ee5efbfb60671922a6"
+  },
+  "x-periodo": {
+    "inicio": 1989,
+    "fin": 2025,
+    "frecuencia": "trimestral",
+    "anios_sin_datos": [
+      1998,
+      2004,
+      2010
+    ]
+  },
+  "x-territorio": "ciudad",
+  "x-unidades": [
+    "En porcentaje"
+  ],
+  "x-filas": 204,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `seccion`, `anio`, `trimestre`, `sector`, `sector_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `sector_ruta` para filtrar sin ambigüedad cuando `sector` se repite en distintos grupos.",
+    "La unidad es relativa (porcentaje, índice, tasa, precio o promedio): no sume los valores entre filas.",
+    "Una fila con `trimestre` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Población Ocupada» (POBLACIÓN OCUPADA DE 14 AÑOS O MÁS, SEGÚN TIPO DE…)",
+      "sql": "select anio, trimestre, valor\nfrom 'datos/social/empleo_y_salarios/poblacion_ocupada_14_anos_o_mas_tipo_administracion_unidad_economica/datos.parquet'\nwhere seccion = 'POBLACIÓN OCUPADA DE 14 AÑOS O MÁS, SEGÚN TIPO DE ADMINISTRACIÓN DE LA UNIDAD ECONÓMICA EN CIUDADES CAPITALES'\n  and sector_ruta = 'Población Ocupada'\n  and es_agregado = true\n  and trimestre is not null\norder by anio, trimestre;"
+    },
+    {
+      "titulo": "Comparar por `sector_ruta` en 2025, trimestre 4",
+      "sql": "select sector_ruta, valor\nfrom 'datos/social/empleo_y_salarios/poblacion_ocupada_14_anos_o_mas_tipo_administracion_unidad_economica/datos.parquet'\nwhere seccion = 'POBLACIÓN OCUPADA DE 14 AÑOS O MÁS, SEGÚN TIPO DE ADMINISTRACIÓN DE LA UNIDAD ECONÓMICA EN CIUDADES CAPITALES'\n  and not es_agregado\n  and sector_ruta is not null\n  and anio = 2025\n  and trimestre = 4\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `sector_ruta`",
+      "sql": "select distinct sector_ruta, nivel\nfrom 'datos/social/empleo_y_salarios/poblacion_ocupada_14_anos_o_mas_tipo_administracion_unidad_economica/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Elaborado con datos del Instituto Nacional de Estadística (INE), Encuesta Integrada de Hogares, Marzo 1989, Septiembre 1990, Noviembre 1991, Noviembre 1992, Junio-Diciembre 1993, Junio-Diciembre 1994, Junio 1995; Encuesta Nacional de Empleo, Noviembre 1996, Noviembre 1997, Encuesta Continua de Hogares, 1er Trimestre 1999; Encuesta de Hogares - Programa Medición de Condiciones de Vida Noviembre-Diciembre de 2000, 2001 y 2002; Encuesta de Hogares 2003-2004, 2005, 2006, 2007, 2008, 2009, 2011, 2012, 2013, 2014, 2015.",
+    "Fuente: Elaborado con datos del Instituto Nacional de Estadística (INE), Encuesta Continua de Empleo (ECE)."
+  ],
+  "x-notas": [
+    {
+      "id": "1.1",
+      "texto": "Incluye las Ciudades Capitales de Departamento y El Alto. En la Ciudad de Cochabamba se excluye los ejes de Sacaba y Quillacollo. De 1989 a 1995 no incluye Cobija.",
+      "marca_filas": false
+    },
+    {
+      "id": "1.2",
+      "texto": "Incluye las ciudades capitales de departamento y El Alto.",
+      "marca_filas": false
+    },
+    {
+      "id": "2",
+      "texto": "A partir del año 2016, las cifras oficiales de empleo provienen de la Encuesta Continua de Empleo.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "Nota: Los datos provenientes de la Encuesta de Hogares que corresponden al año 2004, no son estadísticamente significativos por lo tanto no se incluyen en la serie."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3863,
+      "hash": "sha256:0def8db75f99c712b2f37eb0d0ea03ecc1a2f4c528d0dd9d576acc59489a0e95",
+      "schema": {
+        "fields": [
+          {
+            "name": "seccion",
+            "type": "string",
+            "description": "Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.",
+            "categories": [
+              "POBLACIÓN OCUPADA DE 10 AÑOS O MÁS, SEGÚN TIPO DE ADMINISTRACIÓN DE LA UNIDAD ECONÓMICA EN CIUDADES CAPITALES Sector",
+              "POBLACIÓN OCUPADA DE 14 AÑOS O MÁS, SEGÚN TIPO DE ADMINISTRACIÓN DE LA UNIDAD ECONÓMICA EN CIUDADES CAPITALES"
+            ]
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "trimestre",
+            "type": "integer",
+            "description": "Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular."
+          },
+          {
+            "name": "sector",
+            "type": "string",
+            "description": "Sector de la fila.",
+            "categories": [
+              "Población Ocupada",
+              "Privado",
+              "Público",
+              "No sabe/No responde"
+            ]
+          },
+          {
+            "name": "sector_ruta",
+            "type": "string",
+            "description": "Ruta completa de `sector` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Población Ocupada",
+              "Población Ocupada > Privado",
+              "Población Ocupada > Público",
+              "Población Ocupada > No sabe/No responde"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en porcentaje). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,720 @@
+# IDH: transferencias a gobiernos autónomos municipales (c01030805). Borrador de codigo/plantillas/plantilla_municipal.py,
+# revisado contra descarga/htm/c01030805.htm. Un bloque por año con una columna por mes y el total del año.
+# Cada departamento cierra con su subtotal al pie; los departamentos reciben montos casi iguales,
+# por eso la jerarquía no se puede inferir por sumas. Hay municipios homónimos (Totora, San Pedro):
+# el departamento sale de la posición en la hoja.
+
+columnas:
+  tipo: mes
+
+tablas:
+- nombre: transferencias
+  titulo: Transferencias del IDH a gobiernos autónomos municipales
+  descripcion: 'Transferencias mensuales del Impuesto Directo a los Hidrocarburos (IDH) a cada gobierno municipal, en millones de bolivianos.'
+  anual: 'Total del año que publica la fuente; es igual a la suma de los meses.'
+  anios: [2005, 2100]
+  orden_libre: true
+  dimensiones:
+    departamento:
+      chuquisaca: Chuquisaca
+      la_paz: La Paz
+      cochabamba: Cochabamba
+      oruro: Oruro
+      potosi: Potosí
+      tarija: Tarija
+      santa_cruz: Santa Cruz
+      beni: Beni
+      pando: Pando
+      total: Total Bolivia
+    municipio:
+      total: Todos los municipios del departamento
+      acasio: "Acasio"
+      achacachi: "Achacachi"
+      achocalla: "Achocalla"
+      aiquile: "Aiquile"
+      alalay: "Alalay"
+      alto_beni: "Alto Beni"
+      alto_paz: "El Alto de la Paz"
+      ancoraimes: "Ancoraimes"
+      andamarca_santiago_andamarca: "Andamarca (santiago de Andamarca)"
+      antequera: "Antequera"
+      anzaldo: "Anzaldo"
+      apolo: "Apolo"
+      arampampa: "Arampampa"
+      arani: "Arani"
+      arbieto: "Arbieto"
+      arque: "Arque"
+      ascencion_guarayos: "Ascención de Guarayos"
+      asunta: "La Asunta"
+      atocha: "Atocha"
+      aucapata: "Aucapata"
+      ayata: "Ayata"
+      ayo_ayo: "Ayo Ayo"
+      batallas: "Batallas"
+      baures: "Baures"
+      belen_andamarca: "Belén de Andamarca"
+      bella_flor: "Bella Flor"
+      bermejo: "Bermejo"
+      betanzos: "Betanzos"
+      bolivar: "Bolivar"
+      bolpebra: "Bolpebra"
+      boyuibe: "Boyuibe"
+      buena_vista: "Buena Vista"
+      cabezas: "Cabezas"
+      cairoma: "Cairoma"
+      caiza_d: "Caiza \"d\""
+      cajuata: "Cajuata"
+      calacoto: "Calacoto"
+      calamarca: "Calamarca"
+      camargo: "Camargo"
+      camataqui_villa_abecia: "Camataqui (villa Abecia)"
+      camiri: "Camiri"
+      capinota: "Capinota"
+      caquiaviri: "Caquiaviri"
+      carabuco: "Carabuco"
+      caracollo: "Caracollo"
+      caranavi: "Caranavi"
+      carangas: "Carangas"
+      carapari: "Caraparí"
+      caripuyo: "Caripuyo"
+      carmen_rivero_torrez: "El Carmen Rivero Tórrez"
+      carreras: "Las Carreras"
+      catacora: "Catacora"
+      chacarilla: "Chacarilla"
+      challapata: "Challapata"
+      chaqui: "Chaqui"
+      charagua: "Charagua"
+      charana: "Charaña"
+      chayanta: "Chayanta"
+      chimore: "Chimoré"
+      chipaya: "Chipaya"
+      choquecota: "Choquecota"
+      choro: "El Choro"
+      chua_cocani: "Chua Cocani"
+      chulumani_villa_libertad: "Chulumani (villa de la Libertad)"
+      chuma: "Chuma"
+      chuquihuta_ayllu_jucumani: "Chuquihuta Ayllu Jucumani"
+      ckochas: "Ckochas"
+      cliza: "Cliza"
+      cobija: "Cobija"
+      cocapata: "Cocapata"
+      cochabamba: "Cochabamba"
+      coipasa: "Coipasa"
+      colcapirhua: "Colcapirhua"
+      colcha_k_villa_martin: "Colcha\"k\" (villa Martín)"
+      collana: "Collana"
+      colomi: "Colomi"
+      colpa_belgica: "Colpa Bélgica"
+      colquechaca: "Colquechaca"
+      colquencha: "Colquencha"
+      colquiri: "Colquiri"
+      comanche: "Comanche"
+      comarapa: "Comarapa"
+      combaya: "Combaya"
+      concepcion: "Concepción"
+      copacabana: "Copacabana"
+      coripata: "Coripata"
+      corocoro: "Corocoro"
+      coroico: "Coroico"
+      corque: "Corque"
+      cotagaita: "Cotagaita"
+      cotoca: "Cotoca"
+      cruz_machacamarca: "Cruz de Machacamarca"
+      cuatro_canadas: "Cuatro Cañadas"
+      cuevo: "Cuevo"
+      culpina: "Culpina"
+      curahuara_carangas: "Curahuara de Carangas"
+      curva: "Curva"
+      desaguadero: "Desaguadero"
+      entre_rios: "Entre Rios"
+      escara: "Escara"
+      escoma: "Escoma"
+      esmeralda: "Esmeralda"
+      eucaliptus: "Eucaliptus"
+      exaltacion: "Exaltación"
+      fernandez_alonso: "Fernández Alonso"
+      filadelfia: "Filadelfia"
+      general_agustin_saavedra: "General Agustín Saavedra"
+      general_juan_jose_perez_charazani: "General Juan José Pérez (charazani)"
+      guanay: "Guanay"
+      guaqui: "Guaqui"
+      guardia: "La Guardia"
+      gutierrez: "Gutiérrez"
+      huacaraje: "Huacaraje"
+      huachacalla: "Huachacalla"
+      huanuni: "Huanuni"
+      huarina: "Huarina"
+      huatajata: "Huatajata"
+      huayllamarca_santiago_huayllamarca: "Huayllamarca (santiago de Huayllamarca)"
+      humanata: "Humanata"
+      ichoca: "Ichoca"
+      icla: "Icla"
+      incahuasi: "Incahuasi"
+      independencia: "Independencia"
+      ingavi_humaita: "Ingavi (humaita)"
+      inquisivi: "Inquisivi"
+      irupana_villa_lanza: "Irupana (villa de Lanza)"
+      ixiamas: "Ixiamas"
+      jesus_machaca: "Jesús de Machaca"
+      lagunillas: "Lagunillas"
+      laja: "Laja"
+      llallagua: "Llallagua"
+      llica: "Llica"
+      loreto: "Loreto"
+      luribay: "Luribay"
+      macha: "Macha"
+      machacamarca: "Machacamarca"
+      machareti: "Machareti"
+      magdalena: "Magdalena"
+      mairana: "Mairana"
+      malla: "Malla"
+      mapiri: "Mapiri"
+      mecapaca: "Mecapaca"
+      mineros: "Mineros"
+      mizque: "Mizque"
+      mocomoco: "Mocomoco"
+      mojinete: "Mojinete"
+      monteagudo: "Monteagudo"
+      montero: "Montero"
+      moro_moro: "Moro Moro"
+      morochata: "Morochata"
+      nazacara_pacajes: "Nazacara de Pacajes"
+      nueva_esperanza: "Nueva Esperanza"
+      ocuri: "Ocurí"
+      okinawa_uno: "Okinawa Uno"
+      omereque: "Omereque"
+      oruro: "Oruro"
+      padcaya: "Padcaya"
+      padilla: "Padilla"
+      pailon: "Pailón"
+      palca: "Palca"
+      palos_blancos: "Palos Blancos"
+      pampa_aullagas: "Pampa Aullagas"
+      pampa_grande: "Pampa Grande"
+      papel_pampa: "Papel Pampa"
+      pasorapa: "Pasorapa"
+      patacamaya: "Patacamaya"
+      paz: "La Paz"
+      pazna: "Pazña"
+      pelechuco: "Pelechuco"
+      pocoata: "Pocoata"
+      pocona: "Pocona"
+      pojo: "Pojo"
+      poopo_villa_poopo: "Poopó (villa Poopó)"
+      porco: "Porco"
+      poroma: "Poroma"
+      porongo_ayacucho: "Porongo (ayacucho)"
+      portachuelo: "Portachuelo"
+      porvenir: "Porvenir"
+      postrer_valle: "Postrer Valle"
+      potosi: "Potosí"
+      presto: "Presto"
+      pucara: "Pucara"
+      pucarani: "Pucarani"
+      puente: "El Puente"
+      puerto_acosta: "Puerto Acosta"
+      puerto_gonzalo_moreno: "Puerto Gonzalo Moreno"
+      puerto_guayaramerin: "Puerto Guayaramerín"
+      puerto_perez: "Puerto Pérez"
+      puerto_quijarro: "Puerto Quijarro"
+      puerto_rico: "Puerto Rico"
+      puerto_rurrenabaque: "Puerto Rurrenabaque"
+      puerto_siles: "Puerto Síles"
+      puerto_suarez: "Puerto Suárez"
+      puerto_villarroel: "Puerto Villarroel"
+      puna_villa_talavera: "Puna (villa Talavera)"
+      punata: "Punata"
+      quiabaya: "Quiabaya"
+      quillacollo: "Quillacollo"
+      quime: "Quime"
+      quirusillas: "Quirusillas"
+      ravelo: "Ravelo"
+      reyes: "Reyes"
+      riberalta: "Riberalta"
+      rivera: "La Rivera"
+      robore: "Roboré"
+      sabaya: "Sabaya"
+      sacaba: "Sacaba"
+      sacabamba: "Sacabamba"
+      sacaca_villa_sacaca: "Sacaca (villa de Sacaca)"
+      saipina: "Saipina"
+      salinas_g_mendoza: "Salinas de G. Mendoza"
+      samaipata: "Samaipata"
+      san_agustin: "San Agustín"
+      san_andres: "San Andrés"
+      san_andres_machaca: "San Andrés de Machaca"
+      san_antonio_esmoruco: "San Antonio de Esmoruco"
+      san_antonio_lomerio: "San Antonio de Lomerio"
+      san_benito_villa_jose_quintin_mendoza: "San Benito (villa José Quintín Mendoza)"
+      san_borja: "San Borja"
+      san_buenaventura: "San Buenaventura"
+      san_carlos: "San Carlos"
+      san_ignacio: "San Ignacio"
+      san_ignacio_san_ignacio_velasco: "San Ignacio (san Ignacio de Velasco)"
+      san_javier: "San Javier"
+      san_joaquin: "San Joaquín"
+      san_jose: "San José"
+      san_juan: "San Juan"
+      san_julian: "San Julián"
+      san_lorenzo: "San Lorenzo"
+      san_lucas: "San Lucas"
+      san_matias: "San Matías"
+      san_miguel_san_miguel_velasco: "San Miguel (san Miguel de Velasco)"
+      san_pablo_huacareta: "San Pablo de Huacareta"
+      san_pablo_lipez: "San Pablo de Lípez"
+      san_pedro: "San Pedro"
+      san_pedro_buena_vista: "San Pedro de Buena Vista"
+      san_pedro_curahuara: "San Pedro de Curahuara"
+      san_pedro_quemes: "San Pedro de Quemes"
+      san_pedro_tiquina: "San Pedro de Tiquina"
+      san_rafael: "San Rafael"
+      san_ramon: "San Ramón"
+      santa_ana: "Santa Ana"
+      santa_cruz_sierra: "Santa Cruz de la Sierra"
+      santa_rosa: "Santa Rosa"
+      santa_rosa_abuna: "Santa Rosa del Abuná"
+      santa_rosa_sara: "Santa Rosa del Sara"
+      santiago_callapa: "Santiago de Callapa"
+      santiago_huari: "Santiago de Huari"
+      santiago_huata: "Santiago de Huata"
+      santiago_machaca: "Santiago de Machaca"
+      santivanez: "Santivañez"
+      santos_mercado: "Santos Mercado"
+      santuario_quillacas: "Santuario de Quillacas"
+      sapahaqui: "Sapahaqui"
+      sena: "Sena"
+      shinahota: "Shinahota"
+      sica_sica_villa_aroma: "Sica Sica (villa Aroma)"
+      sicaya: "Sicaya"
+      sipe_sipe: "Sipe Sipe"
+      sopachuy: "Sopachuy"
+      soracachi: "Soracachi"
+      sorata: "Sorata"
+      sucre: "Sucre"
+      tacachi: "Tacachi"
+      tacacoma: "Tacacoma"
+      tacobamba: "Tacobamba"
+      tacopaya: "Tacopaya"
+      tahua: "Tahua"
+      tapacari: "Tapacari"
+      tarabuco: "Tarabuco"
+      taraco: "Taraco"
+      tarata: "Tarata"
+      tarija: "Tarija"
+      tarvita_villa_orias: "Tarvita (villa Orías)"
+      teoponte: "Teoponte"
+      tiahuanacu: "Tiahuanacu"
+      tinguipaya: "Tinguipaya"
+      tipuani: "Tipuani"
+      tiquipaya: "Tiquipaya"
+      tiraque: "Tiraque"
+      tito_yupanqui: "Tito Yupanqui"
+      toco: "Toco"
+      todos_santos: "Todos Santos"
+      tolata: "Tolata"
+      toledo: "Toledo"
+      tomave: "Tomave"
+      tomina: "Tomina"
+      torno: "El Torno"
+      toro_toro: "Toro Toro"
+      totora: "Totora"
+      trigal: "Trigal"
+      trinidad: "Trinidad"
+      tupiza: "Tupiza"
+      turco: "Turco"
+      umala: "Umala"
+      uncia: "Uncía"
+      uriondo_concepcion: "Uriondo (concepción)"
+      urmiri: "Urmiri"
+      urubicha: "Urubicha"
+      uyuni: "Uyuni"
+      vacas: "Vacas"
+      vallegrande: "Vallegrande"
+      viacha: "Viacha"
+      vila_vila: "Vila Vila"
+      villa_alcala: "Villa Alcalá"
+      villa_azurduy: "Villa Azurduy"
+      villa_charcas: "Villa Charcas"
+      villa_gualberto_villarroel: "Villa Gualberto Villarroel"
+      villa_huacaya: "Villa de Huacaya"
+      villa_libertad_licoma: "Villa Libertad Licoma"
+      villa_mojocoya: "Villa Mojocoya"
+      villa_nueva_loma_alta: "Villa Nueva (loma Alta)"
+      villa_rivero: "Villa Rivero"
+      villa_serrano: "Villa Serrano"
+      villa_tunari: "Villa Tunari"
+      villa_vaca_guzman: "Villa Vaca Guzmán"
+      villa_zudanez_tacopaya: "Villa Zudañez (tacopaya)"
+      villamontes: "Villamontes"
+      villar: "El Villar"
+      villazon: "Villazón"
+      vinto: "Vinto"
+      vitichi: "Vitichi"
+      waldo_ballivian: "Waldo Ballivián"
+      warnes: "Warnes"
+      yaco: "Yaco"
+      yacuiba: "Yacuiba"
+      yamparaez: "Yamparáez"
+      yanacachi: "Yanacachi"
+      yapacani: "Yapacaní"
+      yocalla: "Yocalla"
+      yotala: "Yotala"
+      yunchara: "Yunchara"
+      yunguyo_litoral: "Yunguyo de Litoral"
+  filas:
+  - ["MUNICIPALIDAD DE SUCRE", transferencia, 'Transferencia del IDH', chuquisaca, sucre]
+  - ["MUNICIPALIDAD DE YOTALA", transferencia, null, chuquisaca, yotala]
+  - ["MUNICIPALIDAD DE POROMA", transferencia, null, chuquisaca, poroma]
+  - ["MUNICIPALIDAD DE VILLA AZURDUY", transferencia, null, chuquisaca, villa_azurduy]
+  - ["MUNICIPALIDAD DE TARVITA (VILLA ORÍAS)", transferencia, null, chuquisaca, tarvita_villa_orias]
+  - ["MUNICIPALIDAD DE VILLA ZUDAÑEZ (TACOPAYA)", transferencia, null, chuquisaca, villa_zudanez_tacopaya]
+  - ["MUNICIPALIDAD DE PRESTO", transferencia, null, chuquisaca, presto]
+  - ["MUNICIPALIDAD DE VILLA MOJOCOYA", transferencia, null, chuquisaca, villa_mojocoya]
+  - ["MUNICIPALIDAD DE ICLA", transferencia, null, chuquisaca, icla]
+  - ["MUNICIPALIDAD DE PADILLA", transferencia, null, chuquisaca, padilla]
+  - ["MUNICIPALIDAD DE TOMINA", transferencia, null, chuquisaca, tomina]
+  - ["MUNICIPALIDAD DE SOPACHUY", transferencia, null, chuquisaca, sopachuy]
+  - ["MUNICIPALIDAD DE VILLA ALCALÁ", transferencia, null, chuquisaca, villa_alcala]
+  - ["MUNICIPALIDAD DE EL VILLAR", transferencia, null, chuquisaca, villar]
+  - ["MUNICIPALIDAD DE MONTEAGUDO", transferencia, null, chuquisaca, monteagudo]
+  - ["MUNICIPALIDAD DE SAN PABLO DE HUACARETA", transferencia, null, chuquisaca, san_pablo_huacareta]
+  - ["MUNICIPALIDAD DE TARABUCO", transferencia, null, chuquisaca, tarabuco]
+  - ["MUNICIPALIDAD DE YAMPARÁEZ", transferencia, null, chuquisaca, yamparaez]
+  - ["MUNICIPALIDAD DE CAMARGO", transferencia, null, chuquisaca, camargo]
+  - ["MUNICIPALIDAD DE SAN LUCAS", transferencia, null, chuquisaca, san_lucas]
+  - ["MUNICIPALIDAD DE INCAHUASI", transferencia, null, chuquisaca, incahuasi]
+  - ["MUNICIPALIDAD DE VILLA SERRANO", transferencia, null, chuquisaca, villa_serrano]
+  - ["MUNICIPALIDAD DE CAMATAQUI (VILLA ABECIA)", transferencia, null, chuquisaca, camataqui_villa_abecia]
+  - ["MUNICIPALIDAD DE CULPINA", transferencia, null, chuquisaca, culpina]
+  - ["MUNICIPALIDAD DE LAS CARRERAS", transferencia, null, chuquisaca, carreras]
+  - ["MUNICIPALIDAD DE VILLA VACA GUZMÁN", transferencia, null, chuquisaca, villa_vaca_guzman]
+  - ["MUNICIPALIDAD DE VILLA DE HUACAYA", transferencia, null, chuquisaca, villa_huacaya]
+  - ["MUNICIPALIDAD DE MACHARETI", transferencia, null, chuquisaca, machareti]
+  - ["MUNICIPALIDAD DE VILLA CHARCAS", transferencia, null, chuquisaca, villa_charcas]
+  - ["GOBIERNOS AUTÓNOMOS MUNICIPALES CHUQUISACA | MUNICIPALIDADES CHUQUISACA", transferencia, null, chuquisaca, total]
+  - ["MUNICIPALIDAD DE LA PAZ", transferencia, null, la_paz, paz]
+  - ["MUNICIPALIDAD DE PALCA", transferencia, null, la_paz, palca]
+  - ["MUNICIPALIDAD DE MECAPACA", transferencia, null, la_paz, mecapaca]
+  - ["MUNICIPALIDAD DE ACHOCALLA", transferencia, null, la_paz, achocalla]
+  - ["MUNICIPALIDAD DE EL ALTO DE LA PAZ", transferencia, null, la_paz, alto_paz]
+  - ["MUNICIPALIDAD DE VIACHA", transferencia, null, la_paz, viacha]
+  - ["MUNICIPALIDAD DE GUAQUI", transferencia, null, la_paz, guaqui]
+  - ["MUNICIPALIDAD DE TIAHUANACU", transferencia, null, la_paz, tiahuanacu]
+  - ["MUNICIPALIDAD DE DESAGUADERO", transferencia, null, la_paz, desaguadero]
+  - ["MUNICIPALIDAD DE CARANAVI", transferencia, null, la_paz, caranavi]
+  - ["MUNICIPALIDAD DE SICA SICA (VILLA AROMA)", transferencia, null, la_paz, sica_sica_villa_aroma]
+  - ["MUNICIPALIDAD DE UMALA", transferencia, null, la_paz, umala]
+  - ["MUNICIPALIDAD DE AYO AYO", transferencia, null, la_paz, ayo_ayo]
+  - ["MUNICIPALIDAD DE CALAMARCA", transferencia, null, la_paz, calamarca]
+  - ["MUNICIPALIDAD DE PATACAMAYA", transferencia, null, la_paz, patacamaya]
+  - ["MUNICIPALIDAD DE COLQUENCHA", transferencia, null, la_paz, colquencha]
+  - ["MUNICIPALIDAD DE COLLANA", transferencia, null, la_paz, collana]
+  - ["MUNICIPALIDAD DE INQUISIVI", transferencia, null, la_paz, inquisivi]
+  - ["MUNICIPALIDAD DE QUIME", transferencia, null, la_paz, quime]
+  - ["MUNICIPALIDAD DE CAJUATA", transferencia, null, la_paz, cajuata]
+  - ["MUNICIPALIDAD DE COLQUIRI", transferencia, null, la_paz, colquiri]
+  - ["MUNICIPALIDAD DE ICHOCA", transferencia, null, la_paz, ichoca]
+  - ["MUNICIPALIDAD DE LICOMA PAMPA | MUNICIPALIDAD DE VILLA LIBERTAD LICOMA", transferencia, null, la_paz, villa_libertad_licoma]
+  - ["MUNICIPALIDAD DE ACHACACHI", transferencia, null, la_paz, achacachi]
+  - ["MUNICIPALIDAD DE ANCORAIMES", transferencia, null, la_paz, ancoraimes]
+  - ["MUNICIPALIDAD DE SORATA", transferencia, null, la_paz, sorata]
+  - ["MUNICIPALIDAD DE GUANAY", transferencia, null, la_paz, guanay]
+  - ["MUNICIPALIDAD DE TACACOMA", transferencia, null, la_paz, tacacoma]
+  - ["MUNICIPALIDAD DE TIPUANI", transferencia, null, la_paz, tipuani]
+  - ["MUNICIPALIDAD DE QUIABAYA", transferencia, null, la_paz, quiabaya]
+  - ["MUNICIPALIDAD DE COMBAYA", transferencia, null, la_paz, combaya]
+  - ["MUNICIPALIDAD DE COPACABANA", transferencia, null, la_paz, copacabana]
+  - ["MUNICIPALIDAD DE SAN PEDRO DE TIQUINA", transferencia, null, la_paz, san_pedro_tiquina]
+  - ["MUNICIPALIDAD DE TITO YUPANQUI", transferencia, null, la_paz, tito_yupanqui]
+  - ["MUNICIPALIDAD DE CHUMA", transferencia, null, la_paz, chuma]
+  - ["MUNICIPALIDAD DE AYATA", transferencia, null, la_paz, ayata]
+  - ["MUNICIPALIDAD DE AUCAPATA", transferencia, null, la_paz, aucapata]
+  - ["MUNICIPALIDAD DE COROCORO", transferencia, null, la_paz, corocoro]
+  - ["MUNICIPALIDAD DE CAQUIAVIRI", transferencia, null, la_paz, caquiaviri]
+  - ["MUNICIPALIDAD DE CALACOTO", transferencia, null, la_paz, calacoto]
+  - ["MUNICIPALIDAD DE COMANCHE", transferencia, null, la_paz, comanche]
+  - ["MUNICIPALIDAD DE CHARAÑA", transferencia, null, la_paz, charana]
+  - ["MUNICIPALIDAD DE WALDO BALLIVIÁN", transferencia, null, la_paz, waldo_ballivian]
+  - ["MUNICIPALIDAD DE NAZACARA DE PACAJES", transferencia, null, la_paz, nazacara_pacajes]
+  - ["MUNICIPALIDAD DE SANTIAGO DE CALLAPA", transferencia, null, la_paz, santiago_callapa]
+  - ["MUNICIPALIDAD DE PUERTO ACOSTA", transferencia, null, la_paz, puerto_acosta]
+  - ["MUNICIPALIDAD DE MOCOMOCO", transferencia, null, la_paz, mocomoco]
+  - ["MUNICIPALIDAD DE CARABUCO", transferencia, null, la_paz, carabuco]
+  - ["MUNICIPALIDAD DE APOLO", transferencia, null, la_paz, apolo]
+  - ["MUNICIPALIDAD DE PELECHUCO", transferencia, null, la_paz, pelechuco]
+  - ["MUNICIPALIDAD DE LURIBAY", transferencia, null, la_paz, luribay]
+  - ["MUNICIPALIDAD DE SAPAHAQUI", transferencia, null, la_paz, sapahaqui]
+  - ["MUNICIPALIDAD DE YACO", transferencia, null, la_paz, yaco]
+  - ["MUNICIPALIDAD DE MALLA", transferencia, null, la_paz, malla]
+  - ["MUNICIPALIDAD DE CAIROMA", transferencia, null, la_paz, cairoma]
+  - ["MUNICIPALIDAD DE CHULUMANI (VILLA DE LA LIBERTAD)", transferencia, null, la_paz, chulumani_villa_libertad]
+  - ["MUNICIPALIDAD DE IRUPANA (VILLA DE LANZA)", transferencia, null, la_paz, irupana_villa_lanza]
+  - ["MUNICIPALIDAD DE YANACACHI", transferencia, null, la_paz, yanacachi]
+  - ["MUNICIPALIDAD DE PALOS BLANCOS", transferencia, null, la_paz, palos_blancos]
+  - ["MUNICIPALIDAD DE LA ASUNTA", transferencia, null, la_paz, asunta]
+  - ["MUNICIPALIDAD DE PUCARANI", transferencia, null, la_paz, pucarani]
+  - ["MUNICIPALIDAD DE LAJA", transferencia, null, la_paz, laja]
+  - ["MUNICIPALIDAD DE BATALLAS", transferencia, null, la_paz, batallas]
+  - ["MUNICIPALIDAD DE PUERTO PÉREZ", transferencia, null, la_paz, puerto_perez]
+  - ["MUNICIPALIDAD DE COROICO", transferencia, null, la_paz, coroico]
+  - ["MUNICIPALIDAD DE CORIPATA", transferencia, null, la_paz, coripata]
+  - ["MUNICIPALIDAD DE IXIAMAS", transferencia, null, la_paz, ixiamas]
+  - ["MUNICIPALIDAD DE SAN BUENAVENTURA", transferencia, null, la_paz, san_buenaventura]
+  - ["MUNICIPALIDAD DE GENERAL JUAN JOSÉ PÉREZ (CHARAZANI)", transferencia, null, la_paz, general_juan_jose_perez_charazani]
+  - ["MUNICIPALIDAD DE CURVA", transferencia, null, la_paz, curva]
+  - ["MUNICIPALIDAD DE SAN PEDRO DE CURAHUARA", transferencia, null, la_paz, san_pedro_curahuara]
+  - ["MUNICIPALIDAD DE PAPEL PAMPA", transferencia, null, la_paz, papel_pampa]
+  - ["MUNICIPALIDAD DE CHACARILLA", transferencia, null, la_paz, chacarilla]
+  - ["MUNICIPALIDAD DE SANTIAGO DE MACHACA", transferencia, null, la_paz, santiago_machaca]
+  - ["MUNICIPALIDAD DE CATACORA", transferencia, null, la_paz, catacora]
+  - ["MUNICIPALIDAD DE MAPIRI", transferencia, null, la_paz, mapiri]
+  - ["MUNICIPALIDAD DE TEOPONTE", transferencia, null, la_paz, teoponte]
+  - ["MUNICIPALIDAD DE SAN ANDRÉS DE MACHACA", transferencia, null, la_paz, san_andres_machaca]
+  - ["MUNICIPALIDAD DE JESÚS DE MACHACA", transferencia, null, la_paz, jesus_machaca]
+  - ["MUNICIPALIDAD DE TARACO", transferencia, null, la_paz, taraco]
+  - ["MUNUCIPALIDAD DE HUARINA | MUNICIPALIDAD DE HUARINA", transferencia, null, la_paz, huarina]
+  - ["MUNICIPALIDAD DE SANTIAGO DE HUATA", transferencia, null, la_paz, santiago_huata]
+  - ["MUNICIPALIDAD DE ESCOMA", transferencia, null, la_paz, escoma]
+  - ["MUNICIPALIDAD DE HUMANATA", transferencia, null, la_paz, humanata]
+  - ["MUNICIPALIDAD DE ALTO BENI", transferencia, null, la_paz, alto_beni]
+  - ["MUNICIPALIDAD DE ALTO HUATAJATA | MUNICIPALIDAD DE HUATAJATA", transferencia, null, la_paz, huatajata]
+  - ["MUNICIPALIDAD DE ALTO CHUA COCANI | MUNICIPALIDAD DE CHUA COCANI", transferencia, null, la_paz, chua_cocani]
+  - ["GOBIERNOS AUTÓNOMOS MUNICIPALES LA PAZ | MUNICIPALIDADES LA PAZ", transferencia, null, la_paz, total]
+  - ["MUNICIPALIDAD DE COCHABAMBA", transferencia, null, cochabamba, cochabamba]
+  - ["MUNICIPALIDAD DE QUILLACOLLO", transferencia, null, cochabamba, quillacollo]
+  - ["MUNICIPALIDAD DE SIPE SIPE", transferencia, null, cochabamba, sipe_sipe]
+  - ["MUNICIPALIDAD DE TIQUIPAYA", transferencia, null, cochabamba, tiquipaya]
+  - ["MUNICIPALIDAD DE VINTO", transferencia, null, cochabamba, vinto]
+  - ["MUNICIPALIDAD DE COLCAPIRHUA", transferencia, null, cochabamba, colcapirhua]
+  - ["MUNICIPALIDAD DE AIQUILE", transferencia, null, cochabamba, aiquile]
+  - ["MUNICIPALIDAD DE PASORAPA", transferencia, null, cochabamba, pasorapa]
+  - ["MUNICIPALIDAD DE OMEREQUE", transferencia, null, cochabamba, omereque]
+  - ["MUNICIPALIDAD DE AYOPAYA (VILLA DE INDEPENDENCIA) | MUNICIPALIDAD DE INDEPENDENCIA", transferencia, null, cochabamba, independencia]
+  - ["MUNICIPALIDAD DE MOROCHATA", transferencia, null, cochabamba, morochata]
+  - ["MUNICIPALIDAD DE SACABA", transferencia, null, cochabamba, sacaba]
+  - ["MUNICIPALIDAD DE COLOMI", transferencia, null, cochabamba, colomi]
+  - ["MUNICIPALIDAD DE VILLA TUNARI", transferencia, null, cochabamba, villa_tunari]
+  - ["MUNICIPALIDAD DE PUNATA", transferencia, null, cochabamba, punata]
+  - ["MUNICIPALIDAD DE VILLA RIVERO", transferencia, null, cochabamba, villa_rivero]
+  - ["MUNICIPALIDAD DE SAN BENITO (VILLA JOSÉ QUINTÍN) | MUNICIPALIDAD DE SAN BENITO (VILLA JOSÉ QUINTÍN MENDOZA)", transferencia, null, cochabamba, san_benito_villa_jose_quintin_mendoza]
+  - ["MUNICIPALIDAD DE TACACHI", transferencia, null, cochabamba, tacachi]
+  - ["MUNICIPALIDAD DE CUCHUMUELA (VILLA GUALBERTO VILLAR) | MUNICIPALIDAD DE CUCHUMUELA (VILLA GUALBERTO VILLARROEL) | MUNICIPALIDAD VILLA GUALBERTO VILLARROEL", transferencia, null, cochabamba, villa_gualberto_villarroel]
+  - ["MUNICIPALIDAD DE TARATA", transferencia, null, cochabamba, tarata]
+  - ["MUNICIPALIDAD DE ANZALDO", transferencia, null, cochabamba, anzaldo]
+  - ["MUNICIPALIDAD DE ARBIETO", transferencia, null, cochabamba, arbieto]
+  - ["MUNICIPALIDAD DE SACABAMBA", transferencia, null, cochabamba, sacabamba]
+  - ["MUNICIPALIDAD DE CLIZA", transferencia, null, cochabamba, cliza]
+  - ["MUNICIPALIDAD DE TOCO", transferencia, null, cochabamba, toco]
+  - ["MUNICIPALIDAD DE TOLATA", transferencia, null, cochabamba, tolata]
+  - ["MUNICIPALIDAD DE CAPINOTA", transferencia, null, cochabamba, capinota]
+  - ["MUNICIPALIDAD DE SANTIVAÑEZ", transferencia, null, cochabamba, santivanez]
+  - ["MUNICIPALIDAD DE SICAYA", transferencia, null, cochabamba, sicaya]
+  - ["MUNICIPALIDAD DE TAPACARI", transferencia, null, cochabamba, tapacari]
+  - ["MUNICIPALIDAD DE TOTORA", transferencia, null, cochabamba, totora]
+  - ["MUNICIPALIDAD DE POJO", transferencia, null, cochabamba, pojo]
+  - ["MUNICIPALIDAD DE POCONA", transferencia, null, cochabamba, pocona]
+  - ["MUNICIPALIDAD DE CHIMORÉ", transferencia, null, cochabamba, chimore]
+  - ["MUNICIPALIDAD DE PUERTO VILLARROEL", transferencia, null, cochabamba, puerto_villarroel]
+  - ["MUNICIPALIDAD DE ARANI", transferencia, null, cochabamba, arani]
+  - ["MUNICIPALIDAD DE VACAS", transferencia, null, cochabamba, vacas]
+  - ["MUNICIPALIDAD DE ARQUE", transferencia, null, cochabamba, arque]
+  - ["MUNICIPALIDAD DE TACOPAYA", transferencia, null, cochabamba, tacopaya]
+  - ["MUNICIPALIDAD DE BOLIVAR", transferencia, null, cochabamba, bolivar]
+  - ["MUNICIPALIDAD DE TIRAQUE", transferencia, null, cochabamba, tiraque]
+  - ["MUNICIPALIDAD DE MIZQUE", transferencia, null, cochabamba, mizque]
+  - ["MUNICIPALIDAD DE VILA VILA", transferencia, null, cochabamba, vila_vila]
+  - ["MUNICIPALIDAD DE ALALAY", transferencia, null, cochabamba, alalay]
+  - ["MUNICIPALIDAD DE ENTRE RIOS", transferencia, null, cochabamba, entre_rios]
+  - ["MUNICIPALIDAD DE COCAPATA", transferencia, null, cochabamba, cocapata]
+  - ["MUNICIPALIDAD DE SHINAHOTA", transferencia, null, cochabamba, shinahota]
+  - ["GOBIERNOS AUTÓNOMOS MUNICIPALES COCHABAMBA | MUNICIPALIDADES COCHABAMBA", transferencia, null, cochabamba, total]
+  - ["MUNICIPALIDAD DE ORURO", transferencia, null, oruro, oruro]
+  - ["MUNICIPALIDAD DE CARACOLLO", transferencia, null, oruro, caracollo]
+  - ["MUNICIPALIDAD DE EL CHORO", transferencia, null, oruro, choro]
+  - ["MUNICIPALIDAD DE CHALLAPATA", transferencia, null, oruro, challapata]
+  - ["MUNICIPALIDAD DE SANTUARIO DE QUILLACAS", transferencia, null, oruro, santuario_quillacas]
+  - ["MUNICIPALIDAD DE HUANUNI", transferencia, null, oruro, huanuni]
+  - ["MUNICIPALIDAD DE MACHACAMARCA", transferencia, null, oruro, machacamarca]
+  - ["MUNICIPALIDAD DE POOPÓ (VILLA POOPÓ)", transferencia, null, oruro, poopo_villa_poopo]
+  - ["MUNICIPALIDAD DE PAZÑA", transferencia, null, oruro, pazna]
+  - ["MUNICIPALIDAD DE ANTEQUERA", transferencia, null, oruro, antequera]
+  - ["MUNICIPALIDAD DE EUCALIPTUS", transferencia, null, oruro, eucaliptus]
+  - ["MUNICIPALIDAD DE SANTIAGO DE HUARI", transferencia, null, oruro, santiago_huari]
+  - ["MUNICIPALIDAD DE TOTORA", transferencia, null, oruro, totora]
+  - ["MUNICIPALIDAD DE CORQUE", transferencia, null, oruro, corque]
+  - ["MUNICIPALIDAD DE CHOQUE COTA | MUNICIPALIDAD DE CHOQUECOTA", transferencia, null, oruro, choquecota]
+  - ["MUNICIPALIDAD DE CURAHUARA DE CARANGAS", transferencia, null, oruro, curahuara_carangas]
+  - ["MUNICIPALIDAD DE TURCO", transferencia, null, oruro, turco]
+  - ["MUNICIPALIDAD DE HUACHACALLA", transferencia, null, oruro, huachacalla]
+  - ["MUNICIPALIDAD DE ESCARA", transferencia, null, oruro, escara]
+  - ["MUNICIPALIDAD DE CRUZ DE MACHACAMARCA", transferencia, null, oruro, cruz_machacamarca]
+  - ["MUNICIPALIDAD DE YUNGUYO DE LITORAL", transferencia, null, oruro, yunguyo_litoral]
+  - ["MUNICIPALIDAD DE ESMERALDA", transferencia, null, oruro, esmeralda]
+  - ["MUNICIPALIDAD DE TOLEDO", transferencia, null, oruro, toledo]
+  - ["MUNICIPALIDAD DE ANDAMARCA (SANTIAGO DE ANDAMARCA)", transferencia, null, oruro, andamarca_santiago_andamarca]
+  - ["MUNICIPALIDAD DE BELÉN DE ANDAMARCA", transferencia, null, oruro, belen_andamarca]
+  - ["MUNICIPALIDAD DE SALINAS DE G. MENDOZA", transferencia, null, oruro, salinas_g_mendoza]
+  - ["MUNICIPALIDAD DE PAMPA AULLAGAS", transferencia, null, oruro, pampa_aullagas]
+  - ["MUNICIPALIDAD DE LA RIVERA", transferencia, null, oruro, rivera]
+  - ["MUNICIPALIDAD DE TODOS SANTOS", transferencia, null, oruro, todos_santos]
+  - ["MUNICIPALIDAD DE CARANGAS", transferencia, null, oruro, carangas]
+  - ["MUNICIPALIDAD DE SABAYA", transferencia, null, oruro, sabaya]
+  - ["MUNICIPALIDAD DE COIPASA", transferencia, null, oruro, coipasa]
+  - ["MUNICIPALIDAD DE CHIPAYA", transferencia, null, oruro, chipaya]
+  - ["MUNICIPALIDAD DE HUAYLLAMARCA (SANTIAGO DE HUAYLLAMARCA)", transferencia, null, oruro, huayllamarca_santiago_huayllamarca]
+  - ["MUNICIPALIDAD DE SORACACHI", transferencia, null, oruro, soracachi]
+  - ["GOBIERNOS AUTÓNOMOS MUNICIPALES DE ORURO | MUNICIPALIDADES DE ORURO | MUNICIPALIDADES ORURO", transferencia, null, oruro, total]
+  - ["MUNICIPALIDAD DE POTOSÍ", transferencia, null, potosi, potosi]
+  - ["MUNICIPALIDAD DE TINGUIPAYA", transferencia, null, potosi, tinguipaya]
+  - ["MUNICIPALIDAD DE YOCALLA", transferencia, null, potosi, yocalla]
+  - ["MUNICIPALIDAD DE URMIRI", transferencia, null, potosi, urmiri]
+  - ["MUNICIPALIDAD DE UNCÍA", transferencia, null, potosi, uncia]
+  - ["MUNICIPALIDAD DE CHAYANTA", transferencia, null, potosi, chayanta]
+  - ["MUNICIPALIDAD DE LLALLAGUA", transferencia, null, potosi, llallagua]
+  - ["MUNICIPALIDAD DE BETANZOS", transferencia, null, potosi, betanzos]
+  - ["MUNICIPALIDAD DE CHAQUI", transferencia, null, potosi, chaqui]
+  - ["MUNICIPALIDAD DE TACOBAMBA", transferencia, null, potosi, tacobamba]
+  - ["MUNICIPALIDAD DE COLQUECHACA", transferencia, null, potosi, colquechaca]
+  - ["MUNICIPALIDAD DE RAVELO", transferencia, null, potosi, ravelo]
+  - ["MUNICIPALIDAD DE POCOATA", transferencia, null, potosi, pocoata]
+  - ["MUNICIPALIDAD DE OCURÍ", transferencia, null, potosi, ocuri]
+  - ["MUNICIPALIDAD DE SAN PEDRO | MUNICIPALIDAD DE SAN PEDRO DE BUENA VISTA", transferencia, null, potosi, san_pedro_buena_vista]
+  - ["MUNICIPALIDAD DE TORO TORO", transferencia, null, potosi, toro_toro]
+  - ["MUNICIPALIDAD DE COTAGAITA", transferencia, null, potosi, cotagaita]
+  - ["MUNICIPALIDAD DE VITICHI", transferencia, null, potosi, vitichi]
+  - ["MUNICIPALIDAD DE TUPIZA", transferencia, null, potosi, tupiza]
+  - ["MUNICIPALIDAD DE ATOCHA", transferencia, null, potosi, atocha]
+  - ["MUNICIPALIDAD DE COLCHA\"K\" (VILLA MARTIN) | MUNICIPALIDAD DE COLCHA\"K\" (VILLA MARTÍN)", transferencia, null, potosi, colcha_k_villa_martin]
+  - ["MUNICIPALIDAD DE SAN PEDRO DE QUEMES", transferencia, null, potosi, san_pedro_quemes]
+  - ["MUNICIPALIDAD DE SAN PABLO DE LÍPEZ", transferencia, null, potosi, san_pablo_lipez]
+  - ["MUNICIPALIDAD DE MOJINETE", transferencia, null, potosi, mojinete]
+  - ["MUNICIPALIDAD DE SAN ANTONIO DE ESMORUCO", transferencia, null, potosi, san_antonio_esmoruco]
+  - ["MUNICIPALIDAD DE SACACA (VILLA DE SACACA)", transferencia, null, potosi, sacaca_villa_sacaca]
+  - ["MUNICIPALIDAD DE CARIPUYO", transferencia, null, potosi, caripuyo]
+  - ["MUNICIPALIDAD DE PUNA (VILLA TALAVERA)", transferencia, null, potosi, puna_villa_talavera]
+  - ["MUNICIPALIDAD DE CAIZA \"D\"", transferencia, null, potosi, caiza_d]
+  - ["MUNICIPALIDAD DE UYUNI", transferencia, null, potosi, uyuni]
+  - ["MUNICIPALIDAD DE TOMAVE", transferencia, null, potosi, tomave]
+  - ["MUNICIPALIDAD DE PORCO", transferencia, null, potosi, porco]
+  - ["MUNICIPALIDAD DE ARAMPAMPA", transferencia, null, potosi, arampampa]
+  - ["MUNICIPALIDAD DE ACASIO", transferencia, null, potosi, acasio]
+  - ["MUNICIPALIDAD DE LLICA", transferencia, null, potosi, llica]
+  - ["MUNICIPALIDAD DE TAHUA", transferencia, null, potosi, tahua]
+  - ["MUNICIPALIDAD DE VILLAZÓN", transferencia, null, potosi, villazon]
+  - ["MUNICIPALIDAD DE SAN AGUSTÍN", transferencia, null, potosi, san_agustin]
+  - ["MUNICIPALIDAD DE CKOCHAS", transferencia, null, potosi, ckochas]
+  - ["MUNICIPALIDAD DE CHUQUIUTA \"AYLLU JUCUMANI\" | MUNICIPALIDAD DE CHUQUIHUTA AYLLU JUCUMANI", transferencia, null, potosi, chuquihuta_ayllu_jucumani]
+  - ["MUNICIPALIDAD DE MACHA", transferencia, null, potosi, macha]
+  - ["GOBIERNOS AUTÓNOMOS MUNICIPALES DE POTOSÍ | MUNICIPALIDADES DE POTOSÍ | MUNICIPALIDADES POTOSÍ", transferencia, null, potosi, total]
+  - ["MUNICIPALIDAD DE TARIJA", transferencia, null, tarija, tarija]
+  - ["MUNICIPALIDAD DE PADCAYA", transferencia, null, tarija, padcaya]
+  - ["MUNICIPALIDAD DE BERMEJO", transferencia, null, tarija, bermejo]
+  - ["MUNICIPALIDAD DE YACUIBA", transferencia, null, tarija, yacuiba]
+  - ["MUNICIPALIDAD DE CARAPARÍ", transferencia, null, tarija, carapari]
+  - ["MUNICIPALIDAD DE VILLAMONTES", transferencia, null, tarija, villamontes]
+  - ["MUNICIPALIDAD DE URIONDO (CONCEPCIÓN)", transferencia, null, tarija, uriondo_concepcion]
+  - ["MUNICIPALIDAD DE YUNCHARA", transferencia, null, tarija, yunchara]
+  - ["MUNICIPALIDAD DE SAN LORENZO", transferencia, null, tarija, san_lorenzo]
+  - ["MUNICIPALIDAD DE EL PUENTE", transferencia, null, tarija, puente]
+  - ["MUNICIPALIDAD DE ENTRE RÍOS", transferencia, null, tarija, entre_rios]
+  - ["GOBIERNOS AUTÓNOMOS MUNICIPALES DE TARIJA | MUNICIPALIDADES DE TARIJA | MUNICIPALIDADES TARIJA", transferencia, null, tarija, total]
+  - ["MUNICIPALIDAD DE SANTA CRUZ DE LA SIERRA", transferencia, null, santa_cruz, santa_cruz_sierra]
+  - ["MUNICIPALIDAD DE COTOCA", transferencia, null, santa_cruz, cotoca]
+  - ["MUNICIPALIDAD DE PORONGO (AYACUCHO)", transferencia, null, santa_cruz, porongo_ayacucho]
+  - ["MUNICIPALIDAD DE LA GUARDIA", transferencia, null, santa_cruz, guardia]
+  - ["MUNICIPALIDAD DE EL TORNO", transferencia, null, santa_cruz, torno]
+  - ["MUNICIPALIDAD DE WARNES", transferencia, null, santa_cruz, warnes]
+  - ["MUNICIPALIDAD DE SAN IGNACIO (SAN IGNACIO DE VELASCO)", transferencia, null, santa_cruz, san_ignacio_san_ignacio_velasco]
+  - ["MUNICIPALIDAD DE SAN MIGUEL (SAN MIGUEL DE VELASCO)", transferencia, null, santa_cruz, san_miguel_san_miguel_velasco]
+  - ["MUNICIPALIDAD DE SAN RAFAEL", transferencia, null, santa_cruz, san_rafael]
+  - ["MUNICIPALIDAD DE BUENA VISTA", transferencia, null, santa_cruz, buena_vista]
+  - ["MUNICIPALIDAD DE SAN CARLOS", transferencia, null, santa_cruz, san_carlos]
+  - ["MUNICIPALIDAD DE YAPACANÍ", transferencia, null, santa_cruz, yapacani]
+  - ["MUNICIPALIDAD DE SAN JOSÉ", transferencia, null, santa_cruz, san_jose]
+  - ["MUNICIPALIDAD DE PAILÓN", transferencia, null, santa_cruz, pailon]
+  - ["MUNICIPALIDAD DE ROBORÉ", transferencia, null, santa_cruz, robore]
+  - ["MUNICIPALIDAD DE PORTACHUELO", transferencia, null, santa_cruz, portachuelo]
+  - ["MUNICIPALIDAD DE SANTA ROSA DEL SARA", transferencia, null, santa_cruz, santa_rosa_sara]
+  - ["MUNICIPALIDAD DE LAGUNILLAS", transferencia, null, santa_cruz, lagunillas]
+  - ["MUNICIPALIDAD DE CHARAGUA", transferencia, null, santa_cruz, charagua]
+  - ["MUNICIPALIDAD DE CABEZAS", transferencia, null, santa_cruz, cabezas]
+  - ["MUNICIPALIDAD DE CUEVO", transferencia, null, santa_cruz, cuevo]
+  - ["MUNICIPALIDAD DE GUTIÉRREZ", transferencia, null, santa_cruz, gutierrez]
+  - ["MUNICIPALIDAD DE CAMIRI", transferencia, null, santa_cruz, camiri]
+  - ["MUNICIPALIDAD DE BOYUIBE", transferencia, null, santa_cruz, boyuibe]
+  - ["MUNICIPALIDAD DE VALLEGRANDE", transferencia, null, santa_cruz, vallegrande]
+  - ["MUNICIPALIDAD DE TRIGAL", transferencia, null, santa_cruz, trigal]
+  - ["MUNICIPALIDAD DE MORO MORO", transferencia, null, santa_cruz, moro_moro]
+  - ["MUNICIPALIDAD DE POSTRER VALLE", transferencia, null, santa_cruz, postrer_valle]
+  - ["MUNICIPALIDAD DE PUCARA", transferencia, null, santa_cruz, pucara]
+  - ["MUNICIPALIDAD DE SAMAIPATA", transferencia, null, santa_cruz, samaipata]
+  - ["MUNICIPALIDAD DE PAMPA GRANDE", transferencia, null, santa_cruz, pampa_grande]
+  - ["MUNICIPALIDAD DE MAIRANA", transferencia, null, santa_cruz, mairana]
+  - ["MUNICIPALIDAD DE QUIRUSILLAS", transferencia, null, santa_cruz, quirusillas]
+  - ["MUNICIPALIDAD DE MONTERO", transferencia, null, santa_cruz, montero]
+  - ["MUNICIPALIDAD DE GENERAL AGUSTÍN SAAVEDRA", transferencia, null, santa_cruz, general_agustin_saavedra]
+  - ["MUNICIPALIDAD DE MINEROS", transferencia, null, santa_cruz, mineros]
+  - ["MUNICIPALIDAD DE CONCEPCIÓN", transferencia, null, santa_cruz, concepcion]
+  - ["MUNICIPALIDAD DE SAN JAVIER", transferencia, null, santa_cruz, san_javier]
+  - ["MUNICIPALIDAD DE SAN JULIÁN", transferencia, null, santa_cruz, san_julian]
+  - ["MUNICIPALIDAD DE SAN MATÍAS", transferencia, null, santa_cruz, san_matias]
+  - ["MUNICIPALIDAD DE COMARAPA", transferencia, null, santa_cruz, comarapa]
+  - ["MUNICIPALIDAD DE SAIPINA", transferencia, null, santa_cruz, saipina]
+  - ["MUNICIPALIDAD DE PUERTO SUÁREZ", transferencia, null, santa_cruz, puerto_suarez]
+  - ["MUNICIPALIDAD DE PUERTO QUIJARRO", transferencia, null, santa_cruz, puerto_quijarro]
+  - ["MUNICIPALIDAD DE ASCENCIÓN DE GUARAYOS", transferencia, null, santa_cruz, ascencion_guarayos]
+  - ["MUNICIPALIDAD DE URUBICHA", transferencia, null, santa_cruz, urubicha]
+  - ["MUNICIPALIDAD DE EL PUENTE", transferencia, null, santa_cruz, puente]
+  - ["MUNICIPALIDAD DE OKINAWA UNO", transferencia, null, santa_cruz, okinawa_uno]
+  - ["MUNICIPALIDAD DE SAN ANTONIO DE LOMERIO", transferencia, null, santa_cruz, san_antonio_lomerio]
+  - ["MUNICIPALIDAD DE SAN RAMÓN", transferencia, null, santa_cruz, san_ramon]
+  - ["MUNICIPALIDAD DE EL CARMEN RIVERO TÓRREZ", transferencia, null, santa_cruz, carmen_rivero_torrez]
+  - ["MUNICIPALIDAD DE SAN JUAN", transferencia, null, santa_cruz, san_juan]
+  - ["MUNICIPALIDAD DE FERNÁNDEZ ALONSO", transferencia, null, santa_cruz, fernandez_alonso]
+  - ["MUNICIPALIDAD DE SAN PEDRO", transferencia, null, santa_cruz, san_pedro]
+  - ["MUNICIPALIDAD DE CUATRO CAÑADAS", transferencia, null, santa_cruz, cuatro_canadas]
+  - ["MUNICIPALIDAD DE COLPA BÉLGICA", transferencia, null, santa_cruz, colpa_belgica]
+  - ["GOBIERNOS AUTÓNOMOS MUNICIPALES DE SANTA CRUZ | MUNICIPALIDADES DE SANTA CRUZ | MUNICIPALIDADES SANTA CRUZ", transferencia, null, santa_cruz, total]
+  - ["MUNICIPALIDAD DE TRINIDAD", transferencia, null, beni, trinidad]
+  - ["MUNICIPALIDAD DE SAN JAVIER", transferencia, null, beni, san_javier]
+  - ["MUNICIPALIDAD DE RIBERALTA", transferencia, null, beni, riberalta]
+  - ["MUNICIPALIDAD DE PUERTO GUAYARAMERÍN", transferencia, null, beni, puerto_guayaramerin]
+  - ["MUNICIPALIDAD DE REYES", transferencia, null, beni, reyes]
+  - ["MUNICIPALIDAD DE PUERTO RURRENABAQUE", transferencia, null, beni, puerto_rurrenabaque]
+  - ["MUNICIPALIDAD DE SAN BORJA", transferencia, null, beni, san_borja]
+  - ["MUNICIPALIDAD DE SANTA ROSA", transferencia, null, beni, santa_rosa]
+  - ["MUNICIPALIDAD DE SANTA ANA", transferencia, null, beni, santa_ana]
+  - ["MUNICIPALIDAD DE SAN IGNACIO", transferencia, null, beni, san_ignacio]
+  - ["MUNICIPALIDAD DE LORETO", transferencia, null, beni, loreto]
+  - ["MUNICIPALIDAD DE SAN ANDRÉS", transferencia, null, beni, san_andres]
+  - ["MUNICIPALIDAD DE SAN JOAQUÍN", transferencia, null, beni, san_joaquin]
+  - ["MUNICIPALIDAD DE SAN RAMÓN", transferencia, null, beni, san_ramon]
+  - ["MUNICIPALIDAD DE PUERTO SÍLES", transferencia, null, beni, puerto_siles]
+  - ["MUNICIPALIDAD DE MAGDALENA", transferencia, null, beni, magdalena]
+  - ["MUNICIPALIDAD DE BAURES", transferencia, null, beni, baures]
+  - ["MUNICIPALIDAD DE HUACARAJE", transferencia, null, beni, huacaraje]
+  - ["MUNICIPALIDAD DE EXALTACIÓN", transferencia, null, beni, exaltacion]
+  - ["GOBIERNOS AUTÓNOMOS MUNICIPALES DE BENI | MUNICIPALIDADES DE BENI | MUNICIPALIDADES BENI", transferencia, null, beni, total]
+  - ["MUNICIPALIDAD DE COBIJA", transferencia, null, pando, cobija]
+  - ["MUNICIPALIDAD DE PORVENIR", transferencia, null, pando, porvenir]
+  - ["MUNICIPALIDAD DE BOLPEBRA", transferencia, null, pando, bolpebra]
+  - ["MUNICIPALIDAD DE BELLA FLOR", transferencia, null, pando, bella_flor]
+  - ["MUNICIPALIDAD DE PUERTO RICO", transferencia, null, pando, puerto_rico]
+  - ["MUNICIPALIDAD DE SAN PEDRO", transferencia, null, pando, san_pedro]
+  - ["MUNICIPALIDAD DE FILADELFIA", transferencia, null, pando, filadelfia]
+  - ["MUNICIPALIDAD DE PUERTO GONZALO MORENO", transferencia, null, pando, puerto_gonzalo_moreno]
+  - ["MUNICIPALIDAD DE SAN LORENZO", transferencia, null, pando, san_lorenzo]
+  - ["MUNICIPALIDAD DE SENA", transferencia, null, pando, sena]
+  - ["MUNICIPALIDAD DE SANTA ROSA DEL ABUNÁ", transferencia, null, pando, santa_rosa_abuna]
+  - ["MUNICIPALIDAD DE INGAVI (HUMAITA)", transferencia, null, pando, ingavi_humaita]
+  - ["MUNICIPALIDAD DE NUEVA ESPERANZA", transferencia, null, pando, nueva_esperanza]
+  - ["MUNICIPALIDAD DE VILLA NUEVA (LOMA ALTA)", transferencia, null, pando, villa_nueva_loma_alta]
+  - ["MUNICIPALIDAD DE SANTOS MERCADO", transferencia, null, pando, santos_mercado]
+  - ["GOBIERNOS AUTÓNOMOS MUNICIPALES DE PANDO | MUNICIPALIDADES DE PANDO | MUNICIPALIDADES PANDO", transferencia, null, pando, total]
+  - ["TOTAL GOBIERNOS AUTÓNOMOS MUNICIPALES BOLIVIA | TOTAL MUNICIPALIDADES BOLIVIA", transferencia, null, total, total]
+  identidades:
+  - formula: total = chuquisaca + la_paz + cochabamba + oruro + potosi + tarija + santa_cruz + beni + pando
+    entre: departamento
+    donde: {municipio: total}
+  avisos:
+  - 'La suma de los municipios de un departamento es igual a su subtotal (`municipio = total`), salvo diferencias de redondeo de hasta 0,1 millones.'

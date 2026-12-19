@@ -1,0 +1,129 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "indices_cantidad_precio_valor_sector_hidrocarburos__base_1988_base_1990",
+  "title": "Índices de cantidad, precio y valor del sector hidrocarburos",
+  "description": "Datos trimestrales de 1980 a 2025, en base 1988; base 1990. Desagregado por `medida`.",
+  "keywords": [
+    "sectorial",
+    "hidrocarburos",
+    "actividad_hidrocarburos"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c02020101.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c02020101",
+    "area": "sectorial",
+    "subarea": "hidrocarburos",
+    "actividad": "ACTIVIDAD HIDROCARBUROS",
+    "titulo_fuente": "ÍNDICES DE CANTIDAD, PRECIO Y VALOR DEL SECTOR HIDROCARBUROS",
+    "detalle_fuente": "(Base 1988) (1980 - 1988) y (Base 1990) (1988 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:32Z",
+    "sha256_htm": "39652e9fc35103a90a895b0561acf80bff00d7f7d3f5693db4afe204707ed2d6"
+  },
+  "x-periodo": {
+    "inicio": 1980,
+    "fin": 2025,
+    "frecuencia": "trimestral",
+    "anios_preliminares": [
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "Base 1988",
+    "Base 1990"
+  ],
+  "x-filas": 924,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `trimestre`, `medida`, `unidad`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "La unidad es relativa (porcentaje, índice, tasa, precio o promedio): no sume los valores entre filas.",
+    "El cuadro mezcla unidades: filtre por `unidad` antes de comparar o sumar.",
+    "Una fila con `trimestre` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «EXTRACCIÓN CANTIDAD»",
+      "sql": "select anio, trimestre, valor, preliminar\nfrom 'datos/sectorial/hidrocarburos/indices_cantidad_precio_valor_sector_hidrocarburos__base_1988_base_1990/datos.parquet'\nwhere medida = 'EXTRACCIÓN CANTIDAD'\n  and unidad = 'Base 1990'\n  and es_agregado = false\n  and trimestre is not null\norder by anio, trimestre;"
+    },
+    {
+      "titulo": "Comparar por `medida` en 2025, trimestre 4",
+      "sql": "select medida, valor\nfrom 'datos/sectorial/hidrocarburos/indices_cantidad_precio_valor_sector_hidrocarburos__base_1988_base_1990/datos.parquet'\nwhere unidad = 'Base 1990'\n  and es_agregado = false\n  and medida is not null\n  and anio = 2025\n  and trimestre = 4\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Instituto Nacional de Estadística (INE)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 5673,
+      "hash": "sha256:2973853faa549c47545db3f697cd192d2beb32d76f228d5b7ab75beb0f724da2",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "trimestre",
+            "type": "integer",
+            "description": "Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "EXTRACCIÓN CANTIDAD",
+              "VENTA DE PRODUCTOS REFINADOS > CANTIDAD",
+              "VENTA DE PRODUCTOS REFINADOS > PRECIO",
+              "VENTA DE PRODUCTOS REFINADOS > VALOR"
+            ]
+          },
+          {
+            "name": "unidad",
+            "type": "string",
+            "description": "Unidad del valor de la fila.",
+            "categories": [
+              "Base 1988",
+              "Base 1990"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

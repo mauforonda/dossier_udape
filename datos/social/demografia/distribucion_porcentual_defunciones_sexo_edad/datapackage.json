@@ -1,0 +1,330 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "distribucion_porcentual_defunciones_sexo_edad",
+  "title": "Distribución porcentual de defunciones según sexo y edad",
+  "description": "Datos de 2000 a 2025. Cuadro contable en dos tablas, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "social",
+    "demografia",
+    "estadisticas_vitales"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03010208.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03010208",
+    "area": "social",
+    "subarea": "demografia",
+    "actividad": "ESTADÍSTICAS VITALES",
+    "titulo_fuente": "DISTRIBUCIÓN PORCENTUAL DE DEFUNCIONES SEGÚN SEXO Y EDAD",
+    "detalle_fuente": "(2000 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:42Z",
+    "sha256_htm": "bc2a2edf3d3584b83a87c04b014d9decbd251fd6d58d66601bf7e5483922f6e9"
+  },
+  "x-territorio": "nacional",
+  "x-fuentes-citadas": [
+    "Fuente: Órgano Electoral Plurinacional (OEP) - Servicio de Registro Cívico (SERECI)."
+  ],
+  "x-modelo": "codigo/modelos/c03010208.yaml",
+  "x-periodo": {
+    "inicio": 2000,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-filas": 1170,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Porcentaje de las defunciones» en la tabla «Distribución de las defunciones por sexo»",
+      "sql": "select anio, sexo, valor, preliminar\nfrom 'datos/social/demografia/distribucion_porcentual_defunciones_sexo_edad/por_sexo.parquet'\nwhere variable = 'porcentaje'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Total = Hombres + Mujeres",
+      "sql": "with t as (\n  pivot (select anio, variable, sexo, valor\n         from 'datos/social/demografia/distribucion_porcentual_defunciones_sexo_edad/por_sexo.parquet')\n  on sexo using first(valor)\n)\nselect anio, variable, total as publicado, hombres + mujeres as calculado\nfrom t\norder by anio, variable;"
+    },
+    {
+      "titulo": "Serie de «Porcentaje de las defunciones del sexo» en la tabla «Distribución de las defunciones por edad, para cada sexo»",
+      "sql": "select anio, sexo, edad, valor, preliminar\nfrom 'datos/social/demografia/distribucion_porcentual_defunciones_sexo_edad/por_edad.parquet'\nwhere variable = 'porcentaje'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Todas las edades = 0 años + 1 año + 2 años + 3 años + 4 años + 5 a 9 años + 10 a 19 años + 20 a 29 años + 30 a 39 años + 40 a 49 años + 50 a 59 años + 60 años o más + Edad sin especificar",
+      "sql": "with t as (\n  pivot (select anio, variable, sexo, edad, valor\n         from 'datos/social/demografia/distribucion_porcentual_defunciones_sexo_edad/por_edad.parquet')\n  on edad using first(valor)\n)\nselect anio, variable, sexo, total as publicado, e0 + e1 + e2 + e3 + e4 + e5_9 + e10_19 + e20_29 + e30_39 + e40_49 + e50_59 + e60_mas + sin_especificar as calculado\nfrom t\norder by anio, variable, sexo;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "por_sexo",
+      "title": "Distribución de las defunciones por sexo",
+      "description": "Porcentaje de las defunciones de cada año que corresponde a hombres y a mujeres.",
+      "path": "por_sexo.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 1919,
+      "hash": "sha256:b818d95df631b5f22ccc95168a2f129b58dd6113e43a68248c34d849d3264952",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "porcentaje"
+            ]
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Desglose de la partida por `sexo`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "total",
+                "label": "Total"
+              },
+              {
+                "value": "hombres",
+                "label": "Hombres"
+              },
+              {
+                "value": "mujeres",
+                "label": "Mujeres"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "sexo"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2000,
+        "fin": 2025,
+        "frecuencia": "anual",
+        "anios_preliminares": [
+          2025
+        ]
+      },
+      "x-filas": 78,
+      "x-variables": [
+        {
+          "nombre": "porcentaje",
+          "rotulo": "Porcentaje de las defunciones",
+          "rotulo_fuente": "Total",
+          "tipo": "basica",
+          "valores_sexo": [
+            "total",
+            "hombres",
+            "mujeres"
+          ]
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "total = hombres + mujeres",
+          "entre": "sexo",
+          "comprobada_en": 26,
+          "no_cumple": [],
+          "texto": "Total = Hombres + Mujeres"
+        }
+      ]
+    },
+    {
+      "name": "por_edad",
+      "title": "Distribución de las defunciones por edad, para cada sexo",
+      "description": "Porcentaje de las defunciones de cada sexo (y del total) que corresponde a cada grupo de edad. Cada sexo suma 100.",
+      "path": "por_edad.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3597,
+      "hash": "sha256:08916693ffc530acde0c16b884a3e0a2ff702ab4bc35946b7a0b62ceba370e83",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "porcentaje"
+            ]
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Desglose de la partida por `sexo`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "total",
+                "label": "Total"
+              },
+              {
+                "value": "hombres",
+                "label": "Hombres"
+              },
+              {
+                "value": "mujeres",
+                "label": "Mujeres"
+              }
+            ]
+          },
+          {
+            "name": "edad",
+            "type": "string",
+            "description": "Desglose de la partida por `edad`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "total",
+                "label": "Todas las edades"
+              },
+              {
+                "value": "e0",
+                "label": "0 años"
+              },
+              {
+                "value": "e1",
+                "label": "1 año"
+              },
+              {
+                "value": "e2",
+                "label": "2 años"
+              },
+              {
+                "value": "e3",
+                "label": "3 años"
+              },
+              {
+                "value": "e4",
+                "label": "4 años"
+              },
+              {
+                "value": "e5_9",
+                "label": "5 a 9 años"
+              },
+              {
+                "value": "e10_19",
+                "label": "10 a 19 años"
+              },
+              {
+                "value": "e20_29",
+                "label": "20 a 29 años"
+              },
+              {
+                "value": "e30_39",
+                "label": "30 a 39 años"
+              },
+              {
+                "value": "e40_49",
+                "label": "40 a 49 años"
+              },
+              {
+                "value": "e50_59",
+                "label": "50 a 59 años"
+              },
+              {
+                "value": "e60_mas",
+                "label": "60 años o más"
+              },
+              {
+                "value": "sin_especificar",
+                "label": "Edad sin especificar"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "sexo",
+          "edad"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2000,
+        "fin": 2025,
+        "frecuencia": "anual",
+        "anios_preliminares": [
+          2025
+        ]
+      },
+      "x-filas": 1092,
+      "x-variables": [
+        {
+          "nombre": "porcentaje",
+          "rotulo": "Porcentaje de las defunciones del sexo",
+          "rotulo_fuente": "Total",
+          "tipo": "basica",
+          "valores_sexo": [
+            "total",
+            "hombres",
+            "mujeres"
+          ],
+          "valores_edad": [
+            "total",
+            "e0",
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5_9",
+            "e10_19",
+            "e20_29",
+            "e30_39",
+            "e40_49",
+            "e50_59",
+            "e60_mas",
+            "sin_especificar"
+          ]
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "total = e0 + e1 + e2 + e3 + e4 + e5_9 + e10_19 + e20_29 + e30_39 + e40_49 + e50_59 + e60_mas + sin_especificar",
+          "entre": "edad",
+          "comprobada_en": 78,
+          "no_cumple": [],
+          "texto": "Todas las edades = 0 años + 1 año + 2 años + 3 años + 4 años + 5 a 9 años + 10 a 19 años + 20 a 29 años + 30 a 39 años + 40 a 49 años + 50 a 59 años + 60 años o más + Edad sin especificar"
+        }
+      ]
+    }
+  ]
+}

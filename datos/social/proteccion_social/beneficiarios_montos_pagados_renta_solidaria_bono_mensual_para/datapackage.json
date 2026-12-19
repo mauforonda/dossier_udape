@@ -1,0 +1,126 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "beneficiarios_montos_pagados_renta_solidaria_bono_mensual_para",
+  "title": "Beneficiarios y montos pagados de la renta solidaria y bono mensual para personas con discapacidad grave y muy grave, según departamento",
+  "description": "Datos anuales de 2012 a 2024. Desagregado por `departamento`, `concepto`, `medida`.",
+  "keywords": [
+    "social",
+    "proteccion_social",
+    "indicadores_de_proteccion_social"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03070114.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03070114",
+    "area": "social",
+    "subarea": "proteccion_social",
+    "actividad": "INDICADORES DE PROTECCIÓN SOCIAL",
+    "titulo_fuente": "BENEFICIARIOS Y MONTOS PAGADOS DE LA RENTA SOLIDARIA Y BONO MENSUAL PARA PERSONAS CON DISCAPACIDAD GRAVE Y MUY GRAVE, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(2012 - 2024)",
+    "actualizado_en_fuente": "2025-08-28",
+    "descargado": "2026-11-29T18:49:02Z",
+    "sha256_htm": "5cc514c0b21c27d261817d631975348b9a21e8ff934ea3d49d4fa95efc8cad8b"
+  },
+  "x-periodo": {
+    "inicio": 2012,
+    "fin": 2024,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "departamento",
+  "x-filas": 234,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Las filas de total de la fuente que coinciden con la suma de los departamentos se retiraron: obtenga el total sumando."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «BENEFICIARIOS» (BONO MENSUAL PARA PERSONAS CON DISCAPACIDAD GRAVE Y MUY GRAVE)",
+      "sql": "select anio, valor\nfrom 'datos/social/proteccion_social/beneficiarios_montos_pagados_renta_solidaria_bono_mensual_para/datos.parquet'\nwhere departamento = 'Beni'\n  and concepto = 'BENEFICIARIOS'\n  and medida = 'BONO MENSUAL PARA PERSONAS CON DISCAPACIDAD GRAVE Y MUY GRAVE'\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2024",
+      "sql": "select departamento, valor\nfrom 'datos/social/proteccion_social/beneficiarios_montos_pagados_renta_solidaria_bono_mensual_para/datos.parquet'\nwhere concepto = 'BENEFICIARIOS'\n  and medida = 'BONO MENSUAL PARA PERSONAS CON DISCAPACIDAD GRAVE Y MUY GRAVE'\n  and departamento is not null\n  and anio = 2024\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/proteccion_social/beneficiarios_montos_pagados_renta_solidaria_bono_mensual_para/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Salud y Deportes (MSD) datos de las gestiones 2012-2017; Ministerio de Trabajo Empleo y Previsión Social (MTEPS) datos de Beneficiarios, y Ministerio de Economía y Finanzas Públicas (MEFP) \"Vitrina Presupuestaria Septiembre N°3 2024\" datos de Montos pagados 2018-2024."
+  ],
+  "x-notas": [
+    {
+      "id": "*",
+      "texto": "De 2018 a 2024, los montos pagados corresponde al presupuesto asignado por el Tesoro General de la Nación y Aporte de los GAM y GAIOC.",
+      "marca_filas": true
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3225,
+      "hash": "sha256:b62ff08aaeee0aceb99963f96578e6235d19fd0c927636f1a0db8d60eca150da",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "BENEFICIARIOS",
+              "MONTOS PAGADOS Y PRESUPUESTO ASIGNADO (En millones de Bs)"
+            ]
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "RENTA SOLIDARIA ANUAL",
+              "BONO MENSUAL PARA PERSONAS CON DISCAPACIDAD GRAVE Y MUY GRAVE"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

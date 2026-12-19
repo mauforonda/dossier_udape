@@ -1,0 +1,146 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "horas_promedio_trabajadas_semana_referencia_poblacion_ocupada_10_anos",
+  "title": "Horas promedio trabajadas en la semana de referencia por la población ocupada de 10 años o más, según sexo en ciudades capitales",
+  "description": "Datos trimestrales de 1989 a 2025, en horas a la semana. Desagregado por `sexo`.",
+  "keywords": [
+    "social",
+    "empleo_y_salarios",
+    "encuesta_de_hogares"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03020114.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03020114",
+    "area": "social",
+    "subarea": "empleo_y_salarios",
+    "actividad": "ENCUESTA DE HOGARES",
+    "titulo_fuente": "HORAS PROMEDIO TRABAJADAS EN LA SEMANA DE REFERENCIA POR LA POBLACIÓN OCUPADA DE 10 AÑOS O MÁS, SEGÚN SEXO EN CIUDADES CAPITALES",
+    "detalle_fuente": "(En horas a la semana) (1989 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:44Z",
+    "sha256_htm": "027338f5891315e0ddf93c476de31843eb24ae32b3242fa96a28906fba81a638"
+  },
+  "x-periodo": {
+    "inicio": 1989,
+    "fin": 2025,
+    "frecuencia": "trimestral",
+    "anios_sin_datos": [
+      1998,
+      2004,
+      2010
+    ]
+  },
+  "x-territorio": "ciudad",
+  "x-unidades": [
+    "En horas a la semana"
+  ],
+  "x-filas": 192,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `seccion`, `anio`, `trimestre`, `sexo`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Una fila con `sexo` nulo no distingue esa dimensión: es el total o el promedio de sus categorías.",
+    "Una fila con `trimestre` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «HORAS PROMEDIO TRABAJADAS EN LA SEMANA DE REFERENCIA POR LA…»",
+      "sql": "select anio, trimestre, valor\nfrom 'datos/social/empleo_y_salarios/horas_promedio_trabajadas_semana_referencia_poblacion_ocupada_10_anos/datos.parquet'\nwhere seccion = 'HORAS PROMEDIO TRABAJADAS EN LA SEMANA DE REFERENCIA POR LA POBLACIÓN OCUPADA DE 14 AÑOS O MÁS, SEGÚN SEXO EN CIUDADES CAPITALES'\n  and sexo is null\n  and es_agregado = true\n  and trimestre is not null\norder by anio, trimestre;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Elaborado con datos del Instituto Nacional de Estadística (INE), Encuesta Integrada de Hogares, Marzo 1989, Septiembre 1990, Noviembre 1991, Noviembre 1992, Junio-Diciembre 1993, Junio-Diciembre 1994, Junio 1995; Encuesta Nacional de Empleo, Noviembre 1996, Noviembre 1997, Encuesta Continua de Hogares, 1er Trimestre 1999; Encuesta de Hogares - Programa Medición de Condiciones de Vida Noviembre-Diciembre de 2000, 2001 y 2002; Encuesta de Hogares 2003-2004,",
+    "Fuente: Elaborado con datos del Instituto Nacional de Estadística (INE), Encuesta Integrada de Hogares, Marzo 1989, Septiembre 1990, Noviembre 1991, Noviembre 1992, Junio-Diciembre 1993, Junio-Diciembre 1994, Junio 1995; Encuesta Nacional de Empleo,",
+    "Fuente: Elaborado con datos del Instituto Nacional de Estadística (INE), Encuesta Continua de Empleo (ECE)."
+  ],
+  "x-notas": [
+    {
+      "id": "1.1",
+      "texto": "Incluye las Ciudades Capitales de Departamento y El Alto, en la Ciudad de Cochabamba se excluye los ejes de Sacaba y Quillacollo. De 1989 a 1995 no incluye Cobija.",
+      "marca_filas": false
+    },
+    {
+      "id": "1.2",
+      "texto": "Incluye las Ciudades Capitales de Departamento y El Alto. Los datos provenientes de la Encuesta de Hogares que corresponden al año 2004 no son estadísticamente significativos por lo tanto no se incluyen en la serie.",
+      "marca_filas": false
+    },
+    {
+      "id": "1.3",
+      "texto": "Incluye las Ciudades Capitales de Departamento y El Alto.",
+      "marca_filas": false
+    },
+    {
+      "id": "2",
+      "texto": "A partir del año 2016, las cifras oficiales de empleo provienen de la Encuesta Continua de Empleo.",
+      "marca_filas": false
+    },
+    {
+      "id": "3",
+      "texto": "Considera factores de expansión basados en las Estimaciones y Proyecciones de Población Revisión 2025.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "2005, 2006, 2007, 2008, 2009, 2011, 2012, 2013, 2014, 2015.",
+    "Noviembre 1996, Noviembre 1997, Encuesta Continua de Hogares, 1er Trimestre 1999; Encuesta de Hogares - Programa Medición de Condiciones de Vida Noviembre-Diciembre de 2000, 2001 y 2002; Encuesta de Hogares 2003-2004,",
+    "Nota: Contempla las horas trabajadas a la semana tanto de la actividad principal como de la secundaria.",
+    "Nota.- Debido a la pandemia, desde el segundo trimestre 2020 no contempla las horas trabajadas en la actividad secundaria.",
+    "Nota: Contempla las horas trabajadas a la semana tanto de la actividad principal como de la secundaria hasta el primer trimestre de 2020. Desde el segundo trimestre de 2020 sólo contempla a las horas trabajadas a la semana en la actividad principal."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3182,
+      "hash": "sha256:96bcf184109e5220a313340805b1749800a71c65b7ac1a7164be1d4254ba30aa",
+      "schema": {
+        "fields": [
+          {
+            "name": "seccion",
+            "type": "string",
+            "description": "Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.",
+            "categories": [
+              "HORAS PROMEDIO TRABAJADAS EN LA SEMANA DE REFERENCIA POR LA POBLACIÓN OCUPADA DE 10 AÑOS O MÁS, SEGÚN SEXO EN CIUDADES CAPITALES Sexo",
+              "HORAS PROMEDIO TRABAJADAS EN LA SEMANA DE REFERENCIA POR LA POBLACIÓN OCUPADA DE 14 AÑOS O MÁS, SEGÚN SEXO EN CIUDADES CAPITALES"
+            ]
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "trimestre",
+            "type": "integer",
+            "description": "Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular."
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Sexo: Hombres o Mujeres.",
+            "categories": [
+              "Hombres",
+              "Mujeres"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en horas a la semana). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

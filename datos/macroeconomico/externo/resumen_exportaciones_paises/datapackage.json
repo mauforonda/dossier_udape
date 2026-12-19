@@ -1,0 +1,204 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "resumen_exportaciones_paises",
+  "title": "Resumen de las exportaciones por países",
+  "description": "Datos anuales de 1980 a 2025, en valores oficiales en millones de dólares. Desagregado por `pais`.",
+  "keywords": [
+    "macroeconomico",
+    "externo",
+    "balanza_comercial"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01020203.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01020203",
+    "area": "macroeconomico",
+    "subarea": "externo",
+    "actividad": "BALANZA COMERCIAL",
+    "titulo_fuente": "RESUMEN DE LAS EXPORTACIONES POR PAÍSES",
+    "detalle_fuente": "(Valores oficiales en millones de dólares) (1980 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:47:52Z",
+    "sha256_htm": "6565ba5d262be004050fdb5ea4f139d803d230ccab441ef12fe77397a80cf75b"
+  },
+  "x-periodo": {
+    "inicio": 1980,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_sin_datos": [
+      1985,
+      1986,
+      1987,
+      1988,
+      1989,
+      1995,
+      1996,
+      1997,
+      1998,
+      1999,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019
+    ],
+    "anios_preliminares": [
+      2024,
+      2025
+    ]
+  },
+  "x-territorio": "país",
+  "x-unidades": [
+    "Valores oficiales en millones de dólares"
+  ],
+  "x-filas": 751,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `pais`, `pais_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `pais_ruta` para filtrar sin ambigüedad cuando `pais` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «TOTAL VALOR OFICIAL»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/externo/resumen_exportaciones_paises/datos.parquet'\nwhere pais_ruta = 'TOTAL VALOR OFICIAL'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `pais_ruta` en 2025",
+      "sql": "select pais_ruta, valor\nfrom 'datos/macroeconomico/externo/resumen_exportaciones_paises/datos.parquet'\nwhere not es_agregado\n  and pais_ruta is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `pais_ruta`",
+      "sql": "select distinct pais_ruta, nivel\nfrom 'datos/macroeconomico/externo/resumen_exportaciones_paises/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Instituto Nacional de Estadística (INE)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6337,
+      "hash": "sha256:2344fd61d781dc3bccf61226ba13d03d9be36fb94eaca6c6c0ad77b6d533df11",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "pais",
+            "type": "string",
+            "description": "Pais de la fila.",
+            "categories": [
+              "Alemania",
+              "Argentina",
+              "Australia",
+              "Bélgica",
+              "Brasil",
+              "Canadá",
+              "Chile",
+              "China",
+              "Colombia",
+              "Corea del Sur",
+              "Ecuador",
+              "Estados Unidos",
+              "España",
+              "Francia",
+              "Italia",
+              "Japón",
+              "México",
+              "Países Bajos",
+              "Paraguay",
+              "Perú",
+              "Reino Unido",
+              "Suiza",
+              "Uruguay",
+              "Venezuela",
+              "Resto de Países",
+              "SUB-TOTAL",
+              "REEXPORTACIONES",
+              "EFECTOS PERSONALES",
+              "TOTAL VALOR OFICIAL"
+            ]
+          },
+          {
+            "name": "pais_ruta",
+            "type": "string",
+            "description": "Ruta completa de `pais` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "TOTAL VALOR OFICIAL > SUB-TOTAL > Alemania",
+              "TOTAL VALOR OFICIAL > SUB-TOTAL > Argentina",
+              "TOTAL VALOR OFICIAL > SUB-TOTAL > Australia",
+              "TOTAL VALOR OFICIAL > SUB-TOTAL > Bélgica",
+              "TOTAL VALOR OFICIAL > SUB-TOTAL > Brasil",
+              "TOTAL VALOR OFICIAL > SUB-TOTAL > Canadá",
+              "TOTAL VALOR OFICIAL > SUB-TOTAL > Chile",
+              "TOTAL VALOR OFICIAL > SUB-TOTAL > China",
+              "TOTAL VALOR OFICIAL > SUB-TOTAL > Colombia",
+              "TOTAL VALOR OFICIAL > SUB-TOTAL > Corea del Sur",
+              "TOTAL VALOR OFICIAL > SUB-TOTAL > Ecuador",
+              "TOTAL VALOR OFICIAL > SUB-TOTAL > Estados Unidos",
+              "TOTAL VALOR OFICIAL > SUB-TOTAL > España",
+              "TOTAL VALOR OFICIAL > SUB-TOTAL > Francia",
+              "TOTAL VALOR OFICIAL > SUB-TOTAL > Italia",
+              "TOTAL VALOR OFICIAL > SUB-TOTAL > Japón",
+              "TOTAL VALOR OFICIAL > SUB-TOTAL > México",
+              "TOTAL VALOR OFICIAL > SUB-TOTAL > Países Bajos",
+              "TOTAL VALOR OFICIAL > SUB-TOTAL > Paraguay",
+              "TOTAL VALOR OFICIAL > SUB-TOTAL > Perú",
+              "TOTAL VALOR OFICIAL > SUB-TOTAL > Reino Unido",
+              "TOTAL VALOR OFICIAL > SUB-TOTAL > Suiza",
+              "TOTAL VALOR OFICIAL > SUB-TOTAL > Uruguay",
+              "TOTAL VALOR OFICIAL > SUB-TOTAL > Venezuela",
+              "TOTAL VALOR OFICIAL > SUB-TOTAL > Resto de Países",
+              "TOTAL VALOR OFICIAL > SUB-TOTAL",
+              "TOTAL VALOR OFICIAL > REEXPORTACIONES",
+              "TOTAL VALOR OFICIAL > EFECTOS PERSONALES",
+              "TOTAL VALOR OFICIAL"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (valores oficiales en millones de dólares). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

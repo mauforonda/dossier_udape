@@ -1,0 +1,150 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "numero_institutos_tecnicos_tecnologicos_fiscales_convenio_numero",
+  "title": "Número de institutos técnicos tecnológicos fiscales y de convenio y número de docentes, según departamento",
+  "description": "Datos anuales de 2000 a 2025, en número (según el título). Desagregado por `departamento`, `concepto`.",
+  "keywords": [
+    "social",
+    "educacion",
+    "educacion_superior"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03030519.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03030519",
+    "area": "social",
+    "subarea": "educacion",
+    "actividad": "EDUCACIÓN SUPERIOR",
+    "titulo_fuente": "NÚMERO DE INSTITUTOS TÉCNICOS TECNOLÓGICOS FISCALES Y DE CONVENIO Y NÚMERO DE DOCENTES, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(2000 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:53Z",
+    "sha256_htm": "24e7d6060832551a252d3bb0a1378e15c4f23836076a4133eba72ebff6fbcd4f"
+  },
+  "x-periodo": {
+    "inicio": 2000,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2025
+    ]
+  },
+  "x-territorio": "departamento",
+  "x-unidades": [
+    "Número (según el título)"
+  ],
+  "x-filas": 473,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas con `departamento` nulo son del ámbito nacional (total o promedio publicado por la fuente); no las sume con las de los departamentos."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Número de institutos técnicos tecnológicos fiscales y de convenio» (Beni)",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/social/educacion/numero_institutos_tecnicos_tecnologicos_fiscales_convenio_numero/datos.parquet'\nwhere departamento = 'Beni'\n  and concepto = 'Número de institutos técnicos tecnológicos fiscales y de convenio'\n  and es_agregado = false\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025",
+      "sql": "select departamento, valor\nfrom 'datos/social/educacion/numero_institutos_tecnicos_tecnologicos_fiscales_convenio_numero/datos.parquet'\nwhere concepto = 'Número de institutos técnicos tecnológicos fiscales y de convenio'\n  and departamento is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/educacion/numero_institutos_tecnicos_tecnologicos_fiscales_convenio_numero/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Educación (ME)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "A partir de la gestión 2006 la información fue ajustada con información de la Dirección General de Educación Superior Técnica, Tecnológica, Lingüística y Artística (DGESTTLA).",
+      "marca_filas": true
+    },
+    {
+      "id": "p",
+      "texto": "Preliminar",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "n.d.: No disponible."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3576,
+      "hash": "sha256:79969e49647db1df2319695fe0a1e651908f7ea9e2a92d4829c8ed72923f2e23",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Número de institutos técnicos tecnológicos fiscales y de convenio",
+              "Número de docentes"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (número (según el título)). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

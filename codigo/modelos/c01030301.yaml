@@ -1,0 +1,1046 @@
+# Flujo de caja del TGN (millones de Bs), 1990–2025. Un bloque por año, con el año en el título y una
+# columna por trimestre. Revisado contra descarga/htm/c01030301.htm.
+
+columnas:
+  tipo: entidad
+  nombre: periodo
+  renombrar:
+    1er Trim: t1
+    2do Trim: t2
+    3er Trim: t3
+    4to Trim: t4
+    TOTAL: anual
+  etiquetas:
+    t1: Primer trimestre
+    t2: Segundo trimestre
+    t3: Tercer trimestre
+    t4: Cuarto trimestre
+    anual: Total del año
+tablas:
+- nombre: flujo_caja
+  titulo: Flujo de caja del TGN por trimestre
+  descripcion: Ingresos, egresos, resultado y financiamiento del Tesoro por trimestre y total del año. El plan de cuentas cambia casi cada año (23 estructuras entre 1990 y 2025), así que una partida puede
+    no existir en todos los años. La única relación declarada es la del total anual con los trimestres; las relaciones entre partidas cambian con cada estructura y no están declaradas.
+  anios:
+  - 1990
+  - 2100
+  notas:
+  - Incluye Donaciones.
+  filas:
+  - - I. INGRESOS CORRIENTES
+    - ingresos_corrientes
+    - Ingresos corrientes
+  - - RENTA HIDROCARBUROS
+    - ingresos_corrientes_renta_hidrocarburos
+    - Renta hidrocarburos
+  - - Mercado Interno
+    - ingresos_corrientes_mercado_interno
+    - Mercado Interno
+  - - Mercado externo líquido
+    - mercado_externo_liquido
+    - Mercado externo líquido
+  - - Counter Trade
+    - counter_trade
+    - Counter Trade
+  - - RENTA INTERNA
+    - ingresos_corrientes_renta_interna
+    - Renta interna
+  - - Impuestos (Ley 843)
+    - ingresos_corrientes_impuestos_ley_843
+    - Impuestos (Ley 843)
+  - - Otros
+    - ingresos_corrientes_otros
+    - Otros
+  - - RENTA ADUANERA
+    - ingresos_corrientes_renta_aduanera
+    - Renta aduanera
+  - - REGALÍAS MINERAS
+    - regalias_mineras
+    - Regalías mineras
+  - - Públicas
+    - publicas
+    - Públicas
+  - - Privadas
+    - privadas
+    - Privadas
+  - - RENTA EMPRESAS ESTATALES
+    - renta_empresas_estatales
+    - Renta empresas estatales
+  - - ENTEL
+    - ingresos_corrientes_entel
+    - Entel
+  - - VARIOS
+    - ingresos_corrientes_varios
+    - Varios
+  - - II. INGRESOS EXTRAORDINARIOS
+    - ingresos_extraordinarios
+    - Ingresos extraordinarios
+  - - Donaciones
+    - ingresos_extraordinarios_donaciones
+    - Donaciones
+  - - Traspasos
+    - ingresos_extraordinarios_traspasos
+    - Traspasos
+  - - Aporte Local FFAL
+    - aporte_local_ffal
+    - Aporte Local FFAL
+  - - III. TOTAL INGRESOS (I+II)
+    - total_ingresos_i_ii
+    - Total ingresos (i+ii)
+  - - IV. EGRESOS CORRIENTES
+    - egresos_corrientes
+    - Egresos corrientes
+  - - Servicios Personales
+    - egresos_corrientes_servicios_personales
+    - Servicios Personales
+  - - Servicios No Personales
+    - egresos_corrientes_servicios_no_personales
+    - Servicios No Personales
+  - - Materiales y Suministros
+    - egresos_corrientes_materiales_suministros
+    - Materiales y Suministros
+  - - Activos Reales
+    - egresos_corrientes_activos_reales
+    - Activos Reales
+  - - Activos Financieros
+    - egresos_corrientes_activos_financieros
+    - Activos Financieros
+  - - Deuda Pública Interna
+    - deuda_publica_interna
+    - Deuda Pública Interna
+  - - Deuda Pública Externa
+    - egresos_corrientes_deuda_publica_externa
+    - Deuda Pública Externa
+  - - Deuda Pública
+    - deuda_publica
+    - Deuda Pública
+  - - Transferencias
+    - egresos_corrientes_transferencias
+    - Transferencias
+  - - Otros Gastos
+    - egresos_corrientes_otros_gastos
+    - Otros Gastos
+  - - Traspasos
+    - egresos_corrientes_traspasos
+    - Traspasos
+  - - V.- OBLIG. PEND. POR REG. EN EL D.S.
+    - oblig_pend_reg_d_s
+    - '- oblig. pend. por reg. en el d.s.'
+  - - de Cierre de Gestión
+    - cierre_gestion
+    - De Cierre de Gestión
+  - - V. EGRESOS EXTRAORDINARIOS
+    - egresos_extraordinarios
+    - Egresos extraordinarios
+  - - Donaciones AID (Deuda Ext.)
+    - donaciones_aid_deuda_ext
+    - Donaciones AID (Deuda Ext.)
+  - - VI. TOTAL EGRESOS (IV + V)
+    - total_egresos_iv_v
+    - Total egresos (iv + v)
+  - - VII. SUP.(DÉF.)CTE.(I-IV)
+    - sup_def_cte_i_iv
+    - Sup.(déf.)cte.(i-iv)
+  - - VIII. SUP.(DÉF.)TOTAL(III-VI)
+    - sup_def_total_iii_vi
+    - Sup.(déf.)total(iii-vi)
+  - - Ejecución FFAL
+    - sup_def_total_iii_vi_ejecucion_ffal
+    - Ejecución FFAL
+  - - I. TOTAL INGRESOS
+    - total_ingresos
+    - Total ingresos
+  - - II. INGRESOS CORRIENTES
+    - ingresos_corrientes_2
+    - Ingresos corrientes
+  - - RENTA HIDROCARBUROS
+    - ingresos_corrientes_renta_hidrocarburos_2
+    - Renta hidrocarburos
+  - - Mercado Interno
+    - ingresos_corrientes_mercado_interno_2
+    - Mercado Interno
+  - - Mercado Externo (Gas)
+    - ingresos_corrientes_mercado_externo_gas
+    - Mercado Externo (Gas)
+  - - RENTA INTERNA
+    - ingresos_corrientes_renta_interna_2
+    - Renta interna
+  - - Impuestos (Ley 843)
+    - ingresos_corrientes_impuestos_ley_843_2
+    - Impuestos (Ley 843)
+  - - Otros
+    - ingresos_corrientes_otros_2
+    - Otros
+  - - RENTA ADUANERA
+    - ingresos_corrientes_renta_aduanera_2
+    - Renta aduanera
+  - - REGALÍAS MINERAS (Privadas)
+    - ingresos_corrientes_regalias_mineras_privadas
+    - REGALÍAS MINERAS (Privadas)
+  - - ENTEL
+    - ingresos_corrientes_entel_2
+    - Entel
+  - - VARIOS
+    - ingresos_corrientes_varios_2
+    - Varios
+  - - III.INGRESOS EXTRAORDINARIOS
+    - ingresos_extraordinarios_2
+    - Ingresos extraordinarios
+  - - Donaciones (uso de las)
+    - ingresos_extraordinarios_donaciones_uso
+    - Donaciones (uso de las)
+  - - Traspasos
+    - ingresos_extraordinarios_traspasos_2
+    - Traspasos
+  - - Crédito Taiwán
+    - credito_taiwan
+    - Crédito Taiwán
+  - - Desembolso de Donaciones
+    - desembolso_donaciones
+    - Desembolso de Donaciones
+  - - IV. TOTAL EGRESOS AUTORIZADOS
+    - total_egresos_autorizados
+    - Total egresos autorizados
+  - - Total Servicios Personales
+    - total_egresos_autorizados_total_servicios_personales
+    - Total Servicios Personales
+  - - Servicios Personales
+    - total_egresos_autorizados_servicios_personales
+    - Servicios Personales
+  - - Acreedores
+    - total_egresos_autorizados_acreedores
+    - Acreedores
+  - - Servicios No Personales
+    - total_egresos_autorizados_servicios_no_personales
+    - Servicios No Personales
+  - - Materiales y Suministros
+    - total_egresos_autorizados_materiales_suministros
+    - Materiales y Suministros
+  - - Activos Reales
+    - total_egresos_autorizados_activos_reales
+    - Activos Reales
+  - - Activos Financieros
+    - total_egresos_autorizados_activos_financieros
+    - Activos Financieros
+  - - Deuda Pública Interna Total
+    - total_egresos_autorizados_deuda_publica_interna_total
+    - Deuda Pública Interna Total
+  - - B.C.B. Total
+    - total_egresos_autorizados_total
+    - C.B. Total
+  - - -Amortización Deuda Interna
+    - total_egresos_autorizados_amortizacion_deuda_interna
+    - -Amortización Deuda Interna
+  - - -Intereses
+    - total_egresos_autorizados_intereses
+    - -Intereses
+  - - Corporaciones
+    - total_egresos_autorizados_corporaciones
+    - Corporaciones
+  - - Contratistas
+    - total_egresos_autorizados_contratistas
+    - Contratistas
+  - - Verificadoras
+    - total_egresos_autorizados_verificadoras
+    - Verificadoras
+  - - Otros
+    - total_egresos_autorizados_otros
+    - Otros
+  - - Deuda Pública Externa
+    - total_egresos_autorizados_deuda_publica_externa
+    - Deuda Pública Externa
+  - - Transferencias
+    - total_egresos_autorizados_transferencias
+    - Transferencias
+  - - Otros Gastos
+    - total_egresos_autorizados_otros_gastos
+    - Otros Gastos
+  - - Inversión
+    - total_egresos_autorizados_inversion
+    - Inversión
+  - - Amortización Deuda Externa
+    - total_egresos_autorizados_amortizacion_deuda_externa
+    - Amortización Deuda Externa
+  - - V. EGRESOS REGULARIZADOS
+    - egresos_regularizados
+    - Egresos regularizados
+  - - VI. Egresos con Nota
+    - egresos_nota
+    - Egresos con Nota
+  - - Ch. Tránsito Otros Meses
+    - ch_transito_otros_meses
+    - Ch. Tránsito Otros Meses
+  - - Regularizaciones
+    - regularizaciones
+    - Regularizaciones
+  - - Egresos por Regularizar
+    - egresos_regularizar
+    - Egresos por Regularizar
+  - - VII. SUP. (DÉF.) CTE. (II-IV)
+    - sup_def_cte_ii_iv
+    - Sup. (déf.) cte. (ii-iv)
+  - - VIII. SUP. (DÉF.) TOTAL (I-IV)
+    - sup_def_total_i_iv
+    - Sup. (déf.) total (i-iv)
+  - - D.FLOTANTE (Inicial Bs126.772.571.31)
+    - flotante_inicial_bs126_772_571_31
+    - FLOTANTE (Inicial Bs126.772.571.31)
+  - - CAJA (Inicial 37.568.737.88)
+    - caja_inicial_37_568_737_88
+    - CAJA (Inicial 37.568.737.88)
+  - - Ejecución FFAL
+    - sup_def_total_i_iv_ejecucion_ffal
+    - Ejecución FFAL
+  - - CRÉDITOS PUENTE
+    - creditos_puente
+    - Créditos puente
+  - - I.- INGRESOS CORRIENTES
+    - ingresos_corrientes_3
+    - '- ingresos corrientes'
+  - - RENTA HIDROCARBUROS
+    - ingresos_corrientes_renta_hidrocarburos_3
+    - Renta hidrocarburos
+  - - Mercado Interno
+    - ingresos_corrientes_mercado_interno_3
+    - Mercado Interno
+  - - Mercado Externo (Gas)
+    - ingresos_corrientes_mercado_externo_gas_2
+    - Mercado Externo (Gas)
+  - - RENTA INTERNA
+    - ingresos_corrientes_renta_interna_3
+    - Renta interna
+  - - Impuestos (Ley 843)
+    - ingresos_corrientes_impuestos_ley_843_3
+    - Impuestos (Ley 843)
+  - - Otros
+    - ingresos_corrientes_otros_3
+    - Otros
+  - - RENTA ADUANERA
+    - ingresos_corrientes_renta_aduanera_3
+    - Renta aduanera
+  - - REGALÍAS MINERAS (Privadas)
+    - ingresos_corrientes_regalias_mineras_privadas_2
+    - REGALÍAS MINERAS (Privadas)
+  - - RENTA EMP. EST.
+    - renta_emp_est
+    - Renta emp. est.
+  - - ENTEL
+    - ingresos_corrientes_entel_3
+    - Entel
+  - - VARIOS
+    - ingresos_corrientes_varios_3
+    - Varios
+  - - ABONOS DIRECTOS 1-170
+    - abonos_directos_1_170
+    - Abonos directos 1-170
+  - - LETRAS DE TESORERIA
+    - ingresos_corrientes_letras_tesoreria
+    - Letras de tesoreria
+  - - II.- EGRESOS CORRIENTES(Prog.)
+    - egresos_corrientes_prog
+    - '- EGRESOS CORRIENTES(Prog.)'
+  - - Total Servicios Personales
+    - egresos_corrientes_prog_total_servicios_personales
+    - Total Servicios Personales
+  - - Servicios Personales
+    - egresos_corrientes_prog_servicios_personales
+    - Servicios Personales
+  - - Acreedores
+    - egresos_corrientes_prog_acreedores
+    - Acreedores
+  - - Servicios No Personales
+    - egresos_corrientes_prog_servicios_no_personales
+    - Servicios No Personales
+  - - Materiales y Suministros
+    - egresos_corrientes_prog_materiales_suministros
+    - Materiales y Suministros
+  - - Activos Reales
+    - egresos_corrientes_prog_activos_reales
+    - Activos Reales
+  - - Activos Financieros
+    - egresos_corrientes_prog_activos_financieros
+    - Activos Financieros
+  - - Deuda Pública Interna Total
+    - egresos_corrientes_prog_deuda_publica_interna_total
+    - Deuda Pública Interna Total
+  - - B.C.B. Total
+    - egresos_corrientes_prog_total
+    - C.B. Total
+  - - -Amortización Deuda Interna
+    - egresos_corrientes_prog_amortizacion_deuda_interna
+    - -Amortización Deuda Interna
+  - - -Intereses
+    - egresos_corrientes_prog_intereses
+    - -Intereses
+  - - Corporaciones
+    - egresos_corrientes_prog_corporaciones
+    - Corporaciones
+  - - Contratistas
+    - egresos_corrientes_prog_contratistas
+    - Contratistas
+  - - Verificadoras
+    - egresos_corrientes_prog_verificadoras
+    - Verificadoras
+  - - Otros
+    - egresos_corrientes_prog_otros
+    - Otros
+  - - Deuda Pública Externa
+    - egresos_corrientes_prog_deuda_publica_externa
+    - Deuda Pública Externa
+  - - Transferencias
+    - egresos_corrientes_prog_transferencias
+    - Transferencias
+  - - Otros Gastos
+    - egresos_corrientes_prog_otros_gastos
+    - Otros Gastos
+  - - III.- SUP.(DEF.) CTE.(I - II)
+    - sup_def_cte_i_ii
+    - '- sup.(def.) cte.(i - ii)'
+  - - IV.- INGRESOS EXTRAORDINARIOS
+    - ingresos_extraordinarios_3
+    - '- ingresos extraordinarios'
+  - - Traspasos Cta.Trans.
+    - ingresos_extraordinarios_traspasos_cta_trans
+    - Traspasos Cta.Trans.
+  - - Crédito Argentino
+    - credito_argentino
+    - Crédito Argentino
+  - - Trasp. Fondos Custodia
+    - ingresos_extraordinarios_trasp_fondos_custodia
+    - Trasp. Fondos Custodia
+  - - Créditos B.C.B
+    - ingresos_extraordinarios_creditos_b_c_b
+    - Créditos B.C.B
+  - - Otros
+    - ingresos_extraordinarios_otros
+    - Otros
+  - - Letras de Tesorería
+    - ingresos_extraordinarios_letras_tesoreria
+    - Letras de Tesorería
+  - - V.- EGRESOS EXTRAORDINARIOS
+    - egresos_extraordinarios_2
+    - '- egresos extraordinarios'
+  - - Préstamos a Comibol
+    - prestamos_comibol
+    - Préstamos a COMIBOL
+  - - Lts. no Incluidas
+    - lts_no_incluidas
+    - Lts. no Incluidas
+  - - Traspasos Cta.Trans.
+    - egresos_extraordinarios_traspasos_cta_trans
+    - Traspasos Cta.Trans.
+  - - Trasp. Fondos Custodia
+    - egresos_extraordinarios_trasp_fondos_custodia
+    - Trasp. Fondos Custodia
+  - - Créditos B.C.B.
+    - egresos_extraordinarios_creditos_b_c_b
+    - Créditos B.C.B.
+  - - Otros
+    - egresos_extraordinarios_otros
+    - Otros
+  - - Retención de Lts.
+    - retencion_lts
+    - Retención de Lts.
+  - - Egresos p/Regularizar
+    - egresos_p_regularizar
+    - Egresos p/Regularizar
+  - - VI.- SUP. (DÉF.) EXTRAORD.
+    - sup_def_extraord
+    - '- sup. (déf.) extraord.'
+  - - VII.- SUP.(DÉF.) DEL PERIODO
+    - sup_def_periodo
+    - '- sup.(déf.) del periodo'
+  - - CAJA SIIF
+    - caja_siif
+    - Caja siif
+  - - VI.- SUP.(DÉF.)EXTRAORD.
+    - sup_def_extraord_2
+    - '- sup.(déf.)extraord.'
+  - - VII.- SUP. (DÉF.) DEL PERIODO
+    - sup_def_periodo_2
+    - '- sup. (déf.) del periodo'
+  - - CAJA SIIF(Inic.Bs46.700.000)
+    - caja_siif_inic_bs46_700_000
+    - CAJA SIIF(Inic.Bs46.700.000)
+  - - Donaciones (uso de las)
+    - sup_def_periodo_donaciones_uso
+    - Donaciones (uso de las)
+  - - Inversión
+    - sup_def_periodo_inversion
+    - Inversión
+  - - Amortización D. Externa
+    - amortizacion_d_externa
+    - Amortización D. Externa
+  - - Pagos Cta.650 Egresos
+    - pagos_cta_650_egresos
+    - Pagos Cta.650 Egresos
+  - - Ejecución FFAL
+    - sup_def_periodo_ejecucion_ffal
+    - Ejecución FFAL
+  - - D.FLOT(Inic.Bs185.883.004.18)
+    - flot_inic_bs185_883_004_18
+    - FLOT(Inic.Bs185.883.004.18)
+  - - I.- INGRESOS TOTALES
+    - ingresos_totales
+    - '- ingresos totales'
+  - - INGRESOS CORRIENTES
+    - ingresos_totales_ingresos_corrientes
+    - Ingresos corrientes
+  - - Ingresos Tributarios
+    - ingresos_tributarios
+    - Ingresos Tributarios
+  - - Renta Interna
+    - ingresos_totales_renta_interna
+    - Renta Interna
+  - - IEHD
+    - iehd
+    - IEHD
+  - - Impuesto Directo a los Hidrocarburos
+    - impuesto_directo_hidrocarburos
+    - Impuesto Directo a los Hidrocarburos
+  - - ITF
+    - itf
+    - Itf
+  - - Renta Aduanera
+    - ingresos_totales_renta_aduanera
+    - Renta Aduanera
+  - - Sector Hidrocarburos
+    - sector_hidrocarburos
+    - Sector Hidrocarburos
+  - - Ingresos Sector Hidrocarburos
+    - ingresos_sector_hidrocarburos
+    - Ingresos Sector Hidrocarburos
+  - - Producción
+    - produccion
+    - Producción
+  - - Comercialización
+    - comercializacion
+    - Comercialización
+  - - 6% Producción YPFB
+    - produccion_ypfb
+    - '% Producción YPFB'
+  - - Patentes Petroleras
+    - patentes_petroleras
+    - Patentes Petroleras
+  - - Transferencia Hidrocarburos
+    - transferencia_hidrocarburos
+    - Transferencia Hidrocarburos
+  - - Mercado Interno
+    - ingresos_totales_mercado_interno
+    - Mercado Interno
+  - - ICE - Mercado Interno
+    - ice_mercado_interno
+    - ICE - Mercado Interno
+  - - Mercado Externo
+    - mercado_externo
+    - Mercado Externo
+  - - Transferencias otras Empresas
+    - transferencias_otras_empresas
+    - Transferencias otras Empresas
+  - - Otros
+    - ingresos_totales_otros
+    - Otros
+  - - Otros Ingresos
+    - otros_ingresos
+    - Otros Ingresos
+  - - Otros Ingresos Seguridad Social
+    - otros_ingresos_seguridad_social
+    - Otros Ingresos Seguridad Social
+  - - INGRESOS DE CAPITAL
+    - ingresos_capital
+    - Ingresos de capital
+  - - Venta de Activos
+    - venta_activos
+    - Venta de Activos
+  - - DONACIONES
+    - ingresos_totales_donaciones
+    - Donaciones
+  - - GASTOS TOTALES
+    - ingresos_totales_gastos_totales
+    - Gastos totales
+  - - II.- GASTOS TOTALES
+    - gastos_totales
+    - '- gastos totales'
+  - - GASTO CORRIENTE
+    - gasto_corriente
+    - Gasto corriente
+  - - Servicios Personales
+    - gastos_totales_servicios_personales
+    - Servicios Personales
+  - - Sueldos
+    - sueldos
+    - Sueldos
+  - - Aporte Laboral
+    - aporte_laboral
+    - Aporte Laboral
+  - - Acreedores
+    - gastos_totales_acreedores
+    - Acreedores
+  - - Reintegros
+    - reintegros
+    - Reintegros
+  - - Indemnizaciones
+    - indemnizaciones
+    - Indemnizaciones
+  - - Bienes y Servicios
+    - bienes_servicios
+    - Bienes y Servicios
+  - - Defensa
+    - defensa
+    - Defensa
+  - - Policía
+    - policia
+    - Policía
+  - - Relaciones Exteriores
+    - relaciones_exteriores
+    - Relaciones Exteriores
+  - - Congreso
+    - congreso
+    - Congreso
+  - - Otras Entidades
+    - otras_entidades
+    - Otras Entidades
+  - - Renta-Aduana
+    - renta_aduana
+    - Renta-Aduana
+  - - Emergencia Nacional
+    - emergencia_nacional
+    - Emergencia Nacional
+  - - Gastos Específicos
+    - gastos_especificos
+    - Gastos Específicos
+  - - Servicio Deuda Externa
+    - servicio_deuda_externa
+    - Servicio Deuda Externa
+  - - Servicio Deuda Interna
+    - servicio_deuda_interna
+    - Servicio Deuda Interna
+  - - Letras A(BCB)
+    - gastos_totales_letras_bcb
+    - Letras A(BCB)
+  - - Letras B(BCBC)
+    - gastos_totales_letras_b_bcbc
+    - Letras B(BCBC)
+  - - Letras C
+    - gastos_totales_letras_c
+    - Letras C
+  - - Intereses Deuda Externa
+    - intereses_deuda_externa
+    - Intereses Deuda Externa
+  - - Intereses Deuda Interna
+    - intereses_deuda_interna
+    - Intereses Deuda Interna
+  - - Letras A (BCB)
+    - gastos_totales_letras_bcb_2
+    - Letras A (BCB)
+  - - Letras B (BCB)
+    - gastos_totales_letras_b_bcb
+    - Letras B (BCB)
+  - - Letras A(BCB)
+    - gastos_totales_letras_bcb_3
+    - Letras A(BCB)
+  - - Letras B(BCB)
+    - gastos_totales_letras_b_bcb_2
+    - Letras B(BCB)
+  - - Letras B(BCBC)
+    - gastos_totales_letras_b_bcbc_2
+    - Letras B(BCBC)
+  - - Letras C
+    - gastos_totales_letras_c_2
+    - Letras C
+  - - Transferencias
+    - gastos_totales_transferencias
+    - Transferencias
+  - - Otros
+    - gastos_totales_otros
+    - Otros
+  - - GASTO DE CAPITAL
+    - gastos_totales_gasto_capital
+    - Gasto de capital
+  - - DÉFICIT O SUPERÁVIT CORRIENTE
+    - gastos_totales_deficit_superavit_corriente
+    - Déficit o superávit corriente
+  - - DÉFICIT O SUPERÁVIT GLOBAL
+    - gastos_totales_deficit_superavit_global
+    - Déficit o superávit global
+  - - FINANCIAMIENTO
+    - gastos_totales_financiamiento
+    - Financiamiento
+  - - Crédito Interno
+    - gastos_totales_credito_interno
+    - Crédito Interno
+  - - Desembolsos (Préstamos)
+    - gastos_totales_desembolsos_prestamos
+    - Desembolsos (Préstamos)
+  - - Recuperación de Préstamos
+    - gastos_totales_recuperacion_prestamos
+    - Recuperación de Préstamos
+  - - BCB
+    - bcb
+    - BCB
+  - - Desembolso Externo
+    - desembolso_externo
+    - Desembolso Externo
+  - - Crédito
+    - credito
+    - Crédito
+  - - Liquidez
+    - liquidez
+    - Liquidez
+  - - Recompra LT´s
+    - recompra_lt_s
+    - Recompra LT´s
+  - - Depósitos
+    - gastos_totales_depositos
+    - Depósitos
+  - - Cta. 1-178
+    - gastos_totales_cta_1_178
+    - Cta. 1-178
+  - - Cta. Transitoria
+    - gastos_totales_cta_transitoria
+    - Cta. Transitoria
+  - - Cta. Bonos
+    - gastos_totales_cta_bonos
+    - Cta. Bonos
+  - - Cta. Lt's
+    - gastos_totales_cta_lt_s
+    - Cta. Lt's
+  - - Cta. AFP's
+    - gastos_totales_cta_afp_s
+    - Cta. AFP's
+  - - Cta. Seguridad Social
+    - gastos_totales_cta_seguridad_social
+    - Cta. Seguridad Social
+  - - Cta. Especial Lt's
+    - cta_especial_lt_s
+    - Cta. Especial Lt's
+  - - Cta. SAC
+    - gastos_totales_cta_sac
+    - Cta. SAC
+  - - Ctas. Fondos en Custodia
+    - gastos_totales_ctas_fondos_custodia
+    - Ctas. Fondos en Custodia
+  - - Cta. DIFEM
+    - gastos_totales_cta_difem
+    - Cta. DIFEM
+  - - Cta. Servicio Civil
+    - gastos_totales_cta_servicio_civil
+    - Cta. Servicio Civil
+  - - Cta. Emergencia Nacional
+    - gastos_totales_cta_emergencia_nacional
+    - Cta. Emergencia Nacional
+  - - Otras Cuentas
+    - gastos_totales_otras_cuentas
+    - Otras Cuentas
+  - - DPF
+    - gastos_totales_dpf
+    - Dpf
+  - - Amortización Deuda Externa
+    - gastos_totales_amortizacion_deuda_externa
+    - Amortización Deuda Externa
+  - - Amortización Deuda Interna
+    - gastos_totales_amortizacion_deuda_interna
+    - Amortización Deuda Interna
+  - - Letras del Tesoro
+    - gastos_totales_letras_tesoro
+    - Letras del Tesoro
+  - - CD'S
+    - cd_s
+    - Cd's
+  - - Amortización Liquidez
+    - amortizacion_liquidez
+    - Amortización Liquidez
+  - - Amortizaciones Deuda
+    - amortizaciones_deuda
+    - Amortizaciones Deuda
+  - - Amortización Bonos
+    - amortizacion_bonos
+    - Amortización Bonos
+  - - LTS (Privadas)
+    - lts_privadas
+    - LTS (Privadas)
+  - - Emisión
+    - gastos_totales_emision
+    - Emisión
+  - - Redención
+    - gastos_totales_redencion
+    - Redención
+  - - Bonos
+    - gastos_totales_bonos
+    - Bonos
+  - - Otros
+    - gastos_totales_otros_2
+    - Otros
+  - - Transferencias
+    - gastos_totales_transferencias_2
+    - Transferencias
+  - - Universidades
+    - universidades
+    - Universidades
+  - - Beneméritos y Notables
+    - benemeritos_notables
+    - Beneméritos y Notables
+  - - 'Pago de Rentas:'
+    - gastos_totales_pago_rentas
+    - 'Pago de Rentas:'
+  - - Pago de Rentas
+    - gastos_totales_pago_rentas_2
+    - Pago de Rentas
+  - - Programa Nal. Subsidio Vivienda
+    - programa_nal_subsidio_vivienda
+    - Programa Nal. Subsidio Vivienda
+  - - Provivienda
+    - provivienda
+    - Provivienda
+  - - Aporte Patronal
+    - aporte_patronal
+    - Aporte Patronal
+  - - DIRECO (PDIC)
+    - direco_pdic
+    - Direco (pdic)
+  - - DIRECO
+    - direco
+    - Direco
+  - - Organismos Internacionales
+    - organismos_internacionales
+    - Organismos Internacionales
+  - - Contravalor Corriente
+    - contravalor_corriente
+    - Contravalor Corriente
+  - - Copart. IVA-IT YPFB/98
+    - copart_iva_it_ypfb_98
+    - Copart. IVA-IT YPFB/98
+  - - Copart. IEHD
+    - copart_iehd
+    - Copart. IEHD
+  - - DIFEM Corriente
+    - difem_corriente
+    - DIFEM Corriente
+  - - Servicio Civil
+    - servicio_civil
+    - Servicio Civil
+  - - Otros
+    - gastos_totales_otros_3
+    - Otros
+  - - Otros Gastos
+    - gastos_totales_otros_gastos
+    - Otros Gastos
+  - - Otros
+    - gastos_totales_otros_4
+    - Otros
+  - - GASTO DE CAPITAL
+    - gastos_totales_gasto_capital_2
+    - Gasto de capital
+  - - TGN - Fondo Compensación.
+    - tgn_fondo_compensacion
+    - TGN - Fondo Compensación.
+  - - Contravalor
+    - contravalor
+    - Contravalor
+  - - Inversión Recursos SAC
+    - inversion_recursos_sac
+    - Inversión Recursos SAC
+  - - Inversión TGN-Fondo de compensación
+    - inversion_tgn_fondo_compensacion
+    - Inversión TGN-Fondo de compensación
+  - - DIFEM Inversión Contravalor
+    - difem_inversion_contravalor
+    - DIFEM Inversión Contravalor
+  - - DÉFICIT O SUPERÁVIT CORRIENTE
+    - gastos_totales_deficit_superavit_corriente_2
+    - Déficit o superávit corriente
+  - - DEF. O SUP. GLOBAL
+    - def_sup_global
+    - Def. o sup. global
+  - - DÉFICIT O SUPERÁVIT GLOBAL
+    - gastos_totales_deficit_superavit_global_2
+    - Déficit o superávit global
+  - - FINANCIAMIENTO
+    - gastos_totales_financiamiento_2
+    - Financiamiento
+  - - CRÉDITO INTERNO
+    - gastos_totales_credito_interno_2
+    - Crédito interno
+  - - Desembolso (Préstamos)
+    - desembolso_prestamos
+    - Desembolso (Préstamos)
+  - - Desembolsos (Préstamos)
+    - gastos_totales_desembolsos_prestamos_2
+    - Desembolsos (Préstamos)
+  - - Recuperación de Préstamos
+    - gastos_totales_recuperacion_prestamos_2
+    - Recuperación de Préstamos
+  - - Depósitos/Usos
+    - depositos_usos
+    - Depósitos/Usos
+  - - Cta. Recursos CUT
+    - cta_recursos_cut
+    - Cta. Recursos CUT
+  - - Cta. Rec. Ordinarios TGN
+    - cta_rec_ordinarios_tgn
+    - Cta. Rec. Ordinarios TGN
+  - - Cta. Rec. CUT
+    - cta_rec_cut
+    - Cta. Rec. CUT
+  - - Depósitos
+    - gastos_totales_depositos_2
+    - Depósitos
+  - - Cta. 1-178
+    - gastos_totales_cta_1_178_2
+    - Cta. 1-178
+  - - Cta. Transitoria
+    - gastos_totales_cta_transitoria_2
+    - Cta. Transitoria
+  - - Cta. Transitoria MN
+    - cta_transitoria_mn
+    - Cta. Transitoria MN
+  - - Cta. Transitoria ME
+    - cta_transitoria_me
+    - Cta. Transitoria ME
+  - - Cta. TGN Participación 6% YPFB
+    - cta_tgn_participacion_6_ypfb
+    - Cta. TGN Participación 6% YPFB
+  - - Cta. YPFB Participación 6%
+    - cta_ypfb_participacion_6
+    - Cta. YPFB Participación 6%
+  - - Cta. Aduana Nacional 10%
+    - cta_aduana_nacional_10
+    - Cta. Aduana Nacional 10%
+  - - Cta. Transferencias SIN
+    - cta_transferencias_sin
+    - Cta. Transferencias SIN
+  - - Cta. Nacional Conservación Vial
+    - cta_nacional_conservacion_vial
+    - Cta. Nacional Conservación Vial
+  - - Cta. Provisión (SNII, SNA,AFP´s)
+    - cta_provision_snii_sna_afp_s
+    - Cta. Provisión (SNII, SNA,AFP´s)
+  - - Cta. Bonos
+    - gastos_totales_cta_bonos_2
+    - Cta. Bonos
+  - - Cta. Lt's
+    - gastos_totales_cta_lt_s_2
+    - Cta. Lt's
+  - - Cta. Bonos
+    - gastos_totales_cta_bonos_3
+    - Cta. Bonos
+  - - Cta. AFP's
+    - gastos_totales_cta_afp_s_2
+    - Cta. AFP's
+  - - Cta Seguridad Social
+    - gastos_totales_cta_seguridad_social_2
+    - Cta Seguridad Social
+  - - Cta. Seguridad Social
+    - gastos_totales_cta_seguridad_social_3
+    - Cta. Seguridad Social
+  - - Cta. SAC
+    - gastos_totales_cta_sac_2
+    - Cta. SAC
+  - - Cuentas Fondos en Custodia
+    - cuentas_fondos_custodia
+    - Cuentas Fondos en Custodia
+  - - Cuentas TGN Ingresos IDH
+    - cuentas_tgn_ingresos_idh
+    - Cuentas TGN Ingresos IDH
+  - - Cuenta Contravalor
+    - cuenta_contravalor
+    - Cuenta Contravalor
+  - - Cuenta DIFEM
+    - cuenta_difem
+    - Cuenta DIFEM
+  - - Cuenta Servicio Civil
+    - cuenta_servicio_civil
+    - Cuenta Servicio Civil
+  - - Cuenta Emergencia Nacional
+    - cuenta_emergencia_nacional
+    - Cuenta Emergencia Nacional
+  - - Ctas. Fondos en Custodia
+    - gastos_totales_ctas_fondos_custodia_2
+    - Ctas. Fondos en Custodia
+  - - Cta. DIFEM
+    - gastos_totales_cta_difem_2
+    - Cta. DIFEM
+  - - Cta. Servicio Civil
+    - gastos_totales_cta_servicio_civil_2
+    - Cta. Servicio Civil
+  - - Cta. Emergencia Nacional
+    - gastos_totales_cta_emergencia_nacional_2
+    - Cta. Emergencia Nacional
+  - - Otras Cuentas
+    - gastos_totales_otras_cuentas_2
+    - Otras Cuentas
+  - - DPF
+    - gastos_totales_dpf_2
+    - Dpf
+  - - Amortización Deuda Interna
+    - gastos_totales_amortizacion_deuda_interna_2
+    - Amortización Deuda Interna
+  - - Títulos Valores del TGN
+    - titulos_valores_tgn
+    - Títulos Valores del TGN
+  - - Títulos del Tesoro
+    - titulos_tesoro
+    - Títulos del Tesoro
+  - - Letras del Tesoro
+    - gastos_totales_letras_tesoro_2
+    - Letras del Tesoro
+  - - Emisión
+    - gastos_totales_emision_2
+    - Emisión
+  - - Emisión (AFP´s)
+    - gastos_totales_emision_afp_s
+    - Emisión (AFP´s)
+  - - Redención
+    - gastos_totales_redencion_2
+    - Redención
+  - - Bonos (AFP's)
+    - bonos_afp_s
+    - Bonos (AFP's)
+  - - Bonos
+    - gastos_totales_bonos_2
+    - Bonos
+  - - Emisión
+    - gastos_totales_emision_3
+    - Emisión
+  - - Emisión (AFP´s)
+    - gastos_totales_emision_afp_s_2
+    - Emisión (AFP´s)
+  - - Redención
+    - gastos_totales_redencion_3
+    - Redención
+  - - Crédito Externo
+    - credito_externo
+    - Crédito Externo
+  - - Aporte Accionario
+    - aporte_accionario
+    - Aporte Accionario
+  - - Desembolsos
+    - desembolsos
+    - Desembolsos
+  - - Desembolsos Externos
+    - desembolsos_externos
+    - Desembolsos Externos
+  - - Amortización Deuda Externa
+    - gastos_totales_amortizacion_deuda_externa_2
+    - Amortización Deuda Externa
+  - - Saldo Inicial Rec. Ordinarios TGN
+    - saldo_inicial_rec_ordinarios_tgn
+    - Saldo Inicial Rec. Ordinarios TGN
+  - - Saldo Final Rec. Ordinarios TGN
+    - saldo_final_rec_ordinarios_tgn
+    - Saldo Final Rec. Ordinarios TGN
+  - - Amortizaciones
+    - amortizaciones
+    - Amortizaciones
+  - - Saldo de la Cta. 1-178
+    - saldo_cta_1_178
+    - Saldo de la Cta. 1-178
+  - - Saldo Inicial
+    - saldo_inicial
+    - Saldo Inicial
+  - - Saldo Final
+    - saldo_final
+    - Saldo Final
+  identidades:
+  - formula: anual = t1 + t2 + t3 + t4
+    entre: periodo

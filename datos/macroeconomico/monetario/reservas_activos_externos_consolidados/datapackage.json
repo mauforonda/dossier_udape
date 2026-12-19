@@ -1,0 +1,3167 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "reservas_activos_externos_consolidados",
+  "title": "Reservas y activos externos consolidados",
+  "description": "Datos de 1990 a 2025, en millones de dólares. Cuadro contable en tres tablas, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "monetario",
+    "reservas_internacionales_del_sistema_bancario_consolidado"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01040502.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01040502",
+    "area": "macroeconomico",
+    "subarea": "monetario",
+    "actividad": "RESERVAS INTERNACIONALES DEL SISTEMA BANCARIO CONSOLIDADO",
+    "titulo_fuente": "RESERVAS Y ACTIVOS EXTERNOS CONSOLIDADOS",
+    "detalle_fuente": "(En millones de dólares) (1990 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:14Z",
+    "sha256_htm": "3da4e71ab53ea2f28102d2ddd3b35f8ae8872f2ecc98c413f8266e2577257617"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En millones de dólares"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Banco Central de Bolivia (BCB)."
+  ],
+  "x-modelo": "codigo/modelos/c01040502.yaml",
+  "x-periodo": {
+    "inicio": 1990,
+    "fin": 2025,
+    "frecuencia": "mensual"
+  },
+  "x-filas": 4369,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-advertencias": [
+    "En «Reservas y activos externos consolidados (1990–2012)»: De 1990 a 2005 la fuente publica como activos externos netos de las entidades de intermediación financiera la suma de activos brutos y obligaciones, no su diferencia. Por eso esos netos y los del total no cumplen la relación netos = brutos − obligaciones en esos años.",
+    "En «Reservas y activos externos consolidados (1990–2012)», la relación Reservas o activos externos netos = Reservas o activos externos brutos − Obligaciones externas no se cumple de 1996 a 2005. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Reservas y activos externos consolidados (1990–2012): cifras anuales», la relación Reservas o activos externos netos = Reservas o activos externos brutos − Obligaciones externas no se cumple de 1990 a 1996. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Reservas y activos externos consolidados (desde 2013)», la relación Reservas o activos externos netos = Reservas o activos externos brutos − Obligaciones externas no se cumple en 2024 y 2025. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Reservas y activos externos consolidados (desde 2013)», la relación Total de reservas y activos externos = Banco Central de Bolivia + Entidades de intermediación financiera + Fondo para la Revolución Industrial y Productiva + Fondos de protección al ahorrista y al asegurado (FPA y FPAH), en moneda extranjera + Fondo de Promoción para la Inversión en Exploración y Explotación de Hidrocarburos no se cumple en 2025. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Reservas y activos externos consolidados (desde 2013)», la relación Fondos de protección al ahorrista y al asegurado (FPA y FPAH), en moneda extranjera = Fondo de Protección al Ahorrista + Fondo de Protección al Asegurado no se cumple en 2019. Es una diferencia de la fuente; el paquete conserva los valores publicados."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Reservas o activos externos netos» en la tabla «Reservas y activos externos consolidados (1990–2012)»",
+      "sql": "select anio, sector, mes, dato, valor, preliminar\nfrom 'datos/macroeconomico/monetario/reservas_activos_externos_consolidados/reservas_1990_2012.parquet'\nwhere variable = 'netos'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Reservas o activos externos netos = Reservas o activos externos brutos − Obligaciones externas",
+      "sql": "with t as (\n  pivot (select anio, sector, mes, dato, variable, valor\n         from 'datos/macroeconomico/monetario/reservas_activos_externos_consolidados/reservas_1990_2012.parquet')\n  on variable using first(valor)\n)\nselect anio, sector, mes, dato, netos as publicado, brutos - obligaciones as calculado\nfrom t\norder by anio, sector, mes, dato;"
+    },
+    {
+      "titulo": "Serie de «Reservas o activos externos netos» en la tabla «Reservas y activos externos consolidados (1990–2012): cifras anuales»",
+      "sql": "select anio, sector, dato, valor, preliminar\nfrom 'datos/macroeconomico/monetario/reservas_activos_externos_consolidados/reservas_1990_2012_anual.parquet'\nwhere variable = 'netos'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Reservas o activos externos netos = Reservas o activos externos brutos − Obligaciones externas",
+      "sql": "with t as (\n  pivot (select anio, sector, dato, variable, valor\n         from 'datos/macroeconomico/monetario/reservas_activos_externos_consolidados/reservas_1990_2012_anual.parquet')\n  on variable using first(valor)\n)\nselect anio, sector, dato, netos as publicado, brutos - obligaciones as calculado\nfrom t\norder by anio, sector, dato;"
+    },
+    {
+      "titulo": "Serie de «Reservas o activos externos netos» en la tabla «Reservas y activos externos consolidados (desde 2013)»",
+      "sql": "select anio, sector, mes, dato, valor, preliminar\nfrom 'datos/macroeconomico/monetario/reservas_activos_externos_consolidados/reservas_2013.parquet'\nwhere variable = 'netos'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Reservas o activos externos netos = Reservas o activos externos brutos − Obligaciones externas",
+      "sql": "with t as (\n  pivot (select anio, sector, mes, dato, variable, valor\n         from 'datos/macroeconomico/monetario/reservas_activos_externos_consolidados/reservas_2013.parquet')\n  on variable using first(valor)\n)\nselect anio, sector, mes, dato, netos as publicado, brutos - obligaciones as calculado\nfrom t\norder by anio, sector, mes, dato;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "reservas_1990_2012",
+      "title": "Reservas y activos externos consolidados (1990–2012)",
+      "description": "Reservas internacionales del BCB y activos externos de las entidades de intermediación financiera y de los fondos públicos: netos, brutos y obligaciones externas, en millones de dólares. Hasta 1995 hay un dato por año, a fin de año; después, uno por mes. Las cifras anuales están en la tabla `reservas_1990_2012_anual`.",
+      "path": "reservas_1990_2012.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 10838,
+      "hash": "sha256:c7d5bd5e4adee47211d688d1fccdbce35d85525d655a1b415acdd8517e8d4fee",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "netos",
+              "brutos",
+              "obligaciones"
+            ]
+          },
+          {
+            "name": "sector",
+            "type": "string",
+            "description": "Desglose de la partida por `sector`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "bcb",
+                "label": "Banco Central de Bolivia"
+              },
+              {
+                "value": "eif",
+                "label": "Entidades de intermediación financiera"
+              },
+              {
+                "value": "fpa",
+                "label": "Fondo de Protección al Ahorrista"
+              },
+              {
+                "value": "firp",
+                "label": "Fondo para la Revolución Industrial y Productiva"
+              },
+              {
+                "value": "fpas",
+                "label": "Fondo de Protección al Asegurado"
+              },
+              {
+                "value": "total",
+                "label": "Total de reservas y activos externos"
+              }
+            ]
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre)."
+          },
+          {
+            "name": "dato",
+            "type": "string",
+            "description": "Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "saldo",
+                "label": "Saldo a fin de periodo"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "mes",
+          "variable",
+          "sector",
+          "dato"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1996,
+        "fin": 2012,
+        "frecuencia": "mensual"
+      },
+      "x-filas": 2100,
+      "x-notas": [
+        "Corresponde a activos y obligaciones de corto plazo.",
+        "A partir del 30 de junio 2003 se excluyen los Pesos Andinos de los Activos Internacionales de Reserva.",
+        "En fecha 19 de enero 2006, se efectivizó la condonación de la deuda con el FMI en el marco de la Iniciativa Multilateral de Alivio de Deuda del Grupo de los Ocho. En aplicación de Normas Internacionales, a partir del 31 de enero 2006, los aportes al FLAR no forman parte de las RIN y se incorporan a Otros Activos Externos Internacionales del BCB. En fecha 28 de julio 2006, se procedió a la reclasificación de la cuenta \"intereses devengados s/asignaciones DEGs\", dejando la misma de formar parte de las RIN e incorporándose a la cuenta monetaria patrimonial del BCB \"Asignaciones DEG\". Esta reclasificación se aplica desde enero 2006."
+      ],
+      "x-variables": [
+        {
+          "nombre": "netos",
+          "rotulo": "Reservas o activos externos netos",
+          "rotulo_fuente": "1",
+          "tipo": "compuesta",
+          "valores_sector": [
+            "bcb",
+            "eif",
+            "fpa",
+            "firp",
+            "fpas",
+            "total"
+          ]
+        },
+        {
+          "nombre": "brutos",
+          "rotulo": "Reservas o activos externos brutos",
+          "rotulo_fuente": "2",
+          "tipo": "basica",
+          "valores_sector": [
+            "bcb",
+            "eif",
+            "fpa",
+            "firp",
+            "fpas",
+            "total"
+          ]
+        },
+        {
+          "nombre": "obligaciones",
+          "rotulo": "Obligaciones externas",
+          "rotulo_fuente": "3",
+          "tipo": "basica",
+          "valores_sector": [
+            "bcb",
+            "eif",
+            "fpa",
+            "firp",
+            "fpas",
+            "total"
+          ]
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "netos = brutos - obligaciones",
+          "comprobada_en": 744,
+          "no_cumple": [
+            {
+              "anio": 1996,
+              "sector": "eif",
+              "mes": 1,
+              "dato": "saldo",
+              "publicado": 462.1,
+              "calculado": -304.5,
+              "diferencia": 766.6
+            },
+            {
+              "anio": 1996,
+              "sector": "eif",
+              "mes": 10,
+              "dato": "saldo",
+              "publicado": 507.5,
+              "calculado": -298.9,
+              "diferencia": 806.4
+            },
+            {
+              "anio": 1996,
+              "sector": "eif",
+              "mes": 11,
+              "dato": "saldo",
+              "publicado": 507.9,
+              "calculado": -310.9,
+              "diferencia": 818.8
+            },
+            {
+              "anio": 1996,
+              "sector": "eif",
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 527.2,
+              "calculado": -315.5,
+              "diferencia": 842.7
+            },
+            {
+              "anio": 1996,
+              "sector": "eif",
+              "mes": 2,
+              "dato": "saldo",
+              "publicado": 469.0,
+              "calculado": -299.4,
+              "diferencia": 768.4
+            },
+            {
+              "anio": 1996,
+              "sector": "eif",
+              "mes": 3,
+              "dato": "saldo",
+              "publicado": 481.3,
+              "calculado": -300.3,
+              "diferencia": 781.6
+            },
+            {
+              "anio": 1996,
+              "sector": "eif",
+              "mes": 4,
+              "dato": "saldo",
+              "publicado": 476.2,
+              "calculado": -293.1,
+              "diferencia": 769.3
+            },
+            {
+              "anio": 1996,
+              "sector": "eif",
+              "mes": 5,
+              "dato": "saldo",
+              "publicado": 485.8,
+              "calculado": -269.8,
+              "diferencia": 755.6
+            },
+            {
+              "anio": 1996,
+              "sector": "eif",
+              "mes": 6,
+              "dato": "saldo",
+              "publicado": 471.2,
+              "calculado": -269.0,
+              "diferencia": 740.2
+            },
+            {
+              "anio": 1996,
+              "sector": "eif",
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 455.0,
+              "calculado": -284.8,
+              "diferencia": 739.8
+            },
+            {
+              "anio": 1996,
+              "sector": "eif",
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 466.7,
+              "calculado": -283.5,
+              "diferencia": 750.2
+            },
+            {
+              "anio": 1996,
+              "sector": "eif",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 479.4,
+              "calculado": -292.4,
+              "diferencia": 771.8
+            },
+            {
+              "anio": 1996,
+              "sector": "total",
+              "mes": 1,
+              "dato": "saldo",
+              "publicado": 1146.2,
+              "calculado": 379.5,
+              "diferencia": 766.7
+            },
+            {
+              "anio": 1996,
+              "sector": "total",
+              "mes": 10,
+              "dato": "saldo",
+              "publicado": 1427.0,
+              "calculado": 620.7,
+              "diferencia": 806.3
+            },
+            {
+              "anio": 1996,
+              "sector": "total",
+              "mes": 11,
+              "dato": "saldo",
+              "publicado": 1431.5,
+              "calculado": 612.8,
+              "diferencia": 818.7
+            },
+            {
+              "anio": 1996,
+              "sector": "total",
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 1478.0,
+              "calculado": 635.3,
+              "diferencia": 842.7
+            },
+            {
+              "anio": 1996,
+              "sector": "total",
+              "mes": 2,
+              "dato": "saldo",
+              "publicado": 1190.5,
+              "calculado": 422.2,
+              "diferencia": 768.3
+            },
+            {
+              "anio": 1996,
+              "sector": "total",
+              "mes": 3,
+              "dato": "saldo",
+              "publicado": 1213.9,
+              "calculado": 432.3,
+              "diferencia": 781.6
+            },
+            {
+              "anio": 1996,
+              "sector": "total",
+              "mes": 4,
+              "dato": "saldo",
+              "publicado": 1256.8,
+              "calculado": 487.5,
+              "diferencia": 769.3
+            },
+            {
+              "anio": 1996,
+              "sector": "total",
+              "mes": 5,
+              "dato": "saldo",
+              "publicado": 1308.8,
+              "calculado": 553.1,
+              "diferencia": 755.7
+            },
+            {
+              "anio": 1996,
+              "sector": "total",
+              "mes": 6,
+              "dato": "saldo",
+              "publicado": 1322.1,
+              "calculado": 581.8,
+              "diferencia": 740.3
+            },
+            {
+              "anio": 1996,
+              "sector": "total",
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 1331.4,
+              "calculado": 591.6,
+              "diferencia": 739.8
+            },
+            {
+              "anio": 1996,
+              "sector": "total",
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 1358.0,
+              "calculado": 607.9,
+              "diferencia": 750.1
+            },
+            {
+              "anio": 1996,
+              "sector": "total",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 1388.8,
+              "calculado": 617.0,
+              "diferencia": 771.8
+            },
+            {
+              "anio": 1997,
+              "sector": "eif",
+              "mes": 1,
+              "dato": "saldo",
+              "publicado": 531.7,
+              "calculado": -306.7,
+              "diferencia": 838.4
+            },
+            {
+              "anio": 1997,
+              "sector": "eif",
+              "mes": 10,
+              "dato": "saldo",
+              "publicado": 605.2,
+              "calculado": -359.2,
+              "diferencia": 964.4
+            },
+            {
+              "anio": 1997,
+              "sector": "eif",
+              "mes": 11,
+              "dato": "saldo",
+              "publicado": 641.1,
+              "calculado": -363.0,
+              "diferencia": 1004.1
+            },
+            {
+              "anio": 1997,
+              "sector": "eif",
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 635.6,
+              "calculado": -378.2,
+              "diferencia": 1013.8
+            },
+            {
+              "anio": 1997,
+              "sector": "eif",
+              "mes": 2,
+              "dato": "saldo",
+              "publicado": 530.0,
+              "calculado": -291.0,
+              "diferencia": 821.0
+            },
+            {
+              "anio": 1997,
+              "sector": "eif",
+              "mes": 3,
+              "dato": "saldo",
+              "publicado": 528.5,
+              "calculado": -300.5,
+              "diferencia": 829.0
+            },
+            {
+              "anio": 1997,
+              "sector": "eif",
+              "mes": 4,
+              "dato": "saldo",
+              "publicado": 562.8,
+              "calculado": -307.0,
+              "diferencia": 869.8
+            },
+            {
+              "anio": 1997,
+              "sector": "eif",
+              "mes": 5,
+              "dato": "saldo",
+              "publicado": 566.5,
+              "calculado": -344.9,
+              "diferencia": 911.4
+            },
+            {
+              "anio": 1997,
+              "sector": "eif",
+              "mes": 6,
+              "dato": "saldo",
+              "publicado": 567.6,
+              "calculado": -348.4,
+              "diferencia": 916.0
+            },
+            {
+              "anio": 1997,
+              "sector": "eif",
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 568.5,
+              "calculado": -335.9,
+              "diferencia": 904.4
+            },
+            {
+              "anio": 1997,
+              "sector": "eif",
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 576.1,
+              "calculado": -338.1,
+              "diferencia": 914.2
+            },
+            {
+              "anio": 1997,
+              "sector": "eif",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 607.9,
+              "calculado": -366.7,
+              "diferencia": 974.6
+            },
+            {
+              "anio": 1997,
+              "sector": "total",
+              "mes": 1,
+              "dato": "saldo",
+              "publicado": 1450.6,
+              "calculado": 612.1,
+              "diferencia": 838.5
+            },
+            {
+              "anio": 1997,
+              "sector": "total",
+              "mes": 10,
+              "dato": "saldo",
+              "publicado": 1735.8,
+              "calculado": 771.5,
+              "diferencia": 964.3
+            },
+            {
+              "anio": 1997,
+              "sector": "total",
+              "mes": 11,
+              "dato": "saldo",
+              "publicado": 1731.1,
+              "calculado": 727.0,
+              "diferencia": 1004.1
+            },
+            {
+              "anio": 1997,
+              "sector": "total",
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 1701.6,
+              "calculado": 687.9,
+              "diferencia": 1013.7
+            },
+            {
+              "anio": 1997,
+              "sector": "total",
+              "mes": 2,
+              "dato": "saldo",
+              "publicado": 1422.2,
+              "calculado": 601.2,
+              "diferencia": 821.0
+            },
+            {
+              "anio": 1997,
+              "sector": "total",
+              "mes": 3,
+              "dato": "saldo",
+              "publicado": 1402.5,
+              "calculado": 573.4,
+              "diferencia": 829.1
+            },
+            {
+              "anio": 1997,
+              "sector": "total",
+              "mes": 4,
+              "dato": "saldo",
+              "publicado": 1497.9,
+              "calculado": 628.1,
+              "diferencia": 869.8
+            },
+            {
+              "anio": 1997,
+              "sector": "total",
+              "mes": 5,
+              "dato": "saldo",
+              "publicado": 1606.9,
+              "calculado": 695.5,
+              "diferencia": 911.4
+            },
+            {
+              "anio": 1997,
+              "sector": "total",
+              "mes": 6,
+              "dato": "saldo",
+              "publicado": 1610.0,
+              "calculado": 693.9,
+              "diferencia": 916.1
+            },
+            {
+              "anio": 1997,
+              "sector": "total",
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 1745.7,
+              "calculado": 841.2,
+              "diferencia": 904.5
+            },
+            {
+              "anio": 1997,
+              "sector": "total",
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 1735.3,
+              "calculado": 821.1,
+              "diferencia": 914.2
+            },
+            {
+              "anio": 1997,
+              "sector": "total",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 1750.6,
+              "calculado": 775.9,
+              "diferencia": 974.7
+            },
+            {
+              "anio": 1998,
+              "sector": "eif",
+              "mes": 1,
+              "dato": "saldo",
+              "publicado": 607.1,
+              "calculado": -346.5,
+              "diferencia": 953.6
+            },
+            {
+              "anio": 1998,
+              "sector": "eif",
+              "mes": 10,
+              "dato": "saldo",
+              "publicado": 910.9,
+              "calculado": -138.8,
+              "diferencia": 1049.7
+            },
+            {
+              "anio": 1998,
+              "sector": "eif",
+              "mes": 11,
+              "dato": "saldo",
+              "publicado": 897.9,
+              "calculado": -174.2,
+              "diferencia": 1072.1
+            },
+            {
+              "anio": 1998,
+              "sector": "eif",
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 998.2,
+              "calculado": -194.6,
+              "diferencia": 1192.8
+            },
+            {
+              "anio": 1998,
+              "sector": "eif",
+              "mes": 2,
+              "dato": "saldo",
+              "publicado": 595.5,
+              "calculado": -366.7,
+              "diferencia": 962.2
+            },
+            {
+              "anio": 1998,
+              "sector": "eif",
+              "mes": 3,
+              "dato": "saldo",
+              "publicado": 574.8,
+              "calculado": -348.4,
+              "diferencia": 923.2
+            },
+            {
+              "anio": 1998,
+              "sector": "eif",
+              "mes": 4,
+              "dato": "saldo",
+              "publicado": 621.7,
+              "calculado": -392.3,
+              "diferencia": 1014.0
+            },
+            {
+              "anio": 1998,
+              "sector": "eif",
+              "mes": 5,
+              "dato": "saldo",
+              "publicado": 796.7,
+              "calculado": -265.1,
+              "diferencia": 1061.8
+            },
+            {
+              "anio": 1998,
+              "sector": "eif",
+              "mes": 6,
+              "dato": "saldo",
+              "publicado": 795.2,
+              "calculado": -242.3,
+              "diferencia": 1037.5
+            },
+            {
+              "anio": 1998,
+              "sector": "eif",
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 878.3,
+              "calculado": -162.1,
+              "diferencia": 1040.4
+            },
+            {
+              "anio": 1998,
+              "sector": "eif",
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 868.4,
+              "calculado": -169.8,
+              "diferencia": 1038.2
+            },
+            {
+              "anio": 1998,
+              "sector": "eif",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 863.1,
+              "calculado": -169.3,
+              "diferencia": 1032.4
+            },
+            {
+              "anio": 1998,
+              "sector": "total",
+              "mes": 1,
+              "dato": "saldo",
+              "publicado": 1607.1,
+              "calculado": 653.5,
+              "diferencia": 953.6
+            },
+            {
+              "anio": 1998,
+              "sector": "total",
+              "mes": 10,
+              "dato": "saldo",
+              "publicado": 1900.3,
+              "calculado": 850.6,
+              "diferencia": 1049.7
+            },
+            {
+              "anio": 1998,
+              "sector": "total",
+              "mes": 11,
+              "dato": "saldo",
+              "publicado": 1896.5,
+              "calculado": 824.5,
+              "diferencia": 1072.0
+            },
+            {
+              "anio": 1998,
+              "sector": "total",
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 2061.6,
+              "calculado": 868.8,
+              "diferencia": 1192.8
+            },
+            {
+              "anio": 1998,
+              "sector": "total",
+              "mes": 2,
+              "dato": "saldo",
+              "publicado": 1546.6,
+              "calculado": 584.3,
+              "diferencia": 962.3
+            },
+            {
+              "anio": 1998,
+              "sector": "total",
+              "mes": 3,
+              "dato": "saldo",
+              "publicado": 1512.3,
+              "calculado": 589.2,
+              "diferencia": 923.1
+            },
+            {
+              "anio": 1998,
+              "sector": "total",
+              "mes": 4,
+              "dato": "saldo",
+              "publicado": 1596.2,
+              "calculado": 582.3,
+              "diferencia": 1013.9
+            },
+            {
+              "anio": 1998,
+              "sector": "total",
+              "mes": 5,
+              "dato": "saldo",
+              "publicado": 1841.8,
+              "calculado": 780.1,
+              "diferencia": 1061.7
+            },
+            {
+              "anio": 1998,
+              "sector": "total",
+              "mes": 6,
+              "dato": "saldo",
+              "publicado": 1841.5,
+              "calculado": 804.0,
+              "diferencia": 1037.5
+            },
+            {
+              "anio": 1998,
+              "sector": "total",
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 1931.3,
+              "calculado": 890.9,
+              "diferencia": 1040.4
+            },
+            {
+              "anio": 1998,
+              "sector": "total",
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 1950.9,
+              "calculado": 912.7,
+              "diferencia": 1038.2
+            },
+            {
+              "anio": 1998,
+              "sector": "total",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 1895.3,
+              "calculado": 863.0,
+              "diferencia": 1032.3
+            },
+            {
+              "anio": 1999,
+              "sector": "eif",
+              "mes": 1,
+              "dato": "saldo",
+              "publicado": 960.2,
+              "calculado": -178.6,
+              "diferencia": 1138.8
+            },
+            {
+              "anio": 1999,
+              "sector": "eif",
+              "mes": 10,
+              "dato": "saldo",
+              "publicado": 845.2,
+              "calculado": -42.2,
+              "diferencia": 887.4
+            },
+            {
+              "anio": 1999,
+              "sector": "eif",
+              "mes": 11,
+              "dato": "saldo",
+              "publicado": 948.1,
+              "calculado": 83.7,
+              "diferencia": 864.4
+            },
+            {
+              "anio": 1999,
+              "sector": "eif",
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 943.8,
+              "calculado": -15.3,
+              "diferencia": 959.1
+            },
+            {
+              "anio": 1999,
+              "sector": "eif",
+              "mes": 2,
+              "dato": "saldo",
+              "publicado": 959.2,
+              "calculado": -161.6,
+              "diferencia": 1120.8
+            },
+            {
+              "anio": 1999,
+              "sector": "eif",
+              "mes": 3,
+              "dato": "saldo",
+              "publicado": 968.5,
+              "calculado": -146.1,
+              "diferencia": 1114.6
+            },
+            {
+              "anio": 1999,
+              "sector": "eif",
+              "mes": 4,
+              "dato": "saldo",
+              "publicado": 979.3,
+              "calculado": -98.5,
+              "diferencia": 1077.8
+            },
+            {
+              "anio": 1999,
+              "sector": "eif",
+              "mes": 5,
+              "dato": "saldo",
+              "publicado": 918.3,
+              "calculado": -83.9,
+              "diferencia": 1002.2
+            },
+            {
+              "anio": 1999,
+              "sector": "eif",
+              "mes": 6,
+              "dato": "saldo",
+              "publicado": 871.9,
+              "calculado": -105.2,
+              "diferencia": 977.1
+            },
+            {
+              "anio": 1999,
+              "sector": "eif",
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 913.1,
+              "calculado": -45.1,
+              "diferencia": 958.2
+            },
+            {
+              "anio": 1999,
+              "sector": "eif",
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 898.3,
+              "calculado": -42.7,
+              "diferencia": 941.0
+            },
+            {
+              "anio": 1999,
+              "sector": "eif",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 901.2,
+              "calculado": -30.2,
+              "diferencia": 931.4
+            },
+            {
+              "anio": 1999,
+              "sector": "total",
+              "mes": 1,
+              "dato": "saldo",
+              "publicado": 1987.7,
+              "calculado": 848.9,
+              "diferencia": 1138.8
+            },
+            {
+              "anio": 1999,
+              "sector": "total",
+              "mes": 10,
+              "dato": "saldo",
+              "publicado": 1834.0,
+              "calculado": 946.7,
+              "diferencia": 887.3
+            },
+            {
+              "anio": 1999,
+              "sector": "total",
+              "mes": 11,
+              "dato": "saldo",
+              "publicado": 1932.7,
+              "calculado": 1068.3,
+              "diferencia": 864.4
+            },
+            {
+              "anio": 1999,
+              "sector": "total",
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 2057.4,
+              "calculado": 1098.3,
+              "diferencia": 959.1
+            },
+            {
+              "anio": 1999,
+              "sector": "total",
+              "mes": 2,
+              "dato": "saldo",
+              "publicado": 1985.5,
+              "calculado": 864.6,
+              "diferencia": 1120.9
+            },
+            {
+              "anio": 1999,
+              "sector": "total",
+              "mes": 3,
+              "dato": "saldo",
+              "publicado": 1957.8,
+              "calculado": 843.2,
+              "diferencia": 1114.6
+            },
+            {
+              "anio": 1999,
+              "sector": "total",
+              "mes": 4,
+              "dato": "saldo",
+              "publicado": 1937.9,
+              "calculado": 860.1,
+              "diferencia": 1077.8
+            },
+            {
+              "anio": 1999,
+              "sector": "total",
+              "mes": 5,
+              "dato": "saldo",
+              "publicado": 1891.6,
+              "calculado": 889.4,
+              "diferencia": 1002.2
+            },
+            {
+              "anio": 1999,
+              "sector": "total",
+              "mes": 6,
+              "dato": "saldo",
+              "publicado": 1873.3,
+              "calculado": 896.1,
+              "diferencia": 977.2
+            },
+            {
+              "anio": 1999,
+              "sector": "total",
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 1846.1,
+              "calculado": 887.9,
+              "diferencia": 958.2
+            },
+            {
+              "anio": 1999,
+              "sector": "total",
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 1843.8,
+              "calculado": 902.8,
+              "diferencia": 941.0
+            },
+            {
+              "anio": 1999,
+              "sector": "total",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 1954.9,
+              "calculado": 1023.5,
+              "diferencia": 931.4
+            },
+            {
+              "anio": 2000,
+              "sector": "eif",
+              "mes": 1,
+              "dato": "saldo",
+              "publicado": 976.1,
+              "calculado": 91.7,
+              "diferencia": 884.4
+            },
+            {
+              "anio": 2000,
+              "sector": "eif",
+              "mes": 10,
+              "dato": "saldo",
+              "publicado": 833.0,
+              "calculado": 230.7,
+              "diferencia": 602.3
+            },
+            {
+              "anio": 2000,
+              "sector": "eif",
+              "mes": 11,
+              "dato": "saldo",
+              "publicado": 860.0,
+              "calculado": 251.2,
+              "diferencia": 608.8
+            },
+            {
+              "anio": 2000,
+              "sector": "eif",
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 838.2,
+              "calculado": 252.4,
+              "diferencia": 585.8
+            },
+            {
+              "anio": 2000,
+              "sector": "eif",
+              "mes": 2,
+              "dato": "saldo",
+              "publicado": 931.6,
+              "calculado": 97.2,
+              "diferencia": 834.4
+            },
+            {
+              "anio": 2000,
+              "sector": "eif",
+              "mes": 3,
+              "dato": "saldo",
+              "publicado": 921.3,
+              "calculado": 97.3,
+              "diferencia": 824.0
+            },
+            {
+              "anio": 2000,
+              "sector": "eif",
+              "mes": 4,
+              "dato": "saldo",
+              "publicado": 943.8,
+              "calculado": 96.0,
+              "diferencia": 847.8
+            },
+            {
+              "anio": 2000,
+              "sector": "eif",
+              "mes": 5,
+              "dato": "saldo",
+              "publicado": 823.8,
+              "calculado": 50.8,
+              "diferencia": 773.0
+            },
+            {
+              "anio": 2000,
+              "sector": "eif",
+              "mes": 6,
+              "dato": "saldo",
+              "publicado": 834.2,
+              "calculado": 43.8,
+              "diferencia": 790.4
+            },
+            {
+              "anio": 2000,
+              "sector": "eif",
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 867.8,
+              "calculado": 127.0,
+              "diferencia": 740.8
+            },
+            {
+              "anio": 2000,
+              "sector": "eif",
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 917.3,
+              "calculado": 209.7,
+              "diferencia": 707.6
+            },
+            {
+              "anio": 2000,
+              "sector": "eif",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 901.1,
+              "calculado": 269.9,
+              "diferencia": 631.2
+            },
+            {
+              "anio": 2000,
+              "sector": "total",
+              "mes": 1,
+              "dato": "saldo",
+              "publicado": 2075.8,
+              "calculado": 1191.4,
+              "diferencia": 884.4
+            },
+            {
+              "anio": 2000,
+              "sector": "total",
+              "mes": 10,
+              "dato": "saldo",
+              "publicado": 1823.2,
+              "calculado": 1221.0,
+              "diferencia": 602.2
+            },
+            {
+              "anio": 2000,
+              "sector": "total",
+              "mes": 11,
+              "dato": "saldo",
+              "publicado": 1842.3,
+              "calculado": 1233.5,
+              "diferencia": 608.8
+            },
+            {
+              "anio": 2000,
+              "sector": "total",
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 1923.0,
+              "calculado": 1337.2,
+              "diferencia": 585.8
+            },
+            {
+              "anio": 2000,
+              "sector": "total",
+              "mes": 2,
+              "dato": "saldo",
+              "publicado": 2011.8,
+              "calculado": 1177.4,
+              "diferencia": 834.4
+            },
+            {
+              "anio": 2000,
+              "sector": "total",
+              "mes": 3,
+              "dato": "saldo",
+              "publicado": 1951.4,
+              "calculado": 1127.4,
+              "diferencia": 824.0
+            },
+            {
+              "anio": 2000,
+              "sector": "total",
+              "mes": 4,
+              "dato": "saldo",
+              "publicado": 1948.8,
+              "calculado": 1101.0,
+              "diferencia": 847.8
+            },
+            {
+              "anio": 2000,
+              "sector": "total",
+              "mes": 5,
+              "dato": "saldo",
+              "publicado": 1852.0,
+              "calculado": 1078.9,
+              "diferencia": 773.1
+            },
+            {
+              "anio": 2000,
+              "sector": "total",
+              "mes": 6,
+              "dato": "saldo",
+              "publicado": 1876.4,
+              "calculado": 1086.1,
+              "diferencia": 790.3
+            },
+            {
+              "anio": 2000,
+              "sector": "total",
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 1863.4,
+              "calculado": 1122.5,
+              "diferencia": 740.9
+            },
+            {
+              "anio": 2000,
+              "sector": "total",
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 1907.3,
+              "calculado": 1199.6,
+              "diferencia": 707.7
+            },
+            {
+              "anio": 2000,
+              "sector": "total",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 1884.2,
+              "calculado": 1253.0,
+              "diferencia": 631.2
+            },
+            {
+              "anio": 2001,
+              "sector": "eif",
+              "mes": 1,
+              "dato": "saldo",
+              "publicado": 880.9,
+              "calculado": 388.9,
+              "diferencia": 492.0
+            },
+            {
+              "anio": 2001,
+              "sector": "eif",
+              "mes": 10,
+              "dato": "saldo",
+              "publicado": 643.0,
+              "calculado": 475.6,
+              "diferencia": 167.4
+            },
+            {
+              "anio": 2001,
+              "sector": "eif",
+              "mes": 11,
+              "dato": "saldo",
+              "publicado": 664.3,
+              "calculado": 522.3,
+              "diferencia": 142.0
+            },
+            {
+              "anio": 2001,
+              "sector": "eif",
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 764.7,
+              "calculado": 609.9,
+              "diferencia": 154.8
+            },
+            {
+              "anio": 2001,
+              "sector": "eif",
+              "mes": 2,
+              "dato": "saldo",
+              "publicado": 836.3,
+              "calculado": 399.1,
+              "diferencia": 437.2
+            },
+            {
+              "anio": 2001,
+              "sector": "eif",
+              "mes": 3,
+              "dato": "saldo",
+              "publicado": 730.0,
+              "calculado": 371.0,
+              "diferencia": 359.0
+            },
+            {
+              "anio": 2001,
+              "sector": "eif",
+              "mes": 4,
+              "dato": "saldo",
+              "publicado": 707.0,
+              "calculado": 379.8,
+              "diferencia": 327.2
+            },
+            {
+              "anio": 2001,
+              "sector": "eif",
+              "mes": 5,
+              "dato": "saldo",
+              "publicado": 729.6,
+              "calculado": 423.6,
+              "diferencia": 306.0
+            },
+            {
+              "anio": 2001,
+              "sector": "eif",
+              "mes": 6,
+              "dato": "saldo",
+              "publicado": 674.1,
+              "calculado": 389.6,
+              "diferencia": 284.5
+            },
+            {
+              "anio": 2001,
+              "sector": "eif",
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 632.9,
+              "calculado": 391.1,
+              "diferencia": 241.8
+            },
+            {
+              "anio": 2001,
+              "sector": "eif",
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 659.6,
+              "calculado": 445.2,
+              "diferencia": 214.4
+            },
+            {
+              "anio": 2001,
+              "sector": "eif",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 672.1,
+              "calculado": 476.2,
+              "diferencia": 195.9
+            },
+            {
+              "anio": 2001,
+              "sector": "total",
+              "mes": 1,
+              "dato": "saldo",
+              "publicado": 1855.0,
+              "calculado": 1363.0,
+              "diferencia": 492.0
+            },
+            {
+              "anio": 2001,
+              "sector": "total",
+              "mes": 10,
+              "dato": "saldo",
+              "publicado": 1672.1,
+              "calculado": 1504.6,
+              "diferencia": 167.5
+            },
+            {
+              "anio": 2001,
+              "sector": "total",
+              "mes": 11,
+              "dato": "saldo",
+              "publicado": 1768.8,
+              "calculado": 1626.8,
+              "diferencia": 142.0
+            },
+            {
+              "anio": 2001,
+              "sector": "total",
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 1842.1,
+              "calculado": 1687.3,
+              "diferencia": 154.8
+            },
+            {
+              "anio": 2001,
+              "sector": "total",
+              "mes": 2,
+              "dato": "saldo",
+              "publicado": 1817.1,
+              "calculado": 1379.8,
+              "diferencia": 437.3
+            },
+            {
+              "anio": 2001,
+              "sector": "total",
+              "mes": 3,
+              "dato": "saldo",
+              "publicado": 1696.3,
+              "calculado": 1337.3,
+              "diferencia": 359.0
+            },
+            {
+              "anio": 2001,
+              "sector": "total",
+              "mes": 4,
+              "dato": "saldo",
+              "publicado": 1687.7,
+              "calculado": 1360.5,
+              "diferencia": 327.2
+            },
+            {
+              "anio": 2001,
+              "sector": "total",
+              "mes": 5,
+              "dato": "saldo",
+              "publicado": 1728.1,
+              "calculado": 1422.1,
+              "diferencia": 306.0
+            },
+            {
+              "anio": 2001,
+              "sector": "total",
+              "mes": 6,
+              "dato": "saldo",
+              "publicado": 1725.1,
+              "calculado": 1440.6,
+              "diferencia": 284.5
+            },
+            {
+              "anio": 2001,
+              "sector": "total",
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 1692.6,
+              "calculado": 1450.8,
+              "diferencia": 241.8
+            },
+            {
+              "anio": 2001,
+              "sector": "total",
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 1703.9,
+              "calculado": 1489.6,
+              "diferencia": 214.3
+            },
+            {
+              "anio": 2001,
+              "sector": "total",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 1697.0,
+              "calculado": 1501.1,
+              "diferencia": 195.9
+            },
+            {
+              "anio": 2002,
+              "sector": "eif",
+              "mes": 1,
+              "dato": "saldo",
+              "publicado": 772.6,
+              "calculado": 676.3,
+              "diferencia": 96.3
+            },
+            {
+              "anio": 2002,
+              "sector": "eif",
+              "mes": 10,
+              "dato": "saldo",
+              "publicado": 554.1,
+              "calculado": 366.5,
+              "diferencia": 187.6
+            },
+            {
+              "anio": 2002,
+              "sector": "eif",
+              "mes": 11,
+              "dato": "saldo",
+              "publicado": 562.1,
+              "calculado": 391.5,
+              "diferencia": 170.6
+            },
+            {
+              "anio": 2002,
+              "sector": "eif",
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 688.6,
+              "calculado": 506.0,
+              "diferencia": 182.6
+            },
+            {
+              "anio": 2002,
+              "sector": "eif",
+              "mes": 2,
+              "dato": "saldo",
+              "publicado": 750.6,
+              "calculado": 681.0,
+              "diferencia": 69.6
+            },
+            {
+              "anio": 2002,
+              "sector": "eif",
+              "mes": 3,
+              "dato": "saldo",
+              "publicado": 732.5,
+              "calculado": 676.1,
+              "diferencia": 56.4
+            },
+            {
+              "anio": 2002,
+              "sector": "eif",
+              "mes": 4,
+              "dato": "saldo",
+              "publicado": 764.5,
+              "calculado": 715.7,
+              "diferencia": 48.8
+            },
+            {
+              "anio": 2002,
+              "sector": "eif",
+              "mes": 5,
+              "dato": "saldo",
+              "publicado": 719.9,
+              "calculado": 644.1,
+              "diferencia": 75.8
+            },
+            {
+              "anio": 2002,
+              "sector": "eif",
+              "mes": 6,
+              "dato": "saldo",
+              "publicado": 700.3,
+              "calculado": 562.1,
+              "diferencia": 138.2
+            },
+            {
+              "anio": 2002,
+              "sector": "eif",
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 461.5,
+              "calculado": 243.5,
+              "diferencia": 218.0
+            },
+            {
+              "anio": 2002,
+              "sector": "eif",
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 448.3,
+              "calculado": 230.7,
+              "diferencia": 217.6
+            },
+            {
+              "anio": 2002,
+              "sector": "eif",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 523.4,
+              "calculado": 315.6,
+              "diferencia": 207.8
+            },
+            {
+              "anio": 2002,
+              "sector": "total",
+              "mes": 1,
+              "dato": "saldo",
+              "publicado": 1863.7,
+              "calculado": 1767.4,
+              "diferencia": 96.3
+            },
+            {
+              "anio": 2002,
+              "sector": "total",
+              "mes": 10,
+              "dato": "saldo",
+              "publicado": 1454.3,
+              "calculado": 1266.7,
+              "diferencia": 187.6
+            },
+            {
+              "anio": 2002,
+              "sector": "total",
+              "mes": 11,
+              "dato": "saldo",
+              "publicado": 1433.4,
+              "calculado": 1262.7,
+              "diferencia": 170.7
+            },
+            {
+              "anio": 2002,
+              "sector": "total",
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 1544.1,
+              "calculado": 1361.5,
+              "diferencia": 182.6
+            },
+            {
+              "anio": 2002,
+              "sector": "total",
+              "mes": 2,
+              "dato": "saldo",
+              "publicado": 1788.0,
+              "calculado": 1718.3,
+              "diferencia": 69.7
+            },
+            {
+              "anio": 2002,
+              "sector": "total",
+              "mes": 3,
+              "dato": "saldo",
+              "publicado": 1697.5,
+              "calculado": 1641.1,
+              "diferencia": 56.4
+            },
+            {
+              "anio": 2002,
+              "sector": "total",
+              "mes": 4,
+              "dato": "saldo",
+              "publicado": 1699.4,
+              "calculado": 1650.5,
+              "diferencia": 48.9
+            },
+            {
+              "anio": 2002,
+              "sector": "total",
+              "mes": 5,
+              "dato": "saldo",
+              "publicado": 1699.9,
+              "calculado": 1624.1,
+              "diferencia": 75.8
+            },
+            {
+              "anio": 2002,
+              "sector": "total",
+              "mes": 6,
+              "dato": "saldo",
+              "publicado": 1606.2,
+              "calculado": 1468.0,
+              "diferencia": 138.2
+            },
+            {
+              "anio": 2002,
+              "sector": "total",
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 1282.6,
+              "calculado": 1064.7,
+              "diferencia": 217.9
+            },
+            {
+              "anio": 2002,
+              "sector": "total",
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 1389.3,
+              "calculado": 1171.8,
+              "diferencia": 217.5
+            },
+            {
+              "anio": 2002,
+              "sector": "total",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 1448.2,
+              "calculado": 1240.4,
+              "diferencia": 207.8
+            },
+            {
+              "anio": 2003,
+              "sector": "eif",
+              "mes": 1,
+              "dato": "saldo",
+              "publicado": 582.7,
+              "calculado": 493.7,
+              "diferencia": 89.0
+            },
+            {
+              "anio": 2003,
+              "sector": "eif",
+              "mes": 10,
+              "dato": "saldo",
+              "publicado": 350.1,
+              "calculado": 309.6,
+              "diferencia": 40.5
+            },
+            {
+              "anio": 2003,
+              "sector": "eif",
+              "mes": 11,
+              "dato": "saldo",
+              "publicado": 470.2,
+              "calculado": 431.2,
+              "diferencia": 39.0
+            },
+            {
+              "anio": 2003,
+              "sector": "eif",
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 575.1,
+              "calculado": 513.0,
+              "diferencia": 62.1
+            },
+            {
+              "anio": 2003,
+              "sector": "eif",
+              "mes": 2,
+              "dato": "saldo",
+              "publicado": 579.7,
+              "calculado": 490.6,
+              "diferencia": 89.1
+            },
+            {
+              "anio": 2003,
+              "sector": "eif",
+              "mes": 3,
+              "dato": "saldo",
+              "publicado": 566.7,
+              "calculado": 475.9,
+              "diferencia": 90.8
+            },
+            {
+              "anio": 2003,
+              "sector": "eif",
+              "mes": 4,
+              "dato": "saldo",
+              "publicado": 575.5,
+              "calculado": 499.6,
+              "diferencia": 75.9
+            },
+            {
+              "anio": 2003,
+              "sector": "eif",
+              "mes": 5,
+              "dato": "saldo",
+              "publicado": 575.5,
+              "calculado": 494.1,
+              "diferencia": 81.4
+            },
+            {
+              "anio": 2003,
+              "sector": "eif",
+              "mes": 6,
+              "dato": "saldo",
+              "publicado": 562.2,
+              "calculado": 480.0,
+              "diferencia": 82.2
+            },
+            {
+              "anio": 2003,
+              "sector": "eif",
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 582.6,
+              "calculado": 520.3,
+              "diferencia": 62.3
+            },
+            {
+              "anio": 2003,
+              "sector": "eif",
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 587.9,
+              "calculado": 539.3,
+              "diferencia": 48.6
+            },
+            {
+              "anio": 2003,
+              "sector": "eif",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 618.6,
+              "calculado": 568.7,
+              "diferencia": 49.9
+            },
+            {
+              "anio": 2003,
+              "sector": "total",
+              "mes": 1,
+              "dato": "saldo",
+              "publicado": 1468.4,
+              "calculado": 1379.4,
+              "diferencia": 89.0
+            },
+            {
+              "anio": 2003,
+              "sector": "total",
+              "mes": 10,
+              "dato": "saldo",
+              "publicado": 1366.8,
+              "calculado": 1326.2,
+              "diferencia": 40.6
+            },
+            {
+              "anio": 2003,
+              "sector": "total",
+              "mes": 11,
+              "dato": "saldo",
+              "publicado": 1367.2,
+              "calculado": 1328.2,
+              "diferencia": 39.0
+            },
+            {
+              "anio": 2003,
+              "sector": "total",
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 1557.9,
+              "calculado": 1495.8,
+              "diferencia": 62.1
+            },
+            {
+              "anio": 2003,
+              "sector": "total",
+              "mes": 2,
+              "dato": "saldo",
+              "publicado": 1306.6,
+              "calculado": 1217.4,
+              "diferencia": 89.2
+            },
+            {
+              "anio": 2003,
+              "sector": "total",
+              "mes": 3,
+              "dato": "saldo",
+              "publicado": 1297.8,
+              "calculado": 1207.0,
+              "diferencia": 90.8
+            },
+            {
+              "anio": 2003,
+              "sector": "total",
+              "mes": 4,
+              "dato": "saldo",
+              "publicado": 1338.2,
+              "calculado": 1262.2,
+              "diferencia": 76.0
+            },
+            {
+              "anio": 2003,
+              "sector": "total",
+              "mes": 5,
+              "dato": "saldo",
+              "publicado": 1332.3,
+              "calculado": 1250.9,
+              "diferencia": 81.4
+            },
+            {
+              "anio": 2003,
+              "sector": "total",
+              "mes": 6,
+              "dato": "saldo",
+              "publicado": 1433.5,
+              "calculado": 1351.2,
+              "diferencia": 82.3
+            },
+            {
+              "anio": 2003,
+              "sector": "total",
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 1458.4,
+              "calculado": 1396.1,
+              "diferencia": 62.3
+            },
+            {
+              "anio": 2003,
+              "sector": "total",
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 1454.2,
+              "calculado": 1405.6,
+              "diferencia": 48.6
+            },
+            {
+              "anio": 2003,
+              "sector": "total",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 1525.4,
+              "calculado": 1475.5,
+              "diferencia": 49.9
+            },
+            {
+              "anio": 2004,
+              "sector": "eif",
+              "mes": 1,
+              "dato": "saldo",
+              "publicado": 532.2,
+              "calculado": 506.8,
+              "diferencia": 25.4
+            },
+            {
+              "anio": 2004,
+              "sector": "eif",
+              "mes": 10,
+              "dato": "saldo",
+              "publicado": 571.7,
+              "calculado": 525.1,
+              "diferencia": 46.6
+            },
+            {
+              "anio": 2004,
+              "sector": "eif",
+              "mes": 11,
+              "dato": "saldo",
+              "publicado": 588.3,
+              "calculado": 541.5,
+              "diferencia": 46.8
+            },
+            {
+              "anio": 2004,
+              "sector": "eif",
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 556.9,
+              "calculado": 484.8,
+              "diferencia": 72.1
+            },
+            {
+              "anio": 2004,
+              "sector": "eif",
+              "mes": 2,
+              "dato": "saldo",
+              "publicado": 492.2,
+              "calculado": 464.0,
+              "diferencia": 28.2
+            },
+            {
+              "anio": 2004,
+              "sector": "eif",
+              "mes": 3,
+              "dato": "saldo",
+              "publicado": 533.7,
+              "calculado": 489.3,
+              "diferencia": 44.4
+            },
+            {
+              "anio": 2004,
+              "sector": "eif",
+              "mes": 4,
+              "dato": "saldo",
+              "publicado": 499.8,
+              "calculado": 452.6,
+              "diferencia": 47.2
+            },
+            {
+              "anio": 2004,
+              "sector": "eif",
+              "mes": 5,
+              "dato": "saldo",
+              "publicado": 554.5,
+              "calculado": 512.7,
+              "diferencia": 41.8
+            },
+            {
+              "anio": 2004,
+              "sector": "eif",
+              "mes": 6,
+              "dato": "saldo",
+              "publicado": 468.4,
+              "calculado": 396.2,
+              "diferencia": 72.2
+            },
+            {
+              "anio": 2004,
+              "sector": "eif",
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 464.4,
+              "calculado": 413.8,
+              "diferencia": 50.6
+            },
+            {
+              "anio": 2004,
+              "sector": "eif",
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 527.4,
+              "calculado": 474.0,
+              "diferencia": 53.4
+            },
+            {
+              "anio": 2004,
+              "sector": "eif",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 592.5,
+              "calculado": 544.6,
+              "diferencia": 47.9
+            },
+            {
+              "anio": 2004,
+              "sector": "total",
+              "mes": 1,
+              "dato": "saldo",
+              "publicado": 1432.9,
+              "calculado": 1407.5,
+              "diferencia": 25.4
+            },
+            {
+              "anio": 2004,
+              "sector": "total",
+              "mes": 10,
+              "dato": "saldo",
+              "publicado": 1584.8,
+              "calculado": 1538.3,
+              "diferencia": 46.5
+            },
+            {
+              "anio": 2004,
+              "sector": "total",
+              "mes": 11,
+              "dato": "saldo",
+              "publicado": 1666.1,
+              "calculado": 1619.3,
+              "diferencia": 46.8
+            },
+            {
+              "anio": 2004,
+              "sector": "total",
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 1698.6,
+              "calculado": 1626.5,
+              "diferencia": 72.1
+            },
+            {
+              "anio": 2004,
+              "sector": "total",
+              "mes": 2,
+              "dato": "saldo",
+              "publicado": 1361.8,
+              "calculado": 1333.7,
+              "diferencia": 28.1
+            },
+            {
+              "anio": 2004,
+              "sector": "total",
+              "mes": 3,
+              "dato": "saldo",
+              "publicado": 1431.1,
+              "calculado": 1386.7,
+              "diferencia": 44.4
+            },
+            {
+              "anio": 2004,
+              "sector": "total",
+              "mes": 4,
+              "dato": "saldo",
+              "publicado": 1303.1,
+              "calculado": 1255.9,
+              "diferencia": 47.2
+            },
+            {
+              "anio": 2004,
+              "sector": "total",
+              "mes": 5,
+              "dato": "saldo",
+              "publicado": 1384.1,
+              "calculado": 1342.2,
+              "diferencia": 41.9
+            },
+            {
+              "anio": 2004,
+              "sector": "total",
+              "mes": 6,
+              "dato": "saldo",
+              "publicado": 1285.1,
+              "calculado": 1212.9,
+              "diferencia": 72.2
+            },
+            {
+              "anio": 2004,
+              "sector": "total",
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 1339.1,
+              "calculado": 1288.5,
+              "diferencia": 50.6
+            },
+            {
+              "anio": 2004,
+              "sector": "total",
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 1440.5,
+              "calculado": 1387.1,
+              "diferencia": 53.4
+            },
+            {
+              "anio": 2004,
+              "sector": "total",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 1558.2,
+              "calculado": 1510.4,
+              "diferencia": 47.8
+            },
+            {
+              "anio": 2005,
+              "sector": "eif",
+              "mes": 1,
+              "dato": "saldo",
+              "publicado": 591.2,
+              "calculado": 549.2,
+              "diferencia": 42.0
+            },
+            {
+              "anio": 2005,
+              "sector": "eif",
+              "mes": 10,
+              "dato": "saldo",
+              "publicado": 807.9,
+              "calculado": 777.9,
+              "diferencia": 30.0
+            },
+            {
+              "anio": 2005,
+              "sector": "eif",
+              "mes": 11,
+              "dato": "saldo",
+              "publicado": 815.7,
+              "calculado": 787.7,
+              "diferencia": 28.0
+            },
+            {
+              "anio": 2005,
+              "sector": "eif",
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 753.4,
+              "calculado": 719.5,
+              "diferencia": 33.9
+            },
+            {
+              "anio": 2005,
+              "sector": "eif",
+              "mes": 2,
+              "dato": "saldo",
+              "publicado": 586.7,
+              "calculado": 545.3,
+              "diferencia": 41.4
+            },
+            {
+              "anio": 2005,
+              "sector": "eif",
+              "mes": 3,
+              "dato": "saldo",
+              "publicado": 603.9,
+              "calculado": 564.1,
+              "diferencia": 39.8
+            },
+            {
+              "anio": 2005,
+              "sector": "eif",
+              "mes": 4,
+              "dato": "saldo",
+              "publicado": 647.0,
+              "calculado": 610.9,
+              "diferencia": 36.1
+            },
+            {
+              "anio": 2005,
+              "sector": "eif",
+              "mes": 5,
+              "dato": "saldo",
+              "publicado": 645.9,
+              "calculado": 615.7,
+              "diferencia": 30.2
+            },
+            {
+              "anio": 2005,
+              "sector": "eif",
+              "mes": 6,
+              "dato": "saldo",
+              "publicado": 640.3,
+              "calculado": 596.5,
+              "diferencia": 43.8
+            },
+            {
+              "anio": 2005,
+              "sector": "eif",
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 670.3,
+              "calculado": 637.0,
+              "diferencia": 33.3
+            },
+            {
+              "anio": 2005,
+              "sector": "eif",
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 720.2,
+              "calculado": 688.2,
+              "diferencia": 32.0
+            },
+            {
+              "anio": 2005,
+              "sector": "eif",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 763.2,
+              "calculado": 733.6,
+              "diferencia": 29.6
+            },
+            {
+              "anio": 2005,
+              "sector": "total",
+              "mes": 1,
+              "dato": "saldo",
+              "publicado": 1629.0,
+              "calculado": 1587.1,
+              "diferencia": 41.9
+            },
+            {
+              "anio": 2005,
+              "sector": "total",
+              "mes": 10,
+              "dato": "saldo",
+              "publicado": 2360.6,
+              "calculado": 2330.6,
+              "diferencia": 30.0
+            },
+            {
+              "anio": 2005,
+              "sector": "total",
+              "mes": 11,
+              "dato": "saldo",
+              "publicado": 2500.3,
+              "calculado": 2472.3,
+              "diferencia": 28.0
+            },
+            {
+              "anio": 2005,
+              "sector": "total",
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 2503.1,
+              "calculado": 2469.2,
+              "diferencia": 33.9
+            },
+            {
+              "anio": 2005,
+              "sector": "total",
+              "mes": 2,
+              "dato": "saldo",
+              "publicado": 1654.1,
+              "calculado": 1612.8,
+              "diferencia": 41.3
+            },
+            {
+              "anio": 2005,
+              "sector": "total",
+              "mes": 3,
+              "dato": "saldo",
+              "publicado": 1661.2,
+              "calculado": 1621.3,
+              "diferencia": 39.9
+            },
+            {
+              "anio": 2005,
+              "sector": "total",
+              "mes": 4,
+              "dato": "saldo",
+              "publicado": 1775.2,
+              "calculado": 1739.2,
+              "diferencia": 36.0
+            },
+            {
+              "anio": 2005,
+              "sector": "total",
+              "mes": 5,
+              "dato": "saldo",
+              "publicado": 1766.1,
+              "calculado": 1736.0,
+              "diferencia": 30.1
+            },
+            {
+              "anio": 2005,
+              "sector": "total",
+              "mes": 6,
+              "dato": "saldo",
+              "publicado": 1829.3,
+              "calculado": 1785.6,
+              "diferencia": 43.7
+            },
+            {
+              "anio": 2005,
+              "sector": "total",
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 1948.5,
+              "calculado": 1915.2,
+              "diferencia": 33.3
+            },
+            {
+              "anio": 2005,
+              "sector": "total",
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 2088.4,
+              "calculado": 2056.4,
+              "diferencia": 32.0
+            },
+            {
+              "anio": 2005,
+              "sector": "total",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 2183.9,
+              "calculado": 2154.2,
+              "diferencia": 29.7
+            }
+          ],
+          "texto": "Reservas o activos externos netos = Reservas o activos externos brutos − Obligaciones externas"
+        },
+        {
+          "formula": "total = bcb + eif + fpa + firp + fpas",
+          "entre": "sector",
+          "comprobada_en": 612,
+          "no_cumple": [],
+          "texto": "Total de reservas y activos externos = Banco Central de Bolivia + Entidades de intermediación financiera + Fondo de Protección al Ahorrista + Fondo para la Revolución Industrial y Productiva + Fondo de Protección al Asegurado"
+        }
+      ]
+    },
+    {
+      "name": "reservas_1990_2012_anual",
+      "title": "Reservas y activos externos consolidados (1990–2012): cifras anuales",
+      "description": "Reservas internacionales del BCB y activos externos de las entidades de intermediación financiera y de los fondos públicos: netos, brutos y obligaciones externas, en millones de dólares. Hasta 1995 hay un dato por año, a fin de año; después, uno por mes. Una cifra por año: el saldo a fin de año o el promedio del año, según la columna `dato`.",
+      "path": "reservas_1990_2012_anual.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2203,
+      "hash": "sha256:aea50f309d6074e1d931c33c478084b2ae1650b028287c09d876c355b1ad8610",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "netos",
+              "brutos",
+              "obligaciones"
+            ]
+          },
+          {
+            "name": "sector",
+            "type": "string",
+            "description": "Desglose de la partida por `sector`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "bcb",
+                "label": "Banco Central de Bolivia"
+              },
+              {
+                "value": "eif",
+                "label": "Entidades de intermediación financiera"
+              },
+              {
+                "value": "fpa",
+                "label": "Fondo de Protección al Ahorrista"
+              },
+              {
+                "value": "firp",
+                "label": "Fondo para la Revolución Industrial y Productiva"
+              },
+              {
+                "value": "fpas",
+                "label": "Fondo de Protección al Asegurado"
+              },
+              {
+                "value": "total",
+                "label": "Total de reservas y activos externos"
+              }
+            ]
+          },
+          {
+            "name": "dato",
+            "type": "string",
+            "description": "Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "saldo",
+                "label": "Saldo a fin de periodo"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "sector",
+          "dato"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1990,
+        "fin": 1996,
+        "frecuencia": "anual"
+      },
+      "x-filas": 63,
+      "x-notas": [
+        "Corresponde a activos y obligaciones de corto plazo.",
+        "A partir del 30 de junio 2003 se excluyen los Pesos Andinos de los Activos Internacionales de Reserva.",
+        "En fecha 19 de enero 2006, se efectivizó la condonación de la deuda con el FMI en el marco de la Iniciativa Multilateral de Alivio de Deuda del Grupo de los Ocho. En aplicación de Normas Internacionales, a partir del 31 de enero 2006, los aportes al FLAR no forman parte de las RIN y se incorporan a Otros Activos Externos Internacionales del BCB. En fecha 28 de julio 2006, se procedió a la reclasificación de la cuenta \"intereses devengados s/asignaciones DEGs\", dejando la misma de formar parte de las RIN e incorporándose a la cuenta monetaria patrimonial del BCB \"Asignaciones DEG\". Esta reclasificación se aplica desde enero 2006."
+      ],
+      "x-variables": [
+        {
+          "nombre": "netos",
+          "rotulo": "Reservas o activos externos netos",
+          "rotulo_fuente": "1",
+          "tipo": "compuesta",
+          "valores_sector": [
+            "bcb",
+            "eif",
+            "fpa",
+            "firp",
+            "fpas",
+            "total"
+          ]
+        },
+        {
+          "nombre": "brutos",
+          "rotulo": "Reservas o activos externos brutos",
+          "rotulo_fuente": "2",
+          "tipo": "basica",
+          "valores_sector": [
+            "bcb",
+            "eif",
+            "fpa",
+            "firp",
+            "fpas",
+            "total"
+          ]
+        },
+        {
+          "nombre": "obligaciones",
+          "rotulo": "Obligaciones externas",
+          "rotulo_fuente": "3",
+          "tipo": "basica",
+          "valores_sector": [
+            "bcb",
+            "eif",
+            "fpa",
+            "firp",
+            "fpas",
+            "total"
+          ]
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "netos = brutos - obligaciones",
+          "comprobada_en": 21,
+          "no_cumple": [
+            {
+              "anio": 1990,
+              "sector": "eif",
+              "dato": "saldo",
+              "publicado": 77.1,
+              "calculado": 24.7,
+              "diferencia": 52.4
+            },
+            {
+              "anio": 1990,
+              "sector": "total",
+              "dato": "saldo",
+              "publicado": 209.4,
+              "calculado": 157.0,
+              "diferencia": 52.4
+            },
+            {
+              "anio": 1991,
+              "sector": "eif",
+              "dato": "saldo",
+              "publicado": 98.0,
+              "calculado": 10.6,
+              "diferencia": 87.4
+            },
+            {
+              "anio": 1991,
+              "sector": "total",
+              "dato": "saldo",
+              "publicado": 298.3,
+              "calculado": 210.8,
+              "diferencia": 87.5
+            },
+            {
+              "anio": 1992,
+              "sector": "eif",
+              "dato": "saldo",
+              "publicado": 169.3,
+              "calculado": -27.5,
+              "diferencia": 196.8
+            },
+            {
+              "anio": 1992,
+              "sector": "total",
+              "dato": "saldo",
+              "publicado": 402.7,
+              "calculado": 206.0,
+              "diferencia": 196.7
+            },
+            {
+              "anio": 1993,
+              "sector": "eif",
+              "dato": "saldo",
+              "publicado": 293.6,
+              "calculado": -165.4,
+              "diferencia": 459.0
+            },
+            {
+              "anio": 1993,
+              "sector": "total",
+              "dato": "saldo",
+              "publicado": 664.5,
+              "calculado": 205.5,
+              "diferencia": 459.0
+            },
+            {
+              "anio": 1994,
+              "sector": "eif",
+              "dato": "saldo",
+              "publicado": 393.5,
+              "calculado": -258.9,
+              "diferencia": 652.4
+            },
+            {
+              "anio": 1994,
+              "sector": "total",
+              "dato": "saldo",
+              "publicado": 895.9,
+              "calculado": 243.5,
+              "diferencia": 652.4
+            },
+            {
+              "anio": 1995,
+              "sector": "eif",
+              "dato": "saldo",
+              "publicado": 489.8,
+              "calculado": -303.0,
+              "diferencia": 792.8
+            },
+            {
+              "anio": 1995,
+              "sector": "total",
+              "dato": "saldo",
+              "publicado": 1140.1,
+              "calculado": 347.3,
+              "diferencia": 792.8
+            },
+            {
+              "anio": 1996,
+              "sector": "eif",
+              "dato": "saldo",
+              "publicado": 527.2,
+              "calculado": -315.5,
+              "diferencia": 842.7
+            },
+            {
+              "anio": 1996,
+              "sector": "total",
+              "dato": "saldo",
+              "publicado": 1478.0,
+              "calculado": 635.3,
+              "diferencia": 842.7
+            }
+          ],
+          "texto": "Reservas o activos externos netos = Reservas o activos externos brutos − Obligaciones externas"
+        },
+        {
+          "formula": "total = bcb + eif + fpa + firp + fpas",
+          "entre": "sector",
+          "comprobada_en": 21,
+          "no_cumple": [],
+          "texto": "Total de reservas y activos externos = Banco Central de Bolivia + Entidades de intermediación financiera + Fondo de Protección al Ahorrista + Fondo para la Revolución Industrial y Productiva + Fondo de Protección al Asegurado"
+        }
+      ]
+    },
+    {
+      "name": "reservas_2013",
+      "title": "Reservas y activos externos consolidados (desde 2013)",
+      "description": "Reservas internacionales del BCB y activos externos de las entidades de intermediación financiera y de los fondos públicos: netos, brutos y obligaciones externas, en millones de dólares. Hasta 1995 hay un dato por año, a fin de año; después, uno por mes.",
+      "path": "reservas_2013.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 10278,
+      "hash": "sha256:6e7e990e357e89b573013a94916bb78473f69f5418c8a46d62df365db3faec46",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "netos",
+              "brutos",
+              "obligaciones"
+            ]
+          },
+          {
+            "name": "sector",
+            "type": "string",
+            "description": "Desglose de la partida por `sector`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "bcb",
+                "label": "Banco Central de Bolivia"
+              },
+              {
+                "value": "eif",
+                "label": "Entidades de intermediación financiera"
+              },
+              {
+                "value": "fpa",
+                "label": "Fondo de Protección al Ahorrista"
+              },
+              {
+                "value": "firp",
+                "label": "Fondo para la Revolución Industrial y Productiva"
+              },
+              {
+                "value": "fondos_proteccion_me",
+                "label": "Fondos de protección al ahorrista y al asegurado (FPA y FPAH), en moneda extranjera"
+              },
+              {
+                "value": "fpas",
+                "label": "Fondo de Protección al Asegurado"
+              },
+              {
+                "value": "fpieeh",
+                "label": "Fondo de Promoción para la Inversión en Exploración y Explotación de Hidrocarburos"
+              },
+              {
+                "value": "total",
+                "label": "Total de reservas y activos externos"
+              }
+            ]
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre)."
+          },
+          {
+            "name": "dato",
+            "type": "string",
+            "description": "Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "saldo",
+                "label": "Saldo a fin de periodo"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "mes",
+          "variable",
+          "sector",
+          "dato"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2013,
+        "fin": 2025,
+        "frecuencia": "mensual"
+      },
+      "x-filas": 2206,
+      "x-variables": [
+        {
+          "nombre": "netos",
+          "rotulo": "Reservas o activos externos netos",
+          "rotulo_fuente": "1",
+          "tipo": "compuesta",
+          "valores_sector": [
+            "bcb",
+            "eif",
+            "fpa",
+            "firp",
+            "fondos_proteccion_me",
+            "fpas",
+            "fpieeh",
+            "total"
+          ]
+        },
+        {
+          "nombre": "brutos",
+          "rotulo": "Reservas o activos externos brutos",
+          "rotulo_fuente": "2",
+          "tipo": "basica",
+          "valores_sector": [
+            "bcb",
+            "eif",
+            "fpa",
+            "firp",
+            "fondos_proteccion_me",
+            "fpas",
+            "fpieeh",
+            "total"
+          ]
+        },
+        {
+          "nombre": "obligaciones",
+          "rotulo": "Obligaciones externas",
+          "rotulo_fuente": "3",
+          "tipo": "basica",
+          "valores_sector": [
+            "bcb",
+            "eif",
+            "fpa",
+            "firp",
+            "fondos_proteccion_me",
+            "fpas",
+            "fpieeh",
+            "total"
+          ]
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "netos = brutos - obligaciones",
+          "comprobada_en": 869,
+          "no_cumple": [
+            {
+              "anio": 2024,
+              "sector": "bcb",
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 1976.0,
+              "calculado": 1976.5,
+              "diferencia": -0.5
+            },
+            {
+              "anio": 2024,
+              "sector": "total",
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 2434.7,
+              "calculado": 2435.2,
+              "diferencia": -0.5
+            },
+            {
+              "anio": 2025,
+              "sector": "eif",
+              "mes": 10,
+              "dato": "saldo",
+              "publicado": 449.6,
+              "calculado": 450.5,
+              "diferencia": -0.9
+            },
+            {
+              "anio": 2025,
+              "sector": "eif",
+              "mes": 11,
+              "dato": "saldo",
+              "publicado": 434.8,
+              "calculado": 435.8,
+              "diferencia": -1.0
+            },
+            {
+              "anio": 2025,
+              "sector": "eif",
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 464.1,
+              "calculado": 465.1,
+              "diferencia": -1.0
+            },
+            {
+              "anio": 2025,
+              "sector": "eif",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 433.6,
+              "calculado": 434.5,
+              "diferencia": -0.9
+            },
+            {
+              "anio": 2025,
+              "sector": "total",
+              "mes": 10,
+              "dato": "saldo",
+              "publicado": 3676.5,
+              "calculado": 3677.4,
+              "diferencia": -0.9
+            },
+            {
+              "anio": 2025,
+              "sector": "total",
+              "mes": 11,
+              "dato": "saldo",
+              "publicado": 3696.2,
+              "calculado": 3697.2,
+              "diferencia": -1.0
+            },
+            {
+              "anio": 2025,
+              "sector": "total",
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 4177.3,
+              "calculado": 4178.4,
+              "diferencia": -1.1
+            }
+          ],
+          "texto": "Reservas o activos externos netos = Reservas o activos externos brutos − Obligaciones externas"
+        },
+        {
+          "formula": "total = bcb + eif + firp + fondos_proteccion_me + fpieeh",
+          "entre": "sector",
+          "comprobada_en": 468,
+          "no_cumple": [
+            {
+              "anio": 2025,
+              "variable": "obligaciones",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 7.3,
+              "calculado": 6.4,
+              "diferencia": 0.9
+            }
+          ],
+          "texto": "Total de reservas y activos externos = Banco Central de Bolivia + Entidades de intermediación financiera + Fondo para la Revolución Industrial y Productiva + Fondos de protección al ahorrista y al asegurado (FPA y FPAH), en moneda extranjera + Fondo de Promoción para la Inversión en Exploración y Explotación de Hidrocarburos"
+        },
+        {
+          "formula": "fondos_proteccion_me = fpa + fpas",
+          "entre": "sector",
+          "comprobada_en": 240,
+          "no_cumple": [
+            {
+              "anio": 2019,
+              "variable": "brutos",
+              "mes": 1,
+              "dato": "saldo",
+              "publicado": 144.1,
+              "calculado": 135.0,
+              "diferencia": 9.1
+            },
+            {
+              "anio": 2019,
+              "variable": "brutos",
+              "mes": 10,
+              "dato": "saldo",
+              "publicado": 160.9,
+              "calculado": 149.9,
+              "diferencia": 11.0
+            },
+            {
+              "anio": 2019,
+              "variable": "brutos",
+              "mes": 11,
+              "dato": "saldo",
+              "publicado": 161.1,
+              "calculado": 150.2,
+              "diferencia": 10.9
+            },
+            {
+              "anio": 2019,
+              "variable": "brutos",
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 161.4,
+              "calculado": 150.4,
+              "diferencia": 11.0
+            },
+            {
+              "anio": 2019,
+              "variable": "brutos",
+              "mes": 2,
+              "dato": "saldo",
+              "publicado": 144.4,
+              "calculado": 135.3,
+              "diferencia": 9.1
+            },
+            {
+              "anio": 2019,
+              "variable": "brutos",
+              "mes": 3,
+              "dato": "saldo",
+              "publicado": 144.7,
+              "calculado": 135.6,
+              "diferencia": 9.1
+            },
+            {
+              "anio": 2019,
+              "variable": "brutos",
+              "mes": 4,
+              "dato": "saldo",
+              "publicado": 149.7,
+              "calculado": 139.9,
+              "diferencia": 9.8
+            },
+            {
+              "anio": 2019,
+              "variable": "brutos",
+              "mes": 5,
+              "dato": "saldo",
+              "publicado": 150.0,
+              "calculado": 140.3,
+              "diferencia": 9.7
+            },
+            {
+              "anio": 2019,
+              "variable": "brutos",
+              "mes": 6,
+              "dato": "saldo",
+              "publicado": 150.3,
+              "calculado": 140.6,
+              "diferencia": 9.7
+            },
+            {
+              "anio": 2019,
+              "variable": "brutos",
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 155.3,
+              "calculado": 145.0,
+              "diferencia": 10.3
+            },
+            {
+              "anio": 2019,
+              "variable": "brutos",
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 155.7,
+              "calculado": 145.3,
+              "diferencia": 10.4
+            },
+            {
+              "anio": 2019,
+              "variable": "brutos",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 155.9,
+              "calculado": 145.5,
+              "diferencia": 10.4
+            },
+            {
+              "anio": 2019,
+              "variable": "netos",
+              "mes": 1,
+              "dato": "saldo",
+              "publicado": 144.1,
+              "calculado": 135.0,
+              "diferencia": 9.1
+            },
+            {
+              "anio": 2019,
+              "variable": "netos",
+              "mes": 10,
+              "dato": "saldo",
+              "publicado": 160.9,
+              "calculado": 149.9,
+              "diferencia": 11.0
+            },
+            {
+              "anio": 2019,
+              "variable": "netos",
+              "mes": 11,
+              "dato": "saldo",
+              "publicado": 161.1,
+              "calculado": 150.2,
+              "diferencia": 10.9
+            },
+            {
+              "anio": 2019,
+              "variable": "netos",
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 161.4,
+              "calculado": 150.4,
+              "diferencia": 11.0
+            },
+            {
+              "anio": 2019,
+              "variable": "netos",
+              "mes": 2,
+              "dato": "saldo",
+              "publicado": 144.4,
+              "calculado": 135.3,
+              "diferencia": 9.1
+            },
+            {
+              "anio": 2019,
+              "variable": "netos",
+              "mes": 3,
+              "dato": "saldo",
+              "publicado": 144.7,
+              "calculado": 135.6,
+              "diferencia": 9.1
+            },
+            {
+              "anio": 2019,
+              "variable": "netos",
+              "mes": 4,
+              "dato": "saldo",
+              "publicado": 149.7,
+              "calculado": 139.9,
+              "diferencia": 9.8
+            },
+            {
+              "anio": 2019,
+              "variable": "netos",
+              "mes": 5,
+              "dato": "saldo",
+              "publicado": 150.0,
+              "calculado": 140.3,
+              "diferencia": 9.7
+            },
+            {
+              "anio": 2019,
+              "variable": "netos",
+              "mes": 6,
+              "dato": "saldo",
+              "publicado": 150.3,
+              "calculado": 140.6,
+              "diferencia": 9.7
+            },
+            {
+              "anio": 2019,
+              "variable": "netos",
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 155.3,
+              "calculado": 145.0,
+              "diferencia": 10.3
+            },
+            {
+              "anio": 2019,
+              "variable": "netos",
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 155.7,
+              "calculado": 145.3,
+              "diferencia": 10.4
+            },
+            {
+              "anio": 2019,
+              "variable": "netos",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 155.9,
+              "calculado": 145.5,
+              "diferencia": 10.4
+            }
+          ],
+          "texto": "Fondos de protección al ahorrista y al asegurado (FPA y FPAH), en moneda extranjera = Fondo de Protección al Ahorrista + Fondo de Protección al Asegurado"
+        }
+      ]
+    }
+  ]
+}

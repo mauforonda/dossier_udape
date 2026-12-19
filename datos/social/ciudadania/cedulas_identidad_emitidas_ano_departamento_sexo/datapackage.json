@@ -1,0 +1,156 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "cedulas_identidad_emitidas_ano_departamento_sexo",
+  "title": "Cédulas de identidad emitidas por año, según departamento y sexo",
+  "description": "Datos anuales de 2011 a 2025. Desagregado por `departamento`, `sexo`, `concepto`.",
+  "keywords": [
+    "social",
+    "ciudadania",
+    "indicadores_de_ciudadania"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03090101.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03090101",
+    "area": "social",
+    "subarea": "ciudadania",
+    "actividad": "INDICADORES DE CIUDADANÍA",
+    "titulo_fuente": "CÉDULAS DE IDENTIDAD EMITIDAS POR AÑO, SEGÚN DEPARTAMENTO Y SEXO",
+    "detalle_fuente": "(2011 - 2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:03Z",
+    "sha256_htm": "72c4748631416dee1f62ebf673709aa94fe66b3bbd60486c49353ad4356a2270"
+  },
+  "x-periodo": {
+    "inicio": 2011,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "departamento",
+  "x-filas": 1350,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `sexo`, `concepto`, `concepto_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas con `departamento` nulo son del ámbito nacional (total o promedio publicado por la fuente); no las sume con las de los departamentos.",
+    "Una fila con `sexo` nulo no distingue esa dimensión: es el total o el promedio de sus categorías."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total»",
+      "sql": "select anio, valor\nfrom 'datos/social/ciudadania/cedulas_identidad_emitidas_ano_departamento_sexo/datos.parquet'\nwhere departamento is null\n  and sexo is null\n  and concepto_ruta = 'Total'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/social/ciudadania/cedulas_identidad_emitidas_ano_departamento_sexo/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Gobierno (MG) - Servicio General de Identificación Personal (SEGIP)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "Este año solamente se considera la información de emisión de cédulas del SEGIP, entidad que inició operaciones en julio de 2011 en el marco de la Ley N° 145, de 27 de junio de 2011, y no así de la Dirección Nacional de Identificación Personal de la Policía Boliviana, instancia a cargo de la emisión de cédulas antes de la emisión de la referida Ley.",
+      "marca_filas": true
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 9047,
+      "hash": "sha256:d6cb0cedeaf40fabedea5aa4ca67c27ca41dd9b7b8432c6e690a830ed5429ba3",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Sexo: Hombres o Mujeres.",
+            "categories": [
+              "Hombres",
+              "Mujeres"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Total",
+              "Total de cédulas de identidad emitidas",
+              "Total nuevas",
+              "Cédulas nuevas",
+              "Total renovadas",
+              "Cédulas renovadas",
+              "Total repuestas",
+              "Cédulas repuestas"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Total",
+              "Total de cédulas de identidad emitidas",
+              "Cédulas nuevas > Total nuevas",
+              "Cédulas nuevas",
+              "Cédulas renovadas > Total renovadas",
+              "Cédulas renovadas",
+              "Cédulas repuestas > Total repuestas",
+              "Cédulas repuestas"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

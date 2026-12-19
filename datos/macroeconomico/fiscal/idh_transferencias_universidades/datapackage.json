@@ -1,0 +1,118 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "idh_transferencias_universidades",
+  "title": "IDH - transferencias a universidades",
+  "description": "Datos mensuales de 2005 a 2025, en millones de bolivianos. Desagregado por `entidad`.",
+  "keywords": [
+    "macroeconomico",
+    "fiscal",
+    "coparticipacion_tributaria"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01030807.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01030807",
+    "area": "macroeconomico",
+    "subarea": "fiscal",
+    "actividad": "COPARTICIPACIÓN TRIBUTARIA",
+    "titulo_fuente": "IDH - TRANSFERENCIAS A UNIVERSIDADES",
+    "detalle_fuente": "(En millones de bolivianos) (2005 - 2025)",
+    "actualizado_en_fuente": "2025-08-26",
+    "descargado": "2026-11-29T18:48:02Z",
+    "sha256_htm": "5df4caea1c70797387fd05c259819517c1a83e320a92ce95ea9dcde29440bfe5"
+  },
+  "x-periodo": {
+    "inicio": 2005,
+    "fin": 2025,
+    "frecuencia": "mensual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En millones de bolivianos"
+  ],
+  "x-filas": 3168,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `mes`, `entidad`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Una fila con `mes` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «TOTAL UNIVERSIDADES BOLIVIA»",
+      "sql": "select anio, mes, valor\nfrom 'datos/macroeconomico/fiscal/idh_transferencias_universidades/datos.parquet'\nwhere entidad = 'TOTAL UNIVERSIDADES BOLIVIA'\n  and es_agregado = true\n  and mes is not null\norder by anio, mes;"
+    },
+    {
+      "titulo": "Comparar por `entidad` en 2025, mes 12",
+      "sql": "select entidad, valor\nfrom 'datos/macroeconomico/fiscal/idh_transferencias_universidades/datos.parquet'\nwhere not es_agregado\n  and entidad is not null\n  and anio = 2025\n  and mes = 12\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `entidad`",
+      "sql": "select distinct entidad\nfrom 'datos/macroeconomico/fiscal/idh_transferencias_universidades/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Economía y Finanzas Públicas (MEFP)."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6949,
+      "hash": "sha256:55689c63bcaabcda0a4ef84688543c0f7a79ffd085e0c30587232de9aead980f",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "entidad",
+            "type": "string",
+            "description": "Entidad de la fila.",
+            "categories": [
+              "UNIVERSIDAD MAYOR SAN FRANCISCO XAVIER",
+              "UNIVERSIDAD MAYOR DE SAN ANDRÉS",
+              "UNIVERSIDAD PÚBLICA DE EL ALTO",
+              "UNIVERSIDAD MAYOR SAN SIMÓN",
+              "UNIVERSIDAD TÉCNICA DE ORURO",
+              "UNIVERSIDAD AUTÓNOMA TOMAS FRÍAS",
+              "UNIVERSIDAD NACIONAL SIGLO XX",
+              "UNIVERSIDAD JUAN MISAEL SARACHO",
+              "UNIVERSIDAD GABRIEL RENE MORENO",
+              "UNIVERSIDAD TÉCNICA DEL BENI",
+              "UNIVERSIDAD DE PANDO",
+              "TOTAL UNIVERSIDADES BOLIVIA",
+              "UNIVERSIDAD MAYOR REAL Y PONTIFICIA DE SAN FRANCISCO XAVIER",
+              "UNIVERSIDAD AUTÓNOMA JUAN MISAEL SARACHO",
+              "UNIVERSIDAD AUTÓNOMA GABRIEL RENE MORENO",
+              "UNIVERSIDAD AUTÓNOMA DEL BENI JOSÉ BALLIVIÁN",
+              "UNIVERSIDAD AMAZÓNICA DE PANDO"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

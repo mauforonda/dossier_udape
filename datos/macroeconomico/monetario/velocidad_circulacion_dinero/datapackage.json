@@ -1,0 +1,123 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "velocidad_circulacion_dinero",
+  "title": "Velocidad de circulación del dinero",
+  "description": "Datos anuales de 1990 a 2025. Desagregado por `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "monetario",
+    "base_y_variables_monetarias"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01040105.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01040105",
+    "area": "macroeconomico",
+    "subarea": "monetario",
+    "actividad": "BASE Y VARIABLES MONETARIAS",
+    "titulo_fuente": "VELOCIDAD DE CIRCULACIÓN DEL DINERO",
+    "detalle_fuente": "(1990 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:05Z",
+    "sha256_htm": "843add63b3135b608213bbe63184e9c159e0c113ac83dc3f336f75403a7b45ab"
+  },
+  "x-periodo": {
+    "inicio": 1990,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-filas": 288,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «PIB/M1»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/monetario/velocidad_circulacion_dinero/datos.parquet'\nwhere medida = 'PIB/M1'\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `medida` en 2025",
+      "sql": "select medida, valor\nfrom 'datos/macroeconomico/monetario/velocidad_circulacion_dinero/datos.parquet'\nwhere medida is not null\n  and anio = 2025\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Banco Central de Bolivia (BCB)."
+  ],
+  "x-notas": [
+    {
+      "id": "*",
+      "texto": "Cifras referidas al Sistema Financiero desde julio de 1996.",
+      "marca_filas": true
+    },
+    {
+      "id": "p",
+      "texto": "Cifras calculadas con valores preliminares del PIB. A partir del año 2017, los datos del PIB corresponden al año base 2017. Retropolación realizada por UDAPE.",
+      "marca_filas": false
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2293,
+      "hash": "sha256:19b3c00bb9fda6ab3b832f4664cfb0448d0805977a14d86fc3e77abb0b0387f2",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "PIB/M1",
+              "PIB/M´1",
+              "PIB/M2",
+              "PIB/M´2",
+              "PIB/M3",
+              "PIB/M´3",
+              "PIB/M4",
+              "PIB/M´4"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "bolivia_resumen_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii",
+  "title": "Bolivia resumen: ingresos por IDH, IEHD, regalías, coparticipación y HIPC ii",
+  "description": "Datos anuales de 2001 a 2025, en millones de bolivianos. Desagregado por `concepto`.",
+  "keywords": [
+    "macroeconomico",
+    "fiscal",
+    "coparticipacion_tributaria"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01030808.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01030808",
+    "area": "macroeconomico",
+    "subarea": "fiscal",
+    "actividad": "COPARTICIPACIÓN TRIBUTARIA",
+    "titulo_fuente": "BOLIVIA RESUMEN: INGRESOS POR IDH, IEHD, REGALÍAS, COPARTICIPACIÓN Y HIPC II",
+    "detalle_fuente": "(En millones de bolivianos) (2001 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:01Z",
+    "sha256_htm": "0b171d8a2c1a2030874fe8c9608338e04cf856ac86837d6b0d6ff838b4c021ed"
+  },
+  "x-periodo": {
+    "inicio": 2001,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En millones de bolivianos"
+  ],
+  "x-filas": 575,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`, `concepto_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «INGRESOS NACIONALES»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/fiscal/bolivia_resumen_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet'\nwhere concepto_ruta = 'INGRESOS NACIONALES'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto_ruta` en 2025",
+      "sql": "select concepto_ruta, valor\nfrom 'datos/macroeconomico/fiscal/bolivia_resumen_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet'\nwhere not es_agregado\n  and concepto_ruta is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/macroeconomico/fiscal/bolivia_resumen_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Economía y Finanzas Públicas (MEFP)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    },
+    {
+      "id": "1",
+      "texto": "Regalías por Hidrocarburos.",
+      "marca_filas": true
+    }
+  ],
+  "x-notas-generales": [
+    "Nota. A partir de 2017, el Municipio de Charagua se constituye en Gobierno Autónomo Indígena Originario Campesino Charagua Iyambae (GAIOC Charagua Iyambae).",
+    "A partir de abril de 2018, el Municipio de Chipaya se constituye en Gobierno Autónomo Indígena Originario Campesino de la Nación Originaria Uru Chipaya (GAIOC de Uru Chipaya).",
+    "A partir de 2018, se desprende del Municipio de Mizque el Gobierno Autónomo Indígena Originario Campesino del Territorio de Raqaypampa(GAIOC de Raqaypampa).",
+    "A partir de 2021, el Municipio de Salinas de G. Mendoza se constituye en Gobierno Autónomo Indígena Originario Campesino de Salinas (GAIOC de Salinas).",
+    "A partir de mayo 2021, el Municipio de Gutiérrez se constituye en Gobierno Autónomo Indígena Guaraní Kereimba Iyaambae (GAIOC Guaraní Kereimba Iyaambae).",
+    "A partir de septiembre de 2022, se desprende del Municipio de Tomave el Gobierno Autónomo Indígena Originario Campesino de Jatun Ayllu Yura (GAIOC de Jatun Ayllu Yura).",
+    "A partir de 2024, el municipio de Huacaya se constituye en Gobierno Autónomo Indígena Originario Campesino de Guaraní Chaqueño de Guacaya (GAIOC de Guaraní Chaqueño de Guacaya) .",
+    "A partir de 2024, se consolida la creación del Gobierno Autónomo Indígena Originario Campesino Territorio Indígena Multiétnico(GAIOC de Territorio Indígena Multiétnico)."
+  ],
+  "x-advertencias": [
+    "En 2024 la fuente publica para los gobiernos autónomos departamentales un total de 2.175,0, pero regalías, IDH e IEHD suman 2.135,4.",
+    "En «TOTAL GOBIERNOS AUTÓNOMOS DEPARTAMENTALES» el valor publicado difiere de la suma de su detalle en: 2024."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 5287,
+      "hash": "sha256:29fd73c38a8f30a9fcef6d756b8ad64ad35b249dfba71a2bd89bd2edcbd86c84",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "TOTAL GOBIERNOS AUTÓNOMOS MUNICIPALES",
+              "COPARTICIPACIÓN TRIBUTARIA",
+              "IDH",
+              "HIPC II",
+              "TOTAL GOBIERNOS AUTÓNOMOS DEPARTAMENTALES",
+              "REGALÍAS DEPARTAMENTALES",
+              "IEHD",
+              "TOTAL UNIVERSIDADES",
+              "TOTAL GOBIERNOS AUTÓNOMOS INDÍGENAS ORIGINARIOS CAMPESINOS (GAIOC)",
+              "TOTAL GOBIERNO AUTÓNOMO REGIONAL (GAR)",
+              "INGRESOS NACIONALES",
+              "TOTAL COPARTICIPACIÓN TRIBUTARIA",
+              "TOTAL IDH",
+              "TOTAL HIPC II",
+              "TOTAL REGALÍAS DEPARTAMENTALES",
+              "TOTAL IEHD"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "TOTAL GOBIERNOS AUTÓNOMOS MUNICIPALES",
+              "TOTAL GOBIERNOS AUTÓNOMOS MUNICIPALES > COPARTICIPACIÓN TRIBUTARIA",
+              "TOTAL GOBIERNOS AUTÓNOMOS MUNICIPALES > IDH",
+              "TOTAL GOBIERNOS AUTÓNOMOS MUNICIPALES > HIPC II",
+              "TOTAL GOBIERNOS AUTÓNOMOS DEPARTAMENTALES",
+              "TOTAL GOBIERNOS AUTÓNOMOS DEPARTAMENTALES > REGALÍAS DEPARTAMENTALES",
+              "TOTAL GOBIERNOS AUTÓNOMOS DEPARTAMENTALES > IDH",
+              "TOTAL GOBIERNOS AUTÓNOMOS DEPARTAMENTALES > IEHD",
+              "TOTAL UNIVERSIDADES",
+              "TOTAL UNIVERSIDADES > COPARTICIPACIÓN TRIBUTARIA",
+              "TOTAL UNIVERSIDADES > IDH",
+              "TOTAL UNIVERSIDADES > IEHD",
+              "TOTAL GOBIERNOS AUTÓNOMOS INDÍGENAS ORIGINARIOS CAMPESINOS (GAIOC)",
+              "TOTAL GOBIERNOS AUTÓNOMOS INDÍGENAS ORIGINARIOS CAMPESINOS (GAIOC) > COPARTICIPACIÓN TRIBUTARIA",
+              "TOTAL GOBIERNOS AUTÓNOMOS INDÍGENAS ORIGINARIOS CAMPESINOS (GAIOC) > IDH",
+              "TOTAL GOBIERNO AUTÓNOMO REGIONAL (GAR)",
+              "TOTAL GOBIERNO AUTÓNOMO REGIONAL (GAR) > REGALÍAS DEPARTAMENTALES",
+              "INGRESOS NACIONALES",
+              "INGRESOS NACIONALES > TOTAL COPARTICIPACIÓN TRIBUTARIA",
+              "INGRESOS NACIONALES > TOTAL IDH",
+              "INGRESOS NACIONALES > TOTAL HIPC II",
+              "INGRESOS NACIONALES > TOTAL REGALÍAS DEPARTAMENTALES",
+              "INGRESOS NACIONALES > TOTAL IEHD"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

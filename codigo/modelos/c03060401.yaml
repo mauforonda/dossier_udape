@@ -1,0 +1,105 @@
+# Líneas de pobreza y pobreza extrema según departamento, área y ciudad (c03060401).
+# Revisado contra descarga/htm/c03060401.htm. Las columnas son periodos de encuesta; hasta 2018 el detalle es por
+# departamento y desde 2016 por ciudad (la hoja repite 2016-2018 con las dos estructuras).
+
+columnas:
+  tipo: periodo
+  encabezado: 'Departamento y'
+tablas:
+- nombre: por_departamento
+  titulo: Líneas de pobreza por departamento (1989–2018)
+  descripcion: 'Líneas de pobreza y de pobreza extrema en bolivianos por persona al mes, por área y departamento, para cada periodo de encuesta de 1989 a 2018.'
+  anios: [1989, 2018]
+  dimensiones:
+    lugar:
+      rural: Área rural
+      urbana: Área urbana
+      chuquisaca: Chuquisaca
+      la_paz: La Paz
+      cochabamba: Cochabamba
+      oruro: Oruro
+      potosi: Potosí
+      tarija: Tarija
+      santa_cruz: Santa Cruz
+      beni: Beni
+      pando: Pando
+      el_alto: El Alto
+  indicadores: [linea_pobreza, linea_pobreza_extrema]
+  notas:
+    - Serie construida en base a la Canasta Básica Alimentaria 1990 para el área Urbana y 1997 para el área Rural.
+    - El dato para área Urbana corresponde al promedio ponderado del valor de las líneas.
+    - Serie construida con la Canasta Básica Alimentaria 2015-2016 para las áreas urbana y rural. Contempla los factores de expansión basados en las Estimaciones y Proyecciones Revisión 2025.
+  filas:
+  - ['Rural', linea_pobreza, 'Línea de pobreza (Bs por persona al mes)', rural]
+  - ['Urbana', linea_pobreza, null, urbana]
+  - ['Chuquisaca', linea_pobreza, null, chuquisaca]
+  - ['La Paz', linea_pobreza, null, la_paz]
+  - ['Cochabamba', linea_pobreza, null, cochabamba]
+  - ['Oruro', linea_pobreza, null, oruro]
+  - ['Potosí', linea_pobreza, null, potosi]
+  - ['Tarija', linea_pobreza, null, tarija]
+  - ['Santa Cruz', linea_pobreza, null, santa_cruz]
+  - ['Beni', linea_pobreza, null, beni]
+  - ['Pando', linea_pobreza, null, pando]
+  - ['El Alto', linea_pobreza, null, el_alto]
+  - ['Rural', linea_pobreza_extrema, 'Línea de pobreza extrema (Bs por persona al mes)', rural]
+  - ['Urbana', linea_pobreza_extrema, null, urbana]
+  - ['Chuquisaca', linea_pobreza_extrema, null, chuquisaca]
+  - ['La Paz', linea_pobreza_extrema, null, la_paz]
+  - ['Cochabamba', linea_pobreza_extrema, null, cochabamba]
+  - ['Oruro', linea_pobreza_extrema, null, oruro]
+  - ['Potosí', linea_pobreza_extrema, null, potosi]
+  - ['Tarija', linea_pobreza_extrema, null, tarija]
+  - ['Santa Cruz', linea_pobreza_extrema, null, santa_cruz]
+  - ['Beni', linea_pobreza_extrema, null, beni]
+  - ['Pando', linea_pobreza_extrema, null, pando]
+  - ['El Alto', linea_pobreza_extrema, null, el_alto]
+- nombre: por_ciudad
+  titulo: Líneas de pobreza por área y ciudad (desde 2016)
+  descripcion: 'Líneas de pobreza y de pobreza extrema en bolivianos por persona al mes, por área y ciudad capital, desde 2016.'
+  anios: [2016, 2100]
+  dimensiones:
+    lugar:
+      rural: Área rural
+      urbana: Área urbana (promedio ponderado)
+      sucre: Sucre
+      la_paz: La Paz
+      cochabamba: Cochabamba
+      oruro: Oruro
+      potosi: Potosí
+      tarija: Tarija
+      santa_cruz: Santa Cruz de la Sierra
+      trinidad: Trinidad
+      cobija: Cobija
+      el_alto: El Alto
+      resto_urbano: Resto urbano
+  indicadores: [linea_pobreza, linea_pobreza_extrema]
+  avisos:
+  - 'Las dos tablas tienen 2016, 2017 y 2018 con estructuras distintas (departamentos o ciudades). No las combine.'
+  filas:
+  - ['Rural', linea_pobreza, 'Línea de pobreza (Bs por persona al mes)', rural]
+  - ['Urbana(1)', linea_pobreza, null, urbana]
+  - ['Sucre', linea_pobreza, null, sucre]
+  - ['La Paz', linea_pobreza, null, la_paz]
+  - ['Cochabamba', linea_pobreza, null, cochabamba]
+  - ['Oruro', linea_pobreza, null, oruro]
+  - ['Potosí', linea_pobreza, null, potosi]
+  - ['Tarija', linea_pobreza, null, tarija]
+  - ['Santa Cruz de la Sierra', linea_pobreza, null, santa_cruz]
+  - ['Trinidad', linea_pobreza, null, trinidad]
+  - ['Cobija', linea_pobreza, null, cobija]
+  - ['El Alto', linea_pobreza, null, el_alto]
+  - ['Resto Urbano', linea_pobreza, null, resto_urbano]
+  - ['Rural', linea_pobreza_extrema, 'Línea de pobreza extrema (Bs por persona al mes)', rural]
+  - ['Urbana(1)', linea_pobreza_extrema, null, urbana]
+  - ['Sucre', linea_pobreza_extrema, null, sucre]
+  - ['La Paz', linea_pobreza_extrema, null, la_paz]
+  - ['Cochabamba', linea_pobreza_extrema, null, cochabamba]
+  - ['Oruro', linea_pobreza_extrema, null, oruro]
+  - ['Potosí', linea_pobreza_extrema, null, potosi]
+  - ['Tarija', linea_pobreza_extrema, null, tarija]
+  - ['Santa Cruz de la Sierra', linea_pobreza_extrema, null, santa_cruz]
+  - ['Trinidad', linea_pobreza_extrema, null, trinidad]
+  - ['Cobija', linea_pobreza_extrema, null, cobija]
+  - ['El Alto', linea_pobreza_extrema, null, el_alto]
+  - ['Resto Urbano', linea_pobreza_extrema, null, resto_urbano]

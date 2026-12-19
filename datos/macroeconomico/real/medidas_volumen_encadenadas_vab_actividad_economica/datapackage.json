@@ -1,0 +1,410 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "medidas_volumen_encadenadas_vab_actividad_economica",
+  "title": "Medidas de volumen encadenadas del valor agregado bruto por actividad económica",
+  "description": "Datos de 2017 a 2025, en base Ref. 2017; En millones de bolivianos encadenados. Cuadro contable en una tabla, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "real",
+    "producto_interno_bruto"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01010124.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01010124",
+    "area": "macroeconomico",
+    "subarea": "real",
+    "actividad": "PRODUCTO INTERNO BRUTO",
+    "titulo_fuente": "MEDIDAS DE VOLUMEN ENCADENADAS DEL VALOR AGREGADO BRUTO POR ACTIVIDAD ECONÓMICA",
+    "detalle_fuente": "(Base Ref. 2017) (En millones de bolivianos encadenados) (2017-2025)",
+    "actualizado_en_fuente": "2026-10-23",
+    "descargado": "2026-11-29T18:47:50Z",
+    "sha256_htm": "86913a9ff3281e94dbc2a3c680c2345591633c8f1bc77175ef4c08cfbbf3a4e8"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "Base Ref. 2017; En millones de bolivianos encadenados"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Instituto Nacional de Estadística (INE)."
+  ],
+  "x-notas-generales": [
+    "Nota: La diferencia entre el total y la suma de los componentes proviene de aplicar el método de medidas encadenadas de volumen para el calculo del PIB a precios constantes."
+  ],
+  "x-modelo": "codigo/modelos/c01010124.yaml",
+  "x-periodo": {
+    "inicio": 2017,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-filas": 360,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Valor agregado bruto» en la tabla «Valor agregado bruto por actividad económica en volumen encadenado»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/real/medidas_volumen_encadenadas_vab_actividad_economica/vab_actividad.parquet'\nwhere variable = 'vab'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Valor agregado bruto = Agricultura y actividades de servicios conexos + Agricultura de la coca + Ganadería y actividades de servicios conexos + Silvicultura, pesca, caza y actividades de servicios conexos + Extracción de petróleo crudo y gas natural, actividades de apoyo para la extracción de petróleo y gas natural + Extracción minera + Elaboración de carnes frescas y elaboradas + Elaboración de productos lácteos + Elaboración de productos de molinería, panadería y beneficiado + Elaboración azúcar y melazas + Elaboración de aceites de origen vegetal y animal; grasas no comestibles de origen animal + Elaboración de productos alimenticios diversos + Elaboración de bebidas y productos de tabaco + Fabricación de productos textiles + Producción de madera y fabricación de productos de madera y corcho, excepto muebles; fabricación de artículos de paja y de materiales trenzables + Fabricación de papel y productos de papel; impresión + Fabricación de productos de refinación del petróleo y otros combustibles + Fabricación de sustancias y productos químicos, productos farmacéuticos, productos de caucho y plásticos + Fabricación de productos de minerales no metálicos + Fabricación de metales comunes + Fabricación de maquinaria y equipo + Fabricación de productos manufacturados diversos + Generación de electricidad y servicios de distribución de electricidad, agua y recolección de desechos sólidos + Construcción de edificios y actividades especializadas de construcción + Construcción de obras civiles + Comercio, reparación de vehículos automotores y motocicletas + Transporte y almacenamiento + Actividades de alojamiento y de servicio de comidas y bebidas + Comunicación e información + Actividades financieras y de seguros + Actividades inmobiliarias + Actividades profesionales, científicas y técnicas, actividades de servicios administrativos y de apoyo + Administración pública + Educación de mercado + Educación de no mercado + Salud de mercado + Salud de no mercado + Actividades comunales, sociales y personales + Actividades de los hogares como empleadores de personal doméstico",
+      "sql": "with t as (\n  pivot (select anio, variable, valor\n         from 'datos/macroeconomico/real/medidas_volumen_encadenadas_vab_actividad_economica/vab_actividad.parquet')\n  on variable using first(valor)\n)\nselect anio, vab as publicado, vab_agricultura_actividades_servicios + vab_agricultura_coca + vab_ganaderia_actividades_servicios_conexos + vab_silvicultura_pesca_caza_actividades + vab_extraccion_petroleo_crudo_gas_natural + vab_extraccion_minera + vab_elaboracion_carnes_frescas_elaboradas + vab_elaboracion_productos_lacteos + vab_elaboracion_productos_molineria + vab_elaboracion_azucar_melazas + vab_elaboracion_aceites_origen_vegetal + vab_elaboracion_productos_alimenticios + vab_elaboracion_bebidas_productos_tabaco + vab_fabricacion_productos_textiles + vab_produccion_madera_fabricacion_productos + vab_fabricacion_papel_productos_papel + vab_fabricacion_productos_refinacion + vab_fabricacion_sustancias_productos + vab_fabricacion_productos_minerales_no + vab_fabricacion_metales_comunes + vab_fabricacion_maquinaria_equipo + vab_fabricacion_productos_manufacturados + vab_generacion_electricidad_servicios + vab_construccion_edificios_actividades + vab_construccion_obras_civiles + vab_comercio_reparacion_vehiculos + vab_transporte_almacenamiento + vab_actividades_alojamiento_servicio_comidas + vab_comunicacion_informacion + vab_actividades_financieras_seguros + vab_actividades_inmobiliarias + vab_actividades_profesionales_cientificas + vab_administracion_publica + vab_educacion_mercado + vab_educacion_no_mercado + vab_salud_mercado + vab_salud_no_mercado + vab_actividades_comunales_sociales + vab_actividades_hogares_como_empleadores as calculado\nfrom t\norder by anio;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "vab_actividad",
+      "title": "Valor agregado bruto por actividad económica en volumen encadenado",
+      "description": "Medidas de volumen encadenadas (base 2017) del valor agregado bruto por actividad detallada, en millones de bolivianos encadenados. No son aditivas: las actividades suman el total solo en el año de referencia, 2017.",
+      "path": "vab_actividad.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3735,
+      "hash": "sha256:63d33fcf1382cd8e60f69233849a7b24222e5559c100469ff673595d5ff49ae3",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "vab",
+              "vab_agricultura_actividades_servicios",
+              "vab_agricultura_coca",
+              "vab_ganaderia_actividades_servicios_conexos",
+              "vab_silvicultura_pesca_caza_actividades",
+              "vab_extraccion_petroleo_crudo_gas_natural",
+              "vab_extraccion_minera",
+              "vab_elaboracion_carnes_frescas_elaboradas",
+              "vab_elaboracion_productos_lacteos",
+              "vab_elaboracion_productos_molineria",
+              "vab_elaboracion_azucar_melazas",
+              "vab_elaboracion_aceites_origen_vegetal",
+              "vab_elaboracion_productos_alimenticios",
+              "vab_elaboracion_bebidas_productos_tabaco",
+              "vab_fabricacion_productos_textiles",
+              "vab_produccion_madera_fabricacion_productos",
+              "vab_fabricacion_papel_productos_papel",
+              "vab_fabricacion_productos_refinacion",
+              "vab_fabricacion_sustancias_productos",
+              "vab_fabricacion_productos_minerales_no",
+              "vab_fabricacion_metales_comunes",
+              "vab_fabricacion_maquinaria_equipo",
+              "vab_fabricacion_productos_manufacturados",
+              "vab_generacion_electricidad_servicios",
+              "vab_construccion_edificios_actividades",
+              "vab_construccion_obras_civiles",
+              "vab_comercio_reparacion_vehiculos",
+              "vab_transporte_almacenamiento",
+              "vab_actividades_alojamiento_servicio_comidas",
+              "vab_comunicacion_informacion",
+              "vab_actividades_financieras_seguros",
+              "vab_actividades_inmobiliarias",
+              "vab_actividades_profesionales_cientificas",
+              "vab_administracion_publica",
+              "vab_educacion_mercado",
+              "vab_educacion_no_mercado",
+              "vab_salud_mercado",
+              "vab_salud_no_mercado",
+              "vab_actividades_comunales_sociales",
+              "vab_actividades_hogares_como_empleadores"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2017,
+        "fin": 2025,
+        "frecuencia": "anual",
+        "anios_preliminares": [
+          2022,
+          2023,
+          2024,
+          2025
+        ]
+      },
+      "x-filas": 360,
+      "x-variables": [
+        {
+          "nombre": "vab",
+          "rotulo": "Valor agregado bruto",
+          "rotulo_fuente": "VALOR AGREGADO BRUTO",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "vab_agricultura_actividades_servicios",
+          "rotulo": "Agricultura y actividades de servicios conexos",
+          "rotulo_fuente": "Agricultura y actividades de servicios conexos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_agricultura_coca",
+          "rotulo": "Agricultura de la coca",
+          "rotulo_fuente": "Agricultura de la coca",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_ganaderia_actividades_servicios_conexos",
+          "rotulo": "Ganadería y actividades de servicios conexos",
+          "rotulo_fuente": "Ganadería y actividades de servicios conexos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_silvicultura_pesca_caza_actividades",
+          "rotulo": "Silvicultura, pesca, caza y actividades de servicios conexos",
+          "rotulo_fuente": "Silvicultura, pesca, caza y actividades de servicios conexos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_extraccion_petroleo_crudo_gas_natural",
+          "rotulo": "Extracción de petróleo crudo y gas natural, actividades de apoyo para la extracción de petróleo y gas natural",
+          "rotulo_fuente": "Extracción de petróleo crudo y gas natural, actividades de apoyo para la extracción de petróleo y gas natural",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_extraccion_minera",
+          "rotulo": "Extracción minera",
+          "rotulo_fuente": "Extracción minera",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_elaboracion_carnes_frescas_elaboradas",
+          "rotulo": "Elaboración de carnes frescas y elaboradas",
+          "rotulo_fuente": "Elaboración de carnes frescas y elaboradas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_elaboracion_productos_lacteos",
+          "rotulo": "Elaboración de productos lácteos",
+          "rotulo_fuente": "Elaboración de productos lácteos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_elaboracion_productos_molineria",
+          "rotulo": "Elaboración de productos de molinería, panadería y beneficiado",
+          "rotulo_fuente": "Elaboración de productos de molinería, panadería y beneficiado",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_elaboracion_azucar_melazas",
+          "rotulo": "Elaboración azúcar y melazas",
+          "rotulo_fuente": "Elaboración azúcar y melazas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_elaboracion_aceites_origen_vegetal",
+          "rotulo": "Elaboración de aceites de origen vegetal y animal; grasas no comestibles de origen animal",
+          "rotulo_fuente": "Elaboración de aceites de origen vegetal y animal; grasas no comestibles de origen animal",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_elaboracion_productos_alimenticios",
+          "rotulo": "Elaboración de productos alimenticios diversos",
+          "rotulo_fuente": "Elaboración de productos alimenticios diversos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_elaboracion_bebidas_productos_tabaco",
+          "rotulo": "Elaboración de bebidas y productos de tabaco",
+          "rotulo_fuente": "Elaboración de bebidas y productos de tabaco",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_fabricacion_productos_textiles",
+          "rotulo": "Fabricación de productos textiles",
+          "rotulo_fuente": "Fabricación de productos textiles",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_produccion_madera_fabricacion_productos",
+          "rotulo": "Producción de madera y fabricación de productos de madera y corcho, excepto muebles; fabricación de artículos de paja y de materiales trenzables",
+          "rotulo_fuente": "Producción de madera y fabricación de productos de madera y corcho, excepto muebles; fabricación de artículos de paja y de materiales trenzables",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_fabricacion_papel_productos_papel",
+          "rotulo": "Fabricación de papel y productos de papel; impresión",
+          "rotulo_fuente": "Fabricación de papel y productos de papel; impresión",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_fabricacion_productos_refinacion",
+          "rotulo": "Fabricación de productos de refinación del petróleo y otros combustibles",
+          "rotulo_fuente": "Fabricación de productos de refinación del petróleo y otros combustibles.",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_fabricacion_sustancias_productos",
+          "rotulo": "Fabricación de sustancias y productos químicos, productos farmacéuticos, productos de caucho y plásticos",
+          "rotulo_fuente": "Fabricación de sustancias y productos químicos, productos farmacéuticos, productos de caucho y plásticos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_fabricacion_productos_minerales_no",
+          "rotulo": "Fabricación de productos de minerales no metálicos",
+          "rotulo_fuente": "Fabricación de productos de minerales no metálicos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_fabricacion_metales_comunes",
+          "rotulo": "Fabricación de metales comunes",
+          "rotulo_fuente": "Fabricación de metales comunes",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_fabricacion_maquinaria_equipo",
+          "rotulo": "Fabricación de maquinaria y equipo",
+          "rotulo_fuente": "Fabricación de maquinaria y equipo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_fabricacion_productos_manufacturados",
+          "rotulo": "Fabricación de productos manufacturados diversos",
+          "rotulo_fuente": "Fabricación de productos manufacturados diversos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_generacion_electricidad_servicios",
+          "rotulo": "Generación de electricidad y servicios de distribución de electricidad, agua y recolección de desechos sólidos",
+          "rotulo_fuente": "Generación de electricidad y servicios de distribución de electricidad, agua y recolección de desechos sólidos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_construccion_edificios_actividades",
+          "rotulo": "Construcción de edificios y actividades especializadas de construcción",
+          "rotulo_fuente": "Construcción de edificios y actividades especializadas de construcción",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_construccion_obras_civiles",
+          "rotulo": "Construcción de obras civiles",
+          "rotulo_fuente": "Construcción de obras civiles",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_comercio_reparacion_vehiculos",
+          "rotulo": "Comercio, reparación de vehículos automotores y motocicletas",
+          "rotulo_fuente": "Comercio, reparación de vehículos automotores y motocicletas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_transporte_almacenamiento",
+          "rotulo": "Transporte y almacenamiento",
+          "rotulo_fuente": "Transporte y almacenamiento",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_actividades_alojamiento_servicio_comidas",
+          "rotulo": "Actividades de alojamiento y de servicio de comidas y bebidas",
+          "rotulo_fuente": "Actividades de alojamiento y de servicio de comidas y bebidas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_comunicacion_informacion",
+          "rotulo": "Comunicación e información",
+          "rotulo_fuente": "Comunicación e información",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_actividades_financieras_seguros",
+          "rotulo": "Actividades financieras y de seguros",
+          "rotulo_fuente": "Actividades financieras y de seguros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_actividades_inmobiliarias",
+          "rotulo": "Actividades inmobiliarias",
+          "rotulo_fuente": "Actividades inmobiliarias",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_actividades_profesionales_cientificas",
+          "rotulo": "Actividades profesionales, científicas y técnicas, actividades de servicios administrativos y de apoyo",
+          "rotulo_fuente": "Actividades profesionales, científicas y técnicas, actividades de servicios administrativos y de apoyo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_administracion_publica",
+          "rotulo": "Administración pública",
+          "rotulo_fuente": "Administración pública",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_educacion_mercado",
+          "rotulo": "Educación de mercado",
+          "rotulo_fuente": "Educación de mercado",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_educacion_no_mercado",
+          "rotulo": "Educación de no mercado",
+          "rotulo_fuente": "Educación de no mercado",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_salud_mercado",
+          "rotulo": "Salud de mercado",
+          "rotulo_fuente": "Salud de mercado",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_salud_no_mercado",
+          "rotulo": "Salud de no mercado",
+          "rotulo_fuente": "Salud de no mercado",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_actividades_comunales_sociales",
+          "rotulo": "Actividades comunales, sociales y personales",
+          "rotulo_fuente": "Actividades comunales, sociales y personales",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_actividades_hogares_como_empleadores",
+          "rotulo": "Actividades de los hogares como empleadores de personal doméstico",
+          "rotulo_fuente": "Actividades de los hogares como empleadores de personal doméstico",
+          "tipo": "basica"
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "vab = vab_agricultura_actividades_servicios + vab_agricultura_coca + vab_ganaderia_actividades_servicios_conexos + vab_silvicultura_pesca_caza_actividades + vab_extraccion_petroleo_crudo_gas_natural + vab_extraccion_minera + vab_elaboracion_carnes_frescas_elaboradas + vab_elaboracion_productos_lacteos + vab_elaboracion_productos_molineria + vab_elaboracion_azucar_melazas + vab_elaboracion_aceites_origen_vegetal + vab_elaboracion_productos_alimenticios + vab_elaboracion_bebidas_productos_tabaco + vab_fabricacion_productos_textiles + vab_produccion_madera_fabricacion_productos + vab_fabricacion_papel_productos_papel + vab_fabricacion_productos_refinacion + vab_fabricacion_sustancias_productos + vab_fabricacion_productos_minerales_no + vab_fabricacion_metales_comunes + vab_fabricacion_maquinaria_equipo + vab_fabricacion_productos_manufacturados + vab_generacion_electricidad_servicios + vab_construccion_edificios_actividades + vab_construccion_obras_civiles + vab_comercio_reparacion_vehiculos + vab_transporte_almacenamiento + vab_actividades_alojamiento_servicio_comidas + vab_comunicacion_informacion + vab_actividades_financieras_seguros + vab_actividades_inmobiliarias + vab_actividades_profesionales_cientificas + vab_administracion_publica + vab_educacion_mercado + vab_educacion_no_mercado + vab_salud_mercado + vab_salud_no_mercado + vab_actividades_comunales_sociales + vab_actividades_hogares_como_empleadores",
+          "anios": [
+            2017,
+            2017
+          ],
+          "comprobada_en": 1,
+          "no_cumple": [],
+          "texto": "Valor agregado bruto = Agricultura y actividades de servicios conexos + Agricultura de la coca + Ganadería y actividades de servicios conexos + Silvicultura, pesca, caza y actividades de servicios conexos + Extracción de petróleo crudo y gas natural, actividades de apoyo para la extracción de petróleo y gas natural + Extracción minera + Elaboración de carnes frescas y elaboradas + Elaboración de productos lácteos + Elaboración de productos de molinería, panadería y beneficiado + Elaboración azúcar y melazas + Elaboración de aceites de origen vegetal y animal; grasas no comestibles de origen animal + Elaboración de productos alimenticios diversos + Elaboración de bebidas y productos de tabaco + Fabricación de productos textiles + Producción de madera y fabricación de productos de madera y corcho, excepto muebles; fabricación de artículos de paja y de materiales trenzables + Fabricación de papel y productos de papel; impresión + Fabricación de productos de refinación del petróleo y otros combustibles + Fabricación de sustancias y productos químicos, productos farmacéuticos, productos de caucho y plásticos + Fabricación de productos de minerales no metálicos + Fabricación de metales comunes + Fabricación de maquinaria y equipo + Fabricación de productos manufacturados diversos + Generación de electricidad y servicios de distribución de electricidad, agua y recolección de desechos sólidos + Construcción de edificios y actividades especializadas de construcción + Construcción de obras civiles + Comercio, reparación de vehículos automotores y motocicletas + Transporte y almacenamiento + Actividades de alojamiento y de servicio de comidas y bebidas + Comunicación e información + Actividades financieras y de seguros + Actividades inmobiliarias + Actividades profesionales, científicas y técnicas, actividades de servicios administrativos y de apoyo + Administración pública + Educación de mercado + Educación de no mercado + Salud de mercado + Salud de no mercado + Actividades comunales, sociales y personales + Actividades de los hogares como empleadores de personal doméstico"
+        }
+      ]
+    }
+  ]
+}

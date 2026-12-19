@@ -1,0 +1,142 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "poblacion_inscrita_padron_electoral_biometrico_sexo_departamento",
+  "title": "Población inscrita en el padrón electoral biométrico, según sexo y departamento",
+  "description": "Datos anuales de 2009 a 2025. Desagregado por `departamento`, `sexo`.",
+  "keywords": [
+    "social",
+    "ciudadania",
+    "indicadores_de_ciudadania"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03090111.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03090111",
+    "area": "social",
+    "subarea": "ciudadania",
+    "actividad": "INDICADORES DE CIUDADANÍA",
+    "titulo_fuente": "POBLACIÓN INSCRITA EN EL PADRÓN ELECTORAL BIOMÉTRICO, SEGÚN SEXO Y DEPARTAMENTO",
+    "detalle_fuente": "(2009 - 2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:04Z",
+    "sha256_htm": "d54e72199e461b235a0b73e4aa5a76f8aac63f7fdd6436fde51917738013bc08"
+  },
+  "x-periodo": {
+    "inicio": 2009,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_sin_datos": [
+      2012,
+      2013,
+      2018,
+      2022,
+      2023
+    ]
+  },
+  "x-territorio": "departamento",
+  "x-encabezado-unico": "AÑO CORRESPONDIENTE AL PROCESO ELECTORAL",
+  "x-filas": 324,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `sexo`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas de total de la fuente que coinciden con la suma de los departamentos se retiraron: obtenga el total sumando.",
+    "Una fila con `sexo` nulo no distingue esa dimensión: es el total o el promedio de sus categorías."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Beni»",
+      "sql": "select anio, valor\nfrom 'datos/social/ciudadania/poblacion_inscrita_padron_electoral_biometrico_sexo_departamento/datos.parquet'\nwhere departamento = 'Beni'\n  and sexo is null\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025",
+      "sql": "select departamento, valor\nfrom 'datos/social/ciudadania/poblacion_inscrita_padron_electoral_biometrico_sexo_departamento/datos.parquet'\nwhere sexo is null\n  and departamento is not null\n  and anio = 2025\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Tribunal Supremo Electoral (TSE)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "El padrón corresponde a los siguientes procesos electorales:",
+      "marca_filas": true
+    }
+  ],
+  "x-notas-generales": [
+    "2009, Elecciones generales.",
+    "2010, Elecciones de autoridades departamentales y municipales.",
+    "2011, Elección de autoridades del Órgano Judicial y del Tribunal Constitucional Plurinacional.",
+    "2014, Elecciones generales.",
+    "2015: Elección de autoridades políticas departamentales, regionales y municipales.",
+    "2016, Referendo constitucional.",
+    "2017, Elección de altas autoridades del Órgano Judicial y del Tribunal Constitucional Plurinacional.",
+    "2019, Elecciones generales.",
+    "2020, Elecciones generales.",
+    "2021, Elección de autoridades políticas departamentales, regionales y municipales.",
+    "2024, Elección de altas autoridades del Órgano Judicial y del Tribunal Constitucional Plurinacional.",
+    "2025, Elecciones generales."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3262,
+      "hash": "sha256:efa5ee2d33701808de6db484e064833b9a04bf9f54c20a55a37b05fb4774efae",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Sexo: Hombres o Mujeres.",
+            "categories": [
+              "Hombres",
+              "Mujeres"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

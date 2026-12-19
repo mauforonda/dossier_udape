@@ -1,0 +1,154 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "flujo_migratorio_ano_nacionalidad",
+  "title": "Flujo migratorio por año, según nacionalidad",
+  "description": "Datos anuales de 2018 a 2025. Desagregado por `concepto`, `medida`.",
+  "keywords": [
+    "social",
+    "ciudadania",
+    "indicadores_de_ciudadania"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03090108.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03090108",
+    "area": "social",
+    "subarea": "ciudadania",
+    "actividad": "INDICADORES DE CIUDADANÍA",
+    "titulo_fuente": "FLUJO MIGRATORIO POR AÑO, SEGÚN NACIONALIDAD",
+    "detalle_fuente": "(2018 - 2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:04Z",
+    "sha256_htm": "ceee58a1dd2881460ea057c5c74c5dc99895f3064afdb06287f865e8c6f02c2f"
+  },
+  "x-periodo": {
+    "inicio": 2018,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-filas": 416,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`, `concepto_ruta`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Ingresos al país» (Distribución porcentual)",
+      "sql": "select anio, valor\nfrom 'datos/social/ciudadania/flujo_migratorio_ano_nacionalidad/datos.parquet'\nwhere concepto_ruta = 'Ingresos al país'\n  and medida = 'Distribución porcentual'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto_ruta` en 2025",
+      "sql": "select concepto_ruta, valor\nfrom 'datos/social/ciudadania/flujo_migratorio_ano_nacionalidad/datos.parquet'\nwhere medida = 'Distribución porcentual'\n  and not es_agregado\n  and concepto_ruta is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/social/ciudadania/flujo_migratorio_ano_nacionalidad/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Gobierno (MG), Dirección General de Migración (DIGEMIG)."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4379,
+      "hash": "sha256:08a205087edb85325146a032944e1f3636e9723f4e5ba6bf60826f94cd42ae0a",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Ingresos al país",
+              "Boliviana",
+              "Peruana",
+              "Argentina",
+              "Chilena",
+              "Brasilera",
+              "Estadounidense",
+              "Francesa",
+              "Alemana",
+              "Española",
+              "Paraguaya",
+              "Colombiana",
+              "Otras nacionalidades",
+              "Salidas del país"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Ingresos al país",
+              "Ingresos al país > Boliviana",
+              "Ingresos al país > Peruana",
+              "Ingresos al país > Argentina",
+              "Ingresos al país > Chilena",
+              "Ingresos al país > Brasilera",
+              "Ingresos al país > Estadounidense",
+              "Ingresos al país > Francesa",
+              "Ingresos al país > Alemana",
+              "Ingresos al país > Española",
+              "Ingresos al país > Paraguaya",
+              "Ingresos al país > Colombiana",
+              "Ingresos al país > Otras nacionalidades",
+              "Salidas del país",
+              "Salidas del país > Boliviana",
+              "Salidas del país > Peruana",
+              "Salidas del país > Argentina",
+              "Salidas del país > Chilena",
+              "Salidas del país > Brasilera",
+              "Salidas del país > Estadounidense",
+              "Salidas del país > Francesa",
+              "Salidas del país > Alemana",
+              "Salidas del país > Española",
+              "Salidas del país > Paraguaya",
+              "Salidas del país > Colombiana",
+              "Salidas del país > Otras nacionalidades"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "Flujo migratorio (personas)",
+              "Distribución porcentual"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

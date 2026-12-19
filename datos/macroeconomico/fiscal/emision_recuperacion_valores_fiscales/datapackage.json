@@ -1,0 +1,169 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "emision_recuperacion_valores_fiscales",
+  "title": "Emisión y recuperación de valores fiscales",
+  "description": "Datos anuales de 1988 a 2010, en miles de bolivianos. Desagregado por `concepto`, `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "fiscal",
+    "emision_y_recuperacion_de_valores_fiscales"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01030601.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01030601",
+    "area": "macroeconomico",
+    "subarea": "fiscal",
+    "actividad": "EMISIÓN Y RECUPERACIÓN DE VALORES FISCALES",
+    "titulo_fuente": "EMISIÓN Y RECUPERACIÓN DE VALORES FISCALES",
+    "detalle_fuente": "(En miles de bolivianos) (1988 - 2010)",
+    "actualizado_en_fuente": "2025-02-04",
+    "descargado": "2026-11-29T18:48:00Z",
+    "sha256_htm": "ff375146eafa981bfb7fcb4ae04ecce7fde15e11dddc60b4538e58e2b9d00238"
+  },
+  "x-periodo": {
+    "inicio": 1988,
+    "fin": 2010,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2010
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En miles de bolivianos"
+  ],
+  "x-filas": 747,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`, `concepto_ruta`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Emisión» (Total)",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/fiscal/emision_recuperacion_valores_fiscales/datos.parquet'\nwhere concepto_ruta = 'Emisión'\n  and medida = 'Total'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/macroeconomico/fiscal/emision_recuperacion_valores_fiscales/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Economía y Finanzas Públicas (MEFP)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    },
+    {
+      "id": "1",
+      "texto": "Incluye CENOCREN-YPFB.",
+      "marca_filas": true
+    },
+    {
+      "id": "2",
+      "texto": "Incluye NOCREMINFIN PUB Y PRIV.",
+      "marca_filas": true
+    },
+    {
+      "id": "3",
+      "texto": "Incluye CEDEIM y CENOCREF.",
+      "marca_filas": true
+    }
+  ],
+  "x-notas-generales": [
+    "NOTA: CRA = CERTIFICADO DE REINTEGRO ARANCELARIO",
+    "EMISIÓN Y RECUPERACIÓN DE VALORES FISCALES",
+    "(En miles de bolivianos) (1988-2010)"
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6138,
+      "hash": "sha256:500a7c97dacabf3bdb22fcbfacc53655baf64f878b2b6b81d38868587176c4f1",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Emisión",
+              "Recuperación",
+              "Renta Interna",
+              "Renta Aduanera",
+              "Emisión Neta"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Emisión",
+              "Recuperación",
+              "Recuperación > Renta Interna",
+              "Recuperación > Renta Aduanera",
+              "Emisión Neta",
+              "Emisión > Renta Interna",
+              "Emisión > Renta Aduanera"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "CRA",
+              "CENOCREN",
+              "CERTEX Y NOCRE'S",
+              "BTR",
+              "OTROS",
+              "Total"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en miles de bolivianos). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

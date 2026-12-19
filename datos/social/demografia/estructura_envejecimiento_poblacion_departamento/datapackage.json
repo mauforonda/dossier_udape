@@ -1,0 +1,150 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "estructura_envejecimiento_poblacion_departamento",
+  "title": "Estructura del envejecimiento de la poblacion, según departamento",
+  "description": "Datos anuales de 2001 a 2024. Desagregado por `departamento`, `medida`.",
+  "keywords": [
+    "social",
+    "demografia",
+    "censos_y_proyecciones_de_poblacion"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03010112.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03010112",
+    "area": "social",
+    "subarea": "demografia",
+    "actividad": "CENSOS Y PROYECCIONES DE POBLACIÓN",
+    "titulo_fuente": "ESTRUCTURA DEL ENVEJECIMIENTO DE LA POBLACION, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(Censos 2012 - 2024)",
+    "actualizado_en_fuente": "2025-09-19",
+    "descargado": "2026-11-29T18:48:41Z",
+    "sha256_htm": "dcc42a5b5578eb7403ea4343967b43ec7cc1a4aa033931a7779a3835473b42c3"
+  },
+  "x-periodo": {
+    "inicio": 2001,
+    "fin": 2024,
+    "frecuencia": "anual",
+    "anios_sin_datos": [
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ]
+  },
+  "x-territorio": "departamento",
+  "x-filas": 180,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `periodo`, `departamento`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas con `departamento` nulo son del ámbito nacional (total o promedio publicado por la fuente); no las sume con las de los departamentos."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Edad mediana de la población (Años)»",
+      "sql": "select anio, periodo, valor\nfrom 'datos/social/demografia/estructura_envejecimiento_poblacion_departamento/datos.parquet'\nwhere departamento is null\n  and medida = 'Edad mediana de la población (Años)'\n  and es_agregado = true\norder by anio, periodo;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2024, periodo Censo 2024",
+      "sql": "select departamento, valor\nfrom 'datos/social/demografia/estructura_envejecimiento_poblacion_departamento/datos.parquet'\nwhere medida = 'Edad mediana de la población (Años)'\n  and departamento is not null\n  and anio = 2024\n  and periodo = 'Censo 2024'\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Instituto Nacional de Estadística (INE)."
+  ],
+  "x-notas-generales": [
+    "Definiciones:",
+    "Edad mediana. Es una medida de tendencia central y se interpreta como el valor que divide a la población en dos partes iguales.",
+    "Índice de envejecimiento. Expresa la relación entre la población adulta mayor (60 y más años), respecto a la población menor de 15 años (0 a 14 años).",
+    "Relación de apoyo potencial. Expresa la relación entre la población de 15 a 59 años, respecto a la población adulta mayor (60 y más años)."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2868,
+      "hash": "sha256:35f001a6b3ec996ac4ec4c69f001a15d984410be3e21f755a7ddaa357fd23284",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.",
+            "categories": [
+              "Censo 2001",
+              "Censo 2012",
+              "Censo 2024"
+            ]
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "Porcentaje de población respecto al total > 0-14 años",
+              "Porcentaje de población respecto al total > 15-59 años",
+              "Porcentaje de población respecto al total > 60 y más años",
+              "Edad mediana de la población (Años)",
+              "Índice de envejecimiento (Por 100)",
+              "Relación de apoyo potencial"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

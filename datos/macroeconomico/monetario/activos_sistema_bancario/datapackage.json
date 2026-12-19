@@ -1,0 +1,922 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "activos_sistema_bancario",
+  "title": "Activos del sistema bancario",
+  "description": "Datos de 1980 a 2025, en miles de bolivianos. Cuadro contable en cuatro tablas, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "monetario",
+    "base_y_variables_monetarias"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01040107.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01040107",
+    "area": "macroeconomico",
+    "subarea": "monetario",
+    "actividad": "BASE Y VARIABLES MONETARIAS",
+    "titulo_fuente": "ACTIVOS DEL SISTEMA BANCARIO",
+    "detalle_fuente": "(En miles de bolivianos) (1980 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:06Z",
+    "sha256_htm": "9b7eebee3134fd4b4f0c6b909048b57227d3403f22cfbabd02b9972be76cf85a"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En miles de bolivianos"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Banco Central de Bolivia (BCB)."
+  ],
+  "x-notas-generales": [
+    "Nota : Hasta diciembre de 1984 las cifras están expresadas en millones de Pesos Bolivianos .",
+    "b) Cuentas del Balance Consolidado de Bancos Comerciales (- caja - obligaciones con bancos especializados).",
+    "c) Cuentas del Balance del Banco Central (- depósitos de bancos especializados).",
+    "d) Cuentas del Balance Consolidado del Sistema Monetario (otras cuentas de activo + financiamiento a bancos especializados).",
+    "e) Cuentas del Balance Consolidado del FONDESIF (disponible + otras cuentas de activo - obligaciones con el BCB).",
+    "f) Cuentas del Balance Consolidado de la NAFIBO (disponible + otras cuentas de activo - obligaciones con el BCB).",
+    "AEN: Activos Externos Netos..",
+    "AEN: Activos Externos Netos."
+  ],
+  "x-modelo": "codigo/modelos/c01040107.yaml",
+  "x-periodo": {
+    "inicio": 1980,
+    "fin": 2025,
+    "frecuencia": "mensual"
+  },
+  "x-filas": 6837,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-advertencias": [
+    "En «Activos del sistema bancario (desde 2012)»: En 2013 y 2014 la fuente publica algunas columnas en otro orden bajo el mismo encabezado: activos externos netos, brutos y obligaciones; y el crédito al sector público y el financiamiento al sector privado antes de su detalle. El paquete asigna cada valor a su partida."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Activos externos brutos» en la tabla «Activos del sistema bancario (1980–2011)»",
+      "sql": "select anio, mes, dato, valor, preliminar\nfrom 'datos/macroeconomico/monetario/activos_sistema_bancario/activos_1980_2011.parquet'\nwhere variable = 'activos_externos_brutos'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Activos externos netos = Activos externos brutos − Obligaciones externas de corto plazo",
+      "sql": "with t as (\n  pivot (select anio, mes, dato, variable, valor\n         from 'datos/macroeconomico/monetario/activos_sistema_bancario/activos_1980_2011.parquet')\n  on variable using first(valor)\n)\nselect anio, mes, dato, activos_externos_netos as publicado, activos_externos_brutos - obligaciones_externas_corto_plazo as calculado\nfrom t\norder by anio, mes, dato;"
+    },
+    {
+      "titulo": "Serie de «Activos externos brutos» en la tabla «Activos del sistema bancario (1980–2011): cifras anuales»",
+      "sql": "select anio, dato, valor, preliminar\nfrom 'datos/macroeconomico/monetario/activos_sistema_bancario/activos_1980_2011_anual.parquet'\nwhere variable = 'activos_externos_brutos'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Activos externos netos = Activos externos brutos − Obligaciones externas de corto plazo",
+      "sql": "with t as (\n  pivot (select anio, dato, variable, valor\n         from 'datos/macroeconomico/monetario/activos_sistema_bancario/activos_1980_2011_anual.parquet')\n  on variable using first(valor)\n)\nselect anio, dato, activos_externos_netos as publicado, activos_externos_brutos - obligaciones_externas_corto_plazo as calculado\nfrom t\norder by anio, dato;"
+    },
+    {
+      "titulo": "Serie de «Activos externos brutos» en la tabla «Activos del sistema bancario (desde 2012)»",
+      "sql": "select anio, mes, dato, valor, preliminar\nfrom 'datos/macroeconomico/monetario/activos_sistema_bancario/activos_2012.parquet'\nwhere variable = 'activos_externos_brutos'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Activos externos netos = Activos externos brutos − Obligaciones externas de corto plazo",
+      "sql": "with t as (\n  pivot (select anio, mes, dato, variable, valor\n         from 'datos/macroeconomico/monetario/activos_sistema_bancario/activos_2012.parquet')\n  on variable using first(valor)\n)\nselect anio, mes, dato, activos_externos_netos as publicado, activos_externos_brutos - obligaciones_externas_corto_plazo as calculado\nfrom t\norder by anio, mes, dato;"
+    },
+    {
+      "titulo": "Serie de «Activos externos brutos» en la tabla «Activos del sistema bancario (desde 2012): cifras anuales»",
+      "sql": "select anio, dato, valor, preliminar\nfrom 'datos/macroeconomico/monetario/activos_sistema_bancario/activos_2012_anual.parquet'\nwhere variable = 'activos_externos_brutos'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Activos externos netos = Activos externos brutos − Obligaciones externas de corto plazo",
+      "sql": "with t as (\n  pivot (select anio, dato, variable, valor\n         from 'datos/macroeconomico/monetario/activos_sistema_bancario/activos_2012_anual.parquet')\n  on variable using first(valor)\n)\nselect anio, dato, activos_externos_netos as publicado, activos_externos_brutos - obligaciones_externas_corto_plazo as calculado\nfrom t\norder by anio, dato;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "activos_1980_2011",
+      "title": "Activos del sistema bancario (1980–2011)",
+      "description": "Activos del sistema bancario consolidado (BCB, bancos comerciales y especializados), en miles de bolivianos: activos externos netos, crédito al sector público y financiamiento al sector privado. Hasta 1988 o 1989 hay un dato por año, a fin de año; después, uno por mes y el promedio del año. Las cifras anuales están en la tabla `activos_1980_2011_anual`.",
+      "path": "activos_1980_2011.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 21558,
+      "hash": "sha256:a6780d3d3f2e7bc6eb20584e53b8997e70bb83ef0f7a696a98fe661930a3734f",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "activos_externos_brutos",
+              "obligaciones_externas_corto_plazo",
+              "activos_externos_netos",
+              "aportes_organismos_internacionales",
+              "otros_activos_mediano_largo_plazo",
+              "credito_gobierno_central",
+              "credito_seguridad_social",
+              "credito_gobiernos_locales",
+              "credito_empresas_publicas",
+              "credito_sector_publico",
+              "prestamos_bancos_comerciales",
+              "prestamos_bancos_especializados",
+              "inversiones_valores",
+              "financiamiento_sector_privado",
+              "existencia_minerales",
+              "otras_cuentas_activo",
+              "total_activo"
+            ]
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre)."
+          },
+          {
+            "name": "dato",
+            "type": "string",
+            "description": "Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "saldo",
+                "label": "Saldo a fin de periodo"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "mes",
+          "variable",
+          "dato"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1989,
+        "fin": 2011,
+        "frecuencia": "mensual"
+      },
+      "x-filas": 3710,
+      "x-notas": [
+        "Monetario, especializado y FONDESIF.",
+        "Suma de a) Cuentas del Balance Consolidado de Bancos Especializados (disponible + otras cuentas de activo + buffer stock - caja - obligaciones con el BCB) ."
+      ],
+      "x-variables": [
+        {
+          "nombre": "activos_externos_brutos",
+          "rotulo": "Activos externos brutos",
+          "rotulo_fuente": "1",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "obligaciones_externas_corto_plazo",
+          "rotulo": "Obligaciones externas de corto plazo",
+          "rotulo_fuente": "2",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "activos_externos_netos",
+          "rotulo": "Activos externos netos",
+          "rotulo_fuente": "3",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "aportes_organismos_internacionales",
+          "rotulo": "Aportes a organismos internacionales",
+          "rotulo_fuente": "4",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otros_activos_mediano_largo_plazo",
+          "rotulo": "Otros activos de mediano y largo plazo",
+          "rotulo_fuente": "5",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "credito_gobierno_central",
+          "rotulo": "Crédito al gobierno central",
+          "rotulo_fuente": "6",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "credito_seguridad_social",
+          "rotulo": "Crédito a la seguridad social",
+          "rotulo_fuente": "7",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "credito_gobiernos_locales",
+          "rotulo": "Crédito a gobiernos locales y regionales",
+          "rotulo_fuente": "8",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "credito_empresas_publicas",
+          "rotulo": "Crédito a empresas públicas",
+          "rotulo_fuente": "9",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "credito_sector_publico",
+          "rotulo": "Crédito al sector público",
+          "rotulo_fuente": "10",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "prestamos_bancos_comerciales",
+          "rotulo": "Préstamos de bancos comerciales",
+          "rotulo_fuente": "11",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "prestamos_bancos_especializados",
+          "rotulo": "Préstamos de bancos especializados",
+          "rotulo_fuente": "12",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "inversiones_valores",
+          "rotulo": "Inversiones y valores mobiliarios",
+          "rotulo_fuente": "13",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "financiamiento_sector_privado",
+          "rotulo": "Financiamiento al sector privado",
+          "rotulo_fuente": "14",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "existencia_minerales",
+          "rotulo": "Existencia de minerales",
+          "rotulo_fuente": "15",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otras_cuentas_activo",
+          "rotulo": "Otras cuentas de activo",
+          "rotulo_fuente": "16",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_activo",
+          "rotulo": "Total activo (igual al total pasivo)",
+          "rotulo_fuente": "17",
+          "tipo": "compuesta"
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "activos_externos_netos = activos_externos_brutos - obligaciones_externas_corto_plazo",
+          "comprobada_en": 276,
+          "no_cumple": [],
+          "texto": "Activos externos netos = Activos externos brutos − Obligaciones externas de corto plazo"
+        },
+        {
+          "formula": "credito_sector_publico = credito_gobierno_central + credito_seguridad_social + credito_gobiernos_locales + credito_empresas_publicas",
+          "comprobada_en": 276,
+          "no_cumple": [],
+          "texto": "Crédito al sector público = Crédito al gobierno central + Crédito a la seguridad social + Crédito a gobiernos locales y regionales + Crédito a empresas públicas"
+        },
+        {
+          "formula": "total_activo = activos_externos_netos + aportes_organismos_internacionales + otros_activos_mediano_largo_plazo + credito_sector_publico + financiamiento_sector_privado + existencia_minerales + otras_cuentas_activo",
+          "comprobada_en": 276,
+          "no_cumple": [],
+          "texto": "Total activo (igual al total pasivo) = Activos externos netos + Aportes a organismos internacionales + Otros activos de mediano y largo plazo + Crédito al sector público + Financiamiento al sector privado + Existencia de minerales + Otras cuentas de activo"
+        },
+        {
+          "formula": "financiamiento_sector_privado = prestamos_bancos_comerciales + prestamos_bancos_especializados + inversiones_valores",
+          "comprobada_en": 276,
+          "no_cumple": [],
+          "texto": "Financiamiento al sector privado = Préstamos de bancos comerciales + Préstamos de bancos especializados + Inversiones y valores mobiliarios"
+        }
+      ]
+    },
+    {
+      "name": "activos_1980_2011_anual",
+      "title": "Activos del sistema bancario (1980–2011): cifras anuales",
+      "description": "Activos del sistema bancario consolidado (BCB, bancos comerciales y especializados), en miles de bolivianos: activos externos netos, crédito al sector público y financiamiento al sector privado. Hasta 1988 o 1989 hay un dato por año, a fin de año; después, uno por mes y el promedio del año. Una cifra por año: el saldo a fin de año o el promedio del año, según la columna `dato`.",
+      "path": "activos_1980_2011_anual.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4594,
+      "hash": "sha256:ea71728c4c5a6d538f3011490589563e6a3d455943205e6bfaad73a68437ac05",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "activos_externos_brutos",
+              "obligaciones_externas_corto_plazo",
+              "activos_externos_netos",
+              "aportes_organismos_internacionales",
+              "otros_activos_mediano_largo_plazo",
+              "credito_gobierno_central",
+              "credito_seguridad_social",
+              "credito_gobiernos_locales",
+              "credito_empresas_publicas",
+              "credito_sector_publico",
+              "prestamos_bancos_comerciales",
+              "prestamos_bancos_especializados",
+              "inversiones_valores",
+              "financiamiento_sector_privado",
+              "existencia_minerales",
+              "otras_cuentas_activo",
+              "total_activo"
+            ]
+          },
+          {
+            "name": "dato",
+            "type": "string",
+            "description": "Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "promedio",
+                "label": "Promedio del año"
+              },
+              {
+                "value": "saldo",
+                "label": "Saldo a fin de periodo"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "dato"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1980,
+        "fin": 2011,
+        "frecuencia": "anual"
+      },
+      "x-filas": 462,
+      "x-notas": [
+        "Monetario, especializado y FONDESIF.",
+        "Suma de a) Cuentas del Balance Consolidado de Bancos Especializados (disponible + otras cuentas de activo + buffer stock - caja - obligaciones con el BCB) ."
+      ],
+      "x-variables": [
+        {
+          "nombre": "activos_externos_brutos",
+          "rotulo": "Activos externos brutos",
+          "rotulo_fuente": "1",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "obligaciones_externas_corto_plazo",
+          "rotulo": "Obligaciones externas de corto plazo",
+          "rotulo_fuente": "2",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "activos_externos_netos",
+          "rotulo": "Activos externos netos",
+          "rotulo_fuente": "3",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "aportes_organismos_internacionales",
+          "rotulo": "Aportes a organismos internacionales",
+          "rotulo_fuente": "4",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otros_activos_mediano_largo_plazo",
+          "rotulo": "Otros activos de mediano y largo plazo",
+          "rotulo_fuente": "5",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "credito_gobierno_central",
+          "rotulo": "Crédito al gobierno central",
+          "rotulo_fuente": "6",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "credito_seguridad_social",
+          "rotulo": "Crédito a la seguridad social",
+          "rotulo_fuente": "7",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "credito_gobiernos_locales",
+          "rotulo": "Crédito a gobiernos locales y regionales",
+          "rotulo_fuente": "8",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "credito_empresas_publicas",
+          "rotulo": "Crédito a empresas públicas",
+          "rotulo_fuente": "9",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "credito_sector_publico",
+          "rotulo": "Crédito al sector público",
+          "rotulo_fuente": "10",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "prestamos_bancos_comerciales",
+          "rotulo": "Préstamos de bancos comerciales",
+          "rotulo_fuente": "11",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "prestamos_bancos_especializados",
+          "rotulo": "Préstamos de bancos especializados",
+          "rotulo_fuente": "12",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "inversiones_valores",
+          "rotulo": "Inversiones y valores mobiliarios",
+          "rotulo_fuente": "13",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "financiamiento_sector_privado",
+          "rotulo": "Financiamiento al sector privado",
+          "rotulo_fuente": "14",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "existencia_minerales",
+          "rotulo": "Existencia de minerales",
+          "rotulo_fuente": "15",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otras_cuentas_activo",
+          "rotulo": "Otras cuentas de activo",
+          "rotulo_fuente": "16",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_activo",
+          "rotulo": "Total activo (igual al total pasivo)",
+          "rotulo_fuente": "17",
+          "tipo": "compuesta"
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "activos_externos_netos = activos_externos_brutos - obligaciones_externas_corto_plazo",
+          "comprobada_en": 33,
+          "no_cumple": [],
+          "texto": "Activos externos netos = Activos externos brutos − Obligaciones externas de corto plazo"
+        },
+        {
+          "formula": "credito_sector_publico = credito_gobierno_central + credito_seguridad_social + credito_gobiernos_locales + credito_empresas_publicas",
+          "comprobada_en": 33,
+          "no_cumple": [],
+          "texto": "Crédito al sector público = Crédito al gobierno central + Crédito a la seguridad social + Crédito a gobiernos locales y regionales + Crédito a empresas públicas"
+        },
+        {
+          "formula": "total_activo = activos_externos_netos + aportes_organismos_internacionales + otros_activos_mediano_largo_plazo + credito_sector_publico + financiamiento_sector_privado + existencia_minerales + otras_cuentas_activo",
+          "comprobada_en": 33,
+          "no_cumple": [],
+          "texto": "Total activo (igual al total pasivo) = Activos externos netos + Aportes a organismos internacionales + Otros activos de mediano y largo plazo + Crédito al sector público + Financiamiento al sector privado + Existencia de minerales + Otras cuentas de activo"
+        },
+        {
+          "formula": "financiamiento_sector_privado = prestamos_bancos_comerciales + prestamos_bancos_especializados + inversiones_valores",
+          "comprobada_en": 33,
+          "no_cumple": [],
+          "texto": "Financiamiento al sector privado = Préstamos de bancos comerciales + Préstamos de bancos especializados + Inversiones y valores mobiliarios"
+        }
+      ]
+    },
+    {
+      "name": "activos_2012",
+      "title": "Activos del sistema bancario (desde 2012)",
+      "description": "Activos del sistema bancario consolidado (BCB, bancos comerciales y especializados), en miles de bolivianos: activos externos netos, crédito al sector público y financiamiento al sector privado. Hasta 1988 o 1989 hay un dato por año, a fin de año; después, uno por mes y el promedio del año. Las cifras anuales están en la tabla `activos_2012_anual`.",
+      "path": "activos_2012.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 15449,
+      "hash": "sha256:f119a67898542e28a07c8d3459bdaa79027999a0365a161ea3ff2429a44f0e51",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "activos_externos_brutos",
+              "obligaciones_externas_corto_plazo",
+              "activos_externos_netos",
+              "aportes_organismos_internacionales",
+              "otros_activos_mediano_largo_plazo",
+              "credito_gobierno_central",
+              "credito_empresas_publicas",
+              "credito_sector_publico",
+              "prestamos_bancos_comerciales",
+              "prestamos_bdp",
+              "prestamos_bancos_especializados",
+              "inversiones_valores",
+              "financiamiento_sector_privado",
+              "otras_cuentas_activo",
+              "total_activo"
+            ]
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre)."
+          },
+          {
+            "name": "dato",
+            "type": "string",
+            "description": "Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "saldo",
+                "label": "Saldo a fin de periodo"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "mes",
+          "variable",
+          "dato"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2012,
+        "fin": 2025,
+        "frecuencia": "mensual"
+      },
+      "x-filas": 2473,
+      "x-notas": [
+        "Monetario, especializado y FONDESIF.",
+        "Suma de a) Cuentas del Balance Consolidado de Bancos Especializados (disponible + otras cuentas de activo + buffer stock - caja - obligaciones con el BCB) ."
+      ],
+      "x-variables": [
+        {
+          "nombre": "activos_externos_brutos",
+          "rotulo": "Activos externos brutos",
+          "rotulo_fuente": "1",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "obligaciones_externas_corto_plazo",
+          "rotulo": "Obligaciones externas de corto plazo",
+          "rotulo_fuente": "2",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "activos_externos_netos",
+          "rotulo": "Activos externos netos",
+          "rotulo_fuente": "3",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "aportes_organismos_internacionales",
+          "rotulo": "Aportes a organismos internacionales",
+          "rotulo_fuente": "4",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otros_activos_mediano_largo_plazo",
+          "rotulo": "Otros activos de mediano y largo plazo",
+          "rotulo_fuente": "5",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "credito_gobierno_central",
+          "rotulo": "Crédito al gobierno central",
+          "rotulo_fuente": "6",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "credito_empresas_publicas",
+          "rotulo": "Crédito a empresas públicas",
+          "rotulo_fuente": "9",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "credito_sector_publico",
+          "rotulo": "Crédito al sector público",
+          "rotulo_fuente": "10",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "prestamos_bancos_comerciales",
+          "rotulo": "Préstamos de bancos comerciales",
+          "rotulo_fuente": "11",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "prestamos_bdp",
+          "rotulo": "Préstamos del Banco de Desarrollo Productivo",
+          "rotulo_fuente": "12",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "prestamos_bancos_especializados",
+          "rotulo": "Préstamos de bancos especializados",
+          "rotulo_fuente": "13",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "inversiones_valores",
+          "rotulo": "Inversiones y valores mobiliarios",
+          "rotulo_fuente": "14",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "financiamiento_sector_privado",
+          "rotulo": "Financiamiento al sector privado",
+          "rotulo_fuente": "15",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "otras_cuentas_activo",
+          "rotulo": "Otras cuentas de activo",
+          "rotulo_fuente": "17",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_activo",
+          "rotulo": "Total activo (igual al total pasivo)",
+          "rotulo_fuente": "18",
+          "tipo": "compuesta"
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "activos_externos_netos = activos_externos_brutos - obligaciones_externas_corto_plazo",
+          "comprobada_en": 168,
+          "no_cumple": [],
+          "texto": "Activos externos netos = Activos externos brutos − Obligaciones externas de corto plazo"
+        },
+        {
+          "formula": "credito_sector_publico = credito_gobierno_central + credito_seguridad_social + credito_gobiernos_locales + credito_empresas_publicas",
+          "comprobada_en": 168,
+          "no_cumple": [],
+          "texto": "Crédito al sector público = Crédito al gobierno central + credito_seguridad_social + credito_gobiernos_locales + Crédito a empresas públicas"
+        },
+        {
+          "formula": "total_activo = activos_externos_netos + aportes_organismos_internacionales + otros_activos_mediano_largo_plazo + credito_sector_publico + financiamiento_sector_privado + existencia_minerales + otras_cuentas_activo",
+          "comprobada_en": 168,
+          "no_cumple": [],
+          "texto": "Total activo (igual al total pasivo) = Activos externos netos + Aportes a organismos internacionales + Otros activos de mediano y largo plazo + Crédito al sector público + Financiamiento al sector privado + existencia_minerales + Otras cuentas de activo"
+        },
+        {
+          "formula": "financiamiento_sector_privado = prestamos_bancos_comerciales + prestamos_bdp + prestamos_bancos_especializados + inversiones_valores",
+          "comprobada_en": 168,
+          "no_cumple": [],
+          "texto": "Financiamiento al sector privado = Préstamos de bancos comerciales + Préstamos del Banco de Desarrollo Productivo + Préstamos de bancos especializados + Inversiones y valores mobiliarios"
+        }
+      ]
+    },
+    {
+      "name": "activos_2012_anual",
+      "title": "Activos del sistema bancario (desde 2012): cifras anuales",
+      "description": "Activos del sistema bancario consolidado (BCB, bancos comerciales y especializados), en miles de bolivianos: activos externos netos, crédito al sector público y financiamiento al sector privado. Hasta 1988 o 1989 hay un dato por año, a fin de año; después, uno por mes y el promedio del año. Una cifra por año: el saldo a fin de año o el promedio del año, según la columna `dato`.",
+      "path": "activos_2012_anual.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3015,
+      "hash": "sha256:73a3f299f6af346aadd0558de99c164089deb4e5304ce8f9c6f4b9e6e4256681",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "activos_externos_brutos",
+              "obligaciones_externas_corto_plazo",
+              "activos_externos_netos",
+              "aportes_organismos_internacionales",
+              "otros_activos_mediano_largo_plazo",
+              "credito_gobierno_central",
+              "credito_empresas_publicas",
+              "credito_sector_publico",
+              "prestamos_bancos_comerciales",
+              "prestamos_bdp",
+              "prestamos_bancos_especializados",
+              "inversiones_valores",
+              "financiamiento_sector_privado",
+              "otras_cuentas_activo",
+              "total_activo"
+            ]
+          },
+          {
+            "name": "dato",
+            "type": "string",
+            "description": "Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "promedio",
+                "label": "Promedio del año"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "dato"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2012,
+        "fin": 2025,
+        "frecuencia": "anual"
+      },
+      "x-filas": 192,
+      "x-notas": [
+        "Monetario, especializado y FONDESIF.",
+        "Suma de a) Cuentas del Balance Consolidado de Bancos Especializados (disponible + otras cuentas de activo + buffer stock - caja - obligaciones con el BCB) ."
+      ],
+      "x-variables": [
+        {
+          "nombre": "activos_externos_brutos",
+          "rotulo": "Activos externos brutos",
+          "rotulo_fuente": "1",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "obligaciones_externas_corto_plazo",
+          "rotulo": "Obligaciones externas de corto plazo",
+          "rotulo_fuente": "2",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "activos_externos_netos",
+          "rotulo": "Activos externos netos",
+          "rotulo_fuente": "3",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "aportes_organismos_internacionales",
+          "rotulo": "Aportes a organismos internacionales",
+          "rotulo_fuente": "4",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otros_activos_mediano_largo_plazo",
+          "rotulo": "Otros activos de mediano y largo plazo",
+          "rotulo_fuente": "5",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "credito_gobierno_central",
+          "rotulo": "Crédito al gobierno central",
+          "rotulo_fuente": "6",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "credito_empresas_publicas",
+          "rotulo": "Crédito a empresas públicas",
+          "rotulo_fuente": "9",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "credito_sector_publico",
+          "rotulo": "Crédito al sector público",
+          "rotulo_fuente": "10",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "prestamos_bancos_comerciales",
+          "rotulo": "Préstamos de bancos comerciales",
+          "rotulo_fuente": "11",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "prestamos_bdp",
+          "rotulo": "Préstamos del Banco de Desarrollo Productivo",
+          "rotulo_fuente": "12",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "prestamos_bancos_especializados",
+          "rotulo": "Préstamos de bancos especializados",
+          "rotulo_fuente": "13",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "inversiones_valores",
+          "rotulo": "Inversiones y valores mobiliarios",
+          "rotulo_fuente": "14",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "financiamiento_sector_privado",
+          "rotulo": "Financiamiento al sector privado",
+          "rotulo_fuente": "15",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "otras_cuentas_activo",
+          "rotulo": "Otras cuentas de activo",
+          "rotulo_fuente": "17",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_activo",
+          "rotulo": "Total activo (igual al total pasivo)",
+          "rotulo_fuente": "18",
+          "tipo": "compuesta"
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "activos_externos_netos = activos_externos_brutos - obligaciones_externas_corto_plazo",
+          "comprobada_en": 13,
+          "no_cumple": [],
+          "texto": "Activos externos netos = Activos externos brutos − Obligaciones externas de corto plazo"
+        },
+        {
+          "formula": "credito_sector_publico = credito_gobierno_central + credito_seguridad_social + credito_gobiernos_locales + credito_empresas_publicas",
+          "comprobada_en": 13,
+          "no_cumple": [],
+          "texto": "Crédito al sector público = Crédito al gobierno central + credito_seguridad_social + credito_gobiernos_locales + Crédito a empresas públicas"
+        },
+        {
+          "formula": "total_activo = activos_externos_netos + aportes_organismos_internacionales + otros_activos_mediano_largo_plazo + credito_sector_publico + financiamiento_sector_privado + existencia_minerales + otras_cuentas_activo",
+          "comprobada_en": 13,
+          "no_cumple": [],
+          "texto": "Total activo (igual al total pasivo) = Activos externos netos + Aportes a organismos internacionales + Otros activos de mediano y largo plazo + Crédito al sector público + Financiamiento al sector privado + existencia_minerales + Otras cuentas de activo"
+        },
+        {
+          "formula": "financiamiento_sector_privado = prestamos_bancos_comerciales + prestamos_bdp + prestamos_bancos_especializados + inversiones_valores",
+          "comprobada_en": 13,
+          "no_cumple": [],
+          "texto": "Financiamiento al sector privado = Préstamos de bancos comerciales + Préstamos del Banco de Desarrollo Productivo + Préstamos de bancos especializados + Inversiones y valores mobiliarios"
+        }
+      ]
+    }
+  ]
+}

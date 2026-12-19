@@ -1,0 +1,109 @@
+# Operaciones fiscales c01030201: borrador de codigo/plantillas/plantilla_fiscal.py, revisado contra el HTML.
+
+tablas:
+  - nombre: operaciones
+    titulo: Operaciones consolidadas de empresas públicas
+    descripcion: >-
+      Ingresos, egresos y resultado fiscal. Ingresos y egresos se publican en positivo; los
+      resultados restan los egresos de los ingresos.
+    anios: [1990, 2100]
+    filas:
+      - ["Ingresos y Donaciones", ingresos_donaciones, "Ingresos y Donaciones"]
+      - ["Ingresos Corrientes", ingresos_corrientes, "Ingresos Corrientes"]
+      - ["Recaudación de Impuestos", recaudacion_impuestos, "Recaudación de Impuestos"]
+      - ["Impuestos Nacionales", impuestos_nacionales, "Impuestos Nacionales"]
+      - ["Renta Interna", renta_interna, "Renta Interna"]
+      - ["Impuestos sobre Hidrocarburos", impuestos_hidrocarburos, "Impuestos sobre Hidrocarburos"]
+      - ["Renta Aduanera", renta_aduanera, "Renta Aduanera"]
+      - ["Ingresos no-Tributarios", ingresos_no_tributarios, "Ingresos no-Tributarios"]
+      - ["Ingresos de Operación", ingresos_operacion, "Ingresos de Operación"]
+      - ["Ventas Mercado Interno", ventas_mercado_interno, "Ventas Mercado Interno"]
+      - ["Ventas Mercado Externo", ventas_mercado_externo, "Ventas Mercado Externo"]
+      - ["Transferencias Corrientes", ingresos_tc, "Transferencias corrientes recibidas"]
+      - ["Sector Privado", ingresos_tc_sector_privado, "Transferencias corrientes recibidas de el sector privado"]
+      - ["Tesoro General de la Nación", ingresos_tc_tgn, "Transferencias corrientes recibidas de el TGN"]
+      - ["Resto del Gobierno Central", ingresos_tc_resto_gobierno_central, "Transferencias corrientes recibidas de el resto del gobierno central"]
+      - ["Resto del Gobierno General", ingresos_tc_resto_gobierno_general, "Transferencias corrientes recibidas de el resto del gobierno general"]
+      - ["Empresas Públicas", ingresos_tc_empresas_publicas, "Transferencias corrientes recibidas de empresas públicas"]
+      - ["Transferencias de Capital", ingresos_tk, "Transferencias de capital recibidas"]
+      - ["Tesoro General de la Nación", ingresos_tk_tgn, "Transferencias de capital recibidas de el TGN"]
+      - ["Resto del Gobierno Central", ingresos_tk_resto_gobierno_central, "Transferencias de capital recibidas de el resto del gobierno central"]
+      - ["Resto del Gobierno General", ingresos_tk_resto_gobierno_general, "Transferencias de capital recibidas de el resto del gobierno general"]
+      - ["Empresas Públicas", ingresos_tk_empresas_publicas, "Transferencias de capital recibidas de empresas públicas"]
+      - ["Ingresos de Capital", ingresos_capital, "Ingresos de Capital"]
+      - ["Donaciones del Exterior", donaciones_exterior, "Donaciones del Exterior"]
+      - ["Egresos Totales", egresos_totales, "Egresos Totales"]
+      - ["Egresos corrientes", egresos_corrientes, "Egresos corrientes"]
+      - ["Sueldos y Salarios", sueldos_salarios, "Sueldos y Salarios"]
+      - ["Bienes y Servicios", bienes_servicios, "Bienes y Servicios"]
+      - ["Operaciones de mayoreo", operaciones_mayoreo, "Operaciones de mayoreo"]
+      - ["Intereses", intereses, "Intereses"]
+      - ["Pago de Impuestos y Reg. Hidroc.", pago_impuestos_regalias, "Pago de Impuestos y Reg. Hidroc."]
+      - ["Otros Egresos Corrientes", otros_egresos_corrientes, "Otros Egresos Corrientes"]
+      - ["Transferencias Corrientes", egresos_tc, "Transferencias corrientes otorgadas"]
+      - ["Sector Privado", egresos_tc_sector_privado, "Transferencias corrientes a el sector privado"]
+      - ["Sector Público", egresos_tc_sector_publico, "Transferencias corrientes a el sector público"]
+      - ["Resto del Gobierno Central", egresos_tc_resto_gobierno_central, "Transferencias corrientes a el resto del gobierno central"]
+      - ["del cual Coparticipación", egresos_tc_resto_gobierno_central_coparticipacion, "Coparticipación transferida a el resto del gobierno central"]
+      - ["Resto del Gobierno General", egresos_tc_resto_gobierno_general, "Transferencias corrientes a el resto del gobierno general"]
+      - ["del cual Coparticipación", egresos_tc_resto_gobierno_general_coparticipacion, "Coparticipación transferida a el resto del gobierno general"]
+      - ["Empresas Públicas", egresos_tc_empresas_publicas, "Transferencias corrientes a empresas públicas"]
+      - ["Egresos de Capital", egresos_capital, "Egresos de Capital"]
+      - ["Formación Bruta de Capital", formacion_bruta_capital, "Formación Bruta de Capital"]
+      - ["Otros Egresos de Capital", otros_egresos_capital, "Otros Egresos de Capital"]
+      - ["Transferencias de Capital", egresos_tk, "Transferencias de capital otorgadas"]
+      - ["Tesoro General de la Nación", egresos_tk_tgn, "Transferencias de capital a el TGN"]
+      - ["Resto del Gobierno Central", egresos_tk_resto_gobierno_central, "Transferencias de capital a el resto del gobierno central"]
+      - ["Resto del Gobierno General", egresos_tk_resto_gobierno_general, "Transferencias de capital a el resto del gobierno general"]
+      - ["Empresas Públicas", egresos_tk_empresas_publicas, "Transferencias de capital a empresas públicas"]
+      - ["Sup (Déf) Corriente", sup_def_corriente, "Superávit (déficit) corriente"]
+      - ["Superávit (Déficit) Global", sup_def_global, "Superávit (déficit) global"]
+    identidades:
+      - ingresos_donaciones = ingresos_corrientes + ingresos_tk + ingresos_capital + donaciones_exterior  # no cuadra en 5 de 36 años
+      - ingresos_corrientes = recaudacion_impuestos + ingresos_no_tributarios + ingresos_operacion + ingresos_tc
+      - recaudacion_impuestos = impuestos_nacionales + renta_aduanera
+      - impuestos_nacionales = renta_interna + impuestos_hidrocarburos
+      - ingresos_operacion = ventas_mercado_interno + ventas_mercado_externo  # no cuadra en 2 de 36 años
+      - ingresos_tc = ingresos_tc_sector_privado + ingresos_tc_tgn + ingresos_tc_resto_gobierno_central + ingresos_tc_resto_gobierno_general + ingresos_tc_empresas_publicas  # no cuadra en 2 de 36 años
+      - ingresos_tk = ingresos_tk_tgn + ingresos_tk_resto_gobierno_central + ingresos_tk_resto_gobierno_general + ingresos_tk_empresas_publicas  # no cuadra en 29 de 36 años
+      - egresos_totales = egresos_corrientes + egresos_capital  # no cuadra en 4 de 36 años
+      - egresos_corrientes = sueldos_salarios + bienes_servicios + operaciones_mayoreo + intereses + pago_impuestos_regalias + otros_egresos_corrientes + egresos_tc
+      - egresos_tc = egresos_tc_sector_privado + egresos_tc_sector_publico + egresos_tc_resto_gobierno_central + egresos_tc_resto_gobierno_general + egresos_tc_empresas_publicas  # no cuadra en 2 de 36 años
+      - egresos_capital = formacion_bruta_capital + otros_egresos_capital + egresos_tk  # no cuadra en 2 de 36 años
+      - egresos_tk = egresos_tk_tgn + egresos_tk_resto_gobierno_central + egresos_tk_resto_gobierno_general + egresos_tk_empresas_publicas  # no cuadra en 22 de 36 años
+      - sup_def_corriente = ingresos_corrientes - egresos_corrientes
+      - sup_def_global = ingresos_donaciones - egresos_totales
+    partes:
+      - {parte: egresos_tc_resto_gobierno_central_coparticipacion, de: egresos_tc_resto_gobierno_central}
+      - {parte: egresos_tc_resto_gobierno_general_coparticipacion, de: egresos_tc_resto_gobierno_general}
+    sin_desglose:
+      - variables: [ventas_mercado_interno, ventas_mercado_externo]
+        anios: [2024, 2100]
+        motivo: Desde 2024 la fuente publica «ingresos de operación» con su detalle en 0.
+      - variables: [ingresos_tc_sector_privado, ingresos_tc_tgn, ingresos_tc_resto_gobierno_central, ingresos_tc_resto_gobierno_general, ingresos_tc_empresas_publicas]
+        anios: [2024, 2100]
+        motivo: Desde 2024 la fuente publica «transferencias corrientes recibidas» con su detalle en 0.
+      - variables: [ingresos_tk_tgn, ingresos_tk_resto_gobierno_central, ingresos_tk_resto_gobierno_general, ingresos_tk_empresas_publicas]
+        anios: [1997, 2100]
+        motivo: Desde 1997 la fuente publica «transferencias de capital recibidas» con su detalle en 0.
+      - variables: [egresos_tc_sector_privado, egresos_tc_sector_publico, egresos_tc_resto_gobierno_central, egresos_tc_resto_gobierno_general, egresos_tc_empresas_publicas]
+        anios: [2024, 2100]
+        motivo: Desde 2024 la fuente publica «transferencias corrientes otorgadas» con su detalle en 0.
+      - variables: [formacion_bruta_capital, otros_egresos_capital, egresos_tk]
+        anios: [2024, 2100]
+        motivo: Desde 2024 la fuente publica «egresos de capital» con su detalle en 0.
+      - variables: [egresos_tk_tgn, egresos_tk_resto_gobierno_central, egresos_tk_resto_gobierno_general, egresos_tk_empresas_publicas]
+        anios: [1997, 1998]
+        motivo: De 1997 a 1998 la fuente publica «transferencias de capital otorgadas» con su detalle en 0.
+      - variables: [egresos_tk_tgn, egresos_tk_resto_gobierno_central, egresos_tk_resto_gobierno_general, egresos_tk_empresas_publicas]
+        anios: [2000, 2006]
+        motivo: De 2000 a 2006 la fuente publica «transferencias de capital otorgadas» con su detalle en 0.
+      - variables: [egresos_tk_tgn, egresos_tk_resto_gobierno_central, egresos_tk_resto_gobierno_general, egresos_tk_empresas_publicas]
+        anios: [2009, 2010]
+        motivo: De 2009 a 2010 la fuente publica «transferencias de capital otorgadas» con su detalle en 0.
+      - variables: [egresos_tk_tgn, egresos_tk_resto_gobierno_central, egresos_tk_resto_gobierno_general, egresos_tk_empresas_publicas]
+        anios: [2012, 2019]
+        motivo: De 2012 a 2019 la fuente publica «transferencias de capital otorgadas» con su detalle en 0.
+      - variables: [egresos_tk_tgn, egresos_tk_resto_gobierno_central, egresos_tk_resto_gobierno_general, egresos_tk_empresas_publicas]
+        anios: [2021, 2023]
+        motivo: De 2021 a 2023 la fuente publica «transferencias de capital otorgadas» con su detalle en 0.

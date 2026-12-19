@@ -1,0 +1,114 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "trafico_nacional_pasajeros_origen_destino_empresa_aerea",
+  "title": "Tráfico nacional de pasajeros origen/destino por empresa aérea",
+  "description": "Datos anuales de 2002 a 2025, en número de personas. Desagregado por `concepto`.",
+  "keywords": [
+    "sectorial",
+    "transporte",
+    "actividad_transporte"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c02070105.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c02070105",
+    "area": "sectorial",
+    "subarea": "transporte",
+    "actividad": "ACTIVIDAD TRANSPORTE",
+    "titulo_fuente": "TRÁFICO NACIONAL DE PASAJEROS ORIGEN/DESTINO POR EMPRESA AÉREA",
+    "detalle_fuente": "(En número de personas) (2002 - 2025)",
+    "actualizado_en_fuente": "2026-10-19",
+    "descargado": "2026-11-29T18:48:37Z",
+    "sha256_htm": "1c4aad33dc81a8cbf3fe3c7d0f1f78fd3f7edc1ad4b950ca577e936e81801f5d"
+  },
+  "x-periodo": {
+    "inicio": 2002,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En número de personas"
+  ],
+  "x-filas": 264,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total»",
+      "sql": "select anio, valor\nfrom 'datos/sectorial/transporte/trafico_nacional_pasajeros_origen_destino_empresa_aerea/datos.parquet'\nwhere concepto = 'Total'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto` en 2025",
+      "sql": "select concepto, valor\nfrom 'datos/sectorial/transporte/trafico_nacional_pasajeros_origen_destino_empresa_aerea/datos.parquet'\nwhere not es_agregado\n  and concepto is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/sectorial/transporte/trafico_nacional_pasajeros_origen_destino_empresa_aerea/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Dirección General de Aeronáutica Civil (DGAC)."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2505,
+      "hash": "sha256:ebaf79f6303eee3d376fa577a27092749a0902aca0254970434d443fd710eea5",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Total",
+              "AEROSUR",
+              "ECO JET",
+              "AEROCON",
+              "AEROESTE",
+              "AEROLINEAS SUDAMERICANAS",
+              "LLOYD AEREO BOLIVIANO",
+              "BOLIVIANA DE AVIACION",
+              "SERVICIOS AEREOS VARGAS ESPAÑA",
+              "AMASZONAS",
+              "TRANSPORTE AÉREO MILITAR EMPRESA PÚBLICA"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (en número de personas). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "guion"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

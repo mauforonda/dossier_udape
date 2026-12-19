@@ -1,0 +1,410 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "sistema_intermediacion_financiera_depositos",
+  "title": "Sistema de intermediación financiera - depósitos",
+  "description": "Datos anuales de 2011 a 2025, en miles de bolivianos. Desagregado por `concepto`.",
+  "keywords": [
+    "macroeconomico",
+    "financiero",
+    "sistema_de_intermediacion_financiera_regulado"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01060102.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01060102",
+    "area": "macroeconomico",
+    "subarea": "financiero",
+    "actividad": "SISTEMA DE INTERMEDIACIÓN FINANCIERA REGULADO",
+    "titulo_fuente": "SISTEMA DE INTERMEDIACIÓN FINANCIERA - DEPÓSITOS",
+    "detalle_fuente": "(En miles de bolivianos) (2011 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:19Z",
+    "sha256_htm": "9569aa790fadb99eb0307b085e6206192488bbed418369b8af9ac3c8378ded8c"
+  },
+  "x-periodo": {
+    "inicio": 2011,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En miles de bolivianos"
+  ],
+  "x-filas": 1407,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`, `concepto_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total»",
+      "sql": "select anio, valor\nfrom 'datos/macroeconomico/financiero/sistema_intermediacion_financiera_depositos/datos.parquet'\nwhere concepto_ruta = 'Total'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto_ruta` en 2025",
+      "sql": "select concepto_ruta, valor\nfrom 'datos/macroeconomico/financiero/sistema_intermediacion_financiera_depositos/datos.parquet'\nwhere not es_agregado\n  and concepto_ruta is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/macroeconomico/financiero/sistema_intermediacion_financiera_depositos/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Autoridad de Supervisión del Sistema Financiero (ASFI)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "Depósitos en cuenta corriente, caja de ahorros, a plazo fijo del público y de empresas públicas",
+      "marca_filas": false
+    },
+    {
+      "id": "2",
+      "texto": "Hasta el 20.07.2014 bancos, a partir del 21.07.2014 bancos múltiples, excepción BFS y BPR.",
+      "marca_filas": true
+    },
+    {
+      "id": "3",
+      "texto": "Hasta el 20.07.2014 Banco Los Andes Procredit S.A. (BLA), a partir del 21.07.2014, Banco PYME Los Andes Procredit (PLA). Con Resolución ASFI/129/2017 de 31 .01.17 se revocó la licencia de funcionamiento de PLA como efecto de la fusión por absorción con el BME.",
+      "marca_filas": true
+    },
+    {
+      "id": "4",
+      "texto": "Hasta el 20.07.2014 fondos financieros privados, excepción PLA.",
+      "marca_filas": true
+    },
+    {
+      "id": "5",
+      "texto": "A partir de 05.2016 no se incluye la información de VPZ, debido a su intervención, en cumplimiento de la Resolución ASFI/302/2016 de 11.05.16.",
+      "marca_filas": true
+    },
+    {
+      "id": "6",
+      "texto": "Con Resolución ASFI/414/2017 de 30.03.17 se revocó la licencia de funcionamiento como efecto de la fusión por absorción con “La Primera” Entidad Financiera de Vivienda.",
+      "marca_filas": true
+    },
+    {
+      "id": "7",
+      "texto": "Con Resoluciones ASFI/1552/2018, ASFI/1553/2018 y ASFI/1554/2018 de 03.12.2018 se revocaron las licencias de funcionamiento como efecto de la fusión por absorción con “La Promotora” EFV.",
+      "marca_filas": true
+    },
+    {
+      "id": "8",
+      "texto": "A partir del 23.11.2015 se transformaron de mutuales de ahorro y préstamo a entidades financieras de vivienda.",
+      "marca_filas": true
+    },
+    {
+      "id": "9",
+      "texto": "A partir del 30.12.2019 obtiene la autorización para la disolución y liquidación voluntaria.",
+      "marca_filas": true
+    },
+    {
+      "id": "10",
+      "texto": "A partir del 7.01.2020 inició operaciones.",
+      "marca_filas": true
+    },
+    {
+      "id": "11",
+      "texto": "A partir de 11.2020 se incluye las captaciones de depósitos de la institución financiera de desarrollo CIDRE.",
+      "marca_filas": true
+    },
+    {
+      "id": "12",
+      "texto": "A partir de 02.2021 se incluye las captaciones de depósitos de la institución financiera de desarrollo DIACONÍA.",
+      "marca_filas": true
+    },
+    {
+      "id": "13",
+      "texto": "A partir de 05.2021 se incluye información de depósitos del público de las instituciones financieras de desarrollo fundación PRO MUJER y CRECER.",
+      "marca_filas": true
+    },
+    {
+      "id": "14",
+      "texto": "A partir del 1.07.2021 inició operaciones.",
+      "marca_filas": true
+    },
+    {
+      "id": "15",
+      "texto": "A partir del 20.09.2021 inició operaciones.",
+      "marca_filas": true
+    },
+    {
+      "id": "16",
+      "texto": "A partir del 29.11.2021 inició operaciones.",
+      "marca_filas": true
+    },
+    {
+      "id": "17",
+      "texto": "A partir del 21.03.2022 inició operaciones.",
+      "marca_filas": true
+    },
+    {
+      "id": "18",
+      "texto": "A partir de 09.2022 se incluye las captaciones de depósitos de la institución financiera de desarrollo FUBODE.",
+      "marca_filas": true
+    },
+    {
+      "id": "19",
+      "texto": "A partir de 12.2022 se incluye las captaciones de depósitos de la institución financiera de desarrollo IDEPRO.",
+      "marca_filas": true
+    },
+    {
+      "id": "20",
+      "texto": "A partir del 23.01.2023 inició operaciones.",
+      "marca_filas": true
+    },
+    {
+      "id": "21",
+      "texto": "A partir del 24.04.2023 inició operaciones.",
+      "marca_filas": true
+    }
+  ],
+  "x-advertencias": [
+    "En «COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL» el valor publicado difiere de la suma de su detalle en: 2020."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 8180,
+      "hash": "sha256:83835f9f6c29ec656358c8e244cd99ca0dcad2c00c2a94dca601d99bf3876787",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "BNB",
+              "BUN",
+              "BME",
+              "BIS",
+              "BCR",
+              "BGA",
+              "BEC",
+              "BSO",
+              "BNA",
+              "BDB",
+              "BLA",
+              "BIE",
+              "BFO",
+              "BFS",
+              "BPR",
+              "SUB-TOTAL",
+              "PLA",
+              "PEF",
+              "PCO",
+              "ML1",
+              "MLP",
+              "MPR",
+              "MPG",
+              "MPL",
+              "MPT",
+              "MPY",
+              "MPD",
+              "BDR",
+              "VL1",
+              "VPZ",
+              "VPR",
+              "VPG",
+              "VPA",
+              "VPT",
+              "VPY",
+              "VPD",
+              "FSL",
+              "FCO",
+              "FPR",
+              "FEF",
+              "FFO",
+              "CJN",
+              "CSM",
+              "CFA",
+              "CSP",
+              "CLY",
+              "CCA",
+              "CSA",
+              "CPX",
+              "CIH",
+              "CQC",
+              "CJP",
+              "CTR",
+              "CCM",
+              "CSR",
+              "CST",
+              "CCR",
+              "CMG",
+              "CEC",
+              "CCP",
+              "CAS",
+              "CJB",
+              "CMR",
+              "CJO",
+              "CMM",
+              "CME",
+              "CCB",
+              "CCF",
+              "CPG",
+              "CLS",
+              "CMD",
+              "CSQ",
+              "CLO",
+              "CVE",
+              "COO",
+              "CLC",
+              "CSN",
+              "CEY",
+              "CPS",
+              "CHO",
+              "CAE",
+              "CUM",
+              "ICI",
+              "ICR",
+              "IDI",
+              "IPM",
+              "IFU",
+              "IID",
+              "IFO",
+              "Total"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "BANCOS MÚLTIPLES > SUB-TOTAL > BNB",
+              "BANCOS MÚLTIPLES > SUB-TOTAL > BUN",
+              "BANCOS MÚLTIPLES > SUB-TOTAL > BME",
+              "BANCOS MÚLTIPLES > SUB-TOTAL > BIS",
+              "BANCOS MÚLTIPLES > SUB-TOTAL > BCR",
+              "BANCOS MÚLTIPLES > SUB-TOTAL > BGA",
+              "BANCOS MÚLTIPLES > SUB-TOTAL > BEC",
+              "BANCOS MÚLTIPLES > SUB-TOTAL > BSO",
+              "BANCOS MÚLTIPLES > SUB-TOTAL > BNA",
+              "BANCOS MÚLTIPLES > SUB-TOTAL > BDB",
+              "BANCOS MÚLTIPLES > SUB-TOTAL > BLA",
+              "BANCOS MÚLTIPLES > SUB-TOTAL > BIE",
+              "BANCOS MÚLTIPLES > SUB-TOTAL > BFO",
+              "BANCOS MÚLTIPLES > SUB-TOTAL > BFS",
+              "BANCOS MÚLTIPLES > SUB-TOTAL > BPR",
+              "BANCOS MÚLTIPLES > SUB-TOTAL",
+              "BANCOS PYME > SUB-TOTAL > PLA",
+              "BANCOS PYME > SUB-TOTAL > PEF",
+              "BANCOS PYME > SUB-TOTAL > PCO",
+              "BANCOS PYME > SUB-TOTAL",
+              "MUTUALES DE AHORRO Y PRÉSTAMO > SUB-TOTAL > ML1",
+              "MUTUALES DE AHORRO Y PRÉSTAMO > SUB-TOTAL > MLP",
+              "MUTUALES DE AHORRO Y PRÉSTAMO > SUB-TOTAL > MPR",
+              "MUTUALES DE AHORRO Y PRÉSTAMO > SUB-TOTAL > MPG",
+              "MUTUALES DE AHORRO Y PRÉSTAMO > SUB-TOTAL > MPL",
+              "MUTUALES DE AHORRO Y PRÉSTAMO > SUB-TOTAL > MPT",
+              "MUTUALES DE AHORRO Y PRÉSTAMO > SUB-TOTAL > MPY",
+              "MUTUALES DE AHORRO Y PRÉSTAMO > SUB-TOTAL > MPD",
+              "MUTUALES DE AHORRO Y PRÉSTAMO > SUB-TOTAL",
+              "BANCOS DE DESARROLLO PRODUCTIVO > BDR",
+              "BANCOS DE DESARROLLO PRODUCTIVO > SUB-TOTAL",
+              "ENTIDADES FINANCIERAS DE VIVIENDA > SUB-TOTAL > VL1",
+              "ENTIDADES FINANCIERAS DE VIVIENDA > SUB-TOTAL > VPZ",
+              "ENTIDADES FINANCIERAS DE VIVIENDA > SUB-TOTAL > VPR",
+              "ENTIDADES FINANCIERAS DE VIVIENDA > SUB-TOTAL > VPG",
+              "ENTIDADES FINANCIERAS DE VIVIENDA > SUB-TOTAL > VPA",
+              "ENTIDADES FINANCIERAS DE VIVIENDA > SUB-TOTAL > VPT",
+              "ENTIDADES FINANCIERAS DE VIVIENDA > SUB-TOTAL > VPY",
+              "ENTIDADES FINANCIERAS DE VIVIENDA > SUB-TOTAL > VPD",
+              "ENTIDADES FINANCIERAS DE VIVIENDA > SUB-TOTAL",
+              "FONDOS FINANCIEROS PRIVADOS > SUB-TOTAL > FSL",
+              "FONDOS FINANCIEROS PRIVADOS > SUB-TOTAL > FCO",
+              "FONDOS FINANCIEROS PRIVADOS > SUB-TOTAL > FPR",
+              "FONDOS FINANCIEROS PRIVADOS > SUB-TOTAL > FEF",
+              "FONDOS FINANCIEROS PRIVADOS > SUB-TOTAL > FFO",
+              "FONDOS FINANCIEROS PRIVADOS > SUB-TOTAL",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CJN",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CSM",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CFA",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CSP",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CLY",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CCA",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CSA",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CPX",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CIH",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CQC",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CJP",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CTR",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CCM",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CSR",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CST",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CCR",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CMG",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CEC",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CCP",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CAS",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CJB",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CMR",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CJO",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CMM",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CME",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CCB",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CCF",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CPG",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CLS",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CMD",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CSQ",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CLO",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CVE",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > COO",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CLC",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CSN",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CEY",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CPS",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CHO",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CAE",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL > CUM",
+              "COOPERATIVAS DE AHORRO Y CRÉDITO ABIERTAS > SUB-TOTAL",
+              "INSTITUCIONES FINANCIERAS DE DESARROLLO > SUB-TOTAL > ICI",
+              "INSTITUCIONES FINANCIERAS DE DESARROLLO > SUB-TOTAL > ICR",
+              "INSTITUCIONES FINANCIERAS DE DESARROLLO > SUB-TOTAL > IDI",
+              "INSTITUCIONES FINANCIERAS DE DESARROLLO > SUB-TOTAL > IPM",
+              "INSTITUCIONES FINANCIERAS DE DESARROLLO > SUB-TOTAL > IFU",
+              "INSTITUCIONES FINANCIERAS DE DESARROLLO > SUB-TOTAL > IID",
+              "INSTITUCIONES FINANCIERAS DE DESARROLLO > SUB-TOTAL > IFO",
+              "INSTITUCIONES FINANCIERAS DE DESARROLLO > SUB-TOTAL",
+              "Total"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en miles de bolivianos). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

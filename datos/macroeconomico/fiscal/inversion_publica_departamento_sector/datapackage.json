@@ -1,0 +1,429 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "inversion_publica_departamento_sector",
+  "title": "Inversión pública por departamento y sector",
+  "description": "Datos de 1990 a 2025, en miles de dólares. Cuadro contable en una tabla, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "fiscal",
+    "inversion_publica"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01030704.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01030704",
+    "area": "macroeconomico",
+    "subarea": "fiscal",
+    "actividad": "INVERSIÓN PÚBLICA",
+    "titulo_fuente": "INVERSIÓN PÚBLICA POR DEPARTAMENTO Y SECTOR",
+    "detalle_fuente": "(En miles de dólares) (1990 - 2025)",
+    "actualizado_en_fuente": "2026-10-26",
+    "descargado": "2026-11-29T18:48:01Z",
+    "sha256_htm": "6b6e2965ea61497e61a6fcbb1bee38901dc2d85110ff3fd36282a08397452dde"
+  },
+  "x-territorio": "departamento",
+  "x-unidades": [
+    "En miles de dólares"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Planificación del Desarrollo (MPD) - Viceministerio de Inversión Pública y Financiamiento Externo (VIPFE)."
+  ],
+  "x-modelo": "codigo/modelos/c01030704.yaml",
+  "x-periodo": {
+    "inicio": 1990,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-filas": 7769,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-advertencias": [
+    "En «Inversión pública por departamento y sector»: La hoja de Tarija y Beni termina en 2024. Por eso en 2025 la suma de los departamentos no alcanza el total.",
+    "En «Inversión pública por departamento y sector»: En la inversión multidepartamental de 1990 a 1993, la fila de urbanismo y vivienda repite los valores de transportes. Por eso su detalle no suma su total en esos años.",
+    "En «Inversión pública por departamento y sector», la relación Todos los sectores = Administración general + Agropecuario + Comercio y finanzas + Comunicaciones + Defensa nacional + Educación y cultura + Energía + Hidrocarburos + Industria y turismo + Justicia y policía + Minero + Multisectorial + Otros + Recursos hídricos + Recursos naturales y medio ambiente + Salud y seguridad social + Saneamiento básico + Transportes + Urbanismo y vivienda no se cumple en 2013 y de 1990 a 1993. Es una diferencia de la fuente; el paquete conserva los valores publicados."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Inversión pública» en la tabla «Inversión pública por departamento y sector»",
+      "sql": "select anio, departamento, sector, valor, preliminar\nfrom 'datos/macroeconomico/fiscal/inversion_publica_departamento_sector/inversion_publica.parquet'\nwhere variable = 'inversion'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Todos los sectores = Administración general + Agropecuario + Comercio y finanzas + Comunicaciones + Defensa nacional + Educación y cultura + Energía + Hidrocarburos + Industria y turismo + Justicia y policía + Minero + Multisectorial + Otros + Recursos hídricos + Recursos naturales y medio ambiente + Salud y seguridad social + Saneamiento básico + Transportes + Urbanismo y vivienda",
+      "sql": "with t as (\n  pivot (select anio, variable, departamento, sector, valor\n         from 'datos/macroeconomico/fiscal/inversion_publica_departamento_sector/inversion_publica.parquet')\n  on sector using first(valor)\n)\nselect anio, variable, departamento, total as publicado, administracion_general + agropecuario + comercio_finanzas + comunicaciones + defensa_nacional + educacion_cultura + energia + hidrocarburos + industria_turismo + justicia_policia + mineria + multisectorial + otros + recursos_hidricos + recursos_naturales_medio_ambiente + salud_seguridad_social + saneamiento_basico + transportes + urbanismo_vivienda as calculado\nfrom t\norder by anio, variable, departamento;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "inversion_publica",
+      "title": "Inversión pública por departamento y sector",
+      "description": "Inversión pública ejecutada en miles de dólares, por departamento y sector económico. Además de los nueve departamentos, la fuente publica la inversión bidepartamental, la multidepartamental y la nacional (no asignada a un departamento).",
+      "path": "inversion_publica.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 31286,
+      "hash": "sha256:b6567a9c831935a2de571567b6d7493f1076e88fbe6a5d986bcc75e3af10a020",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "inversion"
+            ]
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Desglose de la partida por `departamento`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "chuquisaca",
+                "label": "Chuquisaca"
+              },
+              {
+                "value": "la_paz",
+                "label": "La Paz"
+              },
+              {
+                "value": "cochabamba",
+                "label": "Cochabamba"
+              },
+              {
+                "value": "potosi",
+                "label": "Potosí"
+              },
+              {
+                "value": "oruro",
+                "label": "Oruro"
+              },
+              {
+                "value": "santa_cruz",
+                "label": "Santa Cruz"
+              },
+              {
+                "value": "tarija",
+                "label": "Tarija"
+              },
+              {
+                "value": "beni",
+                "label": "Beni"
+              },
+              {
+                "value": "pando",
+                "label": "Pando"
+              },
+              {
+                "value": "bidepartamental",
+                "label": "Bidepartamental (más de un departamento)"
+              },
+              {
+                "value": "multidepartamental",
+                "label": "Multidepartamental"
+              },
+              {
+                "value": "nacional",
+                "label": "Nacional (sin asignar a un departamento)"
+              },
+              {
+                "value": "total",
+                "label": "Total"
+              }
+            ]
+          },
+          {
+            "name": "sector",
+            "type": "string",
+            "description": "Desglose de la partida por `sector`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "total",
+                "label": "Todos los sectores"
+              },
+              {
+                "value": "administracion_general",
+                "label": "Administración general"
+              },
+              {
+                "value": "agropecuario",
+                "label": "Agropecuario"
+              },
+              {
+                "value": "comercio_finanzas",
+                "label": "Comercio y finanzas"
+              },
+              {
+                "value": "comunicaciones",
+                "label": "Comunicaciones"
+              },
+              {
+                "value": "defensa_nacional",
+                "label": "Defensa nacional"
+              },
+              {
+                "value": "educacion_cultura",
+                "label": "Educación y cultura"
+              },
+              {
+                "value": "energia",
+                "label": "Energía"
+              },
+              {
+                "value": "hidrocarburos",
+                "label": "Hidrocarburos"
+              },
+              {
+                "value": "industria_turismo",
+                "label": "Industria y turismo"
+              },
+              {
+                "value": "justicia_policia",
+                "label": "Justicia y policía"
+              },
+              {
+                "value": "mineria",
+                "label": "Minero"
+              },
+              {
+                "value": "multisectorial",
+                "label": "Multisectorial"
+              },
+              {
+                "value": "otros",
+                "label": "Otros"
+              },
+              {
+                "value": "recursos_hidricos",
+                "label": "Recursos hídricos"
+              },
+              {
+                "value": "recursos_naturales_medio_ambiente",
+                "label": "Recursos naturales y medio ambiente"
+              },
+              {
+                "value": "salud_seguridad_social",
+                "label": "Salud y seguridad social"
+              },
+              {
+                "value": "saneamiento_basico",
+                "label": "Saneamiento básico"
+              },
+              {
+                "value": "transportes",
+                "label": "Transportes"
+              },
+              {
+                "value": "urbanismo_vivienda",
+                "label": "Urbanismo y vivienda"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "departamento",
+          "sector"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1990,
+        "fin": 2025,
+        "frecuencia": "anual",
+        "anios_preliminares": [
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ]
+      },
+      "x-filas": 7769,
+      "x-notas": [
+        "A partir de 1992 se incluye la inversión del FIS.",
+        "La Inversión Nacional incluye 40 millones de dólares correspondientes a los Gobiernos Autónomos Municipales.",
+        "Incluye estimación de Gobiernos Autónomos Municipales.",
+        "Incluye ejecución de Gobiernos Autónomos Municipales.",
+        "A partir de 2013 se incluye la inversión de Recursos Naturales y Medio Ambiente.",
+        "Incluye la inversión en deporte desde 2015"
+      ],
+      "x-variables": [
+        {
+          "nombre": "inversion",
+          "rotulo": "Inversión pública",
+          "rotulo_fuente": "CHUQUISACA",
+          "tipo": "basica",
+          "valores_departamento": [
+            "chuquisaca",
+            "la_paz",
+            "cochabamba",
+            "potosi",
+            "oruro",
+            "santa_cruz",
+            "tarija",
+            "beni",
+            "pando",
+            "bidepartamental",
+            "multidepartamental",
+            "nacional",
+            "total"
+          ],
+          "valores_sector": [
+            "total",
+            "administracion_general",
+            "agropecuario",
+            "comercio_finanzas",
+            "comunicaciones",
+            "defensa_nacional",
+            "educacion_cultura",
+            "energia",
+            "hidrocarburos",
+            "industria_turismo",
+            "justicia_policia",
+            "mineria",
+            "multisectorial",
+            "otros",
+            "recursos_hidricos",
+            "recursos_naturales_medio_ambiente",
+            "salud_seguridad_social",
+            "saneamiento_basico",
+            "transportes",
+            "urbanismo_vivienda"
+          ]
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "total = administracion_general + agropecuario + comercio_finanzas + comunicaciones + defensa_nacional + educacion_cultura + energia + hidrocarburos + industria_turismo + justicia_policia + mineria + multisectorial + otros + recursos_hidricos + recursos_naturales_medio_ambiente + salud_seguridad_social + saneamiento_basico + transportes + urbanismo_vivienda",
+          "entre": "sector",
+          "comprobada_en": 429,
+          "no_cumple": [
+            {
+              "anio": 1990,
+              "variable": "inversion",
+              "departamento": "multidepartamental",
+              "publicado": 24629.3,
+              "calculado": 31833.3,
+              "diferencia": -7204.0
+            },
+            {
+              "anio": 1991,
+              "variable": "inversion",
+              "departamento": "multidepartamental",
+              "publicado": 18478.0,
+              "calculado": 21376.0,
+              "diferencia": -2898.0
+            },
+            {
+              "anio": 1992,
+              "variable": "inversion",
+              "departamento": "multidepartamental",
+              "publicado": 49834.0,
+              "calculado": 52344.0,
+              "diferencia": -2510.0
+            },
+            {
+              "anio": 1993,
+              "variable": "inversion",
+              "departamento": "multidepartamental",
+              "publicado": 44679.0,
+              "calculado": 50454.0,
+              "diferencia": -5775.0
+            },
+            {
+              "anio": 2013,
+              "variable": "inversion",
+              "departamento": "beni",
+              "publicado": 122984.8,
+              "calculado": 122841.9,
+              "diferencia": 142.9
+            },
+            {
+              "anio": 2013,
+              "variable": "inversion",
+              "departamento": "la_paz",
+              "publicado": 795220.5,
+              "calculado": 790483.5,
+              "diferencia": 4737.0
+            },
+            {
+              "anio": 2013,
+              "variable": "inversion",
+              "departamento": "nacional",
+              "publicado": 240654.2,
+              "calculado": 234850.9,
+              "diferencia": 5803.3
+            },
+            {
+              "anio": 2013,
+              "variable": "inversion",
+              "departamento": "oruro",
+              "publicado": 214415.8,
+              "calculado": 209203.4,
+              "diferencia": 5212.4
+            },
+            {
+              "anio": 2013,
+              "variable": "inversion",
+              "departamento": "pando",
+              "publicado": 70829.8,
+              "calculado": 69579.0,
+              "diferencia": 1250.8
+            },
+            {
+              "anio": 2013,
+              "variable": "inversion",
+              "departamento": "santa_cruz",
+              "publicado": 586283.0,
+              "calculado": 580682.8,
+              "diferencia": 5600.2
+            },
+            {
+              "anio": 2013,
+              "variable": "inversion",
+              "departamento": "tarija",
+              "publicado": 665438.4,
+              "calculado": 658970.0,
+              "diferencia": 6468.4
+            }
+          ],
+          "texto": "Todos los sectores = Administración general + Agropecuario + Comercio y finanzas + Comunicaciones + Defensa nacional + Educación y cultura + Energía + Hidrocarburos + Industria y turismo + Justicia y policía + Minero + Multisectorial + Otros + Recursos hídricos + Recursos naturales y medio ambiente + Salud y seguridad social + Saneamiento básico + Transportes + Urbanismo y vivienda"
+        },
+        {
+          "formula": "total = chuquisaca + la_paz + cochabamba + potosi + oruro + santa_cruz + tarija + beni + pando + bidepartamental + multidepartamental + nacional",
+          "entre": "departamento",
+          "comprobada_en": 36,
+          "no_cumple": [],
+          "texto": "Total = Chuquisaca + La Paz + Cochabamba + Potosí + Oruro + Santa Cruz + Tarija + Beni + Pando + Bidepartamental (más de un departamento) + Multidepartamental + Nacional (sin asignar a un departamento)"
+        }
+      ]
+    }
+  ]
+}

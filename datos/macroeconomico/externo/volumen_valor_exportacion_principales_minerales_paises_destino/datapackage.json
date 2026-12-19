@@ -1,0 +1,254 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "volumen_valor_exportacion_principales_minerales_paises_destino",
+  "title": "Volumen y valor de la exportación de los principales minerales por países de destino",
+  "description": "Datos anuales de 1989 a 2025, en volumen Kilos Finos y Valor en Miles de Dólares. Desagregado por `concepto`, `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "externo",
+    "balanza_comercial"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01020214.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01020214",
+    "area": "macroeconomico",
+    "subarea": "externo",
+    "actividad": "BALANZA COMERCIAL",
+    "titulo_fuente": "VOLUMEN Y VALOR DE LA EXPORTACIÓN DE LOS PRINCIPALES MINERALES POR PAÍSES DE DESTINO",
+    "detalle_fuente": "(Volumen en kilos finos y valor en miles de dólares) (1989 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:47:56Z",
+    "sha256_htm": "66a3e813226fad66e41c3ef8d58be7c4418fbe4d652e73020cf07c575fce60d0"
+  },
+  "x-periodo": {
+    "inicio": 1989,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "país",
+  "x-unidades": [
+    "Volumen en Kilos Finos y Valor en Miles de Dólares"
+  ],
+  "x-filas": 14161,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `seccion`, `anio`, `concepto`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total» (VALOR)",
+      "sql": "select anio, valor\nfrom 'datos/macroeconomico/externo/volumen_valor_exportacion_principales_minerales_paises_destino/datos.parquet'\nwhere seccion = 'VOLUMEN Y VALOR DE LA EXPORTACIÓN DE LOS PRINCIPALES MINERALES POR PAÍSES DE DESTINO'\n  and concepto = 'Total'\n  and medida = 'BÉLGICA > VALOR'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto` en 2025",
+      "sql": "select concepto, valor\nfrom 'datos/macroeconomico/externo/volumen_valor_exportacion_principales_minerales_paises_destino/datos.parquet'\nwhere seccion = 'VOLUMEN Y VALOR DE LA EXPORTACIÓN DE LOS PRINCIPALES MINERALES POR PAÍSES DE DESTINO'\n  and medida = 'BÉLGICA > VALOR'\n  and not es_agregado\n  and concepto is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/macroeconomico/externo/volumen_valor_exportacion_principales_minerales_paises_destino/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Minería y Metalurgia (MMM).",
+    "Fuente: Ministerio de Minería y Metalurgia (MMM). Continúa…."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "Datos actualizados desde la gestión 2010 por el Ministerio de Minería y Metalurgia.",
+      "marca_filas": false
+    },
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "n.d. No Disponible",
+    "n.d.: No disponible."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 49857,
+      "hash": "sha256:086ca439a5cf72d807b9221743081462602daaeb7686a889339904ebd99decbb",
+      "schema": {
+        "fields": [
+          {
+            "name": "seccion",
+            "type": "string",
+            "description": "Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.",
+            "categories": [
+              "VOLUMEN Y VALOR DE LA EXPORTACIÓN DE LOS PRINCIPALES MINERALES POR PAÍSES DE DESTINO",
+              "CAPÍTULO II Sector Externo VOLUMEN Y VALOR DE LA EXPORTACIÓN DE LOS PRINCIPALES MINERALES POR PAÍSES DE DESTINO"
+            ]
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Estaño Concentrado",
+              "Estaño Metálico",
+              "Plomo Concentrado",
+              "Zinc",
+              "Zinc Metálico",
+              "Wolfram",
+              "Plata",
+              "Oro Concentrado",
+              "Oro Barras",
+              "Antimonio Concentrado",
+              "Antimonio Régulos",
+              "ANTIMONIO TRIOXIDO",
+              "Antimonio Aleación",
+              "Otros",
+              "Total",
+              "Plomo Metálico",
+              "Oro",
+              "Plata Concentrada",
+              "Plata Metálica",
+              "Plomo",
+              "Zinc Concentrado",
+              "Antimonio Metálico",
+              "Acido Borico",
+              "Amatista",
+              "Ametrino",
+              "Antimonio",
+              "Baritina",
+              "Bismuto",
+              "Borax",
+              "Cobre",
+              "Cuarzo",
+              "Estaño",
+              "Mármol",
+              "Piizarra",
+              "Sal",
+              "Aleacion SN-PB",
+              "Tantalita",
+              "Trioxido Arsenico",
+              "Ulexita",
+              "Aleación Sb-Pb-Cu",
+              "Pizarra",
+              "Bentonita",
+              "Granito",
+              "Hierro",
+              "Manganeso",
+              "Piedra pizarra",
+              "Piedra caliza",
+              "Trióxido de Arsénico",
+              "Yeso",
+              "Otros minerales",
+              "Carbonato De Litio",
+              "Cloruro De Potasio",
+              "Aleaciones"
+            ]
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "INGLATERRA > VOLUMEN",
+              "INGLATERRA > VALOR",
+              "ESTADOS UNIDOS > VOLUMEN",
+              "ESTADOS UNIDOS > VALOR",
+              "ALEMANIA > VOLUMEN",
+              "ALEMANIA > VALOR",
+              "BÉLGICA > VOLUMEN",
+              "BÉLGICA > VALOR",
+              "RUMANIA > VOLUMEN",
+              "RUMANIA > VALOR",
+              "FRANCIA > VOLUMEN",
+              "FRANCIA > VALOR",
+              "CHILE > VOLUMEN",
+              "CHILE > VALOR",
+              "SUIZA > VOLUMEN",
+              "SUIZA > VALOR",
+              "OTROS > VOLUMEN",
+              "OTROS > VALOR",
+              "VOLUMEN",
+              "VALOR",
+              "HOLANDA > VOLUMEN",
+              "HOLANDA > VALOR",
+              "BRASIL > VOLUMEN",
+              "BRASIL > VALOR",
+              "PERÚ > VOLUMEN",
+              "PERÚ > VALOR",
+              "MALASIA > VOLUMEN",
+              "MALASIA > VALOR",
+              "JAPÓN > VOLUMEN",
+              "JAPÓN > VALOR",
+              "COREA DEL SUR > VOLUMEN",
+              "COREA DEL SUR > VALOR",
+              "CHINA > VOLUMEN",
+              "CHINA > VALOR",
+              "ARGENTINA > VOLUMEN",
+              "ARGENTINA > VALOR",
+              "COREAL DEL SUR > VALOR",
+              "COREAL DEL SUR > VOLUMEN",
+              "CANADÁ > VOLUMEN",
+              "CANADÁ > VALOR",
+              "AUSTRALIA > VOLUMEN",
+              "AUSTRALIA > VALOR",
+              "ESPAÑA > VOLUMEN",
+              "ESPAÑA > VALOR",
+              "PANAMÁ > VOLUMEN",
+              "PANAMÁ > VALOR",
+              "MÉXICO > VOLUMEN",
+              "MÉXICO > VALOR",
+              "REINO UNIDO > VOLUMEN",
+              "REINO UNIDO > VALOR",
+              "INDIA > VOLUMEN",
+              "INDIA > VALOR",
+              "PAÍSES BAJOS > VOLUMEN",
+              "PAÍSES BAJOS > VALOR",
+              "EMIRATOS ÁRABES UNIDOS > VOLUMEN",
+              "EMIRATOS ÁRABES UNIDOS > VALOR",
+              "FINLANDIA > VOLUMEN",
+              "FINLANDIA > VALOR",
+              "HONG KONG > VOLUMEN",
+              "HONG KONG > VALOR",
+              "TURQUÍA > VOLUMEN",
+              "TURQUÍA > VALOR",
+              "ITALIA > VOLUMEN",
+              "ITALIA > VALOR"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (volumen en Kilos Finos y Valor en Miles de Dólares). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "guion",
+              "no disponible"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

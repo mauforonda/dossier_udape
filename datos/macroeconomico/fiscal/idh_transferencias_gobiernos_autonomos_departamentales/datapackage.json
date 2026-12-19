@@ -1,0 +1,135 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "idh_transferencias_gobiernos_autonomos_departamentales",
+  "title": "IDH - transferencias a gobiernos autónomos departamentales",
+  "description": "Datos mensuales de 2005 a 2025, en millones de bolivianos. Desagregado por `entidad`, `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "fiscal",
+    "coparticipacion_tributaria"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01030806.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01030806",
+    "area": "macroeconomico",
+    "subarea": "fiscal",
+    "actividad": "COPARTICIPACIÓN TRIBUTARIA",
+    "titulo_fuente": "IDH - TRANSFERENCIAS A GOBIERNOS AUTÓNOMOS DEPARTAMENTALES",
+    "detalle_fuente": "(En millones de bolivianos) (2005 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:01Z",
+    "sha256_htm": "864f5e8dc743cbf5a90ad7bc6fe1671773bba278885ffacb464fcbeaffed3967"
+  },
+  "x-periodo": {
+    "inicio": 2005,
+    "fin": 2025,
+    "frecuencia": "mensual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En millones de bolivianos"
+  ],
+  "x-filas": 2680,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `seccion`, `anio`, `mes`, `entidad`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Una fila con `mes` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total» (IDH - TRANSFERENCIAS A GOBIERNOS AUTÓNOMOS DEPARTAMENTALES)",
+      "sql": "select anio, mes, valor\nfrom 'datos/macroeconomico/fiscal/idh_transferencias_gobiernos_autonomos_departamentales/datos.parquet'\nwhere seccion = 'IDH - TRANSFERENCIAS A GOBIERNOS AUTÓNOMOS DEPARTAMENTALES'\n  and entidad = 'Total'\n  and medida = 'Total'\n  and es_agregado = true\n  and mes is not null\norder by anio, mes;"
+    },
+    {
+      "titulo": "Listar valores de `entidad`",
+      "sql": "select distinct entidad\nfrom 'datos/macroeconomico/fiscal/idh_transferencias_gobiernos_autonomos_departamentales/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Economía y Finanzas Públicas (MEFP)."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 7155,
+      "hash": "sha256:db2190afad1523c316932a3b21c6923367a0978799a933f797ff15c75d36e12a",
+      "schema": {
+        "fields": [
+          {
+            "name": "seccion",
+            "type": "string",
+            "description": "Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.",
+            "categories": [
+              "IDH - TRANSFERENCIAS A PREFECTURAS",
+              "IDH - TRANSFERENCIAS A GOBIERNOS AUTÓNOMOS DEPARTAMENTALES"
+            ]
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "entidad",
+            "type": "string",
+            "description": "Entidad de la fila.",
+            "categories": [
+              "PREFECTURA CHUQUISACA",
+              "PREFECTURA LA PAZ",
+              "PREFECTURA COCHABAMBA",
+              "PREFECTURA ORURO",
+              "PREFECTURA POTOSÍ",
+              "PREFECTURA TARIJA",
+              "PREFECTURA SANTA CRUZ",
+              "PREFECTURA BENI",
+              "PREFECTURA PANDO",
+              "TOTAL PREFECTURAS BOLIVIA",
+              "GOB. AUTÓNOMO DPTAL. DE CHUQUISACA",
+              "GOB. AUTÓNOMO DPTAL. DE LA PAZ",
+              "GOB. AUTÓNOMO DPTAL. DE COCHABAMBA",
+              "GOB. AUTÓNOMO DPTAL. DE ORURO",
+              "GOB. AUTÓNOMO DPTAL. DE POTOSÍ",
+              "GOB. AUTÓNOMO DPTAL. DE TARIJA",
+              "GOB. AUTÓNOMO DPTAL. DE SANTA CRUZ",
+              "GOB. AUTÓNOMO DPTAL. DE BENI",
+              "GOB. AUTÓNOMO DPTAL. DE PANDO",
+              "Total"
+            ]
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "######",
+              "Total"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

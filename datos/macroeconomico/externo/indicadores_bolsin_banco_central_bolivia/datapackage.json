@@ -1,0 +1,144 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "indicadores_bolsin_banco_central_bolivia",
+  "title": "Indicadores del bolsín del banco central de Bolivia",
+  "description": "Datos mensuales de 1990 a 2025. Desagregado por `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "externo",
+    "balanza_cambiaria_e_indicadores_bolsin_b_c_b"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01020303.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01020303",
+    "area": "macroeconomico",
+    "subarea": "externo",
+    "actividad": "BALANZA CAMBIARIA E INDICADORES BOLSÍN B.C.B.",
+    "titulo_fuente": "INDICADORES DEL BOLSÍN DEL BANCO CENTRAL DE BOLIVIA",
+    "detalle_fuente": "(1990 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:47:56Z",
+    "sha256_htm": "abf3534b63eea00a3f99603103cabc44ecb4858e473315a973c1091b0e0b068f"
+  },
+  "x-periodo": {
+    "inicio": 1990,
+    "fin": 2025,
+    "frecuencia": "mensual"
+  },
+  "x-territorio": "nacional",
+  "x-filas": 5092,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `mes`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Una fila con `mes` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «BASE»",
+      "sql": "select anio, mes, valor\nfrom 'datos/macroeconomico/externo/indicadores_bolsin_banco_central_bolivia/datos.parquet'\nwhere medida = 'PRECIOS (En bolivianos por dólar) > PRECIO > BASE'\n  and es_agregado = false\n  and mes is not null\norder by anio, mes;"
+    },
+    {
+      "titulo": "Comparar por `medida` en 2025, mes 12",
+      "sql": "select medida, valor\nfrom 'datos/macroeconomico/externo/indicadores_bolsin_banco_central_bolivia/datos.parquet'\nwhere es_agregado = false\n  and medida is not null\n  and anio = 2025\n  and mes = 12\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Banco Central de Bolivia (BCB). Continúa……",
+    "Fuente: Banco Central de Bolivia (BCB)."
+  ],
+  "x-notas": [
+    {
+      "id": "1.1",
+      "texto": "Promedio calculado con tipos de cambio del día de operación del Bolsín.",
+      "marca_filas": true
+    },
+    {
+      "id": "1.2",
+      "texto": "Promedio calculado con tipos de cambio del día de operación del Bolsín. Continúa……",
+      "marca_filas": true
+    },
+    {
+      "id": "2",
+      "texto": "El precio oficial de compra se fija de acuerdo alas R.S. 042/89 y 051/89 y D.S. 22139 de 21/02/89 (Art. 5to).",
+      "marca_filas": true
+    },
+    {
+      "id": "3",
+      "texto": "El BCB dejó de publicar el número de sesiones y participantes a partir de 2002.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "Nota: Los datos en negrillas corresponden al promedio anual paralos precios y al acumulado anual paralas demás variables."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 16934,
+      "hash": "sha256:172eda9ee47fbe570ec325213df93dd1b4f5db6b541d9cde0e6500fa393dc1f0",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "No. DE SESIONES",
+              "PRECIOS (En bolivianos por dólar) > PRECIO > BASE",
+              "PRECIOS (En bolivianos por dólar) > PRECIO > MAX.",
+              "PRECIOS (En bolivianos por dólar) > PRECIO > MIN.",
+              "PRECIOS (En bolivianos por dólar) > PROMEDIO PONDERADO > VENTA",
+              "PRECIOS (En bolivianos por dólar) > PROMEDIO PONDERADO > COMPRA",
+              "OFERTA DEL PERIODO > (En Miles de Dólares)",
+              "DEMANDA DEL PERIODO > (En Miles de Dólares)",
+              "DEMANDA NO ADJUDICADA > (En Miles de Dólares)",
+              "DEMANDA EFECTIVA > (En Miles de Dólares)",
+              "VENTA EFECTIVA > (En Miles de Dólares)",
+              "PARTICIPANTES",
+              "PARTICIPANTES > RECHAZADOS",
+              "PARTICIPANTES > ADJUDICADOS",
+              "OFERTA DEL PERIODO > (En millones de dólares)",
+              "DEMANDA DEL PERIODO > (En millones de dólares)",
+              "DEMANDA NO ADJUDICADA > (En millones de dólares)",
+              "DEMANDA EFECTIVA > (En millones de dólares)",
+              "VENTA EFECTIVA > (En millones de dólares)"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

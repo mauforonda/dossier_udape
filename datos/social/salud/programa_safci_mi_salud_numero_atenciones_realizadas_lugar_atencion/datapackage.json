@@ -1,0 +1,214 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "programa_safci_mi_salud_numero_atenciones_realizadas_lugar_atencion",
+  "title": "Programa SAFCI-Mi Salud: número de atenciones realizadas por lugar de atención, según departamento",
+  "description": "Datos de 2013 a 2025. Cuadro contable en una tabla, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "social",
+    "salud",
+    "servicios_en_salud"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03040203.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03040203",
+    "area": "social",
+    "subarea": "salud",
+    "actividad": "SERVICIOS EN SALUD",
+    "titulo_fuente": "PROGRAMA SAFCI-MI SALUD: NÚMERO DE ATENCIONES REALIZADAS POR LUGAR DE ATENCIÓN, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(2013 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:54Z",
+    "sha256_htm": "99ee9458453222ce3743bdea41eefb71ddbe0de8a54172ca535c4ad07f698113"
+  },
+  "x-territorio": "departamento",
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Salud y Deportes (MSyD)."
+  ],
+  "x-modelo": "codigo/modelos/c03040203.yaml",
+  "x-periodo": {
+    "inicio": 2013,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-filas": 380,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Número de atenciones» en la tabla «Programa SAFCI-Mi Salud, atenciones por lugar de atención y departamento»",
+      "sql": "select anio, lugar, departamento, valor, preliminar\nfrom 'datos/social/salud/programa_safci_mi_salud_numero_atenciones_realizadas_lugar_atencion/atenciones.parquet'\nwhere variable = 'atenciones'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Total = Atención en consultorio + Atención en domicilio (visita familiar)",
+      "sql": "with t as (\n  pivot (select anio, variable, departamento, lugar, valor\n         from 'datos/social/salud/programa_safci_mi_salud_numero_atenciones_realizadas_lugar_atencion/atenciones.parquet')\n  on lugar using first(valor)\n)\nselect anio, variable, departamento, total as publicado, consultorio + domicilio as calculado\nfrom t\norder by anio, variable, departamento;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "atenciones",
+      "title": "Programa SAFCI-Mi Salud, atenciones por lugar de atención y departamento",
+      "description": "Número de atenciones del programa SAFCI-Mi Salud por departamento, en consultorio y en domicilio (visita familiar).",
+      "path": "atenciones.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3915,
+      "hash": "sha256:48c5ef368ac1bf5158fbcd4ff0575d83a7522503958823742c12a9fae06d0bf7",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "atenciones"
+            ]
+          },
+          {
+            "name": "lugar",
+            "type": "string",
+            "description": "Desglose de la partida por `lugar`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "consultorio",
+                "label": "Atención en consultorio"
+              },
+              {
+                "value": "domicilio",
+                "label": "Atención en domicilio (visita familiar)"
+              },
+              {
+                "value": "total",
+                "label": "Total"
+              }
+            ]
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Desglose de la partida por `departamento`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "chuquisaca",
+                "label": "Chuquisaca"
+              },
+              {
+                "value": "la_paz",
+                "label": "La Paz"
+              },
+              {
+                "value": "cochabamba",
+                "label": "Cochabamba"
+              },
+              {
+                "value": "oruro",
+                "label": "Oruro"
+              },
+              {
+                "value": "potosi",
+                "label": "Potosí"
+              },
+              {
+                "value": "tarija",
+                "label": "Tarija"
+              },
+              {
+                "value": "santa_cruz",
+                "label": "Santa Cruz"
+              },
+              {
+                "value": "beni",
+                "label": "Beni"
+              },
+              {
+                "value": "pando",
+                "label": "Pando"
+              },
+              {
+                "value": "total",
+                "label": "Total"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "lugar",
+          "departamento"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2013,
+        "fin": 2025,
+        "frecuencia": "anual"
+      },
+      "x-filas": 380,
+      "x-variables": [
+        {
+          "nombre": "atenciones",
+          "rotulo": "Número de atenciones",
+          "rotulo_fuente": "Chuquisaca",
+          "tipo": "basica",
+          "valores_lugar": [
+            "consultorio",
+            "domicilio",
+            "total"
+          ],
+          "valores_departamento": [
+            "chuquisaca",
+            "la_paz",
+            "cochabamba",
+            "oruro",
+            "potosi",
+            "tarija",
+            "santa_cruz",
+            "beni",
+            "pando",
+            "total"
+          ]
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "total = consultorio + domicilio",
+          "entre": "lugar",
+          "comprobada_en": 126,
+          "no_cumple": [],
+          "texto": "Total = Atención en consultorio + Atención en domicilio (visita familiar)"
+        },
+        {
+          "formula": "total = chuquisaca + la_paz + cochabamba + oruro + potosi + tarija + santa_cruz + beni + pando",
+          "entre": "departamento",
+          "comprobada_en": 35,
+          "no_cumple": [],
+          "texto": "Total = Chuquisaca + La Paz + Cochabamba + Oruro + Potosí + Tarija + Santa Cruz + Beni + Pando"
+        }
+      ]
+    }
+  ]
+}

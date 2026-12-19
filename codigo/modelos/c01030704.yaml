@@ -1,0 +1,276 @@
+# Inversión pública por departamento y sector (c01030704). Revisado contra descarga/htm/c01030704.htm.
+# Cada departamento publica su total y su detalle por sector; al final, la inversión nacional y el total.
+
+tablas:
+- nombre: inversion_publica
+  titulo: Inversión pública por departamento y sector
+  descripcion: 'Inversión pública ejecutada en miles de dólares, por departamento y sector económico. Además de los nueve departamentos, la fuente publica la inversión bidepartamental, la multidepartamental y la nacional (no asignada a un departamento).'
+  anios: [1990, 2100]
+  dimensiones:
+    departamento:
+      chuquisaca: Chuquisaca
+      la_paz: La Paz
+      cochabamba: Cochabamba
+      potosi: Potosí
+      oruro: Oruro
+      santa_cruz: Santa Cruz
+      tarija: Tarija
+      beni: Beni
+      pando: Pando
+      bidepartamental: Bidepartamental (más de un departamento)
+      multidepartamental: Multidepartamental
+      nacional: Nacional (sin asignar a un departamento)
+      total: Total
+    sector:
+      total: Todos los sectores
+      administracion_general: Administración general
+      agropecuario: Agropecuario
+      comercio_finanzas: Comercio y finanzas
+      comunicaciones: Comunicaciones
+      defensa_nacional: Defensa nacional
+      educacion_cultura: Educación y cultura
+      energia: Energía
+      hidrocarburos: Hidrocarburos
+      industria_turismo: Industria y turismo
+      justicia_policia: Justicia y policía
+      mineria: Minero
+      multisectorial: Multisectorial
+      otros: Otros
+      recursos_hidricos: Recursos hídricos
+      recursos_naturales_medio_ambiente: Recursos naturales y medio ambiente
+      salud_seguridad_social: Salud y seguridad social
+      saneamiento_basico: Saneamiento básico
+      transportes: Transportes
+      urbanismo_vivienda: Urbanismo y vivienda
+  notas:
+    - A partir de 1992 se incluye la inversión del FIS.
+    - La Inversión Nacional incluye 40 millones de dólares correspondientes a los Gobiernos Autónomos Municipales.
+    - Incluye estimación de Gobiernos Autónomos Municipales.
+    - Incluye ejecución de Gobiernos Autónomos Municipales.
+    - A partir de 2013 se incluye la inversión de Recursos Naturales y Medio Ambiente.
+    - Incluye la inversión en deporte desde 2015
+  avisos:
+  - 'La hoja de Tarija y Beni termina en 2024. Por eso en 2025 la suma de los departamentos no alcanza el total.'
+  - 'En la inversión multidepartamental de 1990 a 1993, la fila de urbanismo y vivienda repite los valores de transportes. Por eso su detalle no suma su total en esos años.'
+  filas:
+  - ['CHUQUISACA', inversion, 'Inversión pública', chuquisaca, total]
+  - ['ADMINISTRACIÓN GENERAL', inversion, null, chuquisaca, administracion_general]
+  - ['AGROPECUARIO', inversion, null, chuquisaca, agropecuario]
+  - ['COMERCIO Y FINANZAS', inversion, null, chuquisaca, comercio_finanzas]
+  - ['COMUNICACIONES', inversion, null, chuquisaca, comunicaciones]
+  - ['DEFENSA NACIONAL', inversion, null, chuquisaca, defensa_nacional]
+  - ['EDUCACIÓN Y CULTURA (6)', inversion, null, chuquisaca, educacion_cultura]
+  - ['ENERGÍA', inversion, null, chuquisaca, energia]
+  - ['HIDROCARBUROS', inversion, null, chuquisaca, hidrocarburos]
+  - ['INDUSTRIA Y TURISMO', inversion, null, chuquisaca, industria_turismo]
+  - ['JUSTICIA Y POLICÍA', inversion, null, chuquisaca, justicia_policia]
+  - ['MINERO | MINERÍA', inversion, null, chuquisaca, mineria]
+  - ['MULTISECTORIAL', inversion, null, chuquisaca, multisectorial]
+  - ['OTROS', inversion, null, chuquisaca, otros]
+  - ['RECURSOS HÍDRICOS', inversion, null, chuquisaca, recursos_hidricos]
+  - ['RECURSOS NATURALES Y MEDIO AMBIENTE', inversion, null, chuquisaca, recursos_naturales_medio_ambiente]
+  - ['SALUD Y SEGURIDAD SOCIAL', inversion, null, chuquisaca, salud_seguridad_social]
+  - ['SANEAMIENTO BÁSICO', inversion, null, chuquisaca, saneamiento_basico]
+  - ['TRANSPORTES', inversion, null, chuquisaca, transportes]
+  - ['URBANISMO Y VIVIENDA', inversion, null, chuquisaca, urbanismo_vivienda]
+  - ['LA PAZ', inversion, null, la_paz, total]
+  - ['ADMINISTRACIÓN GENERAL', inversion, null, la_paz, administracion_general]
+  - ['AGROPECUARIO', inversion, null, la_paz, agropecuario]
+  - ['COMERCIO Y FINANZAS', inversion, null, la_paz, comercio_finanzas]
+  - ['COMUNICACIONES', inversion, null, la_paz, comunicaciones]
+  - ['DEFENSA NACIONAL', inversion, null, la_paz, defensa_nacional]
+  - ['EDUCACIÓN Y CULTURA (6)', inversion, null, la_paz, educacion_cultura]
+  - ['ENERGÍA', inversion, null, la_paz, energia]
+  - ['HIDROCARBUROS', inversion, null, la_paz, hidrocarburos]
+  - ['INDUSTRIA Y TURISMO', inversion, null, la_paz, industria_turismo]
+  - ['JUSTICIA Y POLICÍA', inversion, null, la_paz, justicia_policia]
+  - ['MINERO | MINERÍA', inversion, null, la_paz, mineria]
+  - ['MULTISECTORIAL', inversion, null, la_paz, multisectorial]
+  - ['OTROS', inversion, null, la_paz, otros]
+  - ['RECURSOS HÍDRICOS', inversion, null, la_paz, recursos_hidricos]
+  - ['RECURSOS NATURALES Y MEDIO AMBIENTE', inversion, null, la_paz, recursos_naturales_medio_ambiente]
+  - ['SALUD Y SEGURIDAD SOCIAL', inversion, null, la_paz, salud_seguridad_social]
+  - ['SANEAMIENTO BÁSICO', inversion, null, la_paz, saneamiento_basico]
+  - ['TRANSPORTES', inversion, null, la_paz, transportes]
+  - ['URBANISMO Y VIVIENDA', inversion, null, la_paz, urbanismo_vivienda]
+  - ['COCHABAMBA', inversion, null, cochabamba, total]
+  - ['ADMINISTRACIÓN GENERAL', inversion, null, cochabamba, administracion_general]
+  - ['AGROPECUARIO', inversion, null, cochabamba, agropecuario]
+  - ['COMERCIO Y FINANZAS', inversion, null, cochabamba, comercio_finanzas]
+  - ['COMUNICACIONES', inversion, null, cochabamba, comunicaciones]
+  - ['DEFENSA NACIONAL', inversion, null, cochabamba, defensa_nacional]
+  - ['EDUCACIÓN Y CULTURA (6)', inversion, null, cochabamba, educacion_cultura]
+  - ['ENERGÍA', inversion, null, cochabamba, energia]
+  - ['HIDROCARBUROS', inversion, null, cochabamba, hidrocarburos]
+  - ['INDUSTRIA Y TURISMO', inversion, null, cochabamba, industria_turismo]
+  - ['JUSTICIA Y POLICÍA', inversion, null, cochabamba, justicia_policia]
+  - ['MINERO | MINERÍA', inversion, null, cochabamba, mineria]
+  - ['MULTISECTORIAL', inversion, null, cochabamba, multisectorial]
+  - ['OTROS', inversion, null, cochabamba, otros]
+  - ['RECURSOS HÍDRICOS', inversion, null, cochabamba, recursos_hidricos]
+  - ['RECURSOS NATURALES Y MEDIO AMBIENTE', inversion, null, cochabamba, recursos_naturales_medio_ambiente]
+  - ['SALUD Y SEGURIDAD SOCIAL', inversion, null, cochabamba, salud_seguridad_social]
+  - ['SANEAMIENTO BÁSICO', inversion, null, cochabamba, saneamiento_basico]
+  - ['TRANSPORTES', inversion, null, cochabamba, transportes]
+  - ['URBANISMO Y VIVIENDA', inversion, null, cochabamba, urbanismo_vivienda]
+  - ['POTOSÍ', inversion, null, potosi, total]
+  - ['ADMINISTRACIÓN GENERAL', inversion, null, potosi, administracion_general]
+  - ['AGROPECUARIO', inversion, null, potosi, agropecuario]
+  - ['COMERCIO Y FINANZAS', inversion, null, potosi, comercio_finanzas]
+  - ['COMUNICACIONES', inversion, null, potosi, comunicaciones]
+  - ['DEFENSA NACIONAL', inversion, null, potosi, defensa_nacional]
+  - ['EDUCACIÓN Y CULTURA (6)', inversion, null, potosi, educacion_cultura]
+  - ['ENERGÍA', inversion, null, potosi, energia]
+  - ['HIDROCARBUROS', inversion, null, potosi, hidrocarburos]
+  - ['INDUSTRIA Y TURISMO', inversion, null, potosi, industria_turismo]
+  - ['JUSTICIA Y POLICÍA', inversion, null, potosi, justicia_policia]
+  - ['MINERO | MINERÍA', inversion, null, potosi, mineria]
+  - ['MULTISECTORIAL', inversion, null, potosi, multisectorial]
+  - ['OTROS', inversion, null, potosi, otros]
+  - ['RECURSOS HÍDRICOS', inversion, null, potosi, recursos_hidricos]
+  - ['RECURSOS NATURALES Y MEDIO AMBIENTE', inversion, null, potosi, recursos_naturales_medio_ambiente]
+  - ['SALUD Y SEGURIDAD SOCIAL', inversion, null, potosi, salud_seguridad_social]
+  - ['SANEAMIENTO BÁSICO', inversion, null, potosi, saneamiento_basico]
+  - ['TRANSPORTES', inversion, null, potosi, transportes]
+  - ['URBANISMO Y VIVIENDA', inversion, null, potosi, urbanismo_vivienda]
+  - ['ORURO', inversion, null, oruro, total]
+  - ['ADMINISTRACIÓN GENERAL', inversion, null, oruro, administracion_general]
+  - ['AGROPECUARIO', inversion, null, oruro, agropecuario]
+  - ['COMERCIO Y FINANZAS', inversion, null, oruro, comercio_finanzas]
+  - ['COMUNICACIONES', inversion, null, oruro, comunicaciones]
+  - ['DEFENSA NACIONAL', inversion, null, oruro, defensa_nacional]
+  - ['EDUCACIÓN Y CULTURA (6)', inversion, null, oruro, educacion_cultura]
+  - ['ENERGÍA', inversion, null, oruro, energia]
+  - ['HIDROCARBUROS', inversion, null, oruro, hidrocarburos]
+  - ['INDUSTRIA Y TURISMO', inversion, null, oruro, industria_turismo]
+  - ['JUSTICIA Y POLICÍA', inversion, null, oruro, justicia_policia]
+  - ['MINERO | MINERÍA', inversion, null, oruro, mineria]
+  - ['MULTISECTORIAL', inversion, null, oruro, multisectorial]
+  - ['OTROS', inversion, null, oruro, otros]
+  - ['RECURSOS HÍDRICOS', inversion, null, oruro, recursos_hidricos]
+  - ['RECURSOS NATURALES Y MEDIO AMBIENTE', inversion, null, oruro, recursos_naturales_medio_ambiente]
+  - ['SALUD Y SEGURIDAD SOCIAL', inversion, null, oruro, salud_seguridad_social]
+  - ['SANEAMIENTO BÁSICO', inversion, null, oruro, saneamiento_basico]
+  - ['TRANSPORTES', inversion, null, oruro, transportes]
+  - ['URBANISMO Y VIVIENDA', inversion, null, oruro, urbanismo_vivienda]
+  - ['SANTA CRUZ', inversion, null, santa_cruz, total]
+  - ['ADMINISTRACIÓN GENERAL', inversion, null, santa_cruz, administracion_general]
+  - ['AGROPECUARIO', inversion, null, santa_cruz, agropecuario]
+  - ['COMERCIO Y FINANZAS', inversion, null, santa_cruz, comercio_finanzas]
+  - ['COMUNICACIONES', inversion, null, santa_cruz, comunicaciones]
+  - ['DEFENSA NACIONAL', inversion, null, santa_cruz, defensa_nacional]
+  - ['EDUCACIÓN Y CULTURA (6)', inversion, null, santa_cruz, educacion_cultura]
+  - ['ENERGÍA', inversion, null, santa_cruz, energia]
+  - ['HIDROCARBUROS', inversion, null, santa_cruz, hidrocarburos]
+  - ['INDUSTRIA Y TURISMO', inversion, null, santa_cruz, industria_turismo]
+  - ['JUSTICIA Y POLICÍA', inversion, null, santa_cruz, justicia_policia]
+  - ['MINERO | MINERÍA', inversion, null, santa_cruz, mineria]
+  - ['MULTISECTORIAL', inversion, null, santa_cruz, multisectorial]
+  - ['OTROS', inversion, null, santa_cruz, otros]
+  - ['RECURSOS HÍDRICOS', inversion, null, santa_cruz, recursos_hidricos]
+  - ['RECURSOS NATURALES Y MEDIO AMBIENTE', inversion, null, santa_cruz, recursos_naturales_medio_ambiente]
+  - ['SALUD Y SEGURIDAD SOCIAL', inversion, null, santa_cruz, salud_seguridad_social]
+  - ['SANEAMIENTO BÁSICO', inversion, null, santa_cruz, saneamiento_basico]
+  - ['TRANSPORTES', inversion, null, santa_cruz, transportes]
+  - ['URBANISMO Y VIVIENDA', inversion, null, santa_cruz, urbanismo_vivienda]
+  - ['TARIJA', inversion, null, tarija, total]
+  - ['ADMINISTRACIÓN GENERAL', inversion, null, tarija, administracion_general]
+  - ['AGROPECUARIO', inversion, null, tarija, agropecuario]
+  - ['COMERCIO Y FINANZAS', inversion, null, tarija, comercio_finanzas]
+  - ['COMUNICACIONES', inversion, null, tarija, comunicaciones]
+  - ['DEFENSA NACIONAL', inversion, null, tarija, defensa_nacional]
+  - ['EDUCACIÓN Y CULTURA (6)', inversion, null, tarija, educacion_cultura]
+  - ['ENERGÍA', inversion, null, tarija, energia]
+  - ['HIDROCARBUROS', inversion, null, tarija, hidrocarburos]
+  - ['INDUSTRIA Y TURISMO', inversion, null, tarija, industria_turismo]
+  - ['JUSTICIA Y POLICÍA', inversion, null, tarija, justicia_policia]
+  - ['MINERO | MINERÍA', inversion, null, tarija, mineria]
+  - ['MULTISECTORIAL', inversion, null, tarija, multisectorial]
+  - ['OTROS', inversion, null, tarija, otros]
+  - ['RECURSOS HÍDRICOS', inversion, null, tarija, recursos_hidricos]
+  - ['RECURSOS NATURALES Y MEDIO AMBIENTE', inversion, null, tarija, recursos_naturales_medio_ambiente]
+  - ['SALUD Y SEGURIDAD SOCIAL', inversion, null, tarija, salud_seguridad_social]
+  - ['SANEAMIENTO BÁSICO', inversion, null, tarija, saneamiento_basico]
+  - ['TRANSPORTES', inversion, null, tarija, transportes]
+  - ['URBANISMO Y VIVIENDA', inversion, null, tarija, urbanismo_vivienda]
+  - ['BENI', inversion, null, beni, total]
+  - ['ADMINISTRACIÓN GENERAL', inversion, null, beni, administracion_general]
+  - ['AGROPECUARIO', inversion, null, beni, agropecuario]
+  - ['COMERCIO Y FINANZAS', inversion, null, beni, comercio_finanzas]
+  - ['COMUNICACIONES', inversion, null, beni, comunicaciones]
+  - ['DEFENSA NACIONAL', inversion, null, beni, defensa_nacional]
+  - ['EDUCACIÓN Y CULTURA (6)', inversion, null, beni, educacion_cultura]
+  - ['ENERGÍA', inversion, null, beni, energia]
+  - ['HIDROCARBUROS', inversion, null, beni, hidrocarburos]
+  - ['INDUSTRIA Y TURISMO', inversion, null, beni, industria_turismo]
+  - ['JUSTICIA Y POLICÍA', inversion, null, beni, justicia_policia]
+  - ['MINERO | MINERÍA', inversion, null, beni, mineria]
+  - ['MULTISECTORIAL', inversion, null, beni, multisectorial]
+  - ['OTROS', inversion, null, beni, otros]
+  - ['RECURSOS HÍDRICOS', inversion, null, beni, recursos_hidricos]
+  - ['RECURSOS NATURALES Y MEDIO AMBIENTE', inversion, null, beni, recursos_naturales_medio_ambiente]
+  - ['SALUD Y SEGURIDAD SOCIAL', inversion, null, beni, salud_seguridad_social]
+  - ['SANEAMIENTO BÁSICO', inversion, null, beni, saneamiento_basico]
+  - ['TRANSPORTES', inversion, null, beni, transportes]
+  - ['URBANISMO Y VIVIENDA', inversion, null, beni, urbanismo_vivienda]
+  - ['PANDO', inversion, null, pando, total]
+  - ['ADMINISTRACIÓN GENERAL', inversion, null, pando, administracion_general]
+  - ['AGROPECUARIO', inversion, null, pando, agropecuario]
+  - ['COMERCIO Y FINANZAS', inversion, null, pando, comercio_finanzas]
+  - ['COMUNICACIONES', inversion, null, pando, comunicaciones]
+  - ['DEFENSA NACIONAL', inversion, null, pando, defensa_nacional]
+  - ['EDUCACIÓN Y CULTURA (6)', inversion, null, pando, educacion_cultura]
+  - ['ENERGÍA', inversion, null, pando, energia]
+  - ['HIDROCARBUROS', inversion, null, pando, hidrocarburos]
+  - ['INDUSTRIA Y TURISMO', inversion, null, pando, industria_turismo]
+  - ['JUSTICIA Y POLICÍA', inversion, null, pando, justicia_policia]
+  - ['MINERO | MINERÍA', inversion, null, pando, mineria]
+  - ['MULTISECTORIAL', inversion, null, pando, multisectorial]
+  - ['OTROS', inversion, null, pando, otros]
+  - ['RECURSOS HÍDRICOS', inversion, null, pando, recursos_hidricos]
+  - ['RECURSOS NATURALES Y MEDIO AMBIENTE', inversion, null, pando, recursos_naturales_medio_ambiente]
+  - ['SALUD Y SEGURIDAD SOCIAL', inversion, null, pando, salud_seguridad_social]
+  - ['SANEAMIENTO BÁSICO', inversion, null, pando, saneamiento_basico]
+  - ['TRANSPORTES', inversion, null, pando, transportes]
+  - ['URBANISMO Y VIVIENDA', inversion, null, pando, urbanismo_vivienda]
+  - ['BIDEPARTAMENTAL', inversion, null, bidepartamental, total]
+  - ['TRANSPORTES', inversion, null, bidepartamental, transportes]
+  - ['MULTIDEPARTAMENTAL', inversion, null, multidepartamental, total]
+  - ['AGROPECUARIO', inversion, null, multidepartamental, agropecuario]
+  - ['COMUNICACIONES', inversion, null, multidepartamental, comunicaciones]
+  - ['EDUCACIÓN Y CULTURA (6)', inversion, null, multidepartamental, educacion_cultura]
+  - ['ENERGÍA', inversion, null, multidepartamental, energia]
+  - ['HIDROCARBUROS', inversion, null, multidepartamental, hidrocarburos]
+  - ['INDUSTRIA Y TURISMO', inversion, null, multidepartamental, industria_turismo]
+  - ['MINERO | MINERÍA', inversion, null, multidepartamental, mineria]
+  - ['MULTISECTORIAL', inversion, null, multidepartamental, multisectorial]
+  - ['SALUD Y SEGURIDAD SOCIAL', inversion, null, multidepartamental, salud_seguridad_social]
+  - ['SANEAMIENTO BÁSICO', inversion, null, multidepartamental, saneamiento_basico]
+  - ['TRANSPORTES', inversion, null, multidepartamental, transportes]
+  - ['URBANISMO Y VIVIENDA', inversion, null, multidepartamental, urbanismo_vivienda]
+  - ['NACIONAL', inversion, null, nacional, total]
+  - ['ADMINISTRACIÓN GENERAL', inversion, null, nacional, administracion_general]
+  - ['AGROPECUARIO', inversion, null, nacional, agropecuario]
+  - ['COMERCIO Y FINANZAS', inversion, null, nacional, comercio_finanzas]
+  - ['COMUNICACIONES', inversion, null, nacional, comunicaciones]
+  - ['DEFENSA NACIONAL', inversion, null, nacional, defensa_nacional]
+  - ['EDUCACIÓN Y CULTURA (6)', inversion, null, nacional, educacion_cultura]
+  - ['ENERGÍA', inversion, null, nacional, energia]
+  - ['HIDROCARBUROS', inversion, null, nacional, hidrocarburos]
+  - ['INDUSTRIA Y TURISMO', inversion, null, nacional, industria_turismo]
+  - ['JUSTICIA Y POLICÍA', inversion, null, nacional, justicia_policia]
+  - ['MINERO | MINERÍA', inversion, null, nacional, mineria]
+  - ['MULTISECTORIAL', inversion, null, nacional, multisectorial]
+  - ['OTROS', inversion, null, nacional, otros]
+  - ['RECURSOS HÍDRICOS', inversion, null, nacional, recursos_hidricos]
+  - ['RECURSOS NATURALES Y MEDIO AMBIENTE', inversion, null, nacional, recursos_naturales_medio_ambiente]
+  - ['SALUD Y SEGURIDAD SOCIAL', inversion, null, nacional, salud_seguridad_social]
+  - ['SANEAMIENTO BÁSICO', inversion, null, nacional, saneamiento_basico]
+  - ['TRANSPORTES', inversion, null, nacional, transportes]
+  - ['URBANISMO Y VIVIENDA', inversion, null, nacional, urbanismo_vivienda]
+  - ['TOTAL', inversion, null, total, total]
+  identidades:
+  - formula: total = administracion_general + agropecuario + comercio_finanzas + comunicaciones + defensa_nacional + educacion_cultura + energia + hidrocarburos + industria_turismo + justicia_policia + mineria + multisectorial + otros + recursos_hidricos + recursos_naturales_medio_ambiente + salud_seguridad_social + saneamiento_basico + transportes + urbanismo_vivienda
+    entre: sector
+  - formula: total = chuquisaca + la_paz + cochabamba + potosi + oruro + santa_cruz + tarija + beni + pando + bidepartamental + multidepartamental + nacional
+    entre: departamento

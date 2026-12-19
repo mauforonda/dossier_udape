@@ -1,0 +1,103 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "inversiones_recursos_evaporiticos",
+  "title": "Inversiones en recursos evaporíticos",
+  "description": "Datos anuales de 2010 a 2025, en Millones de Bolivianos. Desagregado por `medida`.",
+  "keywords": [
+    "sectorial",
+    "recursos_evaporiticos",
+    "recursos_evaporiticos"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c02090103.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c02090103",
+    "area": "sectorial",
+    "subarea": "recursos_evaporiticos",
+    "actividad": "RECURSOS EVAPORÍTICOS",
+    "titulo_fuente": "INVERSIONES EN RECURSOS EVAPORÍTICOS",
+    "detalle_fuente": "(En miles de bolivianos) (2010-2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:40Z",
+    "sha256_htm": "ba7f9e6f2e9e0196705e30eb1609cb483eb99c1bedfafacd5188b30ccec11e37"
+  },
+  "x-periodo": {
+    "inicio": 2010,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En Millones de Bolivianos"
+  ],
+  "x-filas": 64,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total»",
+      "sql": "select anio, valor\nfrom 'datos/sectorial/recursos_evaporiticos/inversiones_recursos_evaporiticos/datos.parquet'\nwhere medida = 'Total'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `medida` en 2025",
+      "sql": "select medida, valor\nfrom 'datos/sectorial/recursos_evaporiticos/inversiones_recursos_evaporiticos/datos.parquet'\nwhere es_agregado = true\n  and medida is not null\n  and anio = 2025\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Yacimientos de Litio Bolivianos (YLB)."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2068,
+      "hash": "sha256:ed2d47aa2757a6653e7d2896cd6f051e73bd190064ec521cbef11b77873aaa78",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "EXPLORACIÓN",
+              "INDUSTRIALIZACIÓN",
+              "INVESTIGACIÓN",
+              "Total"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en Millones de Bolivianos). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "guion"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

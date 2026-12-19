@@ -1,0 +1,147 @@
+# Deuda pública externa de mediano y largo plazo por deudor (c01020402). Un bloque por año; las columnas son los movimientos del año.
+# Revisado contra descarga/htm/c01020402.htm.
+
+columnas:
+  tipo: posiciones
+  nombre: concepto
+  encabezado: ACREEDOR
+  posiciones:
+    1: saldo_inicial
+    2: desembolsos_efectivos
+    3: desembolsos_reprogramacion
+    4: amortizaciones_pagadas
+    5: amortizaciones_reprogramadas
+    6: intereses_comisiones
+    7: variaciones_cambiarias
+    8: saldo_final
+  etiquetas:
+    saldo_inicial: Saldo adeudado al inicio del año
+    desembolsos_efectivos: Desembolsos efectivos
+    desembolsos_reprogramacion: Desembolsos por reprogramación
+    amortizaciones_pagadas: Amortizaciones pagadas
+    amortizaciones_reprogramadas: Amortizaciones reprogramadas o condonadas
+    intereses_comisiones: Intereses y comisiones pagados
+    variaciones_cambiarias: Variaciones cambiarias
+    saldo_final: Saldo adeudado al final del año
+tablas:
+- nombre: deuda
+  titulo: Deuda pública externa de mediano y largo plazo por deudor
+  descripcion: Saldo de la deuda pública externa de mediano y largo plazo y sus movimientos en el año, en millones de dólares. La lista de filas cambia de un año a otro. Los intereses y comisiones se pagan
+    pero no cambian el saldo. Por deudor.
+  anios:
+  - 1990
+  - 2100
+  notas:
+  - 'De acuerdo al Quinto Manual de Balanza de Pagos no incluye: i) Asignaciones DEG otorgadas por el FMI, ii) Asignaciones de Pesos Andinos (FLAR), iii) Depósitos de organismos internacionales que mantienen
+    en el BCB.'
+  - El registro de la deuda pública externa de mediano y largo plazo se realiza en el marco de la implementación del Sexto Manual de Balanza de Pagos (MBP6).
+  - Con garantía pública.
+  filas:
+  - - SECTOR PÚBLICO NO FINANCIERO
+    - sector_publico_no_financiero
+    - Sector público no financiero
+  - - Gobierno Central
+    - sector_publico_no_gobierno_central
+    - Gobierno Central
+  - - Gobiernos Locales
+    - sector_publico_no_gobiernos_locales
+    - Gobiernos Locales
+  - - Instituciones Públicas No Financieras
+    - sector_publico_no_instituciones_publicas_no
+    - Instituciones Públicas No Financieras
+  - - 'Empresas Públicas:'
+    - sector_publico_no_empresas_publicas
+    - 'Empresas Públicas:'
+  - - COMIBOL
+    - sector_publico_no_comibol
+    - COMIBOL
+  - - ELAPAS
+    - sector_publico_no_elapas
+    - Elapas
+  - - ENDE
+    - sector_publico_no_ende
+    - ENDE
+  - - ENTEL
+    - sector_publico_no_entel
+    - Entel
+  - - SAMAPA
+    - sector_publico_no_samapa
+    - Samapa
+  - - SEMAPA
+    - sector_publico_no_semapa
+    - Semapa
+  - - YPFB
+    - sector_publico_no_ypfb
+    - YPFB
+  - - Otros
+    - sector_publico_no_otros
+    - Otros
+  - - SECTOR PÚBLICO FINANCIERO
+    - sector_publico_financiero
+    - Sector público financiero
+  - - Banco Central de Bolivia
+    - sector_publico_banco_central_bolivia
+    - Banco Central de Bolivia
+  - - Otros
+    - sector_publico_otros
+    - Otros
+  - - SECTOR PRIVADO (2)
+    - sector_privado
+    - Sector privado
+  - - TOTAL
+    - total
+    - Total
+  - - I. SECTOR PÚBLICO NO FINANCIERO
+    - sector_publico_no_financiero
+    - null
+  - - Gobierno Central
+    - sector_publico_no_gobierno_central
+    - null
+  - - Gobiernos Locales
+    - sector_publico_no_gobiernos_locales
+    - null
+  - - Instituciones Públicas No Financieras
+    - sector_publico_no_instituciones_publicas_no
+    - null
+  - - 'Empresas Públicas:'
+    - sector_publico_no_empresas_publicas
+    - null
+  - - COMIBOL
+    - sector_publico_no_comibol
+    - null
+  - - ELAPAS
+    - sector_publico_no_elapas
+    - null
+  - - ENDE
+    - sector_publico_no_ende
+    - null
+  - - SAMAPA
+    - sector_publico_no_samapa
+    - null
+  - - SEMAPA
+    - sector_publico_no_semapa
+    - null
+  - - YPFB
+    - sector_publico_no_ypfb
+    - null
+  - - Otros
+    - sector_publico_no_otros
+    - null
+  - - II. SECTOR PÚBLICO FINANCIERO
+    - sector_publico_financiero
+    - null
+  - - Banco Central de Bolivia
+    - sector_publico_banco_central_bolivia
+    - null
+  - - Otros
+    - sector_publico_otros
+    - null
+  - - SECTOR PRIVADO (2)
+    - sector_privado
+    - null
+  - - TOTAL
+    - total
+    - null
+  identidades:
+  - formula: saldo_final = saldo_inicial + desembolsos_efectivos + desembolsos_reprogramacion - amortizaciones_pagadas - amortizaciones_reprogramadas + variaciones_cambiarias
+    entre: concepto

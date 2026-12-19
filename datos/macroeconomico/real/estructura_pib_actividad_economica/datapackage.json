@@ -1,0 +1,162 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "estructura_pib_actividad_economica",
+  "title": "Estructura del producto interno bruto por actividad económica",
+  "description": "Datos anuales de 2017 a 2025, en base Ref. 2017; En porcentaje. Desagregado por `concepto`.",
+  "keywords": [
+    "macroeconomico",
+    "real",
+    "producto_interno_bruto"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01010119.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01010119",
+    "area": "macroeconomico",
+    "subarea": "real",
+    "actividad": "PRODUCTO INTERNO BRUTO",
+    "titulo_fuente": "ESTRUCTURA DEL PRODUCTO INTERNO BRUTO POR ACTIVIDAD ECONÓMICA",
+    "detalle_fuente": "(Base Ref. 2017) (En porcentaje) (2017-2025)",
+    "actualizado_en_fuente": "2026-10-23",
+    "descargado": "2026-11-29T18:47:50Z",
+    "sha256_htm": "3c91d62a7ca519315b276a76c1a2902b6d77327aabdfbd3fe2d6387a2301ec42"
+  },
+  "x-periodo": {
+    "inicio": 2017,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "Base Ref. 2017; En porcentaje"
+  ],
+  "x-filas": 162,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`, `concepto_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "La unidad es relativa (porcentaje, índice, tasa, precio o promedio): no sume los valores entre filas."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «PRODUCTO INTERNO BRUTO»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/real/estructura_pib_actividad_economica/datos.parquet'\nwhere concepto_ruta = 'PRODUCTO INTERNO BRUTO'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto_ruta` en 2025",
+      "sql": "select concepto_ruta, valor\nfrom 'datos/macroeconomico/real/estructura_pib_actividad_economica/datos.parquet'\nwhere not es_agregado\n  and concepto_ruta is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/macroeconomico/real/estructura_pib_actividad_economica/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Instituto Nacional de Estadística (INE)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3739,
+      "hash": "sha256:8d6a7f7e864a0cf60ca681c77f36d17147bb6d70410c6ae7518a82eda8a7b564",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "PRODUCTO INTERNO BRUTO",
+              "Impuestos a los productos netos de subvenciones",
+              "VALOR AGREGADO BRUTO",
+              "Agricultura, ganadería, silvicultura y pesca",
+              "Actividad extractiva",
+              "Industrias manufactureras",
+              "Suministro de electricidad, agua y recolección de desechos sólidos",
+              "Construcción",
+              "Comercio; reparación de vehículos automotores y motocicletas",
+              "Transporte y almacenamiento",
+              "Actividades de alojamiento y de servicio de comidas y bebidas",
+              "Comunicación e informaciones",
+              "Actividades financieras y de seguros",
+              "Actividades inmobiliarias, empresariales y de alquiler",
+              "Administración pública",
+              "Enseñanza",
+              "Actividades de atención de la salud humana y de asistencia social",
+              "Actividades artísticas, de entretenimiento, recreativas y otros servicios"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "PRODUCTO INTERNO BRUTO",
+              "PRODUCTO INTERNO BRUTO > Impuestos a los productos netos de subvenciones",
+              "VALOR AGREGADO BRUTO",
+              "VALOR AGREGADO BRUTO > Agricultura, ganadería, silvicultura y pesca",
+              "VALOR AGREGADO BRUTO > Actividad extractiva",
+              "VALOR AGREGADO BRUTO > Industrias manufactureras",
+              "VALOR AGREGADO BRUTO > Suministro de electricidad, agua y recolección de desechos sólidos",
+              "VALOR AGREGADO BRUTO > Construcción",
+              "VALOR AGREGADO BRUTO > Comercio; reparación de vehículos automotores y motocicletas",
+              "VALOR AGREGADO BRUTO > Transporte y almacenamiento",
+              "VALOR AGREGADO BRUTO > Actividades de alojamiento y de servicio de comidas y bebidas",
+              "VALOR AGREGADO BRUTO > Comunicación e informaciones",
+              "VALOR AGREGADO BRUTO > Actividades financieras y de seguros",
+              "VALOR AGREGADO BRUTO > Actividades inmobiliarias, empresariales y de alquiler",
+              "VALOR AGREGADO BRUTO > Administración pública",
+              "VALOR AGREGADO BRUTO > Enseñanza",
+              "VALOR AGREGADO BRUTO > Actividades de atención de la salud humana y de asistencia social",
+              "VALOR AGREGADO BRUTO > Actividades artísticas, de entretenimiento, recreativas y otros servicios"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (base Ref. 2017; En porcentaje). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

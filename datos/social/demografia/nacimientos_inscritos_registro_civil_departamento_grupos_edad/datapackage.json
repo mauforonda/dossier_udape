@@ -1,0 +1,127 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "nacimientos_inscritos_registro_civil_departamento_grupos_edad",
+  "title": "Nacimientos inscritos en el registro civil, según departamento y grupos de edad",
+  "description": "Datos anuales de 2000 a 2025. Desagregado por `departamento`, `concepto`.",
+  "keywords": [
+    "social",
+    "demografia",
+    "estadisticas_vitales"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03010202.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03010202",
+    "area": "social",
+    "subarea": "demografia",
+    "actividad": "ESTADÍSTICAS VITALES",
+    "titulo_fuente": "NACIMIENTOS INSCRITOS EN EL REGISTRO CIVIL, SEGÚN DEPARTAMENTO Y GRUPOS DE EDAD",
+    "detalle_fuente": "(2000 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:42Z",
+    "sha256_htm": "0e087a6bacc7b43ffab1e64ad204e44470715dab11a723a1cd3ddc438fec6034"
+  },
+  "x-periodo": {
+    "inicio": 2000,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2024,
+      2025
+    ]
+  },
+  "x-territorio": "departamento",
+  "x-filas": 2340,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas de total de la fuente que coinciden con la suma de los departamentos se retiraron: obtenga el total sumando."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Beni»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/social/demografia/nacimientos_inscritos_registro_civil_departamento_grupos_edad/datos.parquet'\nwhere departamento = 'Beni'\n  and concepto is null\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025",
+      "sql": "select departamento, valor\nfrom 'datos/social/demografia/nacimientos_inscritos_registro_civil_departamento_grupos_edad/datos.parquet'\nwhere concepto is null\n  and departamento is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/demografia/nacimientos_inscritos_registro_civil_departamento_grupos_edad/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Tribunal Supremo Electoral, Servicio de Registro Cívico (SERECÍ)."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 8577,
+      "hash": "sha256:dfa1c53e755ac417fd5c9606449ef47a0ab0b88320225e2a2eb16a07cb693cd6",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Menor a 1 año",
+              "1 año",
+              "2 años",
+              "3 años",
+              "4 años",
+              "5 a 12 años",
+              "13 a 18 años",
+              "19 años ó mas",
+              "Sin espedificar edad"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

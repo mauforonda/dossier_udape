@@ -1,0 +1,266 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "medidas_volumen_encadenadas_pib_actividad_economica",
+  "title": "Medidas de volumen encadenadas del producto interno bruto por actividad económica",
+  "description": "Datos de 2017 a 2025, en base Ref. 2017; En millones de bolivianos encadenados. Cuadro contable en una tabla, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "real",
+    "producto_interno_bruto"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01010128.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01010128",
+    "area": "macroeconomico",
+    "subarea": "real",
+    "actividad": "PRODUCTO INTERNO BRUTO",
+    "titulo_fuente": "MEDIDAS DE VOLUMEN ENCADENADAS DEL PRODUCTO INTERNO BRUTO POR ACTIVIDAD ECONÓMICA",
+    "detalle_fuente": "(Base Ref. 2017) (En millones de bolivianos encadenados) (2017-2025)",
+    "actualizado_en_fuente": "2026-10-23",
+    "descargado": "2026-11-29T18:47:50Z",
+    "sha256_htm": "ab392a8d881ba78f5ed896076c4ea4721983482d3215d8d917c5be0fa2449d6b"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "Base Ref. 2017; En millones de bolivianos encadenados"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Instituto Nacional de Estadística (INE)."
+  ],
+  "x-notas-generales": [
+    "Nota: La diferencia entre la suma del valor de los componentes y el valor total se explica por la aplicación del método de medidas de volumen encadenadas en el cálculo del valor del PIB en bolivianos encadenados."
+  ],
+  "x-modelo": "codigo/modelos/c01010128.yaml",
+  "x-periodo": {
+    "inicio": 2017,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-filas": 162,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Producto interno bruto» en la tabla «PIB por actividad económica en volumen encadenado»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/real/medidas_volumen_encadenadas_pib_actividad_economica/pib_actividad.parquet'\nwhere variable = 'pib'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Producto interno bruto = Valor agregado bruto + Impuestos sobre los productos netos de subvenciones",
+      "sql": "with t as (\n  pivot (select anio, variable, valor\n         from 'datos/macroeconomico/real/medidas_volumen_encadenadas_pib_actividad_economica/pib_actividad.parquet')\n  on variable using first(valor)\n)\nselect anio, pib as publicado, vab + impuestos_netos_productos as calculado\nfrom t\norder by anio;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "pib_actividad",
+      "title": "PIB por actividad económica en volumen encadenado",
+      "description": "Medidas de volumen encadenadas (base 2017) del PIB, el valor agregado bruto por actividad y los impuestos netos sobre los productos. No son aditivas: los componentes suman su total solo en el año de referencia, 2017.",
+      "path": "pib_actividad.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2359,
+      "hash": "sha256:59a60d9b64cd837c880df1ab50e7ab22de1ed6f6a79b93a43a1591f9dd278b52",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "pib",
+              "impuestos_netos_productos",
+              "vab",
+              "vab_agropecuario",
+              "vab_extractiva",
+              "vab_manufactura",
+              "vab_electricidad_agua",
+              "vab_construccion",
+              "vab_comercio",
+              "vab_transporte",
+              "vab_alojamiento_comidas",
+              "vab_comunicacion",
+              "vab_financieras",
+              "vab_inmobiliarias",
+              "vab_administracion_publica",
+              "vab_ensenanza",
+              "vab_salud",
+              "vab_otros_servicios"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2017,
+        "fin": 2025,
+        "frecuencia": "anual",
+        "anios_preliminares": [
+          2022,
+          2023,
+          2024,
+          2025
+        ]
+      },
+      "x-filas": 162,
+      "x-variables": [
+        {
+          "nombre": "pib",
+          "rotulo": "Producto interno bruto",
+          "rotulo_fuente": "PRODUCTO INTERNO BRUTO",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "impuestos_netos_productos",
+          "rotulo": "Impuestos sobre los productos netos de subvenciones",
+          "rotulo_fuente": "Impuestos a los productos netos de subvenciones",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab",
+          "rotulo": "Valor agregado bruto",
+          "rotulo_fuente": "VALOR AGREGADO BRUTO",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "vab_agropecuario",
+          "rotulo": "Agricultura, ganadería, silvicultura y pesca",
+          "rotulo_fuente": "Agricultura, ganadería, silvicultura y pesca",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_extractiva",
+          "rotulo": "Actividad extractiva",
+          "rotulo_fuente": "Actividad extractiva",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_manufactura",
+          "rotulo": "Industrias manufactureras",
+          "rotulo_fuente": "Industrias manufactureras",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_electricidad_agua",
+          "rotulo": "Suministro de electricidad, agua y recolección de desechos sólidos",
+          "rotulo_fuente": "Suministro de electricidad, agua y recolección de desechos sólidos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_construccion",
+          "rotulo": "Construcción",
+          "rotulo_fuente": "Construcción",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_comercio",
+          "rotulo": "Comercio; reparación de vehículos automotores y motocicletas",
+          "rotulo_fuente": "Comercio; reparación de vehículos automotores y motocicletas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_transporte",
+          "rotulo": "Transporte y almacenamiento",
+          "rotulo_fuente": "Transporte y almacenamiento",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_alojamiento_comidas",
+          "rotulo": "Actividades de alojamiento y de servicio de comidas y bebidas",
+          "rotulo_fuente": "Actividades de alojamiento y de servicio de comidas y bebidas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_comunicacion",
+          "rotulo": "Comunicación e informaciones",
+          "rotulo_fuente": "Comunicación e informaciones",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_financieras",
+          "rotulo": "Actividades financieras y de seguros",
+          "rotulo_fuente": "Actividades financieras y de seguros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_inmobiliarias",
+          "rotulo": "Actividades inmobiliarias, empresariales y de alquiler",
+          "rotulo_fuente": "Actividades inmobiliarias, empresariales y de alquiler",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_administracion_publica",
+          "rotulo": "Administración pública",
+          "rotulo_fuente": "Administración pública",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_ensenanza",
+          "rotulo": "Enseñanza",
+          "rotulo_fuente": "Enseñanza",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_salud",
+          "rotulo": "Actividades de atención de la salud humana y de asistencia social",
+          "rotulo_fuente": "Actividades de atención de la salud humana y de asistencia social",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "vab_otros_servicios",
+          "rotulo": "Actividades artísticas, de entretenimiento, recreativas y otros servicios",
+          "rotulo_fuente": "Actividades artísticas, de entretenimiento, recreativas y otros servicios",
+          "tipo": "basica"
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "pib = vab + impuestos_netos_productos",
+          "anios": [
+            2017,
+            2017
+          ],
+          "comprobada_en": 1,
+          "no_cumple": [],
+          "texto": "Producto interno bruto = Valor agregado bruto + Impuestos sobre los productos netos de subvenciones"
+        },
+        {
+          "formula": "vab = vab_agropecuario + vab_extractiva + vab_manufactura + vab_electricidad_agua + vab_construccion + vab_comercio + vab_transporte + vab_alojamiento_comidas + vab_comunicacion + vab_financieras + vab_inmobiliarias + vab_administracion_publica + vab_ensenanza + vab_salud + vab_otros_servicios",
+          "anios": [
+            2017,
+            2017
+          ],
+          "comprobada_en": 1,
+          "no_cumple": [],
+          "texto": "Valor agregado bruto = Agricultura, ganadería, silvicultura y pesca + Actividad extractiva + Industrias manufactureras + Suministro de electricidad, agua y recolección de desechos sólidos + Construcción + Comercio; reparación de vehículos automotores y motocicletas + Transporte y almacenamiento + Actividades de alojamiento y de servicio de comidas y bebidas + Comunicación e informaciones + Actividades financieras y de seguros + Actividades inmobiliarias, empresariales y de alquiler + Administración pública + Enseñanza + Actividades de atención de la salud humana y de asistencia social + Actividades artísticas, de entretenimiento, recreativas y otros servicios"
+        }
+      ]
+    }
+  ]
+}

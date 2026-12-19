@@ -1,0 +1,115 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "demanda_laboral_registrada_ministerio_trabajo_empleo_prevision_social__2006_2025",
+  "title": "Demanda laboral registrada en el ministerio de trabajo, empleo y previsión social, según sexo y grupo ocupacional por trimestre",
+  "description": "Datos trimestrales de 2022 a 2025. Desagregado por `sexo`, `concepto`.",
+  "keywords": [
+    "social",
+    "empleo_y_salarios",
+    "trabajo_empleo_y_prevision_social"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03020406.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03020406",
+    "area": "social",
+    "subarea": "empleo_y_salarios",
+    "actividad": "TRABAJO EMPLEO Y PREVISIÓN SOCIAL",
+    "titulo_fuente": "DEMANDA LABORAL REGISTRADA EN EL MINISTERIO DE TRABAJO, EMPLEO Y PREVISIÓN SOCIAL, SEGÚN SEXO Y GRUPO OCUPACIONAL POR TRIMESTRE",
+    "detalle_fuente": "(2006 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:46Z",
+    "sha256_htm": "65018cea22534772c2201c52b915476ae510fe2e645466ad3357dffcfa07bb0e"
+  },
+  "x-periodo": {
+    "inicio": 2022,
+    "fin": 2025,
+    "frecuencia": "trimestral"
+  },
+  "x-territorio": "nacional",
+  "x-filas": 734,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `trimestre`, `sexo`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Una fila con `sexo` nulo no distingue esa dimensión: es el total o el promedio de sus categorías.",
+    "Una fila con `trimestre` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Directivos de la administración pública y empresas»",
+      "sql": "select anio, trimestre, valor\nfrom 'datos/social/empleo_y_salarios/demanda_laboral_registrada_ministerio_trabajo_empleo_prevision_social__2006_2025/datos.parquet'\nwhere sexo is null\n  and concepto = 'Directivos de la administración pública y empresas'\n  and es_agregado = true\n  and trimestre is not null\norder by anio, trimestre;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/empleo_y_salarios/demanda_laboral_registrada_ministerio_trabajo_empleo_prevision_social__2006_2025/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Trabajo, Empleo y Previsión Social (MTEPS)."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3123,
+      "hash": "sha256:c05169481b36a6360980404a6fce369e7c149ff9dc98bceef90ddd6234d128ad",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "trimestre",
+            "type": "integer",
+            "description": "Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular."
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Sexo: Hombres o Mujeres.",
+            "categories": [
+              "Hombres",
+              "Mujeres",
+              "Sin especificar"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Directivos de la administración pública y empresas",
+              "Profesionales científicos e intelectuales",
+              "Técnicos y profesionales de apoyo",
+              "Empleados de oficina",
+              "Trabajadores de los servicios y vendedores del comercio",
+              "Productores y trabajadores en la agricultura, pecuaria, agropecuaria y pesca",
+              "Trabajadores de la industria extractiva, construcción, industria manufacturera y otros oficios",
+              "Operadores de instalaciones y maquinarias",
+              "Trabajadores no calificados",
+              "Total"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

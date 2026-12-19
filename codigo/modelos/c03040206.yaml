@@ -1,0 +1,52 @@
+# Indicadores de demografía, salud y nutrición (c03040206). Revisado contra descarga/htm/c03040206.htm.
+# Las columnas son encuestas; codigo/ajustes.json corrige el encabezado al año de cada encuesta.
+
+tablas:
+- nombre: indicadores
+  titulo: Indicadores de demografía, salud y nutrición
+  descripcion: 'Indicadores de fecundidad, mortalidad, morbilidad, vacunación y desnutrición de las encuestas de demografía y salud (ENDSA 1989 a 2008, EDSA 2016 y 2023), algunos por área urbana y rural o por condición indígena.'
+  anios: [1989, 2100]
+  dimensiones:
+    area:
+      total: Total
+      urbana: Urbana
+      rural: Rural
+      indigena: Indígena
+      no_indigena: No indígena
+  indicadores: [tasa_global_fecundidad, tasa_global_fecundidad_deseada, uso_anticonceptivo_moderno, mortalidad_infantil, mortalidad_ninez, mortalidad_materna, diarrea, ira, vacuna_bcg, vacuna_pentavalente, vacuna_antipolio, vacuna_antisarampionosa, todas_las_vacunas, desnutricion_cronica, desnutricion_global]
+  notas:
+    - El indicador fue calculado sobre los últimos 5 años anteriores a la ENDSA 1989, para fines comparativos con el resto de la serie.
+    - El indicador fue calculado sobre la población menor a 3 años.
+    - El dato corresponde a la estimación para el año 2011 de la Razón de Mortalidad Materna con la Encuesta Postcensal de Mortalidad Materna.
+  avisos:
+  - 'Cada año es una encuesta: ENDSA en 1989, 1994, 1998, 2003 y 2008; EDSA en 2016 y 2023.'
+  - 'La vacunación se mide en niños de 12 a 23 meses hasta 2016 y de 18 a 29 meses en 2023. La desnutrición se mide en menores de 3 años hasta 2016 y en menores de 5 años en 2023.'
+  - 'En 1994 la fuente escribe dos cifras con punto decimal (29.9 y 18.0); el paquete las lee como 29,9 y 18,0.'
+  filas:
+  - ['Tasa Global de Fecundidad (número de hijos por mujer)', tasa_global_fecundidad, 'Tasa global de fecundidad (hijos por mujer)', total]
+  - ['Urbana', tasa_global_fecundidad, null, urbana]
+  - ['Rural', tasa_global_fecundidad, null, rural]
+  - ['Tasa Global de Fecundidad Deseada (número de hijos por mujer)', tasa_global_fecundidad_deseada, 'Tasa global de fecundidad deseada (hijos por mujer)', total]
+  - ['Porcentaje de mujeres actualmente unidas que usa algún método anticonceptivo moderno', uso_anticonceptivo_moderno, 'Porcentaje de mujeres unidas que usan un método anticonceptivo moderno', total]
+  - ['Tasa de Mortalidad Infantil (Defunciones de menores de 1 año por cada mil nacimientos)', mortalidad_infantil, 'Tasa de mortalidad infantil (defunciones de menores de 1 año por mil nacimientos)', total]
+  - ['Urbana', mortalidad_infantil, null, urbana]
+  - ['Rural', mortalidad_infantil, null, rural]
+  - ['Indígena', mortalidad_infantil, null, indigena]
+  - ['No Indígena', mortalidad_infantil, null, no_indigena]
+  - ['Tasa de Mortalidad en la Niñez (Defunciones de menores de 5 años por cada mil nacimientos)', mortalidad_ninez, 'Tasa de mortalidad en la niñez (defunciones de menores de 5 años por mil nacimientos)', total]
+  - ['Urbana', mortalidad_ninez, null, urbana]
+  - ['Rural', mortalidad_ninez, null, rural]
+  - ['Indígena', mortalidad_ninez, null, indigena]
+  - ['No Indígena', mortalidad_ninez, null, no_indigena]
+  - ['Razón de Mortalidad Materna (por cien mil nacidos vivos)', mortalidad_materna, 'Razón de mortalidad materna (por cien mil nacidos vivos)', total]
+  - ['Porcentaje de niños menores de 5 años con Diarrea', diarrea, 'Porcentaje de niños menores de 5 años con diarrea', total]
+  - ['Porcentaje de niños menores de 5 años con síntomas de IRA', ira, 'Porcentaje de niños menores de 5 años con síntomas de infección respiratoria aguda (IRA)', total]
+  - ['BCG', vacuna_bcg, 'Porcentaje de niños vacunados con BCG', total]
+  - ['Porcentaje de niños de 12 a 23 meses que recibieron la 3ra dosis de vacuna Pentavalente/DPT', vacuna_pentavalente, 'Porcentaje de niños con la 3.ª dosis de la vacuna pentavalente o DPT', total]
+  - ['Porcentaje de niños de 12 a 23 meses que recibieron la 3ra dosis de vacuna Antipolio', vacuna_antipolio, 'Porcentaje de niños con la 3.ª dosis de la vacuna antipolio', total]
+  - ['Porcentaje de niños de 12 a 23 meses que recibieron vacuna Antisarampionosa', vacuna_antisarampionosa, 'Porcentaje de niños con la vacuna antisarampionosa', total]
+  - ['Porcentaje de niños que recibieron todas las vacunas', todas_las_vacunas, 'Porcentaje de niños con todas las vacunas', total]
+  - ['Prevalencia de desnutrición crónica (Talla para la edad) (-2 DS)', desnutricion_cronica, 'Prevalencia de desnutrición crónica (talla para la edad, −2 DE)', total]
+  - ['Urbana', desnutricion_cronica, null, urbana]
+  - ['Rural', desnutricion_cronica, null, rural]
+  - ['Prevalencia de desnutrición global (Peso para la edad)', desnutricion_global, 'Prevalencia de desnutrición global (peso para la edad)', total]

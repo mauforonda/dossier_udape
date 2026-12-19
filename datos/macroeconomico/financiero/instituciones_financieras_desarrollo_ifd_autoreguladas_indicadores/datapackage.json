@@ -1,0 +1,178 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "instituciones_financieras_desarrollo_ifd_autoreguladas_indicadores",
+  "title": "Instituciones financieras de desarrollo (IFD) autoreguladas - indicadores financieros",
+  "description": "Datos mensuales de 2000 a 2013, en porcentaje. Desagregado por `concepto`.",
+  "keywords": [
+    "macroeconomico",
+    "financiero",
+    "instituciones_financieras_de_desarrollo_ifds"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01060403.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01060403",
+    "area": "macroeconomico",
+    "subarea": "financiero",
+    "actividad": "INSTITUCIONES FINANCIERAS DE DESARROLLO (IFD’S)",
+    "titulo_fuente": "INSTITUCIONES FINANCIERAS DE DESARROLLO (IFD) AUTOREGULADAS - INDICADORES FINANCIEROS",
+    "detalle_fuente": "(En porcentaje) (2000 - 2013)",
+    "actualizado_en_fuente": "2025-03-05",
+    "descargado": "2026-11-29T18:48:23Z",
+    "sha256_htm": "0a199d2f5f3beb28248dbc8c9ae8f79f21f0bd48bcd2bc242a80212665ed9207"
+  },
+  "x-periodo": {
+    "inicio": 2000,
+    "fin": 2013,
+    "frecuencia": "mensual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En porcentaje"
+  ],
+  "x-filas": 675,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `mes`, `concepto`, `concepto_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "La unidad es relativa (porcentaje, índice, tasa, precio o promedio): no sume los valores entre filas."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Cartera Vencida / Cartera Bruta»",
+      "sql": "select anio, mes, valor\nfrom 'datos/macroeconomico/financiero/instituciones_financieras_desarrollo_ifd_autoreguladas_indicadores/datos.parquet'\nwhere concepto_ruta = 'CALIDAD DE CARTERA > Cartera Vencida / Cartera Bruta'\n  and mes is not null\norder by anio, mes;"
+    },
+    {
+      "titulo": "Comparar por `concepto_ruta` en 2013, mes 12",
+      "sql": "select concepto_ruta, valor\nfrom 'datos/macroeconomico/financiero/instituciones_financieras_desarrollo_ifd_autoreguladas_indicadores/datos.parquet'\nwhere concepto_ruta is not null\n  and anio = 2013\n  and mes = 12\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/macroeconomico/financiero/instituciones_financieras_desarrollo_ifd_autoreguladas_indicadores/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Asociación de Instituciones Financieras de Desarrollo (FINRURAL)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "Los datos corresponden a las IFD u ONG financieras asociadas a FINRURAL, dedicadas fundamentalmente al Microcrédito y Autorreguladas.",
+      "marca_filas": false
+    },
+    {
+      "id": "2",
+      "texto": "La información a junio no esta anualizada.",
+      "marca_filas": true
+    }
+  ],
+  "x-notas-generales": [
+    "A partir de la aprobacion de la Ley de Servicios Financieros, las IFD se encuentran contempladas como entidades no bancarias en proceso de adecuación."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 5278,
+      "hash": "sha256:2e7c6b4dbc3c2a432d757bf512dc0b101ad0697dd24bdd8bbc9e934a19ba06f2",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Disponibilidades/Total Activo",
+              "Inversiones Temporarias/Total Activo",
+              "Cartera / Total Activo",
+              "Otras Cuentas por cobrar / Total Activo",
+              "Bienes Realizables / Total Activo",
+              "Inversiones Permanentes / Total Activo",
+              "Bienes de Uso / Total Activo",
+              "Otros Activos / Total Activo",
+              "Resultado Neto / Activo ROA",
+              "Resultado Neto / Patrimonio ROE",
+              "Resultado Neto / Ingresos Financieros",
+              "Ingresos Financieros / Activo",
+              "Ingresos Financieros / Cartera Bruta",
+              "Gastos Administrativos / Cartera Bruta",
+              "Gastos Administrativos / Activo",
+              "Cartera Vigente / Cartera Bruta",
+              "Cartera Vencida / Cartera Bruta",
+              "Cartera en Ejecución / Cartera Bruta",
+              "Previsión cartera incobrable / Cartera en Mora",
+              "Disponibilidades / Pasivo",
+              "Disponibilidades + Inversiones Temporarias / Pasivo",
+              "Disponibilidades + Inversiones Temporarias / Activo",
+              "Patrimonio/Activo",
+              "Cartera Vencida+Ejecución/Patrimonio",
+              "Cartera Vencida+Ejecución-Prev/Patrimonio"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "ESTRUCTURA DE ACTIVOS > Disponibilidades/Total Activo",
+              "ESTRUCTURA DE ACTIVOS > Inversiones Temporarias/Total Activo",
+              "ESTRUCTURA DE ACTIVOS > Cartera / Total Activo",
+              "ESTRUCTURA DE ACTIVOS > Otras Cuentas por cobrar / Total Activo",
+              "ESTRUCTURA DE ACTIVOS > Bienes Realizables / Total Activo",
+              "ESTRUCTURA DE ACTIVOS > Inversiones Permanentes / Total Activo",
+              "ESTRUCTURA DE ACTIVOS > Bienes de Uso / Total Activo",
+              "ESTRUCTURA DE ACTIVOS > Otros Activos / Total Activo",
+              "RENTABILIDAD > Resultado Neto / Activo ROA",
+              "RENTABILIDAD > Resultado Neto / Patrimonio ROE",
+              "RENTABILIDAD > Resultado Neto / Ingresos Financieros",
+              "RENTABILIDAD > Ingresos Financieros / Activo",
+              "RENTABILIDAD > Ingresos Financieros / Cartera Bruta",
+              "EFICIENCIA ADMINISTRATIVA > Gastos Administrativos / Cartera Bruta",
+              "EFICIENCIA ADMINISTRATIVA > Gastos Administrativos / Activo",
+              "CALIDAD DE CARTERA > Cartera Vigente / Cartera Bruta",
+              "CALIDAD DE CARTERA > Cartera Vencida / Cartera Bruta",
+              "CALIDAD DE CARTERA > Cartera en Ejecución / Cartera Bruta",
+              "CALIDAD DE CARTERA > Previsión cartera incobrable / Cartera en Mora",
+              "LIQUIDEZ > Disponibilidades / Pasivo",
+              "LIQUIDEZ > Disponibilidades + Inversiones Temporarias / Pasivo",
+              "LIQUIDEZ > Disponibilidades + Inversiones Temporarias / Activo",
+              "SOLVENCIA > Patrimonio/Activo",
+              "SOLVENCIA > Cartera Vencida+Ejecución/Patrimonio",
+              "SOLVENCIA > Cartera Vencida+Ejecución-Prev/Patrimonio"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en porcentaje). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "numero_aportantes_seguridad_social_largo_plazo_mes_dependencia",
+  "title": "Número de aportantes a la seguridad social de largo plazo por mes y dependencia",
+  "description": "Datos mensuales de 1997 a 2025, en número (según el título). Desagregado por `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "financiero",
+    "pensiones_sistema_integral_de_pensiones"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01060903.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01060903",
+    "area": "macroeconomico",
+    "subarea": "financiero",
+    "actividad": "PENSIONES - SISTEMA INTEGRAL DE PENSIONES",
+    "titulo_fuente": "NÚMERO DE APORTANTES A LA SEGURIDAD SOCIAL DE LARGO PLAZO POR MES Y DEPENDENCIA",
+    "detalle_fuente": "(1997 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:25Z",
+    "sha256_htm": "1a5391a219d932da43753b54f981008b55c70c8ebf5260cda1d05800af72e3c7"
+  },
+  "x-periodo": {
+    "inicio": 1997,
+    "fin": 2025,
+    "frecuencia": "mensual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "Número (según el título)"
+  ],
+  "x-filas": 3168,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `seccion`, `anio`, `mes`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «AFP FUTURO DE BOLIVIA TIPO DE DEPENDENCIA» (NÚMERO DE COTIZANTES EN LAS ADMINISTRADORAS DE FONDOS DE…)",
+      "sql": "select anio, mes, valor\nfrom 'datos/macroeconomico/financiero/numero_aportantes_seguridad_social_largo_plazo_mes_dependencia/datos.parquet'\nwhere seccion = 'NÚMERO DE COTIZANTES EN LAS ADMINISTRADORAS DE FONDOS DE PENSIONES POR MES Y SEGÚN DEPENDENCIA'\n  and medida = 'AFP FUTURO DE BOLIVIA TIPO DE DEPENDENCIA'\n  and es_agregado = true\n  and mes is not null\norder by anio, mes;"
+    },
+    {
+      "titulo": "Comparar por `medida` en 2010, mes 12",
+      "sql": "select medida, valor\nfrom 'datos/macroeconomico/financiero/numero_aportantes_seguridad_social_largo_plazo_mes_dependencia/datos.parquet'\nwhere seccion = 'NÚMERO DE COTIZANTES EN LAS ADMINISTRADORAS DE FONDOS DE PENSIONES POR MES Y SEGÚN DEPENDENCIA'\n  and es_agregado = true\n  and medida is not null\n  and anio = 2010\n  and mes = 12\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Autoridad de Fiscalización y Control Social de Pensiones (AP), ex-Intendencia de Pensiones.",
+    "Fuente: Autoridad de Fiscalización y Control de Pensiones y Seguros (APS)."
+  ],
+  "x-notas": [
+    {
+      "id": "1.1",
+      "texto": "Cotizante comprende al número de personas que efectivamente cotizaron en el mes del reporte.",
+      "marca_filas": false
+    },
+    {
+      "id": "1.2",
+      "texto": "Aportantes comprende al número de personas que efectivamente cotizaron en el mes del reporte.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "Dependientes: Aportantes que cotizan únicamente como dependientes.",
+    "Independientes: Aportantes que cotizan únicamente como independientes.",
+    "Ambos: Aportantes que en el mismo periodo hubiesen cotizado como dependientes e independientes.",
+    "n.d.: No disponible."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 17350,
+      "hash": "sha256:fc48a5ef0f40fb1360e7c2b4d4178318f90f354f54581e0d048e2fb3874e0321",
+      "schema": {
+        "fields": [
+          {
+            "name": "seccion",
+            "type": "string",
+            "description": "Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.",
+            "categories": [
+              "NÚMERO DE COTIZANTES EN LAS ADMINISTRADORAS DE FONDOS DE PENSIONES POR MES Y SEGÚN DEPENDENCIA",
+              "NÚMERO DE APORTANTESEN LAS ADMINISTRADORAS DE FONDOS DE PENSIONES POR MES Y SEGÚN DEPENDENCIA",
+              "NÚMERO DE APORTANTES A LA SEGURIDAD SOCIAL DE LARGO PLAZO POR MES Y SEGÚN DEPENDENCIA"
+            ]
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "AFP FUTURO DE BOLIVIA TIPO DE DEPENDENCIA > Dependientes",
+              "AFP FUTURO DE BOLIVIA TIPO DE DEPENDENCIA > Independientes",
+              "AFP FUTURO DE BOLIVIA TIPO DE DEPENDENCIA",
+              "AFP PREVISIÓN BBVA TIPO DE DEPENDENCIA > Dependientes",
+              "AFP PREVISIÓN BBVA TIPO DE DEPENDENCIA > Independientes",
+              "AFP PREVISIÓN BBVA TIPO DE DEPENDENCIA",
+              "TOTALES COTIZANTES REGISTRADOS TIPO DE DEPENDENCIA > Dependientes",
+              "TOTALES COTIZANTES REGISTRADOS TIPO DE DEPENDENCIA > Independientes",
+              "TOTALES COTIZANTES REGISTRADOS TIPO DE DEPENDENCIA",
+              "AFP FUTURO DE BOLIVIA > TIPO DE DEPENDENCIA > Dependientes",
+              "AFP FUTURO DE BOLIVIA > TIPO DE DEPENDENCIA > Independientes",
+              "AFP FUTURO DE BOLIVIA > TIPO DE DEPENDENCIA > Ambos",
+              "AFP FUTURO DE BOLIVIA",
+              "AFP PREVISIÓN BBVA > TIPO DE DEPENDENCIA > Dependientes",
+              "AFP PREVISIÓN BBVA > TIPO DE DEPENDENCIA > Independientes",
+              "AFP PREVISIÓN BBVA > TIPO DE DEPENDENCIA > Ambos",
+              "AFP PREVISIÓN BBVA",
+              "TOTALES APORTANTES REGISTRADOS > TIPO DE DEPENDENCIA > Dependientes",
+              "TOTALES APORTANTES REGISTRADOS > TIPO DE DEPENDENCIA > Independientes",
+              "TOTALES APORTANTES REGISTRADOS > TIPO DE DEPENDENCIA > Ambos",
+              "TOTALES APORTANTES REGISTRADOS",
+              "TOTALES APORTANTES REGISTRADOS TIPO DE DEPENDENCIA > Dependientes",
+              "TOTALES APORTANTES REGISTRADOS TIPO DE DEPENDENCIA > Independientes",
+              "TOTALES APORTANTES REGISTRADOS TIPO DE DEPENDENCIA",
+              "GESTORA PÚBLICA DE LA SEGURIDAD SOCIAL DE LARGO PLAZO TIPO DE DEPENDENCIA > Dependientes",
+              "GESTORA PÚBLICA DE LA SEGURIDAD SOCIAL DE LARGO PLAZO TIPO DE DEPENDENCIA > Independientes",
+              "GESTORA PÚBLICA DE LA SEGURIDAD SOCIAL DE LARGO PLAZO TIPO DE DEPENDENCIA"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (número (según el título)). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

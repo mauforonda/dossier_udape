@@ -1,0 +1,92 @@
+# Reservas y activos externos consolidados (c01040502). Cuadro traspuesto: periodos en las filas y
+# sector × concepto en las columnas. Revisado contra descarga/htm/c01040502.htm.
+
+transpuesta:
+  encabezado: A fin de
+tablas:
+- nombre: reservas_1990_2012
+  titulo: Reservas y activos externos consolidados (1990–2012)
+  descripcion: 'Reservas internacionales del BCB y activos externos de las entidades de intermediación financiera y de los fondos públicos: netos, brutos y obligaciones externas, en millones de dólares. Hasta 1995 hay un dato por año, a fin de año; después, uno por mes.'
+  anios: [1990, 2012]
+  dimensiones:
+    sector:
+      bcb: Banco Central de Bolivia
+      eif: Entidades de intermediación financiera
+      fpa: Fondo de Protección al Ahorrista
+      firp: Fondo para la Revolución Industrial y Productiva
+      fpas: Fondo de Protección al Asegurado
+      total: Total de reservas y activos externos
+  notas:
+    - Corresponde a activos y obligaciones de corto plazo.
+    - A partir del 30 de junio 2003 se excluyen los Pesos Andinos de los Activos Internacionales de Reserva.
+    - En fecha 19 de enero 2006, se efectivizó la condonación de la deuda con el FMI en el marco de la Iniciativa Multilateral de Alivio de Deuda del Grupo de los Ocho. En aplicación de Normas Internacionales, a partir del 31 de enero 2006, los aportes al FLAR no forman parte de las RIN y se incorporan a Otros Activos Externos Internacionales del BCB. En fecha 28 de julio 2006, se procedió a la reclasificación de la cuenta "intereses devengados s/asignaciones DEGs", dejando la misma de formar parte de las RIN e incorporándose a la cuenta monetaria patrimonial del BCB "Asignaciones DEG". Esta reclasificación se aplica desde enero 2006.
+  avisos:
+  - 'De 1990 a 2005 la fuente publica como activos externos netos de las entidades de intermediación financiera la suma de activos brutos y obligaciones, no su diferencia. Por eso esos netos y los del total no cumplen la relación netos = brutos − obligaciones en esos años.'
+  filas:
+  - ['1', netos, 'Reservas o activos externos netos', bcb]
+  - ['2', brutos, 'Reservas o activos externos brutos', bcb]
+  - ['3', obligaciones, 'Obligaciones externas', bcb]
+  - ['4', netos, null, eif]
+  - ['5', brutos, null, eif]
+  - ['6', obligaciones, null, eif]
+  - ['7', netos, null, fpa]
+  - ['8', brutos, null, fpa]
+  - ['9', obligaciones, null, fpa]
+  - ['10', netos, null, firp]
+  - ['11', brutos, null, firp]
+  - ['12', obligaciones, null, firp]
+  - ['13', netos, null, fpas]
+  - ['14', brutos, null, fpas]
+  - ['15', obligaciones, null, fpas]
+  - ['16', netos, null, total]
+  - ['17', brutos, null, total]
+  - ['18', obligaciones, null, total]
+  identidades:
+  - netos = brutos - obligaciones
+  - formula: total = bcb + eif + fpa + firp + fpas
+    entre: sector
+- nombre: reservas_2013
+  titulo: Reservas y activos externos consolidados (desde 2013)
+  descripcion: 'Reservas internacionales del BCB y activos externos de las entidades de intermediación financiera y de los fondos públicos: netos, brutos y obligaciones externas, en millones de dólares. Hasta 1995 hay un dato por año, a fin de año; después, uno por mes.'
+  anios: [2013, 2100]
+  dimensiones:
+    sector:
+      bcb: Banco Central de Bolivia
+      eif: Entidades de intermediación financiera
+      fpa: Fondo de Protección al Ahorrista
+      firp: Fondo para la Revolución Industrial y Productiva
+      fondos_proteccion_me: Fondos de protección al ahorrista y al asegurado (FPA y FPAH), en moneda extranjera
+      fpas: Fondo de Protección al Asegurado
+      fpieeh: Fondo de Promoción para la Inversión en Exploración y Explotación de Hidrocarburos
+      total: Total de reservas y activos externos
+  filas:
+  - ['1', netos, 'Reservas o activos externos netos', bcb]
+  - ['2', brutos, 'Reservas o activos externos brutos', bcb]
+  - ['3', obligaciones, 'Obligaciones externas', bcb]
+  - ['4', netos, null, eif]
+  - ['5', brutos, null, eif]
+  - ['6', obligaciones, null, eif]
+  - ['7', netos, null, fpa]
+  - ['8', brutos, null, fpa]
+  - ['9', obligaciones, null, fpa]
+  - ['10', netos, null, firp]
+  - ['11', brutos, null, firp]
+  - ['12', obligaciones, null, firp]
+  - ['13', netos, null, fondos_proteccion_me]
+  - ['14', brutos, null, fondos_proteccion_me]
+  - ['15', obligaciones, null, fondos_proteccion_me]
+  - ['16', netos, null, fpas]
+  - ['17', brutos, null, fpas]
+  - ['18', obligaciones, null, fpas]
+  - ['19', netos, null, fpieeh]
+  - ['20', brutos, null, fpieeh]
+  - ['21', obligaciones, null, fpieeh]
+  - ['22', netos, null, total]
+  - ['23', brutos, null, total]
+  - ['24', obligaciones, null, total]
+  identidades:
+  - netos = brutos - obligaciones
+  - formula: total = bcb + eif + firp + fondos_proteccion_me + fpieeh
+    entre: sector
+  - formula: fondos_proteccion_me = fpa + fpas
+    entre: sector

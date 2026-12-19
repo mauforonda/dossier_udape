@@ -1,0 +1,142 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "porcentaje_mujeres_que_ocupan_escanos_asamblea_legislativa",
+  "title": "Porcentaje de mujeres que ocupan escaños en la asamblea legislativa plurinacional según cámara y porcentaje de mujeres concejalas, según departamento",
+  "description": "Datos anuales de 2009 a 2025. Desagregado por `departamento`, `concepto`, `medida`.",
+  "keywords": [
+    "social",
+    "proteccion_social",
+    "indicadores_de_proteccion_social"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03070110.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03070110",
+    "area": "social",
+    "subarea": "proteccion_social",
+    "actividad": "INDICADORES DE PROTECCIÓN SOCIAL",
+    "titulo_fuente": "PORCENTAJE DE MUJERES QUE OCUPAN ESCAÑOS EN LA ASAMBLEA LEGISLATIVA PLURINACIONAL SEGÚN CÁMARA Y PORCENTAJE DE MUJERES CONCEJALAS, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(2009 - 2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:02Z",
+    "sha256_htm": "d0eb078247c53c3c9ce34212a908b4bae3c326749d0cf8ff87e0b397b364e579"
+  },
+  "x-periodo": {
+    "inicio": 2009,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_sin_datos": [
+      2012,
+      2013,
+      2016,
+      2018,
+      2019,
+      2022,
+      2023
+    ]
+  },
+  "x-territorio": "departamento",
+  "x-filas": 57,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "`departamento` nulo: con `es_agregado = true` es un total o promedio; con `es_agregado = false` es una partida sin departamento asignado, que forma parte de las sumas."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total»",
+      "sql": "select anio, valor\nfrom 'datos/social/proteccion_social/porcentaje_mujeres_que_ocupan_escanos_asamblea_legislativa/datos.parquet'\nwhere departamento is null\n  and concepto = 'Total'\n  and medida = 'Total'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/proteccion_social/porcentaje_mujeres_que_ocupan_escanos_asamblea_legislativa/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Órgano Electoral Plurinacional (OEP)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "La información corresponde a los siguientes procesos electorales:",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "2009, 2014, 2020, 2025 (Elecciones generales)",
+    "2010, 2015, 2021 (Elección de autoridades políticas departamentales, regionales y municipales)",
+    "2011, 2017, 2024 (Elección de altas autoridades del Órgano Judicial y del Tribunal Constitucional Plurinacional)"
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2614,
+      "hash": "sha256:f3bd9b032ddf5112d28bd805479ae876258321b7af923e78a5041b2f56c7ba60",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Total",
+              "Senadores",
+              "Diputados",
+              "Tribunal Supremo de Justicia",
+              "Tribunal Agroambiental",
+              "Tribunal Constitucional Plurinacional",
+              "Consejo de la Magistratura"
+            ]
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "PORCENTAJE DE MUJERES QUE OCUPAN ESCAÑOS EN LA ASAMBLEA LEGISLATIVA PLURINACIONAL",
+              "Total"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

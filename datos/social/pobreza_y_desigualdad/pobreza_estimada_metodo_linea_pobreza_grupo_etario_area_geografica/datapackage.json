@@ -1,0 +1,185 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "pobreza_estimada_metodo_linea_pobreza_grupo_etario_area_geografica",
+  "title": "Pobreza estimada por el método de línea de pobreza según grupo etario y área geográfica",
+  "description": "Datos anuales de 1996 a 2025. Desagregado por `area_geografica`, `concepto`, `medida`.",
+  "keywords": [
+    "social",
+    "pobreza_y_desigualdad",
+    "pobreza_y_pobreza_extrema_de_ninas_ninos_y_adolescentes"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03060901.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03060901",
+    "area": "social",
+    "subarea": "pobreza_y_desigualdad",
+    "actividad": "POBREZA Y POBREZA EXTREMA DE NIÑAS, NIÑOS Y ADOLESCENTES",
+    "titulo_fuente": "POBREZA ESTIMADA POR EL MÉTODO DE LÍNEA DE POBREZA SEGÚN GRUPO ETARIO Y ÁREA GEOGRÁFICA",
+    "detalle_fuente": "(1996 - 2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:01Z",
+    "sha256_htm": "134a875a15f8c636a5bd8655f30e5445ec9488e6d5c750f08a382b8b001f0a93"
+  },
+  "x-periodo": {
+    "inicio": 1996,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_sin_datos": [
+      1998,
+      2003,
+      2004,
+      2010
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-filas": 4230,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `periodo`, `area_geografica`, `concepto`, `concepto_ruta`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Una fila con `area_geografica` nulo no distingue esa dimensión: es el total o el promedio de sus categorías."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Nº de personas (En miles)»",
+      "sql": "select anio, periodo, valor\nfrom 'datos/social/pobreza_y_desigualdad/pobreza_estimada_metodo_linea_pobreza_grupo_etario_area_geografica/datos.parquet'\nwhere area_geografica is null\n  and concepto_ruta is null\n  and medida = 'Nº de personas (En miles)'\n  and es_agregado = true\norder by anio, periodo;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/social/pobreza_y_desigualdad/pobreza_estimada_metodo_linea_pobreza_grupo_etario_area_geografica/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Elaborado con información del Instituto Nacional de Estadística (INE), Encuesta Nacional de Empleo (1996 y 1997) y Encuesta de Hogares Medición de Condiciones de Vida, Noviembre 1999.",
+    "Fuente: Elaborado con información del Instituto Nacional de Estadística (INE), Encuesta de Hogares Medición de Condiciones de Vida (2000, 2001, 2002).",
+    "Fuente: Elaborado con información del Instituto Nacional de Estadística (INE), Encuesta de Hogares (2003-2004, 2005, 2006).",
+    "Fuente: Elaborado con información del Instituto Nacional de Estadística (INE), Encuesta de Hogares (2007, 2008, 2009).",
+    "Fuente: Elaborado con información del Instituto Nacional de Estadística (INE), Encuesta de Hogares (2011, 2012, 2013).",
+    "Fuente: Elaborado con información del Instituto Nacional de Estadística (INE), Encuesta de Hogares (2014 y 2015).",
+    "Fuente: Elaborado con información del Instituto Nacional de Estadística (INE), Encuesta de Hogares (2016, 2017, 2018, 2019).",
+    "Fuente: Elaborado con información del Instituto Nacional de Estadística (INE), Encuesta de Hogares (2020, 2021, 2022).",
+    "Fuente: Elaborado con información del Instituto Nacional de Estadística (INE), Encuesta de Hogares (2023, 2024, 2025)."
+  ],
+  "x-notas": [
+    {
+      "id": "*",
+      "texto": "Contempla los factores de expansión basados en las Estimaciones y Proyecciones Revisión 2025.",
+      "marca_filas": true
+    }
+  ],
+  "x-notas-generales": [
+    "Definición de Indicadores:",
+    "Incidencia de Pobreza: Porcentaje de la población que se encuentra por debajo de la línea de pobreza la cual es calculada en función a un ingreso mínimo requerido para satisfacer las necesidades básicas.",
+    "Incidencia de Pobreza Extrema: Porcentaje de la población cuyo ingreso total es tan bajo que aún destinándolo exclusivamente a la alimentación, no llegará a satisfacer los requerimientos nutricionales mínimos.",
+    "Brecha de Pobreza: Es la distancia entre la línea de pobreza y el ingreso de los pobres ponderada por la incidencia de la pobreza.",
+    "Severidad de Pobreza: Es la distancia entre la línea de pobreza y el ingreso de los pobres elevada al cuadrado ponderada por la incidencia de la pobreza.",
+    "Nota: La serie 1996-2015 está basada en la canasta básica alimentaria 1991 (área urbana) y 1997 (área rural).",
+    "La serie 2016-2024 está basada en la canasta básica alimentaria 2015-2016,"
+  ],
+  "x-advertencias": [
+    "En «Entre 0 y 17 años», solo el número de personas es la suma de sus tres grupos de edad (con diferencias de redondeo). Los porcentajes, el ingreso per cápita y las incidencias de pobreza no se suman."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 14427,
+      "hash": "sha256:0f231b3c7e7fd300ef8de97d94a76eeb5a037002c04cc02b095a24b4fad5c60b",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.",
+            "categories": [
+              "2003-2004"
+            ]
+          },
+          {
+            "name": "area_geografica",
+            "type": "string",
+            "description": "Área geográfica: Urbana o Rural.",
+            "categories": [
+              "Urbana",
+              "Rural"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Entre 0 y 17 años",
+              "Menor a 5 años",
+              "Entre 6 a 11 años",
+              "Entre 12 y 17 años",
+              "Entre 18 y 28 años",
+              "Entre 29 y 59 años",
+              "Mayor a 60 años"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Entre 0 y 17 años",
+              "Entre 0 y 17 años > Menor a 5 años",
+              "Entre 0 y 17 años > Entre 6 a 11 años",
+              "Entre 0 y 17 años > Entre 12 y 17 años",
+              "Entre 18 y 28 años",
+              "Entre 29 y 59 años",
+              "Mayor a 60 años"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "Nº de personas (En miles)",
+              "% de personas",
+              "Ingreso Per Cápita del Hogar (Bs)",
+              "Incidencia de Pobreza (%)",
+              "Incidencia de Pobreza Extrema (%)",
+              "Brecha de Pobreza (%)",
+              "Severidad de Pobreza (%)"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

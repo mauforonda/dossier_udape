@@ -1,0 +1,47 @@
+# Estructura porcentual de la oferta y demanda final a precios constantes (c01010113). Base 1990. Revisado contra descarga/htm/c01010113.htm.
+
+tablas:
+- nombre: oferta_demanda
+  titulo: Estructura porcentual de la oferta y demanda final a precios constantes
+  descripcion: Oferta final (PIB más importaciones) y demanda final (consumo, inversión y exportaciones), con base 1990. La oferta final es igual a la demanda final. Cada valor es el porcentaje de la oferta
+    final.
+  anios:
+  - 1980
+  - 2100
+  filas:
+  - - OFERTA FINAL
+    - oferta_final
+    - Oferta final
+  - - PRODUCTO INTERNO BRUTO
+    - pib
+    - Producto interno bruto
+  - - IMPORTACIONES DE BIENES Y SERVICIOS
+    - importaciones
+    - Importaciones de bienes y servicios
+  - - DEMANDA FINAL
+    - demanda_final
+    - Demanda final
+  - - CONSUMO FINAL
+    - consumo_final
+    - Consumo final
+  - - GASTO DE CONSUMO PÚBLICO
+    - consumo_gobierno
+    - Gasto de consumo público
+  - - GASTO DE CONSUMO PRIVADO
+    - consumo_hogares
+    - Gasto de consumo privado
+  - - VAR. DE EXISTENCIAS
+    - variacion_existencias
+    - Variación de existencias
+  - - FORMACIÓN BRUTA DE CAPITAL FIJO
+    - formacion_bruta_capital_fijo
+    - Formación bruta de capital fijo
+  - - EXPORTACIONES DE BIENES Y SERVICIOS
+    - exportaciones
+    - Exportaciones de bienes y servicios
+  identidades:
+  - oferta_final = pib + importaciones
+  - demanda_final = consumo_final + variacion_existencias + formacion_bruta_capital_fijo + exportaciones
+  - consumo_final = consumo_gobierno + consumo_hogares
+  - oferta_final = demanda_final
+  notas: []

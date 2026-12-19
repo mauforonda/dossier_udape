@@ -1,0 +1,120 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "rentistas_riesgos_profesionales",
+  "title": "Rentistas por riesgos profesionales",
+  "description": "Datos mensuales de 1997 a 2025. Desagregado por `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "financiero",
+    "pensiones_sistema_de_reparto"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01061002.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01061002",
+    "area": "macroeconomico",
+    "subarea": "financiero",
+    "actividad": "PENSIONES - SISTEMA DE REPARTO",
+    "titulo_fuente": "RENTISTAS POR RIESGOS PROFESIONALES",
+    "detalle_fuente": "(En número) (1997 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:30Z",
+    "sha256_htm": "68f098a9b38260c01f136e21a598f74900179c4c974baafe2c432c33d44fe3ae"
+  },
+  "x-periodo": {
+    "inicio": 1997,
+    "fin": 2025,
+    "frecuencia": "mensual"
+  },
+  "x-territorio": "nacional",
+  "x-filas": 2088,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `mes`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «TOTAL RP»",
+      "sql": "select anio, mes, valor\nfrom 'datos/macroeconomico/financiero/rentistas_riesgos_profesionales/datos.parquet'\nwhere medida = 'TOTAL RP'\n  and es_agregado = true\n  and mes is not null\norder by anio, mes;"
+    },
+    {
+      "titulo": "Comparar por `medida` en 2025, mes 12",
+      "sql": "select medida, valor\nfrom 'datos/macroeconomico/financiero/rentistas_riesgos_profesionales/datos.parquet'\nwhere es_agregado = true\n  and medida is not null\n  and anio = 2025\n  and mes = 12\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Servicio Nacional del Sistema de Reparto (SENASIR)."
+  ],
+  "x-notas": [
+    {
+      "id": "1.1",
+      "texto": "Rentistas financiados con recursos del Tesoro General de la Nación.",
+      "marca_filas": false
+    },
+    {
+      "id": "1.2",
+      "texto": "A partir de 2002 se considera al titular que generó la Renta de Orfandad Simple u Orfandad Doble.",
+      "marca_filas": true
+    }
+  ],
+  "x-notas-generales": [
+    "IPP: Incapacidad Permanente Parcial.",
+    "IPT: Incapacidad Permanente Total."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 7582,
+      "hash": "sha256:4fa69244fa8fb03da039ec206804816c75d149f5ec66128f48be0a57fcef9e5c",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "IPP",
+              "IPT",
+              "VIUDEZ",
+              "ORFANDAD",
+              "PADRES",
+              "TOTAL RP"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

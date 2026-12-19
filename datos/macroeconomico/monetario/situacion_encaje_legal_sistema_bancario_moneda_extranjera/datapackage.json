@@ -1,0 +1,195 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "situacion_encaje_legal_sistema_bancario_moneda_extranjera",
+  "title": "Situación de encaje legal del sistema bancario - moneda extranjera",
+  "description": "Datos de 1998 a 2025, en miles de dólares. Cuadro contable en una tabla, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "monetario",
+    "encaje_legal"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01040303.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01040303",
+    "area": "macroeconomico",
+    "subarea": "monetario",
+    "actividad": "ENCAJE LEGAL",
+    "titulo_fuente": "SITUACIÓN DE ENCAJE LEGAL DEL SISTEMA BANCARIO - MONEDA EXTRANJERA",
+    "detalle_fuente": "(En miles de dólares) (1998 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:12Z",
+    "sha256_htm": "c2cb02dcdfb8dceb0e323556368911ce84b5515898ac77bd51cc61317a4ec5e2"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En miles de dólares"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Banco Central de Bolivia (BCB)."
+  ],
+  "x-modelo": "codigo/modelos/c01040303.yaml",
+  "x-periodo": {
+    "inicio": 1998,
+    "fin": 2025,
+    "frecuencia": "por periodos de dos semanas"
+  },
+  "x-filas": 6453,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-advertencias": [
+    "En «Situación del encaje legal del sistema bancario en moneda extranjera»: En pocas filas la fuente escribe mal el mes de la última fecha del periodo (por ejemplo, «29 Nov – 12 Nov»). En esos casos la última fecha es el primer día con ese número después del inicio. Si la fuente repite un periodo, se guarda una sola vez."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Encaje requerido» en la tabla «Situación del encaje legal del sistema bancario en moneda extranjera»",
+      "sql": "select anio, instrumento, inicio, fin, valor, preliminar\nfrom 'datos/macroeconomico/monetario/situacion_encaje_legal_sistema_bancario_moneda_extranjera/encaje_legal.parquet'\nwhere variable = 'requerido'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Saldo: constituido menos requerido = Encaje constituido − Encaje requerido",
+      "sql": "with t as (\n  pivot (select anio, instrumento, inicio, fin, variable, valor\n         from 'datos/macroeconomico/monetario/situacion_encaje_legal_sistema_bancario_moneda_extranjera/encaje_legal.parquet')\n  on variable using first(valor)\n)\nselect anio, instrumento, inicio, fin, saldo as publicado, constituido - requerido as calculado\nfrom t\norder by anio, instrumento, inicio, fin;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "encaje_legal",
+      "title": "Situación del encaje legal del sistema bancario en moneda extranjera",
+      "description": "Encaje legal requerido y constituido por el sistema bancario para los depósitos en moneda extranjera, en miles de dólares, por periodo de constitución de dos semanas. El encaje se constituye en títulos y en efectivo; el saldo es el excedente (positivo) o la deficiencia (negativo).",
+      "path": "encaje_legal.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 40011,
+      "hash": "sha256:8acb03f96300f3f5e0b54c5ef1ba77ed10d57da5c8f328204891350ad7995072",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "requerido",
+              "constituido",
+              "saldo"
+            ]
+          },
+          {
+            "name": "instrumento",
+            "type": "string",
+            "description": "Desglose de la partida por `instrumento`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "titulos",
+                "label": "Títulos"
+              },
+              {
+                "value": "efectivo",
+                "label": "Efectivo"
+              },
+              {
+                "value": "total",
+                "label": "Total"
+              }
+            ]
+          },
+          {
+            "name": "inicio",
+            "type": "date",
+            "description": "Primer día del periodo."
+          },
+          {
+            "name": "fin",
+            "type": "date",
+            "description": "Último día del periodo."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "inicio",
+          "fin",
+          "variable",
+          "instrumento"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1998,
+        "fin": 2025,
+        "frecuencia": "por periodos de dos semanas"
+      },
+      "x-filas": 6453,
+      "x-variables": [
+        {
+          "nombre": "requerido",
+          "rotulo": "Encaje requerido",
+          "rotulo_fuente": "2",
+          "tipo": "basica",
+          "valores_instrumento": [
+            "titulos",
+            "efectivo",
+            "total"
+          ]
+        },
+        {
+          "nombre": "constituido",
+          "rotulo": "Encaje constituido",
+          "rotulo_fuente": "3",
+          "tipo": "basica",
+          "valores_instrumento": [
+            "titulos",
+            "efectivo",
+            "total"
+          ]
+        },
+        {
+          "nombre": "saldo",
+          "rotulo": "Saldo: constituido menos requerido",
+          "rotulo_fuente": "4",
+          "tipo": "compuesta",
+          "valores_instrumento": [
+            "titulos",
+            "efectivo",
+            "total"
+          ]
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "saldo = constituido - requerido",
+          "comprobada_en": 2151,
+          "no_cumple": [],
+          "texto": "Saldo: constituido menos requerido = Encaje constituido − Encaje requerido"
+        },
+        {
+          "formula": "total = titulos + efectivo",
+          "entre": "instrumento",
+          "comprobada_en": 2151,
+          "no_cumple": [],
+          "texto": "Total = Títulos + Efectivo"
+        }
+      ]
+    }
+  ]
+}

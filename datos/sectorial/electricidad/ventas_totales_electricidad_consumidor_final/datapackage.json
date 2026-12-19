@@ -1,0 +1,158 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "ventas_totales_electricidad_consumidor_final",
+  "title": "Ventas totales de electricidad a consumidor final",
+  "description": "Datos mensuales de 2004 a 2025. Desagregado por `medida`.",
+  "keywords": [
+    "sectorial",
+    "electricidad",
+    "actividad_electricidad"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c02010104.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c02010104",
+    "area": "sectorial",
+    "subarea": "electricidad",
+    "actividad": "ACTIVIDAD ELECTRICIDAD",
+    "titulo_fuente": "VENTAS TOTALES DE ELECTRICIDAD A CONSUMIDOR FINAL",
+    "detalle_fuente": "(En Megawatts Hora) (2004 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:32Z",
+    "sha256_htm": "ffb5cfb7c6329eb0eb31e75d9bb3006355d2d4d4608e0e175be374f8cdf0bb8d"
+  },
+  "x-periodo": {
+    "inicio": 2004,
+    "fin": 2025,
+    "frecuencia": "mensual",
+    "anios_preliminares": [
+      2025
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-filas": 2256,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `mes`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «TOTAL MWh»",
+      "sql": "select anio, mes, valor, preliminar\nfrom 'datos/sectorial/electricidad/ventas_totales_electricidad_consumidor_final/datos.parquet'\nwhere medida = 'TOTAL MWh'\n  and es_agregado = true\n  and mes is not null\norder by anio, mes;"
+    },
+    {
+      "titulo": "Comparar por `medida` en 2025, mes 12",
+      "sql": "select medida, valor\nfrom 'datos/sectorial/electricidad/ventas_totales_electricidad_consumidor_final/datos.parquet'\nwhere es_agregado = true\n  and medida is not null\n  and anio = 2025\n  and mes = 12\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Autoridad de Fiscalización y Control Social de Electricidad (AE).",
+    "Fuente: Autoridad de Fiscalización de Electricidad y Tecnología Nuclear (AETN)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "Venta de electricidad en las ciudades capitales de departamento. La Paz-El Alto, Cochabamba, Santa Cruz, Oruro, Potosí y Sucre.",
+      "marca_filas": false
+    },
+    {
+      "id": "2",
+      "texto": "Venta de electricidad en las ciudades capitales de departamento. La Paz-El Alto, Cochabamba, Santa Cruz, Oruro, Potosí, Sucre y Beni.",
+      "marca_filas": false
+    },
+    {
+      "id": "*",
+      "texto": "ENDE DEL BENI se conecta al SIN.",
+      "marca_filas": true
+    },
+    {
+      "id": "3",
+      "texto": "Venta de electricidad en las ciudades capitales de departamento. La Paz-El Alto, Cochabamba, Santa Cruz, Oruro, Potosí, Sucre, Trinidad y Tarija.",
+      "marca_filas": false
+    },
+    {
+      "id": "**",
+      "texto": "SETAR se conecta al SIN.",
+      "marca_filas": true
+    },
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 11294,
+      "hash": "sha256:7032cba9b855cbb448c0ee4157ffb54d38ec4d84f7a74c59c44d7623a5cb631e",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "ELECTROPAZ MWh",
+              "ELFEO MWh",
+              "ELFEC MWh",
+              "CRE MWh",
+              "SEPSA MWh",
+              "CESSA MWh",
+              "TOTAL MWh",
+              "DELAPAZ MWh",
+              "ENDE DEL BENI MWh",
+              "SETAR MWh",
+              "ENDE DE ORURO MWh"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "guion"
+            ]
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

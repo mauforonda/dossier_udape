@@ -1,0 +1,138 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "indicadores_lucha_contra_narcotrafico_departamento",
+  "title": "Indicadores de lucha contra el narcotráfico, según departamento",
+  "description": "Datos anuales de 2009 a 2025. Desagregado por `departamento`, `concepto`.",
+  "keywords": [
+    "social",
+    "justicia_y_seguridad",
+    "seguridad_ciudadana"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03080222.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03080222",
+    "area": "social",
+    "subarea": "justicia_y_seguridad",
+    "actividad": "SEGURIDAD CIUDADANA",
+    "titulo_fuente": "INDICADORES DE LUCHA CONTRA EL NARCOTRÁFICO, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(2009 - 2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:03Z",
+    "sha256_htm": "8efd8e2a174d5809f2e26b1b0e53a47119a373a1124e8183ad77a1dee6a45487"
+  },
+  "x-periodo": {
+    "inicio": 2009,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2025
+    ]
+  },
+  "x-territorio": "departamento",
+  "x-filas": 468,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas con `departamento` nulo son del ámbito nacional (total o promedio publicado por la fuente); no las sume con las de los departamentos."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Marihuana secuestrada (en toneladas)» (Beni)",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/social/justicia_y_seguridad/indicadores_lucha_contra_narcotrafico_departamento/datos.parquet'\nwhere departamento = 'Beni'\n  and concepto = 'Marihuana secuestrada (en toneladas)'\n  and es_agregado = false\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025",
+      "sql": "select departamento, valor\nfrom 'datos/social/justicia_y_seguridad/indicadores_lucha_contra_narcotrafico_departamento/datos.parquet'\nwhere concepto = 'Marihuana secuestrada (en toneladas)'\n  and departamento is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/justicia_y_seguridad/indicadores_lucha_contra_narcotrafico_departamento/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Gobierno (MG), Observatorio Boliviano de Seguridad Ciudadana y Lucha Contra las Drogas (OBSCD)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "n.d. No disponible."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3755,
+      "hash": "sha256:f48f3aaea35abc9e47d2a103cb2728287007f44dca2be81c579ae1a32c9fe691",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Operativos de interdicción",
+              "Marihuana secuestrada (en toneladas)",
+              "Cocaína secuestrada (en toneladas)"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

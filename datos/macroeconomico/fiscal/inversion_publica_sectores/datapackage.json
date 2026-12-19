@@ -1,0 +1,246 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "inversion_publica_sectores",
+  "title": "Inversión pública por sectores",
+  "description": "Datos anuales de 1990 a 2025, en miles de dólares. Desagregado por `sector`, `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "fiscal",
+    "inversion_publica"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01030701.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01030701",
+    "area": "macroeconomico",
+    "subarea": "fiscal",
+    "actividad": "INVERSIÓN PÚBLICA",
+    "titulo_fuente": "INVERSIÓN PÚBLICA POR SECTORES",
+    "detalle_fuente": "(En miles de dólares) (1990 - 2025)",
+    "actualizado_en_fuente": "2026-10-23",
+    "descargado": "2026-11-29T18:48:00Z",
+    "sha256_htm": "f0268d5d6b6a59d46ec08644921739451b1187f502fa4ec3800523d9dbe45314"
+  },
+  "x-periodo": {
+    "inicio": 1990,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En miles de dólares"
+  ],
+  "x-filas": 1612,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `sector`, `sector_ruta`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `sector_ruta` para filtrar sin ambigüedad cuando `sector` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «INFRAESTRUCTURA» (Ejec.)",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/fiscal/inversion_publica_sectores/datos.parquet'\nwhere sector_ruta = 'INFRAESTRUCTURA'\n  and medida = 'Ejec.'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `sector_ruta` en 2025",
+      "sql": "select sector_ruta, valor\nfrom 'datos/macroeconomico/fiscal/inversion_publica_sectores/datos.parquet'\nwhere medida = 'Ejec.'\n  and not es_agregado\n  and sector_ruta is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `sector_ruta`",
+      "sql": "select distinct sector_ruta, nivel\nfrom 'datos/macroeconomico/fiscal/inversion_publica_sectores/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Planificación del Desarrollo (MPD) - Viceministerio de Inversión Pública y Financiamiento Externo (VIPFE).",
+    "Fuente: Ministerio de Planificación del Desarrollo (MPD) - Viceministerio de Inversión Pública y Financiamiento Externo (VIPFE). Continúa….."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "A partir de 1992 se incluye la inversión del FIS.",
+      "marca_filas": false
+    },
+    {
+      "id": "2",
+      "texto": "Incluye estimación de Gobiernos Autónomos Municipales.",
+      "marca_filas": true
+    },
+    {
+      "id": "3",
+      "texto": "Incluye la ejecución de Gobiernos Autónomos Municipales.",
+      "marca_filas": true
+    },
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "INVERSIÓN PÚBLICA POR SECTORES (1)",
+    "(En miles de dólares) (1996-2001)",
+    "Nota: 1. A partir de 2015 el sector productivo está compuesto por Agropecuario, Minero, Industria, Hidrocarburos, Turismo y Energía. 2. A partir de 2015, Seguridad Social se separa de Salud."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 13046,
+      "hash": "sha256:73e0273c328df465cedf73a379a832dc08872f2d62ff80b1b57922f817a3f962",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "sector",
+            "type": "string",
+            "description": "Sector de la fila.",
+            "categories": [
+              "EXTRACTIVOS",
+              "Minería",
+              "Hidrocarburos",
+              "APOYO A LA PRODUCCIÓN",
+              "Agropecuario",
+              "Industria",
+              "Multisectorial",
+              "OTROS",
+              "INFRAESTRUCTURA",
+              "Transportes",
+              "Energía",
+              "Comunicaciones",
+              "Recursos Hídricos",
+              "SOCIALES",
+              "Salud",
+              "Educación y Cultura",
+              "Saneamiento Básico",
+              "Urbanismo y Vivienda",
+              "Total",
+              "Industria y Turismo",
+              "Comercio y Finanzas",
+              "Justicia y Policía",
+              "Defensa Nacional",
+              "Administración General",
+              "Recursos Naturales y Medio Ambiente",
+              "PRODUCTIVOS",
+              "Minero",
+              "Turismo",
+              "Educación",
+              "Seguro Social",
+              "Cultura",
+              "Deportes",
+              "MULTISECTORIALES",
+              "Orden Público y Seguridad Ciudadana",
+              "Medio Ambiente",
+              "Justicia"
+            ]
+          },
+          {
+            "name": "sector_ruta",
+            "type": "string",
+            "description": "Ruta completa de `sector` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "EXTRACTIVOS",
+              "EXTRACTIVOS > Minería",
+              "EXTRACTIVOS > Hidrocarburos",
+              "APOYO A LA PRODUCCIÓN",
+              "APOYO A LA PRODUCCIÓN > Agropecuario",
+              "APOYO A LA PRODUCCIÓN > Industria",
+              "APOYO A LA PRODUCCIÓN > Multisectorial",
+              "APOYO A LA PRODUCCIÓN > OTROS",
+              "INFRAESTRUCTURA",
+              "INFRAESTRUCTURA > Transportes",
+              "INFRAESTRUCTURA > Energía",
+              "INFRAESTRUCTURA > Comunicaciones",
+              "INFRAESTRUCTURA > Recursos Hídricos",
+              "SOCIALES",
+              "SOCIALES > Salud",
+              "SOCIALES > Educación y Cultura",
+              "SOCIALES > Saneamiento Básico",
+              "SOCIALES > Urbanismo y Vivienda",
+              "Total",
+              "APOYO A LA PRODUCCIÓN > Industria y Turismo",
+              "OTROS",
+              "OTROS > Comercio y Finanzas",
+              "OTROS > Justicia y Policía",
+              "OTROS > Defensa Nacional",
+              "OTROS > Administración General",
+              "OTROS > Recursos Naturales y Medio Ambiente",
+              "PRODUCTIVOS",
+              "PRODUCTIVOS > Agropecuario",
+              "PRODUCTIVOS > Minero",
+              "PRODUCTIVOS > Industria",
+              "PRODUCTIVOS > Hidrocarburos",
+              "PRODUCTIVOS > Turismo",
+              "PRODUCTIVOS > Energía",
+              "SOCIALES > Educación",
+              "SOCIALES > Seguro Social",
+              "SOCIALES > Cultura",
+              "SOCIALES > Deportes",
+              "MULTISECTORIALES",
+              "MULTISECTORIALES > Comercio y Finanzas",
+              "MULTISECTORIALES > Administración General",
+              "MULTISECTORIALES > Orden Público y Seguridad Ciudadana",
+              "MULTISECTORIALES > Defensa Nacional",
+              "MULTISECTORIALES > Multisectorial",
+              "MULTISECTORIALES > Medio Ambiente",
+              "MULTISECTORIALES > Justicia"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "Progr.",
+              "Ejec."
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en miles de dólares). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

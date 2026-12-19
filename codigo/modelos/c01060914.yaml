@@ -1,0 +1,320 @@
+# Inversiones y valor de los fondos del SIP por tipo de instrumento, AFP Previsión BBVA (c01060914).
+# Generado con codigo/plantillas/plantilla_fondos.py y revisado contra descarga/htm/c01060914.htm.
+# Instrumentos sin mercado asignado (solo aparecen en años sin el desglose local/extranjero): ninguno.
+
+columnas:
+  tipo: "entidad"
+  nombre: "medida"
+  encabezado: "inversiones"
+  anio_en_franja: "^(?:al 31 de diciembre de\\s*)?((?:19|20)\\d\\d)$"
+  patrones:
+    "^Valor Nominal": "valor_nominal"
+    "^Valorado": "valor_mercado"
+    "^Porcentaje": "porcentaje_fondo"
+    "^Rentabilidad a Tasa Rendimiento": "rentabilidad_nominal"
+    "^Rentabilidad a Tasa Mercado": "rentabilidad_mercado"
+    "^Plazo Nominal": "plazo_nominal"
+    "^Plazo a Vencimiento": "plazo_vencimiento"
+    "^Plazo Econ": "plazo_economico"
+  etiquetas:
+    "valor_nominal": "Valor nominal (dólares)"
+    "valor_mercado": "Valorado a precio de mercado (dólares)"
+    "porcentaje_fondo": "Porcentaje del fondo (valorado a precios de mercado)"
+    "rentabilidad_nominal": "Rentabilidad a tasa de rendimiento (%)"
+    "rentabilidad_mercado": "Rentabilidad a tasa de mercado (%)"
+    "plazo_nominal": "Plazo nominal (días)"
+    "plazo_vencimiento": "Plazo a vencimiento (días)"
+    "plazo_economico": "Plazo económico (días)"
+tablas:
+- nombre: inversiones
+  titulo: Inversiones y valor de los fondos del SIP por tipo de instrumento, AFP Previsión BBVA
+  descripcion: 'Cartera de inversiones de los fondos del Sistema Integral de Pensiones administrados por AFP Previsión BBVA, al 31 de diciembre de cada año, por tipo de instrumento: valor nominal y a precios de mercado, rentabilidad, plazos y porcentaje del fondo. Los totales separan el mercado local del extranjero.'
+  anios: [2001, 2100]
+  orden_libre: true
+  dimensiones:
+    instrumento:
+      bonos_del_tgn_tipo_3: "Bonos del TGN (Tipo 3)"
+      bonos_del_tgn_tipo_2: "Bonos del TGN (Tipo 2)"
+      letras_del_tesoro: "Letras del Tesoro"
+      cdd_s_del_bcb: "CDD´s del BCB"
+      bonos_a_largo_plazo: "Bonos a largo plazo"
+      dpf_s_sin_cupones: "DPF´s sin cupones"
+      dpf_s_con_cupones: "DPF´s con cupones"
+      cupones_de_bonos_tgn: "Cupones de Bonos TGN"
+      bonos_del_bcb: "Bonos del BCB"
+      valores_de_procesos_de_titularizacion: "Valores de Procesos de Titularización"
+      dpf_s_sin_cupones_ufv: "DPF´s sin cupones UFV"
+      time_deposits: "Time Deposits"
+      bonos_del_tgn_en_ufv_tipo_3: "Bonos del TGN en UFV (Tipo 3)"
+      bonos_del_tgn_ufv_tipo_2: "Bonos del TGN UFV (Tipo 2)"
+      bonos_del_tgn_ufv_tipo_1: "Bonos del TGN UFV (Tipo 1)"
+      cupones_de_bonos_del_tgn: "Cupones de Bonos del TGN"
+      letras_del_tesoro_en_ufv: "Letras del Tesoro en UFV"
+      letras_del_tesoro_bs: "Letras del Tesoro Bs"
+      bonos_del_banco_central: "Bonos del Banco Central"
+      bonos_largo_plazo: "Bonos Largo Plazo"
+      dpf_sin_cupones_ufv: "DPF sin cupones UFV"
+      dpf_s_sin_cupones_usd: "DPF´s sin cupones $us"
+      dpf_s_sin_cupones_bs: "DPF´s sin cupones Bs"
+      dpf_s_con_cupones_usd: "DPF´s con cupones $us"
+      acciones_de_empresas_capitalizadas: "Acciones de empresas Capitalizadas"
+      bonos_del_tgn_en_ufv_tipo_2: "Bonos del TGN en UFV (Tipo 2)"
+      bonos_del_tgn_ufv_tipo_3: "Bonos del TGN UFV (Tipo 3)"
+      bonos_largo_plazo_ufv: "Bonos Largo Plazo UFV"
+      dpf_s_ent_bancarias_sin_cupones_ufv: "DPF´s Ent. Bancarias sin cupones UFV"
+      dpf_s_ent_bancarias_sin_cupones_usd: "DPF´s Ent. Bancarias sin cupones $us"
+      dpf_s_ent_bancarias_sin_cupones_bs: "DPF´s Ent. Bancarias sin cupones Bs"
+      dpf_s_ent_bancarias_con_cupones_usd: "DPF´s Ent. Bancarias con cupones $us"
+      dpf_s_no_bancario_sin_cupones_usd: "DPF´s No Bancario sin cupones $us"
+      pagares_bursatiles: "Pagarés Bursátiles"
+      bonos_del_tgn_no_obligatorios_sin_cupones_ufv: "Bonos del TGN no obligatorios sin cupones (UFV)"
+      bonos_del_tgn_no_obligatorios_usd: "Bonos del TGN no obligatorios ($us)"
+      bonos_del_tgn_no_obligatorios_ufv: "Bonos del TGN no obligatorios (UFV)"
+      bonos_del_tgn_obligatorios_mvdol: "Bonos del TGN obligatorios (MVDOL)"
+      bonos_del_tgn_obligatorios_ufv: "Bonos del TGN obligatorios (UFV)"
+      cupones_del_tgn_mvdol: "Cupones del TGN (MVDOL)"
+      letras_del_tesoro_bob: "Letras del Tesoro (BOB)"
+      letras_del_tesoro_ufv: "Letras del Tesoro (UFV)"
+      bonos_bcb: "Bonos BCB"
+      bonos_a_largo_plazo_ufv: "Bonos a Largo Plazo (UFV)"
+      dpfs_ent_bancarias_con_cupones: "DPFS Ent. Bancarias con Cupones"
+      dpfs_ent_bancarias_sin_cupones: "DPFS Ent. Bancarias sin Cupones"
+      dpfs_ent_bancarias_sin_cupones_bob: "DPFS Ent. Bancarias sin cupones (BOB)"
+      dpfs_ent_bancarias_sin_cupones_mvdol: "DPFS Ent. Bancarias sin cupones (MVDOL)"
+      dpfs_ent_bancarias_sin_cupones_ufv: "DPFS Ent. Bancarias sin Cupones (UFV)"
+      dpfs_ent_no_bancarias_sin_cupones: "DPFS Ent. No Bancarias sin Cupones"
+      dpfs_ent_no_bancarias_sin_cupones_ufv: "DPFS Ent. No Bancarias sin Cupones (UFV)"
+      valores_titularizados_de_deuda: "Valores Titularizados de Deuda"
+      acciones_sociedades_comerciales_bob: "Acciones Sociedades Comerciales (BOB)"
+      time_deposit: "Time Deposit"
+      cuota_de_fondos_cerrados_bob: "Cuota de Fondos Cerrados(BOB)"
+      valores_titularizados_de_deuda_bob: "Valores Titularizados de Deuda(BOB)"
+      valores_titularizados_de_deuda_ufv: "Valores Titularizados de Deuda(UFV)"
+      valores_titularizados_de_deuda_usd: "Valores Titularizados de Deuda($us)"
+      bonos_del_tgn_no_obligatorios_bob: "Bonos del TGN no obligatorios (BOB)"
+      cupones_del_tgn_usd: "Cupones del TGN ($us)"
+      cuotas_de_fondos_cerrados_usd: "Cuotas de Fondos Cerrados ($us)"
+      bonos_a_largo_plazo_usd: "Bonos a Largo Plazo )$us)"
+      bonos_bancarios_bursatiles_usd: "Bonos Bancarios Bursátiles ($us)"
+      dpfs_ent_bancarias_con_cupones_usd: "DPFS Ent. Bancarias con Cupones ($us)"
+      dpfs_ent_bancarias_sin_cupones_usd: "DPFS Ent. Bancarias sin Cupones ($us)"
+      dpfs_ent_no_bancarias_sin_cupones_usd: "DPFS Ent. No Bancarias sin Cupones ($us)"
+      bonos_municipales_usd: "Bonos Municipales ($us)"
+      pagares_bursatiles_usd: "Pagarés Bursátiles ($us)"
+      bonos_a_largo_plazo_bob: "BONOS A LARGO PLAZO (BOB)"
+      bonos_bancarios_bursatiles_bob: "BONOS BANCARIOS BURSÁTILES (BOB)"
+      cuota_de_fondos_cerrados_usd: "CUOTA DE FONDOS CERRADOS (USD)"
+      cupones_del_tgn_bob: "CUPONES DEL TGN (BOB)"
+      dpfs_ent_bancarias_con_cupones_bob: "DPFS ENT. BANCARIAS CON CUPONES (BOB)"
+      dpfs_ent_no_bancarias_con_cupones_bob: "DPFS ENT. NO BANCARIAS CON CUPONES (BOB)"
+      dpfs_ent_no_bancarias_con_cupones_usd: "DPFS ENT. NO BANCARIAS CON CUPONES (USD)"
+      dpfs_ent_no_bancarias_sin_cupones_bob: "DPFS ENT. NO BANCARIAS SIN CUPONES (BOB)"
+      letras_del_tesoro_usd: "LETRAS DEL TESORO (USD)"
+      pagares_bursatiles_bob: "PAGARÉS BURSÁTILES (BOB)"
+      time_deposit_usd: "TIME DEPOSIT (USD)"
+      bonos_a_largo_plazo_mvdol: "BONOS A LARGO PLAZO (MVDOL)"
+      bonos_del_tgn_no_obligatorios_sin_cupones_bob: "BONOS DEL TGN no obligatorios sin cupones (BOB)"
+      bono_de_deuda_soberana_emitido_en_el_extranjero_usd: "Bono de Deuda Soberana Emitido en el Extranjero (USD)"
+      bonos_del_tgn_no_obligatorios_sin_cupones_mvdol: "BONOS DEL TGN no obligatorios sin cupones (MVDOL)"
+      cedes_del_bcb_bob: "CEDES DEL BCB (BOB)"
+      cupones_del_tgn_ufv: "CUPONES DEL TGN (UFV)"
+      bonos_banco_central_de_bolivia_bob: "BONOS BANCO CENTRAL DE BOLIVIA (BOB)"
+      letras_del_banco_central_de_bolivia_bob: "LETRAS DEL BANCO CENTRAL DE BOLIVIA (BOB)"
+      bonos_del_banco_central_bob: "BONOS DEL BANCO CENTRAL (BOB)"
+      bonos_rescatables_del_banco_central_bob: "BONOS RESCATABLES DEL BANCO CENTRAL (BOB)"
+      cedes_del_tgn_bob: "CEDES DEL TGN (BOB)"
+      letras_del_banco_central_bob: "LETRAS DEL BANCO CENTRAL (BOB)"
+      letras_rescatables_del_banco_central_bob: "LETRAS RESCATABLES DEL BANCO CENTRAL (BOB)"
+      bonos_rescatables_del_bcb_bob: "BONOS RESCATABLES DEL BCB (BOB)"
+      letras_rescatables_del_banco_central_de_bolivia_bob: "LETRAS RESCATABLES DEL BANCO CENTRAL DE BOLIVIA (BOB)"
+      bonos_participativos_bob: "BONOS PARTICIPATIVOS (BOB)"
+      bonos_municipales_bob: "BONOS MUNICIPALES (BOB)"
+      bonos_a_corto_plazo_bob: "BONOS A CORTO PLAZO (BOB)"
+      bonos_bancarios_bursatiles: "Bonos Bancarios Bursátiles"
+      bonos_de_largo_plazo: "Bonos de Largo Plazo"
+      bonos_participativos: "Bonos Participativos"
+      bonos_del_tesoro: "Bonos del Tesoro"
+      cuotas_de_participacion: "Cuotas de Participación"
+      cupones_de_bonos: "Cupones de Bonos"
+      deposito_a_plazo_fijo: "Depósito a Plazo Fijo"
+      valores_de_titularizacion: "Valores de Titularización"
+      bonos_municipales: "Bonos Municipales"
+      bonos_a_largo_plazo_blp: "Bonos a Largo Plazo (BLP)"
+      bonos_bancarios_bursatiles_bbb: "Bonos Bancarios Bursátiles (BBB)"
+      bonos_del_tesoro_general_de_la_nacion_bts: "Bonos del Tesoro General de la Nación (BTS)"
+      cuotas_de_participacion_en_fic_cfc: "Cuotas de Participación en FIC (CFC)"
+      cupones_de_bonos_cup: "Cupones de Bonos (CUP)"
+      depositos_a_plazo_fijo_dpf: "Depósitos a plazo fijo (DPF)"
+      valores_de_titularizacion_de_contenido_crediticio_vtd: "Valores de Titularización de Contenido Crediticio (VTD)"
+      bonos_participativos_bpb: "Bonos Participativos (BPB)"
+      bonos_municipales_bms: "Bonos Municipales (BMS)"
+      pagares_bursatiles_pgb: "Pagarés Bursátiles (PGB)"
+      bonos_de_deuda_soberana_bse: "Bonos de Deuda Soberana (BSE)"
+      total_mercado_local: "Total de la cartera, mercado local"
+      total_mercado_extranjero: "Total de la cartera, mercado extranjero"
+      total_cartera: "Total de la cartera"
+      recursos_alta_liquidez: "Recursos de alta liquidez"
+      valor_fondo: "Valor del fondo"
+  avisos:
+  - 'Las rentabilidades y los plazos de los totales son promedios ponderados: no son la suma de los instrumentos. Las relaciones entre totales valen solo para el valor nominal, el valor de mercado y el porcentaje del fondo.'
+  - 'Los nombres de los instrumentos cambian entre años (mayúsculas, moneda entre paréntesis). El paquete une los que tienen el mismo nombre; los que cambian de nombre quedan como instrumentos distintos.'
+  filas:
+  - ["Bonos del TGN (Tipo 3)", inversion, "Inversión", bonos_del_tgn_tipo_3]
+  - ["Bonos del TGN (Tipo 2)", inversion, null, bonos_del_tgn_tipo_2]
+  - ["Letras del Tesoro", inversion, null, letras_del_tesoro]
+  - ["CDD´s del BCB", inversion, null, cdd_s_del_bcb]
+  - ["Bonos a largo plazo", inversion, null, bonos_a_largo_plazo]
+  - ["DPF´s sin cupones", inversion, null, dpf_s_sin_cupones]
+  - ["DPF´s con cupones", inversion, null, dpf_s_con_cupones]
+  - ["Cupones de Bonos TGN", inversion, null, cupones_de_bonos_tgn]
+  - ["Bonos del BCB", inversion, null, bonos_del_bcb]
+  - ["Valores de Procesos de Titularización", inversion, null, valores_de_procesos_de_titularizacion]
+  - ["DPF´s sin cupones UFV", inversion, null, dpf_s_sin_cupones_ufv]
+  - ["Time Deposits", inversion, null, time_deposits]
+  - ["Bonos del TGN en UFV (Tipo 3)", inversion, null, bonos_del_tgn_en_ufv_tipo_3]
+  - ["Bonos del TGN UFV (Tipo 2)", inversion, null, bonos_del_tgn_ufv_tipo_2]
+  - ["Bonos del TGN UFV (Tipo 1)", inversion, null, bonos_del_tgn_ufv_tipo_1]
+  - ["Cupones de Bonos del TGN", inversion, null, cupones_de_bonos_del_tgn]
+  - ["Letras del Tesoro en UFV", inversion, null, letras_del_tesoro_en_ufv]
+  - ["Letras del Tesoro Bs", inversion, null, letras_del_tesoro_bs]
+  - ["Bonos del Banco Central", inversion, null, bonos_del_banco_central]
+  - ["Bonos Largo Plazo", inversion, null, bonos_largo_plazo]
+  - ["DPF sin cupones UFV", inversion, null, dpf_sin_cupones_ufv]
+  - ["DPF´s sin cupones $us", inversion, null, dpf_s_sin_cupones_usd]
+  - ["DPF´s sin cupones Bs", inversion, null, dpf_s_sin_cupones_bs]
+  - ["DPF´s con cupones $us", inversion, null, dpf_s_con_cupones_usd]
+  - ["Acciones de empresas Capitalizadas", inversion, null, acciones_de_empresas_capitalizadas]
+  - ["Bonos del TGN en UFV (Tipo 2)", inversion, null, bonos_del_tgn_en_ufv_tipo_2]
+  - ["Bonos del TGN UFV (Tipo 3)", inversion, null, bonos_del_tgn_ufv_tipo_3]
+  - ["Bonos Largo Plazo UFV", inversion, null, bonos_largo_plazo_ufv]
+  - ["DPF´s Ent. Bancarias sin cupones UFV", inversion, null, dpf_s_ent_bancarias_sin_cupones_ufv]
+  - ["DPF´s Ent. Bancarias sin cupones $us", inversion, null, dpf_s_ent_bancarias_sin_cupones_usd]
+  - ["DPF´s Ent. Bancarias sin cupones Bs", inversion, null, dpf_s_ent_bancarias_sin_cupones_bs]
+  - ["DPF´s Ent. Bancarias con cupones $us", inversion, null, dpf_s_ent_bancarias_con_cupones_usd]
+  - ["DPF´s No Bancario sin cupones $us", inversion, null, dpf_s_no_bancario_sin_cupones_usd]
+  - ["Pagarés Bursátiles", inversion, null, pagares_bursatiles]
+  - ["Bonos del TGN no obligatorios sin cupones (UFV)", inversion, null, bonos_del_tgn_no_obligatorios_sin_cupones_ufv]
+  - ["Bonos del TGN no obligatorios ($us) | BONOS DEL TGN no obligatorios (USD)", inversion, null, bonos_del_tgn_no_obligatorios_usd]
+  - ["Bonos del TGN no obligatorios (UFV)", inversion, null, bonos_del_tgn_no_obligatorios_ufv]
+  - ["Bonos del TGN obligatorios (MVDOL)", inversion, null, bonos_del_tgn_obligatorios_mvdol]
+  - ["Bonos del TGN obligatorios (UFV)", inversion, null, bonos_del_tgn_obligatorios_ufv]
+  - ["Cupones del TGN (MVDOL)", inversion, null, cupones_del_tgn_mvdol]
+  - ["Letras del Tesoro (BOB)", inversion, null, letras_del_tesoro_bob]
+  - ["Letras del Tesoro (UFV)", inversion, null, letras_del_tesoro_ufv]
+  - ["Bonos BCB", inversion, null, bonos_bcb]
+  - ["Bonos a Largo Plazo (UFV)", inversion, null, bonos_a_largo_plazo_ufv]
+  - ["DPFS Ent. Bancarias con Cupones", inversion, null, dpfs_ent_bancarias_con_cupones]
+  - ["DPFS Ent. Bancarias sin Cupones", inversion, null, dpfs_ent_bancarias_sin_cupones]
+  - ["DPFS Ent. Bancarias sin cupones (BOB)", inversion, null, dpfs_ent_bancarias_sin_cupones_bob]
+  - ["DPFS Ent. Bancarias sin cupones (MVDOL)", inversion, null, dpfs_ent_bancarias_sin_cupones_mvdol]
+  - ["DPFS Ent. Bancarias sin Cupones (UFV)", inversion, null, dpfs_ent_bancarias_sin_cupones_ufv]
+  - ["DPFS Ent. No Bancarias sin Cupones", inversion, null, dpfs_ent_no_bancarias_sin_cupones]
+  - ["DPFS Ent. No Bancarias sin Cupones (UFV)", inversion, null, dpfs_ent_no_bancarias_sin_cupones_ufv]
+  - ["Valores Titularizados de Deuda", inversion, null, valores_titularizados_de_deuda]
+  - ["Acciones Sociedades Comerciales (BOB)", inversion, null, acciones_sociedades_comerciales_bob]
+  - ["Time Deposit", inversion, null, time_deposit]
+  - ["Cuota de Fondos Cerrados(BOB) | CUOTA DE FONDOS CERRADOS (BOB)", inversion, null, cuota_de_fondos_cerrados_bob]
+  - ["Valores Titularizados de Deuda(BOB) | VALORES TITULARIZADOS DE DEUDA (BOB)", inversion, null, valores_titularizados_de_deuda_bob]
+  - ["Valores Titularizados de Deuda(UFV) | VALORES TITULARIZADOS DE DEUDA (UFV)", inversion, null, valores_titularizados_de_deuda_ufv]
+  - ["Valores Titularizados de Deuda($us) | VALORES TITULARIZADOS DE DEUDA (USD)", inversion, null, valores_titularizados_de_deuda_usd]
+  - ["Bonos del TGN no obligatorios (BOB)", inversion, null, bonos_del_tgn_no_obligatorios_bob]
+  - ["Cupones del TGN ($us) | CUPONES DEL TGN (USD)", inversion, null, cupones_del_tgn_usd]
+  - ["Cuotas de Fondos Cerrados ($us)", inversion, null, cuotas_de_fondos_cerrados_usd]
+  - ["Bonos a Largo Plazo )$us) | BONOS A LARGO PLAZO (USD)", inversion, null, bonos_a_largo_plazo_usd]
+  - ["Bonos Bancarios Bursátiles ($us) | BONOS BANCARIOS BURSÁTILES (USD)", inversion, null, bonos_bancarios_bursatiles_usd]
+  - ["DPFS Ent. Bancarias con Cupones ($us) | DPFS ENT. BANCARIAS CON CUPONES (USD)", inversion, null, dpfs_ent_bancarias_con_cupones_usd]
+  - ["DPFS Ent. Bancarias sin Cupones ($us) | DPFS ENT. BANCARIAS SIN CUPONES (USD)", inversion, null, dpfs_ent_bancarias_sin_cupones_usd]
+  - ["DPFS Ent. No Bancarias sin Cupones ($us) | DPFS ENT. NO BANCARIAS SIN CUPONES (USD)", inversion, null, dpfs_ent_no_bancarias_sin_cupones_usd]
+  - ["Bonos Municipales ($us) | BONOS MUNICIPALES (USD)", inversion, null, bonos_municipales_usd]
+  - ["Pagarés Bursátiles ($us) | PAGARÉS BURSÁTILES (USD)", inversion, null, pagares_bursatiles_usd]
+  - ["BONOS A LARGO PLAZO (BOB)", inversion, null, bonos_a_largo_plazo_bob]
+  - ["BONOS BANCARIOS BURSÁTILES (BOB)", inversion, null, bonos_bancarios_bursatiles_bob]
+  - ["CUOTA DE FONDOS CERRADOS (USD)", inversion, null, cuota_de_fondos_cerrados_usd]
+  - ["CUPONES DEL TGN (BOB)", inversion, null, cupones_del_tgn_bob]
+  - ["DPFS ENT. BANCARIAS CON CUPONES (BOB)", inversion, null, dpfs_ent_bancarias_con_cupones_bob]
+  - ["DPFS ENT. NO BANCARIAS CON CUPONES (BOB)", inversion, null, dpfs_ent_no_bancarias_con_cupones_bob]
+  - ["DPFS ENT. NO BANCARIAS CON CUPONES (USD)", inversion, null, dpfs_ent_no_bancarias_con_cupones_usd]
+  - ["DPFS ENT. NO BANCARIAS SIN CUPONES (BOB)", inversion, null, dpfs_ent_no_bancarias_sin_cupones_bob]
+  - ["LETRAS DEL TESORO (USD)", inversion, null, letras_del_tesoro_usd]
+  - ["PAGARÉS BURSÁTILES (BOB)", inversion, null, pagares_bursatiles_bob]
+  - ["TIME DEPOSIT (USD)", inversion, null, time_deposit_usd]
+  - ["BONOS A LARGO PLAZO (MVDOL)", inversion, null, bonos_a_largo_plazo_mvdol]
+  - ["BONOS DEL TGN no obligatorios sin cupones (BOB)", inversion, null, bonos_del_tgn_no_obligatorios_sin_cupones_bob]
+  - ["Bono de Deuda Soberana Emitido en el Extranjero (USD)", inversion, null, bono_de_deuda_soberana_emitido_en_el_extranjero_usd]
+  - ["BONOS DEL TGN no obligatorios sin cupones (MVDOL)", inversion, null, bonos_del_tgn_no_obligatorios_sin_cupones_mvdol]
+  - ["CEDES DEL BCB (BOB)", inversion, null, cedes_del_bcb_bob]
+  - ["CUPONES DEL TGN (UFV)", inversion, null, cupones_del_tgn_ufv]
+  - ["BONOS BANCO CENTRAL DE BOLIVIA (BOB)", inversion, null, bonos_banco_central_de_bolivia_bob]
+  - ["LETRAS DEL BANCO CENTRAL DE BOLIVIA (BOB)", inversion, null, letras_del_banco_central_de_bolivia_bob]
+  - ["BONOS DEL BANCO CENTRAL (BOB)", inversion, null, bonos_del_banco_central_bob]
+  - ["BONOS RESCATABLES DEL BANCO CENTRAL (BOB)", inversion, null, bonos_rescatables_del_banco_central_bob]
+  - ["CEDES DEL TGN (BOB)", inversion, null, cedes_del_tgn_bob]
+  - ["LETRAS DEL BANCO CENTRAL (BOB)", inversion, null, letras_del_banco_central_bob]
+  - ["LETRAS RESCATABLES DEL BANCO CENTRAL (BOB)", inversion, null, letras_rescatables_del_banco_central_bob]
+  - ["BONOS RESCATABLES DEL BCB (BOB)", inversion, null, bonos_rescatables_del_bcb_bob]
+  - ["LETRAS RESCATABLES DEL BANCO CENTRAL DE BOLIVIA (BOB)", inversion, null, letras_rescatables_del_banco_central_de_bolivia_bob]
+  - ["BONOS PARTICIPATIVOS (BOB)", inversion, null, bonos_participativos_bob]
+  - ["BONOS MUNICIPALES (BOB)", inversion, null, bonos_municipales_bob]
+  - ["BONOS A CORTO PLAZO (BOB)", inversion, null, bonos_a_corto_plazo_bob]
+  - ["Bonos Bancarios Bursátiles", inversion, null, bonos_bancarios_bursatiles]
+  - ["Bonos de Largo Plazo", inversion, null, bonos_de_largo_plazo]
+  - ["Bonos Participativos", inversion, null, bonos_participativos]
+  - ["Bonos del Tesoro", inversion, null, bonos_del_tesoro]
+  - ["Cuotas de Participación", inversion, null, cuotas_de_participacion]
+  - ["Cupones de Bonos", inversion, null, cupones_de_bonos]
+  - ["Depósito a Plazo Fijo", inversion, null, deposito_a_plazo_fijo]
+  - ["Valores de Titularización", inversion, null, valores_de_titularizacion]
+  - ["Bonos Municipales", inversion, null, bonos_municipales]
+  - ["Bonos a Largo Plazo (BLP)", inversion, null, bonos_a_largo_plazo_blp]
+  - ["Bonos Bancarios Bursátiles (BBB)", inversion, null, bonos_bancarios_bursatiles_bbb]
+  - ["Bonos del Tesoro General de la Nación (BTS)", inversion, null, bonos_del_tesoro_general_de_la_nacion_bts]
+  - ["Cuotas de Participación en FIC (CFC)", inversion, null, cuotas_de_participacion_en_fic_cfc]
+  - ["Cupones de Bonos (CUP)", inversion, null, cupones_de_bonos_cup]
+  - ["Depósitos a plazo fijo (DPF)", inversion, null, depositos_a_plazo_fijo_dpf]
+  - ["Valores de Titularización de Contenido Crediticio (VTD)", inversion, null, valores_de_titularizacion_de_contenido_crediticio_vtd]
+  - ["Bonos Participativos (BPB)", inversion, null, bonos_participativos_bpb]
+  - ["Bonos Municipales (BMS)", inversion, null, bonos_municipales_bms]
+  - ["Pagarés Bursátiles (PGB)", inversion, null, pagares_bursatiles_pgb]
+  - ["Bonos de Deuda Soberana (BSE)", inversion, null, bonos_de_deuda_soberana_bse]
+  - ["Total Cartera FCI Mercado Local | Total Cartera Fondos del SIP Mercado Local", inversion, null, total_mercado_local]
+  - ["Total Cartera FCI Mercado Extranjero | Total Cartera del FCI Mercado Extranjero | Total Cartera de los Fondos del SIP Mercado Extranjero", inversion, null, total_mercado_extranjero]
+  - ["Total Cartera FCI | Total Cartera del FCI | Total Cartera de los Fondos del SIP", inversion, null, total_cartera]
+  - ["Recursos de Alta Liquidez", inversion, null, recursos_alta_liquidez]
+  - ["Valor del FCI | Valor de los Fondos del SIP", inversion, null, valor_fondo]
+  identidades:
+  - formula: total_mercado_local = bonos_del_tgn_tipo_3 + bonos_del_tgn_tipo_2 + letras_del_tesoro + cdd_s_del_bcb + bonos_a_largo_plazo + dpf_s_sin_cupones + dpf_s_con_cupones + cupones_de_bonos_tgn + bonos_del_bcb + valores_de_procesos_de_titularizacion + dpf_s_sin_cupones_ufv + bonos_del_tgn_en_ufv_tipo_3 + bonos_del_tgn_ufv_tipo_2 + bonos_del_tgn_ufv_tipo_1 + cupones_de_bonos_del_tgn + letras_del_tesoro_en_ufv + letras_del_tesoro_bs + bonos_del_banco_central + bonos_largo_plazo + dpf_sin_cupones_ufv + dpf_s_sin_cupones_usd + dpf_s_sin_cupones_bs + dpf_s_con_cupones_usd + acciones_de_empresas_capitalizadas + bonos_del_tgn_en_ufv_tipo_2 + bonos_del_tgn_ufv_tipo_3 + bonos_largo_plazo_ufv + dpf_s_ent_bancarias_sin_cupones_ufv + dpf_s_ent_bancarias_sin_cupones_usd + dpf_s_ent_bancarias_sin_cupones_bs + dpf_s_ent_bancarias_con_cupones_usd + dpf_s_no_bancario_sin_cupones_usd + pagares_bursatiles + bonos_del_tgn_no_obligatorios_sin_cupones_ufv + bonos_del_tgn_no_obligatorios_usd + bonos_del_tgn_no_obligatorios_ufv + bonos_del_tgn_obligatorios_mvdol + bonos_del_tgn_obligatorios_ufv + cupones_del_tgn_mvdol + letras_del_tesoro_bob + letras_del_tesoro_ufv + bonos_bcb + bonos_a_largo_plazo_ufv + dpfs_ent_bancarias_con_cupones + dpfs_ent_bancarias_sin_cupones + dpfs_ent_bancarias_sin_cupones_bob + dpfs_ent_bancarias_sin_cupones_mvdol + dpfs_ent_bancarias_sin_cupones_ufv + dpfs_ent_no_bancarias_sin_cupones + dpfs_ent_no_bancarias_sin_cupones_ufv + valores_titularizados_de_deuda + acciones_sociedades_comerciales_bob + cuota_de_fondos_cerrados_bob + valores_titularizados_de_deuda_bob + valores_titularizados_de_deuda_ufv + valores_titularizados_de_deuda_usd + bonos_del_tgn_no_obligatorios_bob + cupones_del_tgn_usd + cuotas_de_fondos_cerrados_usd + bonos_a_largo_plazo_usd + bonos_bancarios_bursatiles_usd + dpfs_ent_bancarias_con_cupones_usd + dpfs_ent_bancarias_sin_cupones_usd + dpfs_ent_no_bancarias_sin_cupones_usd + bonos_municipales_usd + pagares_bursatiles_usd + bonos_a_largo_plazo_bob + bonos_bancarios_bursatiles_bob + cuota_de_fondos_cerrados_usd + cupones_del_tgn_bob + dpfs_ent_bancarias_con_cupones_bob + dpfs_ent_no_bancarias_con_cupones_bob + dpfs_ent_no_bancarias_con_cupones_usd + dpfs_ent_no_bancarias_sin_cupones_bob + letras_del_tesoro_usd + pagares_bursatiles_bob + bonos_a_largo_plazo_mvdol + bonos_del_tgn_no_obligatorios_sin_cupones_bob + bonos_del_tgn_no_obligatorios_sin_cupones_mvdol + cedes_del_bcb_bob + cupones_del_tgn_ufv + bonos_banco_central_de_bolivia_bob + letras_del_banco_central_de_bolivia_bob + bonos_del_banco_central_bob + bonos_rescatables_del_banco_central_bob + cedes_del_tgn_bob + letras_del_banco_central_bob + letras_rescatables_del_banco_central_bob + bonos_rescatables_del_bcb_bob + letras_rescatables_del_banco_central_de_bolivia_bob + bonos_participativos_bob + bonos_municipales_bob + bonos_a_corto_plazo_bob + bonos_bancarios_bursatiles + bonos_de_largo_plazo + bonos_participativos + bonos_del_tesoro + cuotas_de_participacion + cupones_de_bonos + deposito_a_plazo_fijo + valores_de_titularizacion + bonos_municipales + bonos_a_largo_plazo_blp + bonos_bancarios_bursatiles_bbb + bonos_del_tesoro_general_de_la_nacion_bts + cuotas_de_participacion_en_fic_cfc + cupones_de_bonos_cup + depositos_a_plazo_fijo_dpf + valores_de_titularizacion_de_contenido_crediticio_vtd + bonos_participativos_bpb + bonos_municipales_bms + pagares_bursatiles_pgb
+    entre: instrumento
+    donde: {medida: valor_nominal}
+  - formula: total_mercado_extranjero = time_deposits + time_deposit + time_deposit_usd + bono_de_deuda_soberana_emitido_en_el_extranjero_usd + bonos_de_deuda_soberana_bse
+    entre: instrumento
+    donde: {medida: valor_nominal}
+  - formula: total_cartera = total_mercado_local + total_mercado_extranjero
+    entre: instrumento
+    donde: {medida: valor_nominal}
+  - formula: valor_fondo = total_cartera + recursos_alta_liquidez
+    entre: instrumento
+    donde: {medida: valor_nominal}
+  - formula: total_mercado_local = bonos_del_tgn_tipo_3 + bonos_del_tgn_tipo_2 + letras_del_tesoro + cdd_s_del_bcb + bonos_a_largo_plazo + dpf_s_sin_cupones + dpf_s_con_cupones + cupones_de_bonos_tgn + bonos_del_bcb + valores_de_procesos_de_titularizacion + dpf_s_sin_cupones_ufv + bonos_del_tgn_en_ufv_tipo_3 + bonos_del_tgn_ufv_tipo_2 + bonos_del_tgn_ufv_tipo_1 + cupones_de_bonos_del_tgn + letras_del_tesoro_en_ufv + letras_del_tesoro_bs + bonos_del_banco_central + bonos_largo_plazo + dpf_sin_cupones_ufv + dpf_s_sin_cupones_usd + dpf_s_sin_cupones_bs + dpf_s_con_cupones_usd + acciones_de_empresas_capitalizadas + bonos_del_tgn_en_ufv_tipo_2 + bonos_del_tgn_ufv_tipo_3 + bonos_largo_plazo_ufv + dpf_s_ent_bancarias_sin_cupones_ufv + dpf_s_ent_bancarias_sin_cupones_usd + dpf_s_ent_bancarias_sin_cupones_bs + dpf_s_ent_bancarias_con_cupones_usd + dpf_s_no_bancario_sin_cupones_usd + pagares_bursatiles + bonos_del_tgn_no_obligatorios_sin_cupones_ufv + bonos_del_tgn_no_obligatorios_usd + bonos_del_tgn_no_obligatorios_ufv + bonos_del_tgn_obligatorios_mvdol + bonos_del_tgn_obligatorios_ufv + cupones_del_tgn_mvdol + letras_del_tesoro_bob + letras_del_tesoro_ufv + bonos_bcb + bonos_a_largo_plazo_ufv + dpfs_ent_bancarias_con_cupones + dpfs_ent_bancarias_sin_cupones + dpfs_ent_bancarias_sin_cupones_bob + dpfs_ent_bancarias_sin_cupones_mvdol + dpfs_ent_bancarias_sin_cupones_ufv + dpfs_ent_no_bancarias_sin_cupones + dpfs_ent_no_bancarias_sin_cupones_ufv + valores_titularizados_de_deuda + acciones_sociedades_comerciales_bob + cuota_de_fondos_cerrados_bob + valores_titularizados_de_deuda_bob + valores_titularizados_de_deuda_ufv + valores_titularizados_de_deuda_usd + bonos_del_tgn_no_obligatorios_bob + cupones_del_tgn_usd + cuotas_de_fondos_cerrados_usd + bonos_a_largo_plazo_usd + bonos_bancarios_bursatiles_usd + dpfs_ent_bancarias_con_cupones_usd + dpfs_ent_bancarias_sin_cupones_usd + dpfs_ent_no_bancarias_sin_cupones_usd + bonos_municipales_usd + pagares_bursatiles_usd + bonos_a_largo_plazo_bob + bonos_bancarios_bursatiles_bob + cuota_de_fondos_cerrados_usd + cupones_del_tgn_bob + dpfs_ent_bancarias_con_cupones_bob + dpfs_ent_no_bancarias_con_cupones_bob + dpfs_ent_no_bancarias_con_cupones_usd + dpfs_ent_no_bancarias_sin_cupones_bob + letras_del_tesoro_usd + pagares_bursatiles_bob + bonos_a_largo_plazo_mvdol + bonos_del_tgn_no_obligatorios_sin_cupones_bob + bonos_del_tgn_no_obligatorios_sin_cupones_mvdol + cedes_del_bcb_bob + cupones_del_tgn_ufv + bonos_banco_central_de_bolivia_bob + letras_del_banco_central_de_bolivia_bob + bonos_del_banco_central_bob + bonos_rescatables_del_banco_central_bob + cedes_del_tgn_bob + letras_del_banco_central_bob + letras_rescatables_del_banco_central_bob + bonos_rescatables_del_bcb_bob + letras_rescatables_del_banco_central_de_bolivia_bob + bonos_participativos_bob + bonos_municipales_bob + bonos_a_corto_plazo_bob + bonos_bancarios_bursatiles + bonos_de_largo_plazo + bonos_participativos + bonos_del_tesoro + cuotas_de_participacion + cupones_de_bonos + deposito_a_plazo_fijo + valores_de_titularizacion + bonos_municipales + bonos_a_largo_plazo_blp + bonos_bancarios_bursatiles_bbb + bonos_del_tesoro_general_de_la_nacion_bts + cuotas_de_participacion_en_fic_cfc + cupones_de_bonos_cup + depositos_a_plazo_fijo_dpf + valores_de_titularizacion_de_contenido_crediticio_vtd + bonos_participativos_bpb + bonos_municipales_bms + pagares_bursatiles_pgb
+    entre: instrumento
+    donde: {medida: valor_mercado}
+  - formula: total_mercado_extranjero = time_deposits + time_deposit + time_deposit_usd + bono_de_deuda_soberana_emitido_en_el_extranjero_usd + bonos_de_deuda_soberana_bse
+    entre: instrumento
+    donde: {medida: valor_mercado}
+  - formula: total_cartera = total_mercado_local + total_mercado_extranjero
+    entre: instrumento
+    donde: {medida: valor_mercado}
+  - formula: valor_fondo = total_cartera + recursos_alta_liquidez
+    entre: instrumento
+    donde: {medida: valor_mercado}
+  - formula: total_mercado_local = bonos_del_tgn_tipo_3 + bonos_del_tgn_tipo_2 + letras_del_tesoro + cdd_s_del_bcb + bonos_a_largo_plazo + dpf_s_sin_cupones + dpf_s_con_cupones + cupones_de_bonos_tgn + bonos_del_bcb + valores_de_procesos_de_titularizacion + dpf_s_sin_cupones_ufv + bonos_del_tgn_en_ufv_tipo_3 + bonos_del_tgn_ufv_tipo_2 + bonos_del_tgn_ufv_tipo_1 + cupones_de_bonos_del_tgn + letras_del_tesoro_en_ufv + letras_del_tesoro_bs + bonos_del_banco_central + bonos_largo_plazo + dpf_sin_cupones_ufv + dpf_s_sin_cupones_usd + dpf_s_sin_cupones_bs + dpf_s_con_cupones_usd + acciones_de_empresas_capitalizadas + bonos_del_tgn_en_ufv_tipo_2 + bonos_del_tgn_ufv_tipo_3 + bonos_largo_plazo_ufv + dpf_s_ent_bancarias_sin_cupones_ufv + dpf_s_ent_bancarias_sin_cupones_usd + dpf_s_ent_bancarias_sin_cupones_bs + dpf_s_ent_bancarias_con_cupones_usd + dpf_s_no_bancario_sin_cupones_usd + pagares_bursatiles + bonos_del_tgn_no_obligatorios_sin_cupones_ufv + bonos_del_tgn_no_obligatorios_usd + bonos_del_tgn_no_obligatorios_ufv + bonos_del_tgn_obligatorios_mvdol + bonos_del_tgn_obligatorios_ufv + cupones_del_tgn_mvdol + letras_del_tesoro_bob + letras_del_tesoro_ufv + bonos_bcb + bonos_a_largo_plazo_ufv + dpfs_ent_bancarias_con_cupones + dpfs_ent_bancarias_sin_cupones + dpfs_ent_bancarias_sin_cupones_bob + dpfs_ent_bancarias_sin_cupones_mvdol + dpfs_ent_bancarias_sin_cupones_ufv + dpfs_ent_no_bancarias_sin_cupones + dpfs_ent_no_bancarias_sin_cupones_ufv + valores_titularizados_de_deuda + acciones_sociedades_comerciales_bob + cuota_de_fondos_cerrados_bob + valores_titularizados_de_deuda_bob + valores_titularizados_de_deuda_ufv + valores_titularizados_de_deuda_usd + bonos_del_tgn_no_obligatorios_bob + cupones_del_tgn_usd + cuotas_de_fondos_cerrados_usd + bonos_a_largo_plazo_usd + bonos_bancarios_bursatiles_usd + dpfs_ent_bancarias_con_cupones_usd + dpfs_ent_bancarias_sin_cupones_usd + dpfs_ent_no_bancarias_sin_cupones_usd + bonos_municipales_usd + pagares_bursatiles_usd + bonos_a_largo_plazo_bob + bonos_bancarios_bursatiles_bob + cuota_de_fondos_cerrados_usd + cupones_del_tgn_bob + dpfs_ent_bancarias_con_cupones_bob + dpfs_ent_no_bancarias_con_cupones_bob + dpfs_ent_no_bancarias_con_cupones_usd + dpfs_ent_no_bancarias_sin_cupones_bob + letras_del_tesoro_usd + pagares_bursatiles_bob + bonos_a_largo_plazo_mvdol + bonos_del_tgn_no_obligatorios_sin_cupones_bob + bonos_del_tgn_no_obligatorios_sin_cupones_mvdol + cedes_del_bcb_bob + cupones_del_tgn_ufv + bonos_banco_central_de_bolivia_bob + letras_del_banco_central_de_bolivia_bob + bonos_del_banco_central_bob + bonos_rescatables_del_banco_central_bob + cedes_del_tgn_bob + letras_del_banco_central_bob + letras_rescatables_del_banco_central_bob + bonos_rescatables_del_bcb_bob + letras_rescatables_del_banco_central_de_bolivia_bob + bonos_participativos_bob + bonos_municipales_bob + bonos_a_corto_plazo_bob + bonos_bancarios_bursatiles + bonos_de_largo_plazo + bonos_participativos + bonos_del_tesoro + cuotas_de_participacion + cupones_de_bonos + deposito_a_plazo_fijo + valores_de_titularizacion + bonos_municipales + bonos_a_largo_plazo_blp + bonos_bancarios_bursatiles_bbb + bonos_del_tesoro_general_de_la_nacion_bts + cuotas_de_participacion_en_fic_cfc + cupones_de_bonos_cup + depositos_a_plazo_fijo_dpf + valores_de_titularizacion_de_contenido_crediticio_vtd + bonos_participativos_bpb + bonos_municipales_bms + pagares_bursatiles_pgb
+    entre: instrumento
+    donde: {medida: porcentaje_fondo}
+  - formula: total_mercado_extranjero = time_deposits + time_deposit + time_deposit_usd + bono_de_deuda_soberana_emitido_en_el_extranjero_usd + bonos_de_deuda_soberana_bse
+    entre: instrumento
+    donde: {medida: porcentaje_fondo}
+  - formula: total_cartera = total_mercado_local + total_mercado_extranjero
+    entre: instrumento
+    donde: {medida: porcentaje_fondo}
+  - formula: valor_fondo = total_cartera + recursos_alta_liquidez
+    entre: instrumento
+    donde: {medida: porcentaje_fondo}

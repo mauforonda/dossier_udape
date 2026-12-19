@@ -1,0 +1,216 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "indicadores_salud",
+  "title": "Indicadores de salud",
+  "description": "Datos anuales de 2000 a 2025. Desagregado por `indicador`.",
+  "keywords": [
+    "social",
+    "salud",
+    "infraestructura_y_recursos_humanos"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03040101.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03040101",
+    "area": "social",
+    "subarea": "salud",
+    "actividad": "INFRAESTRUCTURA Y RECURSOS HUMANOS",
+    "titulo_fuente": "INDICADORES DE SALUD",
+    "detalle_fuente": "(1996 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:53Z",
+    "sha256_htm": "d72fb78fe9f24c00a4abbd69c997f1274ca7d4a3e9efc87ef9371a97dce7791a"
+  },
+  "x-periodo": {
+    "inicio": 2000,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2024,
+      2025
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-filas": 494,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `indicador`, `indicador_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `indicador_ruta` para filtrar sin ambigüedad cuando `indicador` se repite en distintos grupos."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Cobertura de 4to. Control prenatal (%)»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/social/salud/indicadores_salud/datos.parquet'\nwhere indicador_ruta = 'Cobertura y calidad en la provisión de servicios > Cobertura de 4to. Control prenatal (%)'\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `indicador_ruta` en 2025",
+      "sql": "select indicador_ruta, valor\nfrom 'datos/social/salud/indicadores_salud/datos.parquet'\nwhere indicador_ruta is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `indicador_ruta`",
+      "sql": "select distinct indicador_ruta, nivel\nfrom 'datos/social/salud/indicadores_salud/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Salud y Deportes (MSyD)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "La información 1996-2005 fue obtenida del Proyecto Reforma de Salud - Ministerio de Salud y Deportes. A partir de la gestión 2006 la fuente de información es el Sistema Nacional de Información de Salud - Vigilancia Epidemiológica (SNIS-VE) y a partir del 2024 la información corresponde al Sistema Único de Información en Salud (SUIS); Las coberturas consideran las proyecciones de población de grupos especiales (Mujeres en edad fértil, embarazos, abortos, partos y nacimientos) y de grupos de edad en salud, fueron actualizadas para el periodo 2012 al 2023, de acuerdo a Revisión 2020 del INE (Circular MSyD/DGP/SNIS-VE/CR/30/2021 de fecha 29 de julio de 2021 del Ministerio de Salud y Deportes).",
+      "marca_filas": true
+    },
+    {
+      "id": "2",
+      "texto": "Los datos provienen del Programa Nacional de Vigilancia de Enfermedades Endémicas y Epidémicas",
+      "marca_filas": false
+    },
+    {
+      "id": "3",
+      "texto": "Establecimiento de 1er. Nivel: Incluyen los Centros de Salud y Puestos de Salud. A partir del 2016 incluye además Centro con Características Particulares, Centro de Salud Ambulatorio, Centro de Salud con Internación, Centro de Salud Integral, Clínica, Consultorio Vecinal, Policlínico y Policonsultorio.",
+      "marca_filas": true
+    },
+    {
+      "id": "4",
+      "texto": "Establecimientos de 2do. Nivel (Hospital Básico). En 2006, establecimientos de salud de 2do nivel, incluye además Centro de Salud Hospital;",
+      "marca_filas": true
+    },
+    {
+      "id": "5",
+      "texto": "A partir del 2005 las camas hospitalarias corresponden a Puestos de Salud, Centros de Salud, Hospital Básico, Hospital General e Instituto Especializado.",
+      "marca_filas": true
+    },
+    {
+      "id": "6",
+      "texto": "Información del Ministerio de Salud y Deportes.",
+      "marca_filas": true
+    },
+    {
+      "id": "7",
+      "texto": "El Gasto Público Total y el Gasto Público Social corresponde al gasto consolidado del Gobierno General (GG) y de Empresas Municipales relacionadas con alguna de las funciones sociales, dicha información tiene una rezago de un año aproximadamente.",
+      "marca_filas": true
+    },
+    {
+      "id": "8",
+      "texto": "Información en base a datos del Viceministerio de Inversión Pública y Financiamiento Externo (VIPFE).",
+      "marca_filas": true
+    },
+    {
+      "id": "9",
+      "texto": "Establecimientos de 3er Nivel (Hospital General e Instituto Especializado) y 4to. NIvel (Instituo Gastroenterológico). En 2006, establecimientos de salud de 3er nivel incluye además Hospital de Especialidad, H. Ref. Departamental y H.Ref. Seguros de Salud.",
+      "marca_filas": true
+    }
+  ],
+  "x-notas-generales": [
+    "n.d.: No disponible.",
+    "Nota: La población utilizada para el cálculo de los indicadores de recursos físicos, humanos y financieros proviene de las proyecciones de población realizadas por el INE.",
+    "Definición de Indicadores:",
+    "Cobertura de Partos Institucionales = Número de Partos atendidos por medico o enfermera/Número de Partos Esperados",
+    "Cobertura de Atención Prenatal Adecuada = Número de Embarazos con 4 controles prenatales/Número de Embarazos Esperados.",
+    "Cobertura de Vacunación con DPT3 = Niños Vacunados con DPT 3ra dosis/Población menor de 1 año.",
+    "Cobertura de Atención Neumonías = Niños menores de 1 año atendidos por neumonías/Población menor de 1 año.",
+    "Índice Parasitario Anual (IPA) = Casos de malaria atendidos/Población expuesta."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6187,
+      "hash": "sha256:4a8766a94d6ed3b683a51c8cfa7b7783330cce689052f283a4759fb751cb8563",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "indicador",
+            "type": "string",
+            "description": "Indicador de la fila.",
+            "categories": [
+              "Población Asegurada en la Seguridad Social de Corto Plazo",
+              "Cobertura de partos institucionales (%)",
+              "Cobertura de 4to. Control prenatal (%)",
+              "Cobertura de vacunación 3ra. dosis de DPT/Pentavalente en menores de 1 año (%)",
+              "Número de enfermedades diarreicas agudas (EDAs) en menores de 5 años",
+              "Número de infecciones respiratorias agudas (IRA's) en menores de 5 años",
+              "Cobertura de atención de neumonías en menores de 1 año (%)",
+              "Número de vacunas contra la influenza estacional (dosis única) aplicada a la población de un año",
+              "Índice Parasitario Anual (IPA) (por 1000 hab.)",
+              "Número de viviendas rociadas contra Chagas",
+              "Porcentaje de mujeres en edad fértil con orientación en planificación familiar",
+              "Número de Habitantes por Establecimiento de salud",
+              "Número de Habitantes por Establecimientos de salud de 1er. Nivel",
+              "Número de Habitantes por Establecimientos de salud de 2do. Nivel",
+              "Número de Habitantes por Establecimientos de salud de 3er. y 4to. Nivel",
+              "Número de Habitantes por Cama Hospitalaria",
+              "Número de ítems creados en el Subsector Público de Salud",
+              "Gasto Público Social per cápita en Salud (En Bs)",
+              "Gasto de Inversión Pública ejecutada per cápita en Salud (En $us.)"
+            ]
+          },
+          {
+            "name": "indicador_ruta",
+            "type": "string",
+            "description": "Ruta completa de `indicador` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Cobertura y calidad en la provisión de servicios > Población Asegurada en la Seguridad Social de Corto Plazo",
+              "Cobertura y calidad en la provisión de servicios > Cobertura de partos institucionales (%)",
+              "Cobertura y calidad en la provisión de servicios > Cobertura de 4to. Control prenatal (%)",
+              "Cobertura y calidad en la provisión de servicios > Cobertura de vacunación 3ra. dosis de DPT/Pentavalente en menores de 1 año (%)",
+              "Cobertura y calidad en la provisión de servicios > Número de enfermedades diarreicas agudas (EDAs) en menores de 5 años",
+              "Cobertura y calidad en la provisión de servicios > Número de infecciones respiratorias agudas (IRA's) en menores de 5 años",
+              "Cobertura y calidad en la provisión de servicios > Cobertura de atención de neumonías en menores de 1 año (%)",
+              "Cobertura y calidad en la provisión de servicios > Número de vacunas contra la influenza estacional (dosis única) aplicada a la población de un año",
+              "Cobertura y calidad en la provisión de servicios > Índice Parasitario Anual (IPA) (por 1000 hab.)",
+              "Cobertura y calidad en la provisión de servicios > Número de viviendas rociadas contra Chagas",
+              "Cobertura y calidad en la provisión de servicios > Porcentaje de mujeres en edad fértil con orientación en planificación familiar",
+              "Recursos Físicos > Número de Habitantes por Establecimiento de salud",
+              "Recursos Físicos > Número de Habitantes por Establecimientos de salud de 1er. Nivel",
+              "Recursos Físicos > Número de Habitantes por Establecimientos de salud de 2do. Nivel",
+              "Recursos Físicos > Número de Habitantes por Establecimientos de salud de 3er. y 4to. Nivel",
+              "Recursos Físicos > Número de Habitantes por Cama Hospitalaria",
+              "Recursos Humanos > Número de ítems creados en el Subsector Público de Salud",
+              "Recursos Financieros > Gasto Público Social per cápita en Salud (En Bs)",
+              "Recursos Financieros > Gasto de Inversión Pública ejecutada per cápita en Salud (En $us.)"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

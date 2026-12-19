@@ -1,0 +1,102 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "numero_adopciones_sentencia_tipo_adopcion",
+  "title": "Número de adopciones con sentencia por tipo de adopción",
+  "description": "Datos anuales de 2020 a 2025, en número (según el título). Desagregado por `medida`.",
+  "keywords": [
+    "social",
+    "proteccion_social",
+    "indicadores_de_proteccion_social"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03070116.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03070116",
+    "area": "social",
+    "subarea": "proteccion_social",
+    "actividad": "INDICADORES DE PROTECCIÓN SOCIAL",
+    "titulo_fuente": "NÚMERO DE ADOPCIONES CON SENTENCIA POR TIPO DE ADOPCIÓN",
+    "detalle_fuente": "(2020 - 2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:02Z",
+    "sha256_htm": "908391002583f953bef69a9da0680fedfca79ffdeb47d31f32f156c099209d77"
+  },
+  "x-periodo": {
+    "inicio": 2020,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "Número (según el título)"
+  ],
+  "x-filas": 18,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Adopción Nacional»",
+      "sql": "select anio, valor\nfrom 'datos/social/proteccion_social/numero_adopciones_sentencia_tipo_adopcion/datos.parquet'\nwhere medida = 'Adopción Nacional'\n  and es_agregado = false\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `medida` en 2025",
+      "sql": "select medida, valor\nfrom 'datos/social/proteccion_social/numero_adopciones_sentencia_tipo_adopcion/datos.parquet'\nwhere es_agregado = false\n  and medida is not null\n  and anio = 2025\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Justicia y Transparencia Institucional"
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 1708,
+      "hash": "sha256:6df7b5fb545de73362c5a9b52f5b08d5236d713f2173118dd0d96d76a9c84887",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "Adopción Nacional",
+              "Adopción Internacional",
+              "Total"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (número (según el título)). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "guion"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

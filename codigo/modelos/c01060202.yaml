@@ -1,0 +1,597 @@
+# Estados financieros por banco (c01060202): borrador de codigo/plantillas/plantilla_financiera.py,
+# revisado contra el HTML.
+
+columnas:
+  tipo: "entidad"
+  nombre: "banco"
+  patron: "[A-Z]{2,4}|TOTAL(?: SISTEMA)?"
+  renombrar: {"TOTAL SISTEMA": "TOTAL"}
+  # «TOTAL» es el sistema bancario: la suma de los bancos, salvo las diferencias de la fuente que anotan los avisos.
+
+tablas:
+  - nombre: situacion_patrimonial_1998_1999
+    titulo: Estado de situación patrimonial (1998–1999)
+    descripcion: >-
+      Activo, pasivo y patrimonio al cierre de cada año. La previsión para incobrabilidad se publica con signo negativo y se suma.
+    anios: [1998, 1999]
+    notas:
+      - El Banco Mercantil compró las acciones del Banco Santa Cruz, constituyéndolo en sociedad incorporada a partir del 16 de octubre de 2006, creando así el Banco Mercantil Santa Cruz.
+      - 'BIE: el Banco FIE S.A. inicia operaciones como Banco en 05.2010, hasta esa fecha figuraba como Fondo Financiero Privado FIE S.A.'
+      - El Banco FIE S.A. inicia operaciones como Banco en 05.2010, hasta esa fecha figuraba como Fondo Financiero Privado FIE S.A.
+      - El Banco Fortaleza inicia operaciones como Banco en diciembre de 2012, hasta esa fecha figuraba como Fondo Financiero Privado Fortaleza.
+      - El Banco Fortaleza inicia operaciones como Banco en 12.2012, hasta esa fecha figuraba como Fondo Financiero Privado Fortaleza.
+    filas:
+      - ["ACTIVO", activo, "Activo"]  # rango 1
+      - ["DISPONIBILIDADES", disponibilidades, "Disponibilidades"]  # rango 2
+      - ["INVERSIONES TEMPORARIAS", inversiones_temporarias, "Inversiones temporarias"]  # rango 2
+      - ["CARTERA", cartera, "Cartera"]  # rango 2
+      - ["CARTERA VIGENTE", cartera_vigente, "Cartera vigente"]  # rango 3
+      - ["CARTERA VENCIDA", cartera_vencida, "Cartera vencida"]  # rango 3
+      - ["CARTERA EN EJECUCIÓN", cartera_ejecucion, "Cartera en ejecución"]  # rango 3
+      - ["PRODUCTOS DEVENGADOS POR COBRAR CARTERA", productos_devengados_cartera, "Productos devengados por cobrar de la cartera"]  # rango 3
+      - ["(PREVISIÓN PARA INCOBRABILIDAD DE CARTERA)", prevision_incobrabilidad, "Previsión para incobrabilidad de cartera (negativo)"]  # rango 3
+      - ["OTRAS CUENTAS POR COBRAR", otras_cuentas_cobrar, "Otras cuentas por cobrar"]  # rango 2
+      - ["BIENES REALIZABLES", bienes_realizables, "Bienes realizables"]  # rango 2
+      - ["INVERSIONES PERMANENTES", inversiones_permanentes, "Inversiones permanentes"]  # rango 2
+      - ["BIENES DE USO", bienes_uso, "Bienes de uso"]  # rango 2
+      - ["OTROS ACTIVOS", otros_activos, "Otros activos"]  # rango 2
+      - ["PASIVO", pasivo, "Pasivo"]  # rango 1
+      - ["OBLIGACIONES CON EL PÚBLICO", obligaciones_publico, "Obligaciones con el público"]  # rango 2
+      - ["Obligaciones con el público a la vista", obligaciones_publico_vista, "Obligaciones con el público a la vista"]  # rango 3
+      - ["Obligaciones con el público por cuentas de ahorros", obligaciones_publico_ahorro, "Obligaciones con el público por cuentas de ahorro"]  # rango 3
+      - ["Obligaciones con el público a plazo", obligaciones_publico_plazo, "Obligaciones con el público a plazo"]  # rango 3
+      - ["Obligaciones con el público restringidas", obligaciones_publico_restringidas, "Obligaciones con el público restringidas"]  # rango 3
+      - ["Cargos devengados por pagar obligaciones con el público", cargos_devengados_obligaciones_publico, "Cargos devengados por pagar de obligaciones con el público"]  # rango 3
+      - ["OBLIGACIONES CON INSTITUCIONES FISCALES", obligaciones_instituciones_fiscales, "Obligaciones con instituciones fiscales"]  # rango 2
+      - ["OBLIG. CON BANCOS Y ENTIDADES DE FINANCIAMIENTO", oblig_bancos_entidades_financiamiento, "Oblig. con bancos y entidades de financiamiento"]  # rango 2
+      - ["OTRAS CUENTAS POR PAGAR", otras_cuentas_pagar, "Otras cuentas por pagar"]  # rango 2
+      - ["PREVISIONES", previsiones, "Previsiones"]  # rango 2
+      - ["TÍTULOS VALORES EN CIRCULACIÓN", titulos_valores_circulacion, "Títulos valores en circulación"]  # rango 2
+      - ["OBLIGACIONES SUBORDINADAS", obligaciones_subordinadas, "Obligaciones subordinadas"]  # rango 2
+      - ["PATRIMONIO", patrimonio, "Patrimonio"]  # rango 1
+      - ["CAPITAL SOCIAL", capital_social, "Capital social"]  # rango 2
+      - ["APORTES NO CAPITALIZADOS", aportes_no_capitalizados, "Aportes no capitalizados"]  # rango 2
+      - ["AJUSTES AL PATRIMONIO", ajustes_patrimonio, "Ajustes al patrimonio"]  # rango 2
+      - ["RESERVAS", reservas, "Reservas"]  # rango 2
+      - ["RESULTADOS ACUMULADOS", resultados_acumulados, "Resultados acumulados"]  # rango 2
+      - ["Utilidades (pérdidas) acumuladas", utilidades_acumuladas, "Utilidades (pérdidas) acumuladas"]  # rango 3
+      - ["Utilidades (pérdidas) del período o gestión", utilidades_gestion, "Utilidades (pérdidas) de la gestión"]  # rango 3
+      - ["PASIVO Y PATRIMONIO", pasivo_patrimonio, "Pasivo y patrimonio"]  # rango 1
+    identidades:
+      - activo = disponibilidades + inversiones_temporarias + cartera + otras_cuentas_cobrar + bienes_realizables + inversiones_permanentes + bienes_uso + otros_activos
+      - cartera = cartera_vigente + cartera_vencida + cartera_ejecucion + productos_devengados_cartera + prevision_incobrabilidad
+      - pasivo = obligaciones_publico + obligaciones_instituciones_fiscales + oblig_bancos_entidades_financiamiento + otras_cuentas_pagar + previsiones + titulos_valores_circulacion + obligaciones_subordinadas
+      - obligaciones_publico = obligaciones_publico_vista + obligaciones_publico_ahorro + obligaciones_publico_plazo + obligaciones_publico_restringidas + cargos_devengados_obligaciones_publico
+      - patrimonio = capital_social + aportes_no_capitalizados + ajustes_patrimonio + reservas + resultados_acumulados
+      - resultados_acumulados = utilidades_acumuladas + utilidades_gestion
+      - pasivo_patrimonio = pasivo + patrimonio
+      - activo = pasivo_patrimonio
+  - nombre: fuera_de_balance_1998_1999
+    titulo: Cuentas contingentes y de orden (1998–1999)
+    descripcion: >-
+      Cuentas fuera de balance: compromisos contingentes y valores de terceros que la entidad registra pero que no son activo ni pasivo propios.
+    anios: [1998, 1999]
+    avisos:
+      - 'En 1998 la columna «TOTAL» publica otras contingencias por 20,96, pero los bancos suman 0. Es una diferencia de la fuente.'
+    filas:
+      - ["CUENTAS CONTINGENTES", cuentas_contingentes, "Cuentas contingentes"]  # rango 1
+      - ["CARTAS DE CRÉDITO", cartas_credito, "Cartas de crédito"]  # rango 2
+      - ["GARANTÍAS OTORGADAS", garantias_otorgadas, "Garantías otorgadas"]  # rango 2
+      - ["DOCUMENTOS DESCONTADOS", documentos_descontados, "Documentos descontados"]  # rango 2
+      - ["LÍNEAS DE CRÉDITO COMPROMETIDAS", lineas_credito_comprometidas, "Líneas de crédito comprometidas"]  # rango 2
+      - ["OTRAS CONTINGENCIAS", otras_contingencias, "Otras contingencias"]  # rango 2
+      - ["CUENTAS DE ORDEN DEUDORAS", orden_deudoras, "Cuentas de orden deudoras"]  # rango 1
+    identidades:
+      - cuentas_contingentes = cartas_credito + garantias_otorgadas + documentos_descontados + lineas_credito_comprometidas + otras_contingencias
+  - nombre: estado_resultados_1998_1999
+    titulo: Estado de resultados (1998–1999)
+    descripcion: >-
+      Resultados de la gestión en cadena: cada resultado es el anterior más los ingresos y menos los gastos. Los gastos se publican con signo negativo, así que las fórmulas suman.
+    anios: [1998, 1999]
+    filas:
+      - ["(+) INGRESOS FINANCIEROS", ingresos_financieros, "Ingresos financieros"]  # rango 2
+      - ["(-) GASTOS FINANCIEROS", gastos_financieros, "Gastos financieros (negativo)"]  # rango 2
+      - ["RESULTADO FINANCIERO BRUTO", resultado_financiero_bruto, "Resultado financiero bruto"]  # rango 1
+      - ["(+) ABONOS POR AJUSTES POR INFLACIÓN", abonos_ajustes_inflacion, "Abonos por ajustes por inflación"]  # rango 2
+      - ["(-) CARGOS POR AJUSTES POR INFLACIÓN", cargos_ajustes_inflacion, "Cargos por ajustes por inflación"]  # rango 2
+      - ["RESULTADO FINANCIERO ANTES DE INCOBRABLES", resultado_financiero_antes_incobrables, "Resultado financiero antes de incobrables"]  # rango 1
+      - ["(+) RECUPERACIONES DE ACTIVOS FINANCIEROS", recuperaciones_activos_financieros, "Recuperaciones de activos financieros"]  # rango 2
+      - ["(-) CARGOS POR INCOBRABILIDAD", cargos_incobrabilidad, "Cargos por incobrabilidad"]  # rango 2
+      - ["RESULTADO FINANCIERO DESPUÉS DE INCOBRABLES", resultado_financiero_despues_incobrables, "Resultado financiero después de incobrables"]  # rango 1
+      - ["(+) OTROS INGRESOS OPERATIVOS", otros_ingresos_operativos, "Otros ingresos operativos"]  # rango 2
+      - ["(-) OTROS GASTOS OPERATIVOS", otros_gastos_operativos, "Otros gastos operativos (negativo)"]  # rango 2
+      - ["RESULTADO DE OPERACIÓN BRUTO", resultado_operacion_bruto, "Resultado de operación bruto"]  # rango 1
+      - ["(-) GASTOS DE ADMINISTRACIÓN", gastos_administracion, "Gastos de administración (negativo)"]  # rango 2
+      - ["RESULTADO DE OPERACIÓN NETO ANTES DEL IUE", resultado_operacion_neto_antes_iue, "Resultado de operación neto antes del IUE"]  # rango 1
+      - ["(-) IMPUESTO SOBRE LAS UTILIDADES DE LAS EMPRESAS", impuesto_utilidades, "Impuesto sobre las utilidades (negativo)"]  # rango 2
+      - ["RESULTADO DE OPERACIÓN NETO DESPUÉS DEL IUE", resultado_operacion_neto_despues_iue, "Resultado de operación neto después del IUE"]  # rango 1
+      - ["(+/-) Ingresos (gastos) extraordinarios", extraordinarios, "Ingresos (gastos) extraordinarios"]  # rango 2
+      - ["(+/-) Efecto del IUE sobre resultados extraordinarios", efecto_iue_sobre_resultados_extraordinarios, "Efecto del IUE sobre resultados extraordinarios"]  # rango 2
+      - ["RESULTADO DE LA GESTIÓN", resultado_gestion, "Resultado de la gestión"]  # rango 1
+      - ["(+/-) Ingresos (gastos) de gestiones anteriores", gestiones_anteriores, "Ingresos (gastos) de gestiones anteriores"]  # rango 2
+      - ["(+/-) Efecto del IUE sobre resultados de ejercicios anteriores", efecto_iue_sobre_resultados_ejercicios, "Efecto del IUE sobre resultados de ejercicios anteriores"]  # rango 2
+      - ["RESULTADO NETO DEL EJERCICIO", resultado_neto_ejercicio, "Resultado neto del ejercicio"]  # rango 1
+    identidades:
+      - resultado_financiero_bruto = ingresos_financieros + gastos_financieros
+      - resultado_financiero_antes_incobrables = resultado_financiero_bruto + abonos_ajustes_inflacion + cargos_ajustes_inflacion
+      - resultado_financiero_despues_incobrables = resultado_financiero_antes_incobrables + recuperaciones_activos_financieros + cargos_incobrabilidad
+      - resultado_operacion_bruto = resultado_financiero_despues_incobrables + otros_ingresos_operativos + otros_gastos_operativos
+      - resultado_operacion_neto_antes_iue = resultado_operacion_bruto + gastos_administracion
+      - resultado_operacion_neto_despues_iue = resultado_operacion_neto_antes_iue + impuesto_utilidades
+      - resultado_gestion = resultado_operacion_neto_despues_iue + extraordinarios + efecto_iue_sobre_resultados_extraordinarios
+      - resultado_neto_ejercicio = resultado_gestion + gestiones_anteriores + efecto_iue_sobre_resultados_ejercicios
+  - nombre: situacion_patrimonial_2000_2000
+    titulo: Estado de situación patrimonial (2000)
+    descripcion: >-
+      Activo, pasivo y patrimonio al cierre de cada año. La previsión para incobrabilidad se publica con signo negativo y se suma.
+    anios: [2000, 2000]
+    filas:
+      - ["ACTIVO", activo, "Activo"]  # rango 1
+      - ["DISPONIBILIDADES", disponibilidades, "Disponibilidades"]  # rango 2
+      - ["INVERSIONES TEMPORARIAS", inversiones_temporarias, "Inversiones temporarias"]  # rango 2
+      - ["CARTERA", cartera, "Cartera"]  # rango 2
+      - ["CARTERA VIGENTE TOTAL", cartera_vigente_total, "Cartera vigente total"]  # rango 3
+      - ["CARTERA VIGENTE", cartera_vigente, "Cartera vigente"]  # rango 4
+      - ["CARTERA REPROGRAMADA O REESTRUCTURADA VIGENTE", cartera_reprogramada_reestructurada_vigente, "Cartera reprogramada o reestructurada vigente"]  # rango 4
+      - ["CARTERA VENCIDA TOTAL", cartera_vencida_total, "Cartera vencida total"]  # rango 3
+      - ["CARTERA VENCIDA", cartera_vencida, "Cartera vencida"]  # rango 4
+      - ["CARTERA REPROGRAMADA O REESTRUCTURADA VENCIDA", cartera_reprogramada_reestructurada_vencida, "Cartera reprogramada o reestructurada vencida"]  # rango 4
+      - ["CARTERA EN EJECUCIÓN TOTAL", cartera_ejecucion_total, "Cartera en ejecución total"]  # rango 3
+      - ["CARTERA EN EJECUCIÓN", cartera_ejecucion, "Cartera en ejecución"]  # rango 4
+      - ["CARTERA REPROGRAMADA O REESTRUCTURADA EN EJECUCIÓN", cartera_reprogramada_reestructurada_ejecucion, "Cartera reprogramada o reestructurada en ejecución"]  # rango 4
+      - ["PRODUCTOS DEVENGADOS POR COBRAR CARTERA", productos_devengados_cartera, "Productos devengados por cobrar de la cartera"]  # rango 3
+      - ["(PREVISIÓN PARA INCOBRABILIDAD DE CARTERA)", prevision_incobrabilidad, "Previsión para incobrabilidad de cartera (negativo)"]  # rango 3
+      - ["OTRAS CUENTAS POR COBRAR", otras_cuentas_cobrar, "Otras cuentas por cobrar"]  # rango 2
+      - ["BIENES REALIZABLES", bienes_realizables, "Bienes realizables"]  # rango 2
+      - ["INVERSIONES PERMANENTES", inversiones_permanentes, "Inversiones permanentes"]  # rango 2
+      - ["BIENES DE USO", bienes_uso, "Bienes de uso"]  # rango 2
+      - ["OTROS ACTIVOS", otros_activos, "Otros activos"]  # rango 2
+      - ["PASIVO", pasivo, "Pasivo"]  # rango 1
+      - ["OBLIGACIONES CON EL PÚBLICO", obligaciones_publico, "Obligaciones con el público"]  # rango 2
+      - ["Obligaciones con el público a la vista", obligaciones_publico_vista, "Obligaciones con el público a la vista"]  # rango 3
+      - ["Obligaciones con el público por cuentas de ahorros", obligaciones_publico_ahorro, "Obligaciones con el público por cuentas de ahorro"]  # rango 3
+      - ["Obligaciones con el público a plazo", obligaciones_publico_plazo, "Obligaciones con el público a plazo"]  # rango 3
+      - ["Obligaciones con el público restringidas", obligaciones_publico_restringidas, "Obligaciones con el público restringidas"]  # rango 3
+      - ["Cargos devengados por pagar obligaciones con el público", cargos_devengados_obligaciones_publico, "Cargos devengados por pagar de obligaciones con el público"]  # rango 3
+      - ["OBLIGACIONES CON INSTITUCIONES FISCALES", obligaciones_instituciones_fiscales, "Obligaciones con instituciones fiscales"]  # rango 2
+      - ["OBLIG. CON BANCOS Y ENTIDADES DE FINANCIAMIENTO", oblig_bancos_entidades_financiamiento, "Oblig. con bancos y entidades de financiamiento"]  # rango 2
+      - ["OTRAS CUENTAS POR PAGAR", otras_cuentas_pagar, "Otras cuentas por pagar"]  # rango 2
+      - ["PREVISIONES", previsiones, "Previsiones"]  # rango 2
+      - ["TÍTULOS VALORES EN CIRCULACIÓN", titulos_valores_circulacion, "Títulos valores en circulación"]  # rango 2
+      - ["OBLIGACIONES SUBORDINADAS", obligaciones_subordinadas, "Obligaciones subordinadas"]  # rango 2
+      - ["PATRIMONIO", patrimonio, "Patrimonio"]  # rango 1
+      - ["CAPITAL SOCIAL", capital_social, "Capital social"]  # rango 2
+      - ["APORTES NO CAPITALIZADOS", aportes_no_capitalizados, "Aportes no capitalizados"]  # rango 2
+      - ["AJUSTES AL PATRIMONIO", ajustes_patrimonio, "Ajustes al patrimonio"]  # rango 2
+      - ["RESERVAS", reservas, "Reservas"]  # rango 2
+      - ["RESULTADOS ACUMULADOS", resultados_acumulados, "Resultados acumulados"]  # rango 2
+      - ["Utilidades (pérdidas) acumuladas", utilidades_acumuladas, "Utilidades (pérdidas) acumuladas"]  # rango 3
+      - ["Utilidades (pérdidas) del período o gestión", utilidades_gestion, "Utilidades (pérdidas) de la gestión"]  # rango 3
+      - ["PASIVO Y PATRIMONIO", pasivo_patrimonio, "Pasivo y patrimonio"]  # rango 1
+    identidades:
+      - activo = disponibilidades + inversiones_temporarias + cartera + otras_cuentas_cobrar + bienes_realizables + inversiones_permanentes + bienes_uso + otros_activos
+      - cartera = cartera_vigente_total + cartera_vencida_total + cartera_ejecucion_total + productos_devengados_cartera + prevision_incobrabilidad
+      - cartera_vigente_total = cartera_vigente + cartera_reprogramada_reestructurada_vigente
+      - cartera_vencida_total = cartera_vencida + cartera_reprogramada_reestructurada_vencida
+      - cartera_ejecucion_total = cartera_ejecucion + cartera_reprogramada_reestructurada_ejecucion
+      - pasivo = obligaciones_publico + obligaciones_instituciones_fiscales + oblig_bancos_entidades_financiamiento + otras_cuentas_pagar + previsiones + titulos_valores_circulacion + obligaciones_subordinadas
+      - obligaciones_publico = obligaciones_publico_vista + obligaciones_publico_ahorro + obligaciones_publico_plazo + obligaciones_publico_restringidas + cargos_devengados_obligaciones_publico
+      - patrimonio = capital_social + aportes_no_capitalizados + ajustes_patrimonio + reservas + resultados_acumulados
+      - resultados_acumulados = utilidades_acumuladas + utilidades_gestion
+      - pasivo_patrimonio = pasivo + patrimonio
+      - activo = pasivo_patrimonio
+  - nombre: fuera_de_balance_2000_2000
+    titulo: Cuentas contingentes y de orden (2000–2000)
+    descripcion: >-
+      Cuentas fuera de balance: compromisos contingentes y valores de terceros que la entidad registra pero que no son activo ni pasivo propios.
+    anios: [2000, 2000]
+    filas:
+      - ["CUENTAS CONTINGENTES", cuentas_contingentes, "Cuentas contingentes"]  # rango 1
+      - ["CARTAS DE CRÉDITO", cartas_credito, "Cartas de crédito"]  # rango 2
+      - ["GARANTÍAS OTORGADAS", garantias_otorgadas, "Garantías otorgadas"]  # rango 2
+      - ["DOCUMENTOS DESCONTADOS", documentos_descontados, "Documentos descontados"]  # rango 2
+      - ["LÍNEAS DE CRÉDITO COMPROMETIDAS", lineas_credito_comprometidas, "Líneas de crédito comprometidas"]  # rango 2
+      - ["OTRAS CONTINGENCIAS", otras_contingencias, "Otras contingencias"]  # rango 2
+      - ["CUENTAS DE ORDEN DEUDORAS", orden_deudoras, "Cuentas de orden deudoras"]  # rango 1
+    identidades:
+      - cuentas_contingentes = cartas_credito + garantias_otorgadas + documentos_descontados + lineas_credito_comprometidas + otras_contingencias
+  - nombre: estado_resultados_2000_2000
+    titulo: Estado de resultados (2000–2000)
+    descripcion: >-
+      Resultados de la gestión en cadena: cada resultado es el anterior más los ingresos y menos los gastos. Los gastos se publican con signo negativo, así que las fórmulas suman.
+    anios: [2000, 2000]
+    filas:
+      - ["(+) INGRESOS FINANCIEROS", ingresos_financieros, "Ingresos financieros"]  # rango 2
+      - ["(-) GASTOS FINANCIEROS", gastos_financieros, "Gastos financieros (negativo)"]  # rango 2
+      - ["RESULTADO FINANCIERO BRUTO", resultado_financiero_bruto, "Resultado financiero bruto"]  # rango 1
+      - ["(+) ABONOS POR AJUSTES POR INFLACIÓN", abonos_ajustes_inflacion, "Abonos por ajustes por inflación"]  # rango 2
+      - ["(-) CARGOS POR AJUSTES POR INFLACIÓN", cargos_ajustes_inflacion, "Cargos por ajustes por inflación"]  # rango 2
+      - ["RESULTADO FINANCIERO ANTES DE INCOBRABLES", resultado_financiero_antes_incobrables, "Resultado financiero antes de incobrables"]  # rango 1
+      - ["(+) RECUPERACIONES DE ACTIVOS FINANCIEROS", recuperaciones_activos_financieros, "Recuperaciones de activos financieros"]  # rango 2
+      - ["(-) CARGOS POR INCOBRABILIDAD", cargos_incobrabilidad, "Cargos por incobrabilidad"]  # rango 2
+      - ["RESULTADO FINANCIERO DESPUÉS DE INCOBRABLES", resultado_financiero_despues_incobrables, "Resultado financiero después de incobrables"]  # rango 1
+      - ["(+) OTROS INGRESOS OPERATIVOS", otros_ingresos_operativos, "Otros ingresos operativos"]  # rango 2
+      - ["(-) OTROS GASTOS OPERATIVOS", otros_gastos_operativos, "Otros gastos operativos (negativo)"]  # rango 2
+      - ["RESULTADO DE OPERACIÓN BRUTO", resultado_operacion_bruto, "Resultado de operación bruto"]  # rango 1
+      - ["(-) GASTOS DE ADMINISTRACIÓN", gastos_administracion, "Gastos de administración (negativo)"]  # rango 2
+      - ["RESULTADO DE OPERACIÓN NETO ANTES DEL IUE", resultado_operacion_neto_antes_iue, "Resultado de operación neto antes del IUE"]  # rango 1
+      - ["(-) IMPUESTO SOBRE LAS UTILIDADES DE LAS EMPRESAS", impuesto_utilidades, "Impuesto sobre las utilidades (negativo)"]  # rango 2
+      - ["RESULTADO DE OPERACIÓN NETO DESPUÉS DEL IUE", resultado_operacion_neto_despues_iue, "Resultado de operación neto después del IUE"]  # rango 1
+      - ["(+/-) Ingresos (gastos) extraordinarios", extraordinarios, "Ingresos (gastos) extraordinarios"]  # rango 2
+      - ["RESULTADO DE LA GESTIÓN", resultado_gestion, "Resultado de la gestión"]  # rango 1
+      - ["(+/-) Ingresos (gastos) de gestiones anteriores", gestiones_anteriores, "Ingresos (gastos) de gestiones anteriores"]  # rango 2
+      - ["RESULTADO NETO DEL EJERCICIO", resultado_neto_ejercicio, "Resultado neto del ejercicio"]  # rango 1
+    identidades:
+      - resultado_financiero_bruto = ingresos_financieros + gastos_financieros
+      - resultado_financiero_antes_incobrables = resultado_financiero_bruto + abonos_ajustes_inflacion + cargos_ajustes_inflacion
+      - resultado_financiero_despues_incobrables = resultado_financiero_antes_incobrables + recuperaciones_activos_financieros + cargos_incobrabilidad
+      - resultado_operacion_bruto = resultado_financiero_despues_incobrables + otros_ingresos_operativos + otros_gastos_operativos
+      - resultado_operacion_neto_antes_iue = resultado_operacion_bruto + gastos_administracion
+      - resultado_operacion_neto_despues_iue = resultado_operacion_neto_antes_iue + impuesto_utilidades
+      - resultado_gestion = resultado_operacion_neto_despues_iue + extraordinarios
+      - resultado_neto_ejercicio = resultado_gestion + gestiones_anteriores
+  - nombre: situacion_patrimonial_2001_2003
+    titulo: Estado de situación patrimonial (2001–2003)
+    descripcion: >-
+      Activo, pasivo y patrimonio al cierre de cada año. La previsión para incobrabilidad se publica con signo negativo y se suma.
+    anios: [2001, 2003]
+    filas:
+      - ["ACTIVO", activo, "Activo"]  # rango 1
+      - ["DISPONIBILIDADES", disponibilidades, "Disponibilidades"]  # rango 2
+      - ["INVERSIONES TEMPORARIAS", inversiones_temporarias, "Inversiones temporarias"]  # rango 2
+      - ["CARTERA", cartera, "Cartera"]  # rango 2
+      - ["CARTERA VIGENTE TOTAL", cartera_vigente_total, "Cartera vigente total"]  # rango 3
+      - ["CARTERA VIGENTE", cartera_vigente, "Cartera vigente"]  # rango 4
+      - ["CARTERA VIGENTE", cartera_vigente_2, "Cartera vigente"]  # rango 4
+      - ["CARTERA REPROGRAMADA O REESTRUCTURADA VIGENTE", cartera_reprogramada_reestructurada_vigente, "Cartera reprogramada o reestructurada vigente"]  # rango 4
+      - ["CARTERA CON ATRASO HASTA 30 DIAS", cartera_atraso_hasta_30_dias, "Cartera con atraso hasta 30 días"]  # rango 3
+      - ["CARTERA VENCIDA", cartera_vencida_total, "Cartera vencida total"]  # rango 3
+      - ["CARTERA VENCIDA", cartera_vencida, "Cartera vencida"]  # rango 4
+      - ["CARTERA REPROGRAMADA O REESTRUCTURADA VENCIDA", cartera_reprogramada_reestructurada_vencida, "Cartera reprogramada o reestructurada vencida"]  # rango 4
+      - ["CARTERA EN EJECUCIÓN", cartera_ejecucion_total, "Cartera en ejecución total"]  # rango 3
+      - ["CARTERA EN EJECUCIÓN", cartera_ejecucion, "Cartera en ejecución"]  # rango 4
+      - ["CARTERA REPROGRAMADA O REESTRUCTURADA EN EJECUCIÓN", cartera_reprogramada_reestructurada_ejecucion, "Cartera reprogramada o reestructurada en ejecución"]  # rango 4
+      - ["CARTERA VENCIDA", cartera_vencida_2, "Cartera vencida"]  # rango 4
+      - ["CARTERA REPROGRAMADA O REESTRUCTURADA VENCIDA", cartera_reprogramada_reestructurada_vencida_2, "Cartera reprogramada o reestructurada vencida"]  # rango 4
+      - ["PRODUCTOS DEVENGADOS POR COBRAR CARTERA", productos_devengados_cartera, "Productos devengados por cobrar de la cartera"]  # rango 3
+      - ["(PREVISIÓN PARA INCOBRABILIDAD DE CARTERA)", prevision_incobrabilidad, "Previsión para incobrabilidad de cartera (negativo)"]  # rango 3
+      - ["OTRAS CUENTAS POR COBRAR", otras_cuentas_cobrar, "Otras cuentas por cobrar"]  # rango 2
+      - ["BIENES REALIZABLES", bienes_realizables, "Bienes realizables"]  # rango 2
+      - ["INVERSIONES PERMANENTES", inversiones_permanentes, "Inversiones permanentes"]  # rango 2
+      - ["BIENES DE USO", bienes_uso, "Bienes de uso"]  # rango 2
+      - ["OTROS ACTIVOS", otros_activos, "Otros activos"]  # rango 2
+      - ["PASIVO", pasivo, "Pasivo"]  # rango 1
+      - ["OBLIGACIONES CON EL PÚBLICO", obligaciones_publico, "Obligaciones con el público"]  # rango 2
+      - ["Obligaciones con el público a la vista", obligaciones_publico_vista, "Obligaciones con el público a la vista"]  # rango 3
+      - ["Obligaciones con el público por cuentas de ahorros", obligaciones_publico_ahorro, "Obligaciones con el público por cuentas de ahorro"]  # rango 3
+      - ["Obligaciones con el público a plazo", obligaciones_publico_plazo, "Obligaciones con el público a plazo"]  # rango 3
+      - ["Obligaciones con el público restringidas", obligaciones_publico_restringidas, "Obligaciones con el público restringidas"]  # rango 3
+      - ["Cargos devengados por pagar obligaciones con el público", cargos_devengados_obligaciones_publico, "Cargos devengados por pagar de obligaciones con el público"]  # rango 3
+      - ["OBLIGACIONES CON INSTITUCIONES FISCALES", obligaciones_instituciones_fiscales, "Obligaciones con instituciones fiscales"]  # rango 2
+      - ["OBLIG. CON BANCOS Y ENT. DE FINAN.", oblig_bancos_ent_finan, "Oblig. con bancos y ent. de finan."]  # rango 2
+      - ["OBLIG. CON BANCOS Y ENTIDADES DE FINANCIAMIENTO", oblig_bancos_entidades_financiamiento, "Oblig. con bancos y entidades de financiamiento"]  # rango 2
+      - ["OTRAS CUENTAS POR PAGAR", otras_cuentas_pagar, "Otras cuentas por pagar"]  # rango 2
+      - ["PREVISIONES", previsiones, "Previsiones"]  # rango 2
+      - ["TÍTULOS VALORES EN CIRCULACIÓN", titulos_valores_circulacion, "Títulos valores en circulación"]  # rango 2
+      - ["OBLIGACIONES SUBORDINADAS", obligaciones_subordinadas, "Obligaciones subordinadas"]  # rango 2
+      - ["PATRIMONIO", patrimonio, "Patrimonio"]  # rango 1
+      - ["CAPITAL SOCIAL", capital_social, "Capital social"]  # rango 2
+      - ["APORTES NO CAPITALIZADOS", aportes_no_capitalizados, "Aportes no capitalizados"]  # rango 2
+      - ["AJUSTES AL PATRIMONIO", ajustes_patrimonio, "Ajustes al patrimonio"]  # rango 2
+      - ["RESERVAS", reservas, "Reservas"]  # rango 2
+      - ["RESULTADOS ACUMULADOS", resultados_acumulados, "Resultados acumulados"]  # rango 2
+      - ["Utilidades (pérdidas) acumuladas", utilidades_acumuladas, "Utilidades (pérdidas) acumuladas"]  # rango 3
+      - ["Utilidades (pérdidas) del período o gestión", utilidades_gestion, "Utilidades (pérdidas) de la gestión"]  # rango 3
+      - ["PASIVO Y PATRIMONIO", pasivo_patrimonio, "Pasivo y patrimonio"]  # rango 1
+    identidades:
+      - activo = disponibilidades + inversiones_temporarias + cartera + otras_cuentas_cobrar + bienes_realizables + inversiones_permanentes + bienes_uso + otros_activos
+      - cartera = cartera_vigente_total + cartera_vencida_total + cartera_ejecucion_total + productos_devengados_cartera + prevision_incobrabilidad
+      - cartera_vigente_total = cartera_vigente + cartera_vigente_2 + cartera_reprogramada_reestructurada_vigente
+      - cartera_vencida_total = cartera_vencida + cartera_reprogramada_reestructurada_vencida
+      - cartera_ejecucion_total = cartera_ejecucion + cartera_reprogramada_reestructurada_ejecucion + cartera_vencida_2 + cartera_reprogramada_reestructurada_vencida_2
+      - pasivo = obligaciones_publico + obligaciones_instituciones_fiscales + oblig_bancos_ent_finan + oblig_bancos_entidades_financiamiento + otras_cuentas_pagar + previsiones + titulos_valores_circulacion + obligaciones_subordinadas
+      - obligaciones_publico = obligaciones_publico_vista + obligaciones_publico_ahorro + obligaciones_publico_plazo + obligaciones_publico_restringidas + cargos_devengados_obligaciones_publico
+      - patrimonio = capital_social + aportes_no_capitalizados + ajustes_patrimonio + reservas + resultados_acumulados
+      - resultados_acumulados = utilidades_acumuladas + utilidades_gestion
+      - pasivo_patrimonio = pasivo + patrimonio
+      - activo = pasivo_patrimonio
+    partes:
+      - {parte: cartera_atraso_hasta_30_dias, de: cartera_vigente_total}
+  - nombre: fuera_de_balance_2001_2003
+    titulo: Cuentas contingentes y de orden (2001–2003)
+    descripcion: >-
+      Cuentas fuera de balance: compromisos contingentes y valores de terceros que la entidad registra pero que no son activo ni pasivo propios.
+    anios: [2001, 2003]
+    filas:
+      - ["CUENTAS CONTINGENTES", cuentas_contingentes, "Cuentas contingentes"]  # rango 1
+      - ["CARTAS DE CRÉDITO", cartas_credito, "Cartas de crédito"]  # rango 2
+      - ["GARANTÍAS OTORGADAS", garantias_otorgadas, "Garantías otorgadas"]  # rango 2
+      - ["DOCUMENTOS DESCONTADOS", documentos_descontados, "Documentos descontados"]  # rango 2
+      - ["LÍNEAS DE CRÉDITO COMPROMETIDAS", lineas_credito_comprometidas, "Líneas de crédito comprometidas"]  # rango 2
+      - ["OTRAS CONTINGENCIAS", otras_contingencias, "Otras contingencias"]  # rango 2
+      - ["CUENTAS DE ORDEN", cuentas_orden, "Cuentas de orden"]  # rango 1
+      - ["CUENTAS DE ORDEN DEUDORAS", orden_deudoras, "Cuentas de orden deudoras"]  # rango 1
+    identidades:
+      - cuentas_contingentes = cartas_credito + garantias_otorgadas + documentos_descontados + lineas_credito_comprometidas + otras_contingencias
+  - nombre: estado_resultados_2001_2003
+    titulo: Estado de resultados (2001–2003)
+    descripcion: >-
+      Resultados de la gestión en cadena: cada resultado es el anterior más los ingresos y menos los gastos. Los gastos se publican con signo negativo, así que las fórmulas suman.
+    anios: [2001, 2003]
+    filas:
+      - ["(+) INGRESOS FINANCIEROS", ingresos_financieros, "Ingresos financieros"]  # rango 2
+      - ["(-) GASTOS FINANCIEROS", gastos_financieros, "Gastos financieros (negativo)"]  # rango 2
+      - ["RESULTADO FINANCIERO BRUTO", resultado_financiero_bruto, "Resultado financiero bruto"]  # rango 1
+      - ["(+) ABONOS POR AJUSTES POR INFLACIÓN", abonos_ajustes_inflacion, "Abonos por ajustes por inflación"]  # rango 2
+      - ["(-) CARGOS POR AJUSTES POR INFLACIÓN", cargos_ajustes_inflacion, "Cargos por ajustes por inflación"]  # rango 2
+      - ["RESULTADO FINANCIERO ANTES DE INCOBRABLES", resultado_financiero_antes_incobrables, "Resultado financiero antes de incobrables"]  # rango 1
+      - ["(+) RECUPERACIONES DE ACTIVOS FINANCIEROS", recuperaciones_activos_financieros, "Recuperaciones de activos financieros"]  # rango 2
+      - ["(+) CARGOS POR INCOBRABILIDAD", cargos_incobrabilidad, "Cargos por incobrabilidad"]  # rango 2
+      - ["(-) CARGOS POR INCOBRABILIDAD", cargos_incobrabilidad_2, "Cargos por incobrabilidad"]  # rango 2
+      - ["RESULTADO FINANCIERO DESPUÉS DE INCOBRABLES", resultado_financiero_despues_incobrables, "Resultado financiero después de incobrables"]  # rango 1
+      - ["(+) OTROS INGRESOS OPERATIVOS", otros_ingresos_operativos, "Otros ingresos operativos"]  # rango 2
+      - ["(-) OTROS GASTOS OPERATIVOS", otros_gastos_operativos, "Otros gastos operativos (negativo)"]  # rango 2
+      - ["RESULTADO DE OPERACIÓN BRUTO", resultado_operacion_bruto, "Resultado de operación bruto"]  # rango 1
+      - ["(-) GASTOS DE ADMINISTRACIÓN", gastos_administracion, "Gastos de administración (negativo)"]  # rango 2
+      - ["RESULTADO DE OPERACIÓN NETO ANTES DEL IUE", resultado_operacion_neto_antes_iue, "Resultado de operación neto antes del IUE"]  # rango 1
+      - ["(-) IMPUESTO SOBRE LAS UTILIDADES DE LAS EMPRESAS", impuesto_utilidades, "Impuesto sobre las utilidades (negativo)"]  # rango 2
+      - ["RESULTADO DE OPERACIÓN NETO DESPUÉS DEL IUE", resultado_operacion_neto_despues_iue, "Resultado de operación neto después del IUE"]  # rango 1
+      - ["(+/-) Ingresos (gastos) extraordinarios", extraordinarios, "Ingresos (gastos) extraordinarios"]  # rango 2
+      - ["(+/-) Efecto del IUE sobre resultados extraordinarios", efecto_iue_sobre_resultados_extraordinarios, "Efecto del IUE sobre resultados extraordinarios"]  # rango 2
+      - ["RESULTADO DE LA GESTIÓN", resultado_gestion, "Resultado de la gestión"]  # rango 1
+      - ["(+/-) Ingresos (gastos) de gestiones anteriores", gestiones_anteriores, "Ingresos (gastos) de gestiones anteriores"]  # rango 2
+      - ["(+/-) Efecto del IUE sobre resultados de ejercicios anteriores", efecto_iue_sobre_resultados_ejercicios, "Efecto del IUE sobre resultados de ejercicios anteriores"]  # rango 2
+      - ["RESULTADO NETO DEL EJERCICIO", resultado_neto_ejercicio, "Resultado neto del ejercicio"]  # rango 1
+    identidades:
+      - resultado_financiero_bruto = ingresos_financieros + gastos_financieros
+      - resultado_financiero_antes_incobrables = resultado_financiero_bruto + abonos_ajustes_inflacion + cargos_ajustes_inflacion
+      - formula: resultado_financiero_despues_incobrables = resultado_financiero_antes_incobrables + recuperaciones_activos_financieros + cargos_incobrabilidad_2
+        anios: [2001, 2001]
+      - formula: resultado_financiero_despues_incobrables = resultado_financiero_antes_incobrables + recuperaciones_activos_financieros + cargos_incobrabilidad
+        anios: [2002, 2003]
+      - resultado_operacion_bruto = resultado_financiero_despues_incobrables + otros_ingresos_operativos + otros_gastos_operativos
+      - resultado_operacion_neto_antes_iue = resultado_operacion_bruto + gastos_administracion
+      - resultado_operacion_neto_despues_iue = resultado_operacion_neto_antes_iue + impuesto_utilidades
+      - formula: resultado_gestion = resultado_operacion_neto_despues_iue + extraordinarios + efecto_iue_sobre_resultados_extraordinarios
+        anios: [2001, 2001]
+      - formula: resultado_gestion = resultado_operacion_neto_despues_iue + extraordinarios
+        anios: [2002, 2003]
+      - formula: resultado_neto_ejercicio = resultado_gestion + gestiones_anteriores + efecto_iue_sobre_resultados_ejercicios
+        anios: [2001, 2001]
+      - formula: resultado_neto_ejercicio = resultado_gestion + gestiones_anteriores
+        anios: [2002, 2003]
+  - nombre: situacion_patrimonial_2004_2007
+    titulo: Estado de situación patrimonial (2004–2007)
+    descripcion: >-
+      Activo, pasivo y patrimonio al cierre de cada año. La previsión para incobrabilidad se publica con signo negativo y se suma.
+    anios: [2004, 2007]
+    avisos:
+      - 'En 2004 la columna «TOTAL» no es la suma de los bancos en cartera (2.401.445 frente a 2.140.070) ni en cartera vencida total (305.695 frente a 42.896). Es una diferencia de la fuente.'
+    filas:
+      - ["ACTIVO", activo, "Activo"]  # rango 1
+      - ["DISPONIBILIDADES", disponibilidades, "Disponibilidades"]  # rango 2
+      - ["INVERSIONES TEMPORARIAS", inversiones_temporarias, "Inversiones temporarias"]  # rango 2
+      - ["CARTERA", cartera, "Cartera"]  # rango 2
+      - ["CARTERA VIGENTE TOTAL", cartera_vigente_total, "Cartera vigente total"]  # rango 3
+      - ["CARTERA CON ATRASO HASTA 30 DIAS", cartera_atraso_hasta_30_dias, "Cartera con atraso hasta 30 días"]  # rango 3
+      - ["CARTERA VIGENTE", cartera_vigente, "Cartera vigente"]  # rango 4
+      - ["CARTERA REPROGRAMADA O REESTRUCTURADA VIGENTE", cartera_reprogramada_reestructurada_vigente, "Cartera reprogramada o reestructurada vigente"]  # rango 4
+      - ["CARTERA VENCIDA TOTAL", cartera_vencida_total, "Cartera vencida total"]  # rango 3
+      - ["CARTERA VENCIDA", cartera_vencida, "Cartera vencida"]  # rango 4
+      - ["CARTERA REPROGRAMADA O REESTRUCTURADA VENCIDA", cartera_reprogramada_reestructurada_vencida, "Cartera reprogramada o reestructurada vencida"]  # rango 4
+      - ["CARTERA EN EJECUCIÓN TOTAL", cartera_ejecucion_total, "Cartera en ejecución total"]  # rango 3
+      - ["CARTERA EN EJECUCIÓN", cartera_ejecucion, "Cartera en ejecución"]  # rango 4
+      - ["CARTERA REPROGRAMADA O REESTRUCTURADA EN EJECUCIÓN", cartera_reprogramada_reestructurada_ejecucion, "Cartera reprogramada o reestructurada en ejecución"]  # rango 4
+      - ["PRODUCTOS DEVENGADOS POR COBRAR CARTERA", productos_devengados_cartera, "Productos devengados por cobrar de la cartera"]  # rango 3
+      - ["(PREVISIÓN PARA INCOBRABILIDAD DE CARTERA)", prevision_incobrabilidad, "Previsión para incobrabilidad de cartera (negativo)"]  # rango 3
+      - ["OTRAS CUENTAS POR COBRAR", otras_cuentas_cobrar, "Otras cuentas por cobrar"]  # rango 2
+      - ["BIENES REALIZABLES", bienes_realizables, "Bienes realizables"]  # rango 2
+      - ["INVERSIONES PERMANENTES", inversiones_permanentes, "Inversiones permanentes"]  # rango 2
+      - ["BIENES DE USO", bienes_uso, "Bienes de uso"]  # rango 2
+      - ["OTROS ACTIVOS", otros_activos, "Otros activos"]  # rango 2
+      - ["PASIVO", pasivo, "Pasivo"]  # rango 1
+      - ["OBLIGACIONES CON EL PÚBLICO", obligaciones_publico, "Obligaciones con el público"]  # rango 2
+      - ["Obligaciones con el público a la vista", obligaciones_publico_vista, "Obligaciones con el público a la vista"]  # rango 3
+      - ["Obligaciones con el público por cuentas de ahorros", obligaciones_publico_ahorro, "Obligaciones con el público por cuentas de ahorro"]  # rango 3
+      - ["Obligaciones con el público a plazo", obligaciones_publico_plazo, "Obligaciones con el público a plazo"]  # rango 3
+      - ["Obligaciones con el público restringidas", obligaciones_publico_restringidas, "Obligaciones con el público restringidas"]  # rango 3
+      - ["Obligaciones con el público a plazo con anotación en cuenta", obligaciones_publico_plazo_anotacion_cuenta, "Obligaciones con el Público a plazo con anotación en cuenta"]  # rango 3
+      - ["Cargos devengados por pagas obligaciones con el público", cargos_devengados_pagas_obligaciones_publico, "Cargos devengados por pagas obligaciones con el Público"]  # rango 3
+      - ["Cargos devengados por pagar obligaciones con el público", cargos_devengados_obligaciones_publico, "Cargos devengados por pagar de obligaciones con el público"]  # rango 3
+      - ["OBLIGACIONES CON INSTITUCIONES FISCALES", obligaciones_instituciones_fiscales, "Obligaciones con instituciones fiscales"]  # rango 2
+      - ["OBLIG. CON BANCOS Y ENT. DE FINAN.", oblig_bancos_ent_finan, "Oblig. con bancos y ent. de finan."]  # rango 2
+      - ["OTRAS CUENTAS POR PAGAR", otras_cuentas_pagar, "Otras cuentas por pagar"]  # rango 2
+      - ["PREVISIONES", previsiones, "Previsiones"]  # rango 2
+      - ["TÍTULOS VALORES EN CIRCULACIÓN", titulos_valores_circulacion, "Títulos valores en circulación"]  # rango 2
+      - ["OBLIGACIONES SUBORDINADAS", obligaciones_subordinadas, "Obligaciones subordinadas"]  # rango 2
+      - ["PATRIMONIO", patrimonio, "Patrimonio"]  # rango 1
+      - ["CAPITAL SOCIAL", capital_social, "Capital social"]  # rango 2
+      - ["APORTES NO CAPITALIZADOS", aportes_no_capitalizados, "Aportes no capitalizados"]  # rango 2
+      - ["AJUSTES AL PATRIMONIO", ajustes_patrimonio, "Ajustes al patrimonio"]  # rango 2
+      - ["RESERVAS", reservas, "Reservas"]  # rango 2
+      - ["RESULTADOS ACUMULADOS", resultados_acumulados, "Resultados acumulados"]  # rango 2
+      - ["Utilidades (pérdidas) acumuladas", utilidades_acumuladas, "Utilidades (pérdidas) acumuladas"]  # rango 3
+      - ["Utilidades (pérdidas) del período o gestión", utilidades_gestion, "Utilidades (pérdidas) de la gestión"]  # rango 3
+      - ["PASIVO Y PATRIMONIO", pasivo_patrimonio, "Pasivo y patrimonio"]  # rango 1
+    identidades:
+      - activo = disponibilidades + inversiones_temporarias + cartera + otras_cuentas_cobrar + bienes_realizables + inversiones_permanentes + bienes_uso + otros_activos
+      - cartera = cartera_vigente_total + cartera_vencida_total + cartera_ejecucion_total + productos_devengados_cartera + prevision_incobrabilidad
+      - cartera_vigente_total = cartera_atraso_hasta_30_dias + cartera_vigente + cartera_reprogramada_reestructurada_vigente
+      - cartera_vencida_total = cartera_vencida + cartera_reprogramada_reestructurada_vencida
+      - cartera_ejecucion_total = cartera_ejecucion + cartera_reprogramada_reestructurada_ejecucion
+      - pasivo = obligaciones_publico + obligaciones_instituciones_fiscales + oblig_bancos_ent_finan + otras_cuentas_pagar + previsiones + titulos_valores_circulacion + obligaciones_subordinadas
+      - obligaciones_publico = obligaciones_publico_vista + obligaciones_publico_ahorro + obligaciones_publico_plazo + obligaciones_publico_restringidas + obligaciones_publico_plazo_anotacion_cuenta + cargos_devengados_pagas_obligaciones_publico + cargos_devengados_obligaciones_publico
+      - patrimonio = capital_social + aportes_no_capitalizados + ajustes_patrimonio + reservas + resultados_acumulados
+      - resultados_acumulados = utilidades_acumuladas + utilidades_gestion
+      - pasivo_patrimonio = pasivo + patrimonio
+      - activo = pasivo_patrimonio
+  - nombre: fuera_de_balance_2004_2007
+    titulo: Cuentas contingentes y de orden (2004–2007)
+    descripcion: >-
+      Cuentas fuera de balance: compromisos contingentes y valores de terceros que la entidad registra pero que no son activo ni pasivo propios.
+    anios: [2004, 2007]
+    filas:
+      - ["CUENTAS CONTINGENTES", cuentas_contingentes, "Cuentas contingentes"]  # rango 1
+      - ["CARTAS DE CRÉDITO", cartas_credito, "Cartas de crédito"]  # rango 2
+      - ["GARANTÍAS OTORGADAS", garantias_otorgadas, "Garantías otorgadas"]  # rango 2
+      - ["DOCUMENTOS DESCONTADOS", documentos_descontados, "Documentos descontados"]  # rango 2
+      - ["LÍNEAS DE CRÉDITO COMPROMETIDAS", lineas_credito_comprometidas, "Líneas de crédito comprometidas"]  # rango 2
+      - ["OTRAS CONTINGENCIAS", otras_contingencias, "Otras contingencias"]  # rango 2
+      - ["CUENTAS DE ORDEN", cuentas_orden, "Cuentas de orden"]  # rango 1
+    identidades:
+      - cuentas_contingentes = cartas_credito + garantias_otorgadas + documentos_descontados + lineas_credito_comprometidas + otras_contingencias
+  - nombre: estado_resultados_2004_2007
+    titulo: Estado de resultados (2004–2007)
+    descripcion: >-
+      Resultados de la gestión en cadena: cada resultado es el anterior más los ingresos y menos los gastos. Los gastos se publican con signo negativo, así que las fórmulas suman.
+    anios: [2004, 2007]
+    filas:
+      - ["(+) INGRESOS FINANCIEROS", ingresos_financieros, "Ingresos financieros"]  # rango 2
+      - ["(-) GASTOS FINANCIEROS", gastos_financieros, "Gastos financieros (negativo)"]  # rango 2
+      - ["RESULTADO FINANCIERO BRUTO", resultado_financiero_bruto, "Resultado financiero bruto"]  # rango 1
+      - ["(+) ABONOS POR AJUSTES POR INFLACIÓN", abonos_ajustes_inflacion, "Abonos por ajustes por inflación"]  # rango 2
+      - ["(-) CARGOS POR AJUSTES POR INFLACIÓN", cargos_ajustes_inflacion, "Cargos por ajustes por inflación"]  # rango 2
+      - ["RESULTADO FINANCIERO ANTES DE INCOBRABLES", resultado_financiero_antes_incobrables, "Resultado financiero antes de incobrables"]  # rango 1
+      - ["(+) RECUPERACIONES DE ACTIVOS FINANCIEROS", recuperaciones_activos_financieros, "Recuperaciones de activos financieros"]  # rango 2
+      - ["(+) CARGOS POR INCOBRABILIDAD", cargos_incobrabilidad, "Cargos por incobrabilidad"]  # rango 2
+      - ["RESULTADO FINANCIERO DESPUÉS DE INCOBRABLES", resultado_financiero_despues_incobrables, "Resultado financiero después de incobrables"]  # rango 1
+      - ["(+) OTROS INGRESOS OPERATIVOS", otros_ingresos_operativos, "Otros ingresos operativos"]  # rango 2
+      - ["(-) OTROS GASTOS OPERATIVOS", otros_gastos_operativos, "Otros gastos operativos (negativo)"]  # rango 2
+      - ["RESULTADO DE OPERACIÓN BRUTO", resultado_operacion_bruto, "Resultado de operación bruto"]  # rango 1
+      - ["(-) GASTOS DE ADMINISTRACIÓN", gastos_administracion, "Gastos de administración (negativo)"]  # rango 2
+      - ["RESULTADO DE OPERACIÓN NETO ANTES DEL IUE", resultado_operacion_neto_antes_iue, "Resultado de operación neto antes del IUE"]  # rango 1
+      - ["(-) IMPUESTO SOBRE LAS UTILIDADES DE LAS EMPRESAS", impuesto_utilidades, "Impuesto sobre las utilidades (negativo)"]  # rango 2
+      - ["RESULTADO DE OPERACIÓN NETO DESPUÉS DEL IUE", resultado_operacion_neto_despues_iue, "Resultado de operación neto después del IUE"]  # rango 1
+      - ["(+/-) Ingresos (gastos) extraordinarios", extraordinarios, "Ingresos (gastos) extraordinarios"]  # rango 2
+      - ["RESULTADO DE LA GESTIÓN", resultado_gestion, "Resultado de la gestión"]  # rango 1
+      - ["(+/-) Ingresos (gastos) de gestiones anteriores", gestiones_anteriores, "Ingresos (gastos) de gestiones anteriores"]  # rango 2
+      - ["RESULTADO NETO DEL EJERCICIO", resultado_neto_ejercicio, "Resultado neto del ejercicio"]  # rango 1
+    identidades:
+      - resultado_financiero_bruto = ingresos_financieros + gastos_financieros
+      - resultado_financiero_antes_incobrables = resultado_financiero_bruto + abonos_ajustes_inflacion + cargos_ajustes_inflacion
+      - resultado_financiero_despues_incobrables = resultado_financiero_antes_incobrables + recuperaciones_activos_financieros + cargos_incobrabilidad
+      - resultado_operacion_bruto = resultado_financiero_despues_incobrables + otros_ingresos_operativos + otros_gastos_operativos
+      - resultado_operacion_neto_antes_iue = resultado_operacion_bruto + gastos_administracion
+      - resultado_operacion_neto_despues_iue = resultado_operacion_neto_antes_iue + impuesto_utilidades
+      - resultado_gestion = resultado_operacion_neto_despues_iue + extraordinarios
+      - resultado_neto_ejercicio = resultado_gestion + gestiones_anteriores
+  - nombre: situacion_patrimonial_2008
+    titulo: Estado de situación patrimonial (desde 2008)
+    descripcion: >-
+      Activo, pasivo y patrimonio al cierre de cada año. La previsión para incobrabilidad se publica con signo negativo y se suma.
+    anios: [2008, 2100]
+    avisos:
+      - 'En 2008 la columna «TOTAL» publica obligaciones subordinadas por 69.144, pero los bancos suman 7.636. Es una diferencia de la fuente.'
+    filas:
+      - ["ACTIVO", activo, "Activo"]  # rango 1
+      - ["DISPONIBILIDADES", disponibilidades, "Disponibilidades"]  # rango 2
+      - ["INVERSIONES TEMPORARIAS", inversiones_temporarias, "Inversiones temporarias"]  # rango 2
+      - ["CARTERA", cartera, "Cartera"]  # rango 2
+      - ["CARTERA VIGENTE TOTAL", cartera_vigente_total, "Cartera vigente total"]  # rango 3
+      - ["CARTERA VIGENTE", cartera_vigente, "Cartera vigente"]  # rango 4
+      - ["CARTERA REPROGRAMADA O REESTRUCTURADA VIGENTE", cartera_reprogramada_reestructurada_vigente, "Cartera reprogramada o reestructurada vigente"]  # rango 4
+      - ["CARTERA VENCIDA TOTAL", cartera_vencida_total, "Cartera vencida total"]  # rango 3
+      - ["CARTERA VENCIDA", cartera_vencida, "Cartera vencida"]  # rango 4
+      - ["CARTERA REPROGRAMADA O REESTRUCTURADA VENCIDA", cartera_reprogramada_reestructurada_vencida, "Cartera reprogramada o reestructurada vencida"]  # rango 4
+      - ["CARTERA EN EJECUCIÓN TOTAL", cartera_ejecucion_total, "Cartera en ejecución total"]  # rango 3
+      - ["CARTERA EN EJECUCIÓN", cartera_ejecucion, "Cartera en ejecución"]  # rango 4
+      - ["CARTERA REPROGRAMADA O REESTRUCTURADA EN EJECUCIÓN", cartera_reprogramada_reestructurada_ejecucion, "Cartera reprogramada o reestructurada en ejecución"]  # rango 4
+      - ["PRODUCTOS DEVENGADOS POR COBRAR CARTERA", productos_devengados_cartera, "Productos devengados por cobrar de la cartera"]  # rango 3
+      - ["(PREVISIÓN PARA INCOBRABILIDAD DE CARTERA)", prevision_incobrabilidad, "Previsión para incobrabilidad de cartera (negativo)"]  # rango 3
+      - ["OTRAS CUENTAS POR COBRAR", otras_cuentas_cobrar, "Otras cuentas por cobrar"]  # rango 2
+      - ["BIENES REALIZABLES", bienes_realizables, "Bienes realizables"]  # rango 2
+      - ["INVERSIONES PERMANENTES", inversiones_permanentes, "Inversiones permanentes"]  # rango 2
+      - ["BIENES DE USO", bienes_uso, "Bienes de uso"]  # rango 2
+      - ["OTROS ACTIVOS", otros_activos, "Otros activos"]  # rango 2
+      - ["PASIVO", pasivo, "Pasivo"]  # rango 1
+      - ["OBLIGACIONES CON EL PÚBLICO", obligaciones_publico, "Obligaciones con el público"]  # rango 2
+      - ["Obligaciones con el público a la vista", obligaciones_publico_vista, "Obligaciones con el público a la vista"]  # rango 3
+      - ["Obligaciones con el público por cuentas de ahorros", obligaciones_publico_ahorro, "Obligaciones con el público por cuentas de ahorro"]  # rango 3
+      - ["Obligaciones con el público a plazo", obligaciones_publico_plazo, "Obligaciones con el público a plazo"]  # rango 3
+      - ["Obligaciones con el público restringidas", obligaciones_publico_restringidas, "Obligaciones con el público restringidas"]  # rango 3
+      - ["Obligaciones con el público a plazo con anotación en cuenta", obligaciones_publico_plazo_anotacion_cuenta, "Obligaciones con el Público a plazo con anotación en cuenta"]  # rango 3
+      - ["Cargos devengados por pagas obligaciones con el público", cargos_devengados_pagas_obligaciones_publico, "Cargos devengados por pagas obligaciones con el Público"]  # rango 3
+      - ["OBLIGACIONES CON INSTITUCIONES FISCALES", obligaciones_instituciones_fiscales, "Obligaciones con instituciones fiscales"]  # rango 2
+      - ["OBLIGACIONES CON EMPRESAS CON participación ESTATAL", obligaciones_empresas_estatales, "Obligaciones con empresas con participación estatal"]  # rango 2
+      - ["OBLIG. CON BANCOS Y ENT. DE FINAN.", oblig_bancos_ent_finan, "Oblig. con bancos y ent. de finan."]  # rango 2
+      - ["OTRAS CUENTAS POR PAGAR", otras_cuentas_pagar, "Otras cuentas por pagar"]  # rango 2
+      - ["PREVISIONES", previsiones, "Previsiones"]  # rango 2
+      - ["TÍTULOS VALORES EN CIRCULACIÓN", titulos_valores_circulacion, "Títulos valores en circulación"]  # rango 2
+      - ["OBLIGACIONES SUBORDINADAS", obligaciones_subordinadas, "Obligaciones subordinadas"]  # rango 2
+      - ["PATRIMONIO", patrimonio, "Patrimonio"]  # rango 1
+      - ["CAPITAL SOCIAL", capital_social, "Capital social"]  # rango 2
+      - ["APORTES NO CAPITALIZADOS", aportes_no_capitalizados, "Aportes no capitalizados"]  # rango 2
+      - ["AJUSTES AL PATRIMONIO", ajustes_patrimonio, "Ajustes al patrimonio"]  # rango 2
+      - ["RESERVAS", reservas, "Reservas"]  # rango 2
+      - ["RESULTADOS ACUMULADOS", resultados_acumulados, "Resultados acumulados"]  # rango 2
+      - ["Utilidades (pérdidas) acumuladas", utilidades_acumuladas, "Utilidades (pérdidas) acumuladas"]  # rango 3
+      - ["Utilidades (pérdidas) del período o gestión", utilidades_gestion, "Utilidades (pérdidas) de la gestión"]  # rango 3
+      - ["PASIVO Y PATRIMONIO", pasivo_patrimonio, "Pasivo y patrimonio"]  # rango 1
+    identidades:
+      - activo = disponibilidades + inversiones_temporarias + cartera + otras_cuentas_cobrar + bienes_realizables + inversiones_permanentes + bienes_uso + otros_activos
+      - cartera = cartera_vigente_total + cartera_vencida_total + cartera_ejecucion_total + productos_devengados_cartera + prevision_incobrabilidad
+      - cartera_vigente_total = cartera_vigente + cartera_reprogramada_reestructurada_vigente
+      - cartera_vencida_total = cartera_vencida + cartera_reprogramada_reestructurada_vencida
+      - cartera_ejecucion_total = cartera_ejecucion + cartera_reprogramada_reestructurada_ejecucion
+      - pasivo = obligaciones_publico + obligaciones_instituciones_fiscales + obligaciones_empresas_estatales + oblig_bancos_ent_finan + otras_cuentas_pagar + previsiones + titulos_valores_circulacion + obligaciones_subordinadas
+      - obligaciones_publico = obligaciones_publico_vista + obligaciones_publico_ahorro + obligaciones_publico_plazo + obligaciones_publico_restringidas + obligaciones_publico_plazo_anotacion_cuenta + cargos_devengados_pagas_obligaciones_publico
+      - patrimonio = capital_social + aportes_no_capitalizados + ajustes_patrimonio + reservas + resultados_acumulados
+      - resultados_acumulados = utilidades_acumuladas + utilidades_gestion
+      - pasivo_patrimonio = pasivo + patrimonio
+      - activo = pasivo_patrimonio
+  - nombre: fuera_de_balance_2008
+    titulo: Cuentas contingentes y de orden (desde 2008)
+    descripcion: >-
+      Cuentas fuera de balance: compromisos contingentes y valores de terceros que la entidad registra pero que no son activo ni pasivo propios.
+    anios: [2008, 2100]
+    filas:
+      - ["CUENTAS CONTINGENTES", cuentas_contingentes, "Cuentas contingentes"]  # rango 1
+      - ["CARTAS DE CRÉDITO", cartas_credito, "Cartas de crédito"]  # rango 2
+      - ["GARANTÍAS OTORGADAS", garantias_otorgadas, "Garantías otorgadas"]  # rango 2
+      - ["DOCUMENTOS DESCONTADOS", documentos_descontados, "Documentos descontados"]  # rango 2
+      - ["LÍNEAS DE CRÉDITO COMPROMETIDAS", lineas_credito_comprometidas, "Líneas de crédito comprometidas"]  # rango 2
+      - ["OTRAS CONTINGENCIAS", otras_contingencias, "Otras contingencias"]  # rango 2
+      - ["CUENTAS DE ORDEN", cuentas_orden, "Cuentas de orden"]  # rango 1
+    identidades:
+      - cuentas_contingentes = cartas_credito + garantias_otorgadas + documentos_descontados + lineas_credito_comprometidas + otras_contingencias
+  - nombre: estado_resultados_2008
+    titulo: Estado de resultados (desde 2008)
+    descripcion: >-
+      Resultados de la gestión en cadena: cada resultado es el anterior más los ingresos y menos los gastos. Los gastos se publican con signo negativo, así que las fórmulas suman.
+    anios: [2008, 2100]
+    filas:
+      - ["(+) INGRESOS FINANCIEROS", ingresos_financieros, "Ingresos financieros"]  # rango 2
+      - ["(-) GASTOS FINANCIEROS", gastos_financieros, "Gastos financieros (negativo)"]  # rango 2
+      - ["RESULTADO FINANCIERO BRUTO", resultado_financiero_bruto, "Resultado financiero bruto"]  # rango 1
+      - ["(+) ABONOS POR DIFERENCIA DE CAMBIO Y MANTENIMIENTO DE VALOR", abonos_diferencia_cambio, "Abonos por diferencia de cambio y mantenimiento de valor"]  # rango 2
+      - ["(-) CARGOS POR DIFERENCIA DE CAMBIO Y MANTENIMIENTO DE VALOR", cargos_diferencia_cambio, "Cargos por diferencia de cambio y mantenimiento de valor"]  # rango 2
+      - ["(+) ABONOS POR AJUSTES POR INFLACIÓN", abonos_ajustes_inflacion, "Abonos por ajustes por inflación"]  # rango 2
+      - ["(-) CARGOS POR AJUSTES POR INFLACIÓN", cargos_ajustes_inflacion, "Cargos por ajustes por inflación"]  # rango 2
+      - ["RESULTADO FINANCIERO ANTES DE INCOBRABLES", resultado_financiero_antes_incobrables, "Resultado financiero antes de incobrables"]  # rango 1
+      - ["(+) RECUPERACIONES DE ACTIVOS FINANCIEROS", recuperaciones_activos_financieros, "Recuperaciones de activos financieros"]  # rango 2
+      - ["(+) CARGOS POR INCOBRABILIDAD", cargos_incobrabilidad, "Cargos por incobrabilidad"]  # rango 2
+      - ["RESULTADO FINANCIERO DESPUÉS DE INCOBRABLES", resultado_financiero_despues_incobrables, "Resultado financiero después de incobrables"]  # rango 1
+      - ["(+) OTROS INGRESOS OPERATIVOS", otros_ingresos_operativos, "Otros ingresos operativos"]  # rango 2
+      - ["(-) OTROS GASTOS OPERATIVOS", otros_gastos_operativos, "Otros gastos operativos (negativo)"]  # rango 2
+      - ["RESULTADO DE OPERACIÓN BRUTO", resultado_operacion_bruto, "Resultado de operación bruto"]  # rango 1
+      - ["(-) GASTOS DE ADMINISTRACIÓN", gastos_administracion, "Gastos de administración (negativo)"]  # rango 2
+      - ["RESULTADO DE OPERACIÓN NETO ANTES DEL IUE", resultado_operacion_neto_antes_iue, "Resultado de operación neto antes del IUE"]  # rango 1
+      - ["(-) IMPUESTO SOBRE LAS UTILIDADES DE LAS EMPRESAS", impuesto_utilidades, "Impuesto sobre las utilidades (negativo)"]  # rango 2
+      - ["RESULTADO DE OPERACIÓN NETO DESPUÉS DEL IUE", resultado_operacion_neto_despues_iue, "Resultado de operación neto después del IUE"]  # rango 1
+      - ["(+/-) Ingresos (gastos) extraordinarios", extraordinarios, "Ingresos (gastos) extraordinarios"]  # rango 2
+      - ["RESULTADO DE LA GESTIÓN", resultado_gestion, "Resultado de la gestión"]  # rango 1
+      - ["(+/-) Ingresos (gastos) de gestiones anteriores", gestiones_anteriores, "Ingresos (gastos) de gestiones anteriores"]  # rango 2
+      - ["(+/-) Ajuste contable por efecto de la inflación", ajuste_inflacion, "Ajuste contable por efecto de la inflación"]  # rango 2
+      - ["RESULTADO NETO DEL EJERCICIO", resultado_neto_ejercicio, "Resultado neto del ejercicio"]  # rango 1
+    identidades:
+      - resultado_financiero_bruto = ingresos_financieros + gastos_financieros
+      - formula: resultado_financiero_antes_incobrables = resultado_financiero_bruto + abonos_ajustes_inflacion + cargos_ajustes_inflacion
+        anios: [2008, 2008]
+      - formula: resultado_financiero_antes_incobrables = resultado_financiero_bruto + abonos_diferencia_cambio + cargos_diferencia_cambio
+        anios: [2009, 2100]
+      - resultado_financiero_despues_incobrables = resultado_financiero_antes_incobrables + recuperaciones_activos_financieros + cargos_incobrabilidad
+      - resultado_operacion_bruto = resultado_financiero_despues_incobrables + otros_ingresos_operativos + otros_gastos_operativos
+      - resultado_operacion_neto_antes_iue = resultado_operacion_bruto + gastos_administracion
+      - resultado_operacion_neto_despues_iue = resultado_operacion_neto_antes_iue + impuesto_utilidades
+      - resultado_gestion = resultado_operacion_neto_despues_iue + extraordinarios
+      - resultado_neto_ejercicio = resultado_gestion + gestiones_anteriores + ajuste_inflacion

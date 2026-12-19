@@ -1,0 +1,149 @@
+# Activos del sistema bancario (c01040107). Cuadro traspuesto: periodos en las filas y partidas en las
+# columnas. Revisado contra descarga/htm/c01040107.htm.
+
+transpuesta:
+  encabezado: A fin de
+tablas:
+- nombre: activos_1980_2011
+  titulo: Activos del sistema bancario (1980–2011)
+  descripcion: 'Activos del sistema bancario consolidado (BCB, bancos comerciales y especializados), en miles de bolivianos: activos externos netos, crédito al sector público y financiamiento al sector
+    privado. Hasta 1988 o 1989 hay un dato por año, a fin de año; después, uno por mes y el promedio del año.'
+  anios:
+  - 1980
+  - 2011
+  notas:
+  - Monetario, especializado y FONDESIF.
+  - Suma de a) Cuentas del Balance Consolidado de Bancos Especializados (disponible + otras cuentas de activo + buffer stock - caja - obligaciones con el BCB) .
+  filas:
+  - - '1'
+    - activos_externos_brutos
+    - Activos externos brutos
+  - - '2'
+    - obligaciones_externas_corto_plazo
+    - Obligaciones externas de corto plazo
+  - - '3'
+    - activos_externos_netos
+    - Activos externos netos
+  - - '4'
+    - aportes_organismos_internacionales
+    - Aportes a organismos internacionales
+  - - '5'
+    - otros_activos_mediano_largo_plazo
+    - Otros activos de mediano y largo plazo
+  - - '6'
+    - credito_gobierno_central
+    - Crédito al gobierno central
+  - - '7'
+    - credito_seguridad_social
+    - Crédito a la seguridad social
+  - - '8'
+    - credito_gobiernos_locales
+    - Crédito a gobiernos locales y regionales
+  - - '9'
+    - credito_empresas_publicas
+    - Crédito a empresas públicas
+  - - '10'
+    - credito_sector_publico
+    - Crédito al sector público
+  - - '11'
+    - prestamos_bancos_comerciales
+    - Préstamos de bancos comerciales
+  - - '12'
+    - prestamos_bancos_especializados
+    - Préstamos de bancos especializados
+  - - '13'
+    - inversiones_valores
+    - Inversiones y valores mobiliarios
+  - - '14'
+    - financiamiento_sector_privado
+    - Financiamiento al sector privado
+  - - '15'
+    - existencia_minerales
+    - Existencia de minerales
+  - - '16'
+    - otras_cuentas_activo
+    - Otras cuentas de activo
+  - - '17'
+    - total_activo
+    - Total activo (igual al total pasivo)
+  identidades:
+  - activos_externos_netos = activos_externos_brutos - obligaciones_externas_corto_plazo
+  - credito_sector_publico = credito_gobierno_central + credito_seguridad_social + credito_gobiernos_locales + credito_empresas_publicas
+  - total_activo = activos_externos_netos + aportes_organismos_internacionales + otros_activos_mediano_largo_plazo + credito_sector_publico + financiamiento_sector_privado + existencia_minerales + otras_cuentas_activo
+  - financiamiento_sector_privado = prestamos_bancos_comerciales + prestamos_bancos_especializados + inversiones_valores
+- nombre: activos_2012
+  titulo: Activos del sistema bancario (desde 2012)
+  descripcion: 'Activos del sistema bancario consolidado (BCB, bancos comerciales y especializados), en miles de bolivianos: activos externos netos, crédito al sector público y financiamiento al sector
+    privado. Hasta 1988 o 1989 hay un dato por año, a fin de año; después, uno por mes y el promedio del año.'
+  anios:
+  - 2012
+  - 2100
+  notas:
+  - Monetario, especializado y FONDESIF.
+  - Suma de a) Cuentas del Balance Consolidado de Bancos Especializados (disponible + otras cuentas de activo + buffer stock - caja - obligaciones con el BCB) .
+  columnas_cambiadas:
+  - anios: [2013, 2014]
+    columnas: {'1': '2', '2': '3', '3': '1', '6': '7', '7': '8', '8': '9', '9': '10', '10': '6', '11': '13', '13': '14',
+               '14': '15', '15': '11'}
+  avisos:
+  - 'En 2013 y 2014 la fuente publica algunas columnas en otro orden bajo el mismo encabezado: activos externos netos, brutos y obligaciones; y el crédito al sector público y el financiamiento al sector privado antes de su detalle. El paquete asigna cada valor a su partida.'
+  filas:
+  - - '1'
+    - activos_externos_brutos
+    - Activos externos brutos
+  - - '2'
+    - obligaciones_externas_corto_plazo
+    - Obligaciones externas de corto plazo
+  - - '3'
+    - activos_externos_netos
+    - Activos externos netos
+  - - '4'
+    - aportes_organismos_internacionales
+    - Aportes a organismos internacionales
+  - - '5'
+    - otros_activos_mediano_largo_plazo
+    - Otros activos de mediano y largo plazo
+  - - '6'
+    - credito_gobierno_central
+    - Crédito al gobierno central
+  - - '7'
+    - credito_seguridad_social
+    - Crédito a la seguridad social
+  - - '8'
+    - credito_gobiernos_locales
+    - Crédito a gobiernos locales y regionales
+  - - '9'
+    - credito_empresas_publicas
+    - Crédito a empresas públicas
+  - - '10'
+    - credito_sector_publico
+    - Crédito al sector público
+  - - '11'
+    - prestamos_bancos_comerciales
+    - Préstamos de bancos comerciales
+  - - '12'
+    - prestamos_bdp
+    - Préstamos del Banco de Desarrollo Productivo
+  - - '13'
+    - prestamos_bancos_especializados
+    - Préstamos de bancos especializados
+  - - '14'
+    - inversiones_valores
+    - Inversiones y valores mobiliarios
+  - - '15'
+    - financiamiento_sector_privado
+    - Financiamiento al sector privado
+  - - '16'
+    - existencia_minerales
+    - Existencia de minerales
+  - - '17'
+    - otras_cuentas_activo
+    - Otras cuentas de activo
+  - - '18'
+    - total_activo
+    - Total activo (igual al total pasivo)
+  identidades:
+  - activos_externos_netos = activos_externos_brutos - obligaciones_externas_corto_plazo
+  - credito_sector_publico = credito_gobierno_central + credito_seguridad_social + credito_gobiernos_locales + credito_empresas_publicas
+  - total_activo = activos_externos_netos + aportes_organismos_internacionales + otros_activos_mediano_largo_plazo + credito_sector_publico + financiamiento_sector_privado + existencia_minerales + otras_cuentas_activo
+  - financiamiento_sector_privado = prestamos_bancos_comerciales + prestamos_bdp + prestamos_bancos_especializados + inversiones_valores

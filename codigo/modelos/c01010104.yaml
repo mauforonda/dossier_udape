@@ -1,0 +1,146 @@
+# PIB por actividad económica a precios corrientes (c01010104). Base 1990. Revisado contra descarga/htm/c01010104.htm.
+
+tablas:
+- nombre: pib_actividad
+  titulo: PIB por actividad económica a precios corrientes
+  descripcion: Producto interno bruto por rama de actividad económica, con base 1990. El PIB a valores básicos es la suma de las industrias y de los servicios de la administración pública; los servicios
+    bancarios imputados se publican en negativo y se suman. El PIB a precios de mercado agrega los impuestos indirectos (hasta 1989 en dos partidas). Hasta 1989 la industria manufacturera se desglosa solo en dos partidas. En miles de bolivianos corrientes.
+  anios:
+  - 1980
+  - 2100
+  notas: []
+  filas:
+  - - A. INDUSTRIAS
+    - industrias
+    - Industrias
+  - - 1. AGRICULTURA, SILVICULTURA, CAZA Y PESCA
+    - agropecuario
+    - Agricultura, silvicultura, caza y pesca
+  - - '- Productos Agrícolas No Industriales'
+    - agropecuario_productos_agricolas_no_industriales
+    - Productos Agrícolas No Industriales
+  - - '- Productos Agrícolas Industriales'
+    - agropecuario_productos_agricolas_industriales
+    - Productos Agrícolas Industriales
+  - - '- Coca'
+    - agropecuario_coca
+    - Coca
+  - - '- Productos Pecuarios'
+    - agropecuario_productos_pecuarios
+    - Productos Pecuarios
+  - - '- Silvicultura, Caza y Pesca'
+    - agropecuario_silvicultura_caza_pesca
+    - Silvicultura, Caza y Pesca
+  - - 2. EXTRACCIÓN DE MINAS Y CANTERAS
+    - mineria_hidrocarburos
+    - Extracción de minas y canteras
+  - - '- Petróleo Crudo y Gas Natural'
+    - mineria_hidrocarburos_petroleo_crudo_gas_natural
+    - Petróleo Crudo y Gas Natural
+  - - '- Minerales Metálicos y No Metálicos'
+    - mineria_hidrocarburos_minerales_metalicos_no_metalicos
+    - Minerales Metálicos y No Metálicos
+  - - 3. INDUSTRIAS MANUFACTURERAS
+    - manufactura
+    - Industrias manufactureras
+  - - '- Alimentos, Bebidas y Tabaco'
+    - manufactura_alimentos_bebidas_tabaco
+    - Alimentos, bebidas y tabaco (hasta 1989)
+  - - '- Otras Industrias'
+    - manufactura_otras_industrias
+    - Otras industrias (hasta 1989)
+  - - '- Alimentos'
+    - manufactura_alimentos
+    - Alimentos
+  - - '- Bebidas y Tabaco'
+    - manufactura_bebidas_tabaco
+    - Bebidas y Tabaco
+  - - '- Textiles, Prendas de Vestir y Productos del Cuero'
+    - manufactura_textiles_prendas_vestir_productos
+    - Textiles, Prendas de Vestir y Productos del Cuero
+  - - '- Madera y Productos de Madera'
+    - manufactura_madera_productos_madera
+    - Madera y Productos de Madera
+  - - '- Productos de Refinación del Petróleo'
+    - manufactura_productos_refinacion_petroleo
+    - Productos de Refinación del Petróleo
+  - - '- Productos de Minerales no Metálicos'
+    - manufactura_productos_minerales_no_metalicos
+    - Productos de Minerales no Metálicos
+  - - '- Otras Industrias Manufactureras'
+    - manufactura_otras_industrias_manufactureras
+    - Otras Industrias Manufactureras
+  - - 4. ELECTRICIDAD, GAS Y AGUA
+    - electricidad_gas_agua
+    - Electricidad, gas y agua
+  - - 5. CONSTRUCCIÓN | 5. CONSTRUCCIÓN Y OBRAS PÚBLICAS
+    - construccion
+    - Construcción y obras públicas
+  - - 6. COMERCIO
+    - comercio
+    - Comercio
+  - - 7. TRANSPORTE, ALMACENAMIENTO Y COMUNICACIONES
+    - transporte_comunicaciones
+    - Transporte, almacenamiento y comunicaciones
+  - - '- Transporte y Almacenamiento'
+    - transporte_comunicaciones_transporte_almacenamiento
+    - Transporte y Almacenamiento
+  - - '- Comunicaciones'
+    - transporte_comunicaciones_comunicaciones
+    - Comunicaciones
+  - - INMUEBLES Y SERV. PRESTADOS A LAS EMPRESAS
+    - financieros_inmuebles
+    - Establecimientos financieros, seguros, bienes inmuebles y servicios a las empresas
+  - - '- Servicios Financieros'
+    - financieros_inmuebles_servicios_financieros
+    - Servicios Financieros
+  - - '- Servicios a las Empresas'
+    - financieros_inmuebles_servicios_empresas
+    - Servicios a las Empresas
+  - - '- Propiedad de Vivienda'
+    - financieros_inmuebles_propiedad_vivienda
+    - Propiedad de Vivienda
+  - - 9. SERVICIOS COMUNALES, SOCIALES, PERSONALES Y DOMÉSTICO
+    - servicios_comunales
+    - Servicios comunales, sociales, personales y doméstico
+  - - 10. RESTAURANTES Y HOTELES
+    - restaurantes_hoteles
+    - Restaurantes y hoteles
+  - - SERVICIOS BANCARIOS IMPUTADOS
+    - servicios_bancarios_imputados
+    - Servicios bancarios imputados (se restan)
+  - - B. SERVICIOS DE LA ADMINISTRACIÓN PÚBLICA
+    - administracion_publica
+    - Servicios de la administración pública
+  - - PIB A VALORES BÁSICOS
+    - pib_valores_basicos
+    - PIB a valores básicos
+  - - Línea Fiscal Homogénea, IVA, Otros Impuestos
+    - impuestos_linea_fiscal_iva_otros
+    - Línea fiscal homogénea, IVA y otros impuestos (hasta 1989)
+  - - Derechos Sobre Importaciones
+    - derechos_importaciones
+    - Derechos sobre importaciones (hasta 1989)
+  - - Der.s/M.IVAnd.IT y otros Imp.Indirectos
+    - impuestos_indirectos
+    - Derechos sobre importaciones, IVA no deducible, IT y otros impuestos indirectos
+  - - 'PIB: Precios de Mercado'
+    - pib
+    - PIB a precios de mercado
+  identidades:
+  - industrias = agropecuario + mineria_hidrocarburos + manufactura + electricidad_gas_agua + construccion + comercio + transporte_comunicaciones + financieros_inmuebles + servicios_comunales + restaurantes_hoteles
+    + servicios_bancarios_imputados
+  - agropecuario = agropecuario_productos_agricolas_no_industriales + agropecuario_productos_agricolas_industriales + agropecuario_coca + agropecuario_productos_pecuarios + agropecuario_silvicultura_caza_pesca
+  - mineria_hidrocarburos = mineria_hidrocarburos_petroleo_crudo_gas_natural + mineria_hidrocarburos_minerales_metalicos_no_metalicos
+  - formula: manufactura = manufactura_alimentos + manufactura_bebidas_tabaco + manufactura_textiles_prendas_vestir_productos + manufactura_madera_productos_madera + manufactura_productos_refinacion_petroleo
+      + manufactura_productos_minerales_no_metalicos + manufactura_otras_industrias_manufactureras
+    anios: [1990, 2100]
+  - formula: manufactura = manufactura_alimentos_bebidas_tabaco + manufactura_otras_industrias
+    anios: [1980, 1989]
+  - transporte_comunicaciones = transporte_comunicaciones_transporte_almacenamiento + transporte_comunicaciones_comunicaciones
+  - financieros_inmuebles = financieros_inmuebles_servicios_financieros + financieros_inmuebles_servicios_empresas + financieros_inmuebles_propiedad_vivienda
+  - pib_valores_basicos = industrias + administracion_publica
+  - formula: pib = pib_valores_basicos + impuestos_indirectos
+    anios: [1990, 2100]
+  - formula: pib = pib_valores_basicos + impuestos_linea_fiscal_iva_otros + derechos_importaciones
+    anios: [1980, 1989]

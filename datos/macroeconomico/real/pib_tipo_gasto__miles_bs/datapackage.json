@@ -1,0 +1,179 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "pib_tipo_gasto__miles_bs",
+  "title": "Producto interno bruto por tipo de gasto",
+  "description": "Datos de 1980 a 2024, en miles de bolivianos. Cuadro contable en una tabla, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "real",
+    "producto_interno_bruto"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01010109.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01010109",
+    "area": "macroeconomico",
+    "subarea": "real",
+    "actividad": "PRODUCTO INTERNO BRUTO",
+    "titulo_fuente": "PRODUCTO INTERNO BRUTO POR TIPO DE GASTO",
+    "detalle_fuente": "(En miles de bolivianos) (1980 - 2024)",
+    "actualizado_en_fuente": "2026-10-18",
+    "descargado": "2026-11-29T18:47:48Z",
+    "sha256_htm": "1f289cb5ea52c520f64f813c8acd060f073903a9c663c3dbf2ddd37cfdcf522e"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En miles de bolivianos"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Instituto Nacional de Estadística (INE)."
+  ],
+  "x-notas-generales": [
+    "I.P.S.F.L: Instituciones Privadas Sin Fines de Lucro."
+  ],
+  "x-modelo": "codigo/modelos/c01010109.yaml",
+  "x-periodo": {
+    "inicio": 1980,
+    "fin": 2024,
+    "frecuencia": "anual"
+  },
+  "x-filas": 315,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Gasto de consumo final de la administración pública» en la tabla «PIB por tipo de gasto a precios corrientes»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/real/pib_tipo_gasto__miles_bs/pib_gasto.parquet'\nwhere variable = 'consumo_gobierno'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación PIB a precios de mercado = Gasto de consumo final de la administración pública + Gasto de consumo final de los hogares + Variación de existencias + Formación bruta de capital fijo + Exportaciones de bienes y servicios − Importaciones de bienes y servicios (se restan)",
+      "sql": "with t as (\n  pivot (select anio, variable, valor\n         from 'datos/macroeconomico/real/pib_tipo_gasto__miles_bs/pib_gasto.parquet')\n  on variable using first(valor)\n)\nselect anio, pib as publicado, consumo_gobierno + consumo_hogares + variacion_existencias + formacion_bruta_capital_fijo + exportaciones - importaciones as calculado\nfrom t\norder by anio;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "pib_gasto",
+      "title": "PIB por tipo de gasto a precios corrientes",
+      "description": "Producto interno bruto por tipo de gasto, con base 1990. Las importaciones se publican en positivo y se restan. En miles de bolivianos corrientes.",
+      "path": "pib_gasto.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3535,
+      "hash": "sha256:ac6e669a98112010f8463c73c55d8bf1f39a58a6f48d00e26972e6aaf7cdeb73",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "consumo_gobierno",
+              "consumo_hogares",
+              "variacion_existencias",
+              "formacion_bruta_capital_fijo",
+              "exportaciones",
+              "importaciones",
+              "pib"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1980,
+        "fin": 2024,
+        "frecuencia": "anual",
+        "anios_preliminares": [
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024
+        ]
+      },
+      "x-filas": 315,
+      "x-variables": [
+        {
+          "nombre": "consumo_gobierno",
+          "rotulo": "Gasto de consumo final de la administración pública",
+          "rotulo_fuente": "GASTO DE CONSUMO FINAL DE LA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "consumo_hogares",
+          "rotulo": "Gasto de consumo final de los hogares",
+          "rotulo_fuente": "GASTO DE CONSUMO FINAL DE LOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "variacion_existencias",
+          "rotulo": "Variación de existencias",
+          "rotulo_fuente": "VARIACIÓN DE EXISTENCIAS | VARIACION DE EXISTENCIAS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "formacion_bruta_capital_fijo",
+          "rotulo": "Formación bruta de capital fijo",
+          "rotulo_fuente": "FORMACIÓN BRUTA DE CAPITAL FIJO | FORMACION BRUTA DE CAPITAL FIJO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "exportaciones",
+          "rotulo": "Exportaciones de bienes y servicios",
+          "rotulo_fuente": "EXPORTACIONES DE BIENES Y SERVICIOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "importaciones",
+          "rotulo": "Importaciones de bienes y servicios (se restan)",
+          "rotulo_fuente": "Menos : IMPORTACIONES DE BIENES Y SERVICIOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "pib",
+          "rotulo": "PIB a precios de mercado",
+          "rotulo_fuente": "PIB a Precios de Mercado",
+          "tipo": "compuesta"
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "pib = consumo_gobierno + consumo_hogares + variacion_existencias + formacion_bruta_capital_fijo + exportaciones - importaciones",
+          "comprobada_en": 45,
+          "no_cumple": [],
+          "texto": "PIB a precios de mercado = Gasto de consumo final de la administración pública + Gasto de consumo final de los hogares + Variación de existencias + Formación bruta de capital fijo + Exportaciones de bienes y servicios − Importaciones de bienes y servicios (se restan)"
+        }
+      ]
+    }
+  ]
+}

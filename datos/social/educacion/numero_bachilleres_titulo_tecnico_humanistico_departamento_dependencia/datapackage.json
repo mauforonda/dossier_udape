@@ -1,0 +1,123 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "numero_bachilleres_titulo_tecnico_humanistico_departamento_dependencia",
+  "title": "Número bachilleres con título técnico - humanístico, según departamento y dependencia",
+  "description": "Datos anuales de 2015 a 2025, en número (según el título). Desagregado por `departamento`, `concepto`.",
+  "keywords": [
+    "social",
+    "educacion",
+    "educacion_regular"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03030221.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03030221",
+    "area": "social",
+    "subarea": "educacion",
+    "actividad": "EDUCACIÓN REGULAR",
+    "titulo_fuente": "NÚMERO BACHILLERES CON TÍTULO TÉCNICO - HUMANÍSTICO, SEGÚN DEPARTAMENTO Y DEPENDENCIA",
+    "detalle_fuente": "(2015 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:48Z",
+    "sha256_htm": "3b0d83c0f3a3ad2b4b08c96d4d340634043c586082d0bf4e064637b2ff25d6ad"
+  },
+  "x-periodo": {
+    "inicio": 2015,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2025
+    ]
+  },
+  "x-territorio": "departamento",
+  "x-unidades": [
+    "Número (según el título)"
+  ],
+  "x-filas": 198,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Las filas de total de la fuente que coinciden con la suma de los departamentos se retiraron: obtenga el total sumando."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Fiscal» (Beni)",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/social/educacion/numero_bachilleres_titulo_tecnico_humanistico_departamento_dependencia/datos.parquet'\nwhere departamento = 'Beni'\n  and concepto = 'Fiscal'\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025",
+      "sql": "select departamento, valor\nfrom 'datos/social/educacion/numero_bachilleres_titulo_tecnico_humanistico_departamento_dependencia/datos.parquet'\nwhere concepto = 'Fiscal'\n  and departamento is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/educacion/numero_bachilleres_titulo_tecnico_humanistico_departamento_dependencia/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Educación (ME)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2294,
+      "hash": "sha256:384f62d5d3210162263241e4bada5cf9d53fdcef135ad616cc2baff848a3a84e",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Fiscal",
+              "Privada"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (número (según el título)). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          }
+        ]
+      }
+    }
+  ]
+}

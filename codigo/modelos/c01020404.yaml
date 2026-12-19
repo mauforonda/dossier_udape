@@ -1,0 +1,122 @@
+# Asignación de recursos HIPC II según departamento (c01020404). Un bloque por departamento.
+# Revisado contra descarga/htm/c01020404.htm.
+
+paneles: [0, 15]
+bloque_por:
+  nombre: departamento
+  valores:
+    BOLIVIA: total
+    CHUQUISACA: chuquisaca
+    LA PAZ: la_paz
+    COCHABAMBA: cochabamba
+    ORURO: oruro
+    POTOSÍ: potosi
+    TARIJA: tarija
+    SANTA CRUZ: santa_cruz
+    BENI: beni
+    PANDO: pando
+  etiquetas:
+    total: Bolivia
+    chuquisaca: Chuquisaca
+    la_paz: La Paz
+    cochabamba: Cochabamba
+    oruro: Oruro
+    potosi: Potosí
+    tarija: Tarija
+    santa_cruz: Santa Cruz
+    beni: Beni
+    pando: Pando
+tablas:
+- nombre: hipc_ii
+  titulo: Asignación de recursos HIPC II por departamento y sector
+  descripcion: 'Recursos del alivio HIPC II asignados a cada departamento, en millones de bolivianos: saldo inicial, desembolsos, recursos disponibles y gastos en salud, educación e infraestructura, y la
+    proporción gastada. Bolivia es la suma de los departamentos.'
+  anios:
+  - 2001
+  - 2100
+  dimensiones:
+    sector:
+      total: Total
+      salud: Salud
+      educacion: Educación
+      infraestructura: Infraestructura
+  filas:
+  - - Saldo Inicial
+    - saldo_inicial
+    - Saldo inicial
+    - total
+  - - Desembolsos
+    - desembolsos
+    - Desembolsos
+    - total
+  - - Recursos Disponibles
+    - recursos_disponibles
+    - Recursos disponibles
+    - total
+  - - Salud
+    - recursos_disponibles
+    - null
+    - salud
+  - - Educación
+    - recursos_disponibles
+    - null
+    - educacion
+  - - Infraestructura
+    - recursos_disponibles
+    - null
+    - infraestructura
+  - - Gastos
+    - gastos
+    - Gastos
+    - total
+  - - Salud
+    - gastos
+    - null
+    - salud
+  - - Educación
+    - gastos
+    - null
+    - educacion
+  - - Infraestructura
+    - gastos
+    - null
+    - infraestructura
+  - - Rel.Gastos/Rec.Disponib.
+    - relacion_gastos_recursos
+    - Gastos como porcentaje de los recursos disponibles
+    - total
+  - - Salud (%)
+    - relacion_gastos_recursos
+    - null
+    - salud
+  - - Educación (%)
+    - relacion_gastos_recursos
+    - null
+    - educacion
+  - - Infraestructura (%)
+    - relacion_gastos_recursos
+    - null
+    - infraestructura
+  identidades:
+  - formula: recursos_disponibles = saldo_inicial + desembolsos
+    donde:
+      sector: total
+  - formula: total = salud + educacion + infraestructura
+    entre: sector
+    donde:
+      variable: recursos_disponibles
+  - formula: total = salud + educacion + infraestructura
+    entre: sector
+    donde:
+      variable: gastos
+  - relacion_gastos_recursos = 100 * gastos / recursos_disponibles
+  - formula: total = chuquisaca + la_paz + cochabamba + oruro + potosi + tarija + santa_cruz + beni + pando
+    entre: departamento
+    donde:
+      variable: gastos
+      sector: total
+  - formula: total = chuquisaca + la_paz + cochabamba + oruro + potosi + tarija + santa_cruz + beni + pando
+    entre: departamento
+    donde:
+      variable: desembolsos
+      sector: total

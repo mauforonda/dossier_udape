@@ -1,0 +1,121 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "numero_graduados_tercero_primaria_programa_post_alfabetizacion",
+  "title": "Número de graduados de tercero de primaria del programa de post-alfabetización, según departamento y sexo",
+  "description": "Datos anuales de 2011 a 2024, en número (según el título). Desagregado por `departamento`, `sexo`.",
+  "keywords": [
+    "social",
+    "educacion",
+    "educacion_alternativa"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03030309.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03030309",
+    "area": "social",
+    "subarea": "educacion",
+    "actividad": "EDUCACIÓN ALTERNATIVA",
+    "titulo_fuente": "NÚMERO DE GRADUADOS DE TERCERO DE PRIMARIA DEL PROGRAMA DE POST-ALFABETIZACIÓN, SEGÚN DEPARTAMENTO Y SEXO",
+    "detalle_fuente": "(2011 - 2024)",
+    "actualizado_en_fuente": "2025-08-27",
+    "descargado": "2026-11-29T18:48:52Z",
+    "sha256_htm": "90d07419317bb266c5f20b4ff3468742c68985db2f69449557e737666daf7404"
+  },
+  "x-periodo": {
+    "inicio": 2011,
+    "fin": 2024,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "departamento",
+  "x-unidades": [
+    "Número (según el título)"
+  ],
+  "x-filas": 378,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `sexo`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas de total de la fuente que coinciden con la suma de los departamentos se retiraron: obtenga el total sumando.",
+    "Una fila con `sexo` nulo no distingue esa dimensión: es el total o el promedio de sus categorías."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Beni»",
+      "sql": "select anio, valor\nfrom 'datos/social/educacion/numero_graduados_tercero_primaria_programa_post_alfabetizacion/datos.parquet'\nwhere departamento = 'Beni'\n  and sexo is null\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2024",
+      "sql": "select departamento, valor\nfrom 'datos/social/educacion/numero_graduados_tercero_primaria_programa_post_alfabetizacion/datos.parquet'\nwhere sexo is null\n  and departamento is not null\n  and anio = 2024\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Educación (ME)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "Nota: El Decreto Supremo N° 004 de 11 de febrero de 2009 crea el Programa Nacional de Post Alfabetización - PNP “Yo, Sí Puedo Seguir”, bajo responsabilidad de la Dirección General de Postalfabetización, dependiente del Viceministerio de Educación Alternativa y Especial del Ministerio de Educación."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2917,
+      "hash": "sha256:43398387596ce368cf400ea30b98d3259253f0f6873a6ef1945e5d10f20935c4",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Sexo: Hombres o Mujeres.",
+            "categories": [
+              "Hombres",
+              "Mujeres"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (número (según el título)). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

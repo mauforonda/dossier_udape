@@ -1,0 +1,252 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "superficie_cosechada_productos_agricolas__incidencias",
+  "title": "Superficie cosechada de productos agrícolas",
+  "description": "Datos anuales de 1981 a 2025. Desagregado por `concepto`.",
+  "keywords": [
+    "sectorial",
+    "agropecuario_y_forestal",
+    "actividad_agropecuario_y_forestal"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c02040104.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c02040104",
+    "area": "sectorial",
+    "subarea": "agropecuario_y_forestal",
+    "actividad": "ACTIVIDAD AGROPECUARIO Y FORESTAL",
+    "titulo_fuente": "SUPERFICIE COSECHADA DE PRODUCTOS AGRÍCOLAS",
+    "detalle_fuente": "(Incidencias) (1981 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:34Z",
+    "sha256_htm": "dde58825d230528a1402a617fb52a37fb99c9526804e15cb3b4f862fc4bb2f3c"
+  },
+  "x-periodo": {
+    "inicio": 1981,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-filas": 2160,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`, `concepto_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «CEREALES»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/sectorial/agropecuario_y_forestal/superficie_cosechada_productos_agricolas__incidencias/datos.parquet'\nwhere concepto_ruta = 'CEREALES'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto_ruta` en 2025",
+      "sql": "select concepto_ruta, valor\nfrom 'datos/sectorial/agropecuario_y_forestal/superficie_cosechada_productos_agricolas__incidencias/datos.parquet'\nwhere not es_agregado\n  and concepto_ruta is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/sectorial/agropecuario_y_forestal/superficie_cosechada_productos_agricolas__incidencias/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Instituto Nacional de Estadística (INE).",
+    "Fuente: Instituto Nacional de Estadística (INE) - Ministerio de Desarrollo Productivo y Agua."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "Se incluye información de la campaña de invierno anterior.",
+      "marca_filas": true
+    },
+    {
+      "id": "2",
+      "texto": "Se incorpora al tabaco en toda la serie.",
+      "marca_filas": true
+    },
+    {
+      "id": "3",
+      "texto": "A partir del 2019, se incorpora datos de Chía.",
+      "marca_filas": true
+    },
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "n.d. : No disponible.",
+    "Nota: Para algunas gestiones las incidencias dentro de cada grupo no suman el total de la incidencia del grupo, dado que al existir datos no disponibles para algunos productos existe un cambio en la estructura dentro el grupo."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 8307,
+      "hash": "sha256:9c8045ad6d70b1e52045add3bbdd8f99af92670bfde0faeb154c690bd0c8bfa7",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "CEREALES",
+              "Arroz",
+              "Cebada Grano",
+              "Maiz Grano",
+              "Quinua",
+              "Sorgo Grano",
+              "Trigo",
+              "Otros Cereales",
+              "ESTIMULANTES",
+              "Cacao",
+              "Café Grano",
+              "Te",
+              "FORRAJES",
+              "Alfalfa",
+              "Cebada Berza",
+              "Otros Forrajes",
+              "FRUTAS",
+              "Banano y Plátano",
+              "Durazno",
+              "Mandarina",
+              "Naranja",
+              "Piña",
+              "Uva",
+              "Otras Frutas",
+              "HORTALIZAS",
+              "Ajo",
+              "Arveja Verde",
+              "Cebolla",
+              "Frejol y Poroto",
+              "Haba Verde",
+              "Maiz Choclo",
+              "Tomate",
+              "Zanahoria",
+              "Otras Hortalizas",
+              "INDUSTRIALES",
+              "Algodón Fibra",
+              "Caña de Azúcar",
+              "Girasol",
+              "Mani",
+              "Soya",
+              "Sesamo",
+              "Otros Indust.",
+              "TUBÉRCULOS",
+              "Oca",
+              "Papa",
+              "Yuca",
+              "Otros Tubérculos",
+              "TOTAL AGRÍCOLA"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "CEREALES",
+              "CEREALES > Arroz",
+              "CEREALES > Cebada Grano",
+              "CEREALES > Maiz Grano",
+              "CEREALES > Quinua",
+              "CEREALES > Sorgo Grano",
+              "CEREALES > Trigo",
+              "CEREALES > Otros Cereales",
+              "ESTIMULANTES",
+              "ESTIMULANTES > Cacao",
+              "ESTIMULANTES > Café Grano",
+              "ESTIMULANTES > Te",
+              "FORRAJES",
+              "FORRAJES > Alfalfa",
+              "FORRAJES > Cebada Berza",
+              "FORRAJES > Otros Forrajes",
+              "FRUTAS",
+              "FRUTAS > Banano y Plátano",
+              "FRUTAS > Durazno",
+              "FRUTAS > Mandarina",
+              "FRUTAS > Naranja",
+              "FRUTAS > Piña",
+              "FRUTAS > Uva",
+              "FRUTAS > Otras Frutas",
+              "HORTALIZAS",
+              "HORTALIZAS > Ajo",
+              "HORTALIZAS > Arveja Verde",
+              "HORTALIZAS > Cebolla",
+              "HORTALIZAS > Frejol y Poroto",
+              "HORTALIZAS > Haba Verde",
+              "HORTALIZAS > Maiz Choclo",
+              "HORTALIZAS > Tomate",
+              "HORTALIZAS > Zanahoria",
+              "HORTALIZAS > Otras Hortalizas",
+              "INDUSTRIALES",
+              "INDUSTRIALES > Algodón Fibra",
+              "INDUSTRIALES > Caña de Azúcar",
+              "INDUSTRIALES > Girasol",
+              "INDUSTRIALES > Mani",
+              "INDUSTRIALES > Soya",
+              "INDUSTRIALES > Sesamo",
+              "INDUSTRIALES > Otros Indust.",
+              "TUBÉRCULOS",
+              "TUBÉRCULOS > Oca",
+              "TUBÉRCULOS > Papa",
+              "TUBÉRCULOS > Yuca",
+              "TUBÉRCULOS > Otros Tubérculos",
+              "TOTAL AGRÍCOLA"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

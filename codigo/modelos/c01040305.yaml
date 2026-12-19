@@ -1,0 +1,32 @@
+# Situación del encaje legal del sistema bancario en moneda nacional con mantenimiento de valor respecto a la Unidad de Fomento de Vivienda (UFV) (c01040305). Cuadro traspuesto: cada fila
+# es un periodo de constitución de dos semanas, con su primera y última fecha. Revisado contra descarga/htm/c01040305.htm.
+
+transpuesta:
+  encabezado: Periodo de Constitución
+  periodo: fechas
+tablas:
+- nombre: encaje_legal
+  titulo: Situación del encaje legal del sistema bancario en moneda nacional con mantenimiento de valor respecto a la Unidad de Fomento de Vivienda (UFV)
+  descripcion: 'Encaje legal requerido y constituido por el sistema bancario para los depósitos en moneda nacional con mantenimiento de valor respecto a la Unidad de Fomento de Vivienda (UFV), en miles de bolivianos, por periodo de constitución de dos semanas. El encaje se constituye en títulos y en efectivo; el saldo es el excedente (positivo) o la deficiencia (negativo).'
+  anios: [1998, 2100]
+  dimensiones:
+    instrumento:
+      titulos: Títulos
+      efectivo: Efectivo
+      total: Total
+  avisos:
+  - 'En pocas filas la fuente escribe mal el mes de la última fecha del periodo (por ejemplo, «29 Nov – 12 Nov»). En esos casos la última fecha es el primer día con ese número después del inicio. Si la fuente repite un periodo, se guarda una sola vez.'
+  filas:
+  - ['2', requerido, 'Encaje requerido', titulos]
+  - ['3', constituido, 'Encaje constituido', titulos]
+  - ['4', saldo, 'Saldo: constituido menos requerido', titulos]
+  - ['5', requerido, null, efectivo]
+  - ['6', constituido, null, efectivo]
+  - ['7', saldo, null, efectivo]
+  - ['8', requerido, null, total]
+  - ['9', constituido, null, total]
+  - ['10', saldo, null, total]
+  identidades:
+  - saldo = constituido - requerido
+  - formula: total = titulos + efectivo
+    entre: instrumento

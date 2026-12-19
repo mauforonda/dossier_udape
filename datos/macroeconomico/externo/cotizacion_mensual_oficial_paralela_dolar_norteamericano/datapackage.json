@@ -1,0 +1,148 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "cotizacion_mensual_oficial_paralela_dolar_norteamericano",
+  "title": "Cotización mensual oficial y paralela del dólar norteamericano",
+  "description": "Datos mensuales de 1957 a 2025, en bolivianos por dólar; en porcentaje. Desagregado por `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "externo",
+    "tipo_de_cambio"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01020101.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01020101",
+    "area": "macroeconomico",
+    "subarea": "externo",
+    "actividad": "TIPO DE CAMBIO",
+    "titulo_fuente": "COTIZACIÓN MENSUAL OFICIAL Y PARALELA DEL DÓLAR NORTEAMERICANO",
+    "detalle_fuente": "(Bolivianos por dólar) (1957 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:47:50Z",
+    "sha256_htm": "9c318b390ba2466bc497ea2c98b2370a77bbfb3383b1b27d04b5490481794a4d"
+  },
+  "x-periodo": {
+    "inicio": 1957,
+    "fin": 2025,
+    "frecuencia": "mensual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "Bolivianos por dólar",
+    "En porcentaje"
+  ],
+  "x-filas": 3610,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `mes`, `medida`, `unidad`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "La unidad es relativa (porcentaje, índice, tasa, precio o promedio): no sume los valores entre filas.",
+    "El cuadro mezcla unidades: filtre por `unidad` antes de comparar o sumar.",
+    "Una fila con `mes` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «VENTA»",
+      "sql": "select anio, mes, valor\nfrom 'datos/macroeconomico/externo/cotizacion_mensual_oficial_paralela_dolar_norteamericano/datos.parquet'\nwhere medida = 'MERCADO OFICIAL > VENTA'\n  and unidad = 'Bolivianos por dólar'\n  and es_agregado = false\n  and mes is not null\norder by anio, mes;"
+    },
+    {
+      "titulo": "Comparar por `medida` en 2025, mes 12",
+      "sql": "select medida, valor\nfrom 'datos/macroeconomico/externo/cotizacion_mensual_oficial_paralela_dolar_norteamericano/datos.parquet'\nwhere unidad = 'Bolivianos por dólar'\n  and es_agregado = false\n  and medida is not null\n  and anio = 2025\n  and mes = 12\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: UDAPE, elaborado con base en información del Banco Central de Bolivia (BCB)."
+  ],
+  "x-notas": [
+    {
+      "id": "1.1",
+      "texto": "Decreto Supremo No. 06161 del 13 de julio de 1962, por el cual se cambiaba la denominación monetaria de boliviano a peso boliviano",
+      "marca_filas": true
+    },
+    {
+      "id": "1.2",
+      "texto": "Con la Ley N°901 de noviembre de 1986 se sustituyó el \"Peso Boliviano\" por el \"Boliviano\" (1 Bs. = 1.000.000 de Pesos Bolivianos).",
+      "marca_filas": false
+    },
+    {
+      "id": "2",
+      "texto": "El artículo 1 establece la creación del Boliviano (Bs) cuya circulación en calidad de curso legal y forzoso fue a partir del 1ro de enero de 1987.",
+      "marca_filas": true
+    }
+  ],
+  "x-notas-generales": [
+    "Nota: Los datos en negrilla para cada año representan el promedio anual de las cotizaciones de compra y venta, según la columna.",
+    "Para las depreciaciones, los datos en negrilla corresponden a la variación del promedio del tipo de cambio de venta anual.",
+    "(1 $Bs. = 1.000 Bolivianos)."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 8515,
+      "hash": "sha256:aeebc23fc5eba3f3f7f4db1163e5cb3c0d448cfd0821e21c5aca064e6701fd4e",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "MERCADO OFICIAL > COMPRA",
+              "MERCADO OFICIAL > VENTA",
+              "VARIACIÓN MENSUAL DEL TC OFICIAL VENTA",
+              "MERCADO PARALELO > VENTA",
+              "MERCADO PARALELO > COMPRA"
+            ]
+          },
+          {
+            "name": "unidad",
+            "type": "string",
+            "description": "Unidad del valor de la fila.",
+            "categories": [
+              "Bolivianos por dólar",
+              "En porcentaje"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

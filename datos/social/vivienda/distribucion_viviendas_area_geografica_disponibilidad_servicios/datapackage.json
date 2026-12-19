@@ -1,0 +1,312 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "distribucion_viviendas_area_geografica_disponibilidad_servicios",
+  "title": "Distribución de viviendas por área geográfica, según disponibilidad de servicios básicos",
+  "description": "Datos anuales de 1992 a 2025, en porcentaje. Desagregado por `area_geografica`, `concepto`.",
+  "keywords": [
+    "social",
+    "vivienda",
+    "vivienda_y_servicios_basicos"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03050101.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03050101",
+    "area": "social",
+    "subarea": "vivienda",
+    "actividad": "VIVIENDA Y SERVICIOS BÁSICOS",
+    "titulo_fuente": "DISTRIBUCIÓN DE VIVIENDAS POR ÁREA GEOGRÁFICA, SEGÚN DISPONIBILIDAD DE SERVICIOS BÁSICOS",
+    "detalle_fuente": "(En porcentaje) (1992 - 2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:48:58Z",
+    "sha256_htm": "3f8455ea21850f661231807d630a00c665a1c7d2c93c174cbfb389c07a2aa810"
+  },
+  "x-periodo": {
+    "inicio": 1992,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_sin_datos": [
+      1993,
+      1994,
+      1995,
+      1998,
+      2003,
+      2004,
+      2010
+    ],
+    "anios_preliminares": [
+      2025
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En porcentaje"
+  ],
+  "x-filas": 3489,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `periodo`, `area_geografica`, `concepto`, `concepto_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "La unidad es relativa (porcentaje, índice, tasa, precio o promedio): no sume los valores entre filas.",
+    "`area_geografica` nulo: la fila no se desglosa por esa dimensión; es total solo si `es_agregado = true`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Desagüe del servicio sanitario»",
+      "sql": "select anio, periodo, valor, preliminar\nfrom 'datos/social/vivienda/distribucion_viviendas_area_geografica_disponibilidad_servicios/datos.parquet'\nwhere area_geografica is null\n  and concepto_ruta = 'Desagüe del servicio sanitario'\n  and es_agregado = true\norder by anio, periodo;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/social/vivienda/distribucion_viviendas_area_geografica_disponibilidad_servicios/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Instituto Nacional de Estadística (INE), Censo Nacional de Población y Vivienda (CNPV) 1992, Encuesta Nacional de Empleo Junio-1996 y 1997, Encuesta de Hogares - Programa Medición de Condiciones de Vida, Noviembre-Diciembre de 1999, 2000 y 2001.",
+    "Fuente: Instituto Nacional de Estadística (INE), Censo Nacional de Población y Vivienda (CNPV) 2001, Encuesta de Hogares - Programa Medición de Condiciones de Vida, Noviembre-Diciembre de 2002, Encuesta de Hogares 2003 - 2004, 2005, 2006 y 2007.",
+    "Fuente: Instituto Nacional de Estadística (INE), Encuesta de Hogares 2008, 2009, 2011, 2012, 2013 y 2014.",
+    "Fuente: Instituto Nacional de Estadística (INE), Encuesta de Hogares 2015, 2016, 2017, 2018, 2019 y 2020.",
+    "Fuente: Instituto Nacional de Estadística (INE), Encuesta de Hogares 2021, 2022, 2023, 2024 y 2025."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "Los datos correspondientes a la gestión 1996 y 1997, incluyen abastecimiento de agua por pileta pública.",
+      "marca_filas": true
+    },
+    {
+      "id": "2",
+      "texto": "Los datos correspondientes a la gestión 1996 y 1997, incluyen abastecimiento de agua por pozo o noria sin bomba.",
+      "marca_filas": true
+    },
+    {
+      "id": "3",
+      "texto": "Los datos correspondientes a la gestión 1996 y 1997, incluyen abastecimiento de agua por lago, laguna y curiche.",
+      "marca_filas": true
+    },
+    {
+      "id": "4",
+      "texto": "Si el abastecimiento se realiza por fuentes distintas a las anteriormente mencionadas. Ej: agua de lluvia.",
+      "marca_filas": true
+    },
+    {
+      "id": "5.1",
+      "texto": "Para las gestiones 2000-2004 se utiliza una sola pregunta \"tiene el hogar servicio de teléfono fijo o celular\". Para las gestiones 2005-2011 se pregunta por separado \" tiene servicio telefónico fijo\" y \"tiene servicio telefónico celular\". Para las gestiones 2012-2016, la pregunta sobre telefonía fija está relacionada al hogar y la pregunta sobre telefonía celular a cada uno de los miembros del hogar.",
+      "marca_filas": true
+    },
+    {
+      "id": "5.2",
+      "texto": "Para las gestiones 2000-2004 se utiliza una sola pregunta \"tiene el hogar servicio de teléfono fijo o celular\". Para las gestiones 2005-2011 se pregunta por separado \" tiene servicio telefónico fijo\" y \"tiene servicio telefónico celular\". Desde la getión 2012, la pregunta sobre telefonía fija está relacionada al hogar y la pregunta sobre telefonía celular a cada uno de los miembros del hogar.",
+      "marca_filas": true
+    },
+    {
+      "id": "6.1",
+      "texto": "Para las gestiones 2012, 2013, 2014 se cambiaron las preguntas de agua y saneamiento básico, razón por la cual las categorías difieren de los años anteriores.",
+      "marca_filas": true
+    },
+    {
+      "id": "6.2",
+      "texto": "Desde la gestón 2012 se cambiaron las preguntas de agua y saneamiento básico, razón por la cual las categorías difieren de los años anteriores.",
+      "marca_filas": true
+    },
+    {
+      "id": "*",
+      "texto": "Información recalculada con las bases de datos que contienen factores de expansión en base al Censo de Población y Vivienda 2012.",
+      "marca_filas": true
+    },
+    {
+      "id": "7",
+      "texto": "Se incorporó \"cosecha de agua\" como nueva categoría dentro de la procedencia de agua a partir de la Encueta de Hogares del año 2018.",
+      "marca_filas": true
+    },
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    },
+    {
+      "id": "8",
+      "texto": "A partir de la gestión 2022 la categoría \"Pozo protegido\" incorpora las opciones de respuesta \"pozo perforado o entubado, con bomba\" y \"pozo protegido, con bomba\".",
+      "marca_filas": true
+    }
+  ],
+  "x-notas-generales": [
+    "n.d.: No disponible.",
+    "Nota: A partir del año 2016 se consideran factores de expansión basados en las Estimaciones y Proyecciones de Población Revisión 2025."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 11319,
+      "hash": "sha256:5ce58b291244fa62935de6a93dab471a6996f3a9474623713c81eb8d2f436836",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.",
+            "categories": [
+              "CNPV 1992",
+              "CNPV-2001",
+              "2003-2004"
+            ]
+          },
+          {
+            "name": "area_geografica",
+            "type": "string",
+            "description": "Área geográfica: Urbana o Rural.",
+            "categories": [
+              "Urbana",
+              "Rural"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Procedencia de agua",
+              "Red por cañería hasta la edificación",
+              "Pileta pública",
+              "Pozo o noria con bomba",
+              "Pozo o noria sin bomba",
+              "Río, vertiente, acequia",
+              "Lago, laguna, curiche",
+              "Carro repartidor (aguatero)",
+              "Otro",
+              "Distribución de agua por cañería",
+              "Dentro de la vivienda",
+              "Fuera de la vivienda",
+              "No tiene distribución de agua por cañería",
+              "Disponibilidad de servicio sanitario",
+              "Si tiene (c/s descarga instantánea)",
+              "No tiene",
+              "Uso del servicio sanitario",
+              "Privado",
+              "Compartido",
+              "No tiene servicio sanitario",
+              "Desagüe del servicio sanitario",
+              "Alcantarillado",
+              "Cámara Séptica",
+              "Pozo ciego",
+              "Superficie (calle, río)",
+              "No tiene baño",
+              "Energía eléctrica",
+              "Tiene",
+              "Combustible utilizado para cocinar",
+              "Leña",
+              "Guano, bosta o taquia",
+              "Kerosene",
+              "Gas (garrafa o por cañería)",
+              "Electricidad",
+              "No cocina",
+              "Servicio telefónico (fijo o móvil)",
+              "Si tiene",
+              "Pozo protegido",
+              "Pozo no protegido",
+              "Pozo de absorción",
+              "Baño sin descarga de agua",
+              "Cosecha de agua"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Procedencia de agua",
+              "Procedencia de agua > Red por cañería hasta la edificación",
+              "Procedencia de agua > Pileta pública",
+              "Procedencia de agua > Pozo o noria con bomba",
+              "Procedencia de agua > Pozo o noria sin bomba",
+              "Procedencia de agua > Río, vertiente, acequia",
+              "Procedencia de agua > Lago, laguna, curiche",
+              "Procedencia de agua > Carro repartidor (aguatero)",
+              "Procedencia de agua > Otro",
+              "Distribución de agua por cañería",
+              "Distribución de agua por cañería > Dentro de la vivienda",
+              "Distribución de agua por cañería > Fuera de la vivienda",
+              "Distribución de agua por cañería > No tiene distribución de agua por cañería",
+              "Disponibilidad de servicio sanitario",
+              "Disponibilidad de servicio sanitario > Si tiene (c/s descarga instantánea)",
+              "Disponibilidad de servicio sanitario > No tiene",
+              "Uso del servicio sanitario",
+              "Uso del servicio sanitario > Privado",
+              "Uso del servicio sanitario > Compartido",
+              "Uso del servicio sanitario > No tiene servicio sanitario",
+              "Desagüe del servicio sanitario",
+              "Desagüe del servicio sanitario > Alcantarillado",
+              "Desagüe del servicio sanitario > Cámara Séptica",
+              "Desagüe del servicio sanitario > Pozo ciego",
+              "Desagüe del servicio sanitario > Superficie (calle, río)",
+              "Desagüe del servicio sanitario > No tiene baño",
+              "Energía eléctrica",
+              "Energía eléctrica > Tiene",
+              "Energía eléctrica > No tiene",
+              "Combustible utilizado para cocinar",
+              "Combustible utilizado para cocinar > Leña",
+              "Combustible utilizado para cocinar > Guano, bosta o taquia",
+              "Combustible utilizado para cocinar > Kerosene",
+              "Combustible utilizado para cocinar > Gas (garrafa o por cañería)",
+              "Combustible utilizado para cocinar > Otro",
+              "Combustible utilizado para cocinar > Electricidad",
+              "Combustible utilizado para cocinar > No cocina",
+              "Servicio telefónico (fijo o móvil)",
+              "Servicio telefónico (fijo o móvil) > Si tiene",
+              "Servicio telefónico (fijo o móvil) > No tiene",
+              "Procedencia de agua > Pozo protegido",
+              "Procedencia de agua > Pozo no protegido",
+              "Desagüe del servicio sanitario > Pozo de absorción",
+              "Desagüe del servicio sanitario > Otro",
+              "Desagüe del servicio sanitario > Baño sin descarga de agua",
+              "Procedencia de agua > Cosecha de agua"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en porcentaje). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "precio_internacional_petroleo_wti",
+  "title": "Precio internacional del petróleo (wti)",
+  "description": "Datos mensuales de 1996 a 2025, en dólares por barril.",
+  "keywords": [
+    "sectorial",
+    "hidrocarburos",
+    "actividad_hidrocarburos"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c02020109.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c02020109",
+    "area": "sectorial",
+    "subarea": "hidrocarburos",
+    "actividad": "ACTIVIDAD HIDROCARBUROS",
+    "titulo_fuente": "PRECIO INTERNACIONAL DEL PETRÓLEO (WTI)",
+    "detalle_fuente": "(En dólares por barril) (1996 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:32Z",
+    "sha256_htm": "5c13bd079fddab337a61c6270d3ab92442869d94c3e8ba1ecfc8460174b416c0"
+  },
+  "x-periodo": {
+    "inicio": 1996,
+    "fin": 2025,
+    "frecuencia": "mensual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En dólares por barril"
+  ],
+  "x-encabezado-unico": "PRECIO",
+  "x-filas": 360,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `mes`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie temporal",
+      "sql": "select anio, mes, valor\nfrom 'datos/sectorial/hidrocarburos/precio_internacional_petroleo_wti/datos.parquet'\norder by anio, mes;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Instituto Nacional de Estadistica (INE)"
+  ],
+  "x-notas": [
+    {
+      "id": "*",
+      "texto": "Promedio mensual de los días con registro de cotización.",
+      "marca_filas": true
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3175,
+      "hash": "sha256:6be3ead5d1acbc11bf24124ce39f029e0b7e0bb26ae895f8959881bc1e670414",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en dólares por barril). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "montos_negociados_bolsa_reporto",
+  "title": "Montos negociados en bolsa - reporto",
+  "description": "Datos anuales de 1990 a 2025, en dólares. Desagregado por `instrumento`.",
+  "keywords": [
+    "macroeconomico",
+    "financiero",
+    "valores"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01060803.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01060803",
+    "area": "macroeconomico",
+    "subarea": "financiero",
+    "actividad": "VALORES",
+    "titulo_fuente": "MONTOS NEGOCIADOS EN BOLSA - REPORTO",
+    "detalle_fuente": "(En dólares) (1990 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:24Z",
+    "sha256_htm": "4a01cd63388202dadbb990d13c66c004ad8ad092f51fffde1d8fa0abdbb31828"
+  },
+  "x-periodo": {
+    "inicio": 1990,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En dólares"
+  ],
+  "x-filas": 454,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `instrumento`, `instrumento_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `instrumento_ruta` para filtrar sin ambigüedad cuando `instrumento` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Subtotal RF»",
+      "sql": "select anio, valor\nfrom 'datos/macroeconomico/financiero/montos_negociados_bolsa_reporto/datos.parquet'\nwhere instrumento_ruta = 'RUEDO > Valores de Titulación de Contenido Crediticio > Subtotal RF'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `instrumento_ruta` en 2025",
+      "sql": "select instrumento_ruta, valor\nfrom 'datos/macroeconomico/financiero/montos_negociados_bolsa_reporto/datos.parquet'\nwhere not es_agregado\n  and instrumento_ruta is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `instrumento_ruta`",
+      "sql": "select distinct instrumento_ruta, nivel\nfrom 'datos/macroeconomico/financiero/montos_negociados_bolsa_reporto/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Bolsa Boliviana de Valores (BBV). Continua….",
+    "Fuente: Bolsa Boliviana de Valores (BBV)."
+  ],
+  "x-notas": [
+    {
+      "id": "*",
+      "texto": "Se reprocesó la información desde la gestión 2017 a la gestión 2020.",
+      "marca_filas": false
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6290,
+      "hash": "sha256:e84f536ae26a59db8451e953a0406deff1599156f40f998c39be7f97a57bcc4c",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "instrumento",
+            "type": "string",
+            "description": "Instrumento de la fila.",
+            "categories": [
+              "BBB",
+              "BBC",
+              "BCB",
+              "BCP",
+              "BLP",
+              "BMS",
+              "BTS",
+              "CDB",
+              "CDD",
+              "CDS",
+              "DPF",
+              "LTS",
+              "Subtotal RF",
+              "Total Ruedo",
+              "CUP",
+              "PGB",
+              "VTD",
+              "LTB",
+              "LRS",
+              "BBS",
+              "BRS",
+              "BVS",
+              "LBS",
+              "Subtotal Renta Fija",
+              "Subtotal Renta Variable",
+              "Total Piso de Negociación",
+              "ACC",
+              "CFC",
+              "Total Mercado Electrónico",
+              "Total Consollidado"
+            ]
+          },
+          {
+            "name": "instrumento_ruta",
+            "type": "string",
+            "description": "Ruta completa de `instrumento` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "RUEDO > Bonos Bancarios Bursátiles > BBB",
+              "RUEDO > Bonos Convertibles en Acciones > BBC",
+              "RUEDO > Bonos del BCB > BCB",
+              "RUEDO > Bonos a Corto Plazo > BCP",
+              "RUEDO > Bonos a Largo Plazo > BLP",
+              "RUEDO > Bonos Municipales > BMS",
+              "RUEDO > Bonos del Tesoro General de la Nación > BTS",
+              "RUEDO > Certificados de Depósito Bancarios > CDB",
+              "RUEDO > Certificados de Devolución de Depósitos > CDD",
+              "RUEDO > Certificados de Depósitos emitidos por el BCB > CDS",
+              "RUEDO > Depósitos a Plazo Fijo > DPF",
+              "RUEDO > Letras del Tesoro General de la Nación > LTS",
+              "RUEDO > Valores de Titulación de Contenido Crediticio > Subtotal RF",
+              "RUEDO > Valores de Titulación de Contenido Crediticio > Total Ruedo",
+              "RUEDO > Cupones > CUP",
+              "RUEDO > Pagarés Bursátiles > PGB",
+              "RUEDO > Valores de Titulación de Contenido Crediticio > VTD",
+              "RUEDO > Letras del Banco Central de Bolivia > LTB",
+              "RUEDO > Letras BCB Prepagables > LRS",
+              "I. PISO DE NEGOCIACIÓN > COLOCACIÓN PRIMARIA ESPECIAL > Bonos a Largo Plazo > BLP",
+              "I. PISO DE NEGOCIACIÓN > OPERACIONES DE RUEDO > Bonos Bancarios Bursátiles > BBB",
+              "I. PISO DE NEGOCIACIÓN > OPERACIONES DE RUEDO > Bonos Banco Central de Bolivia > BBS",
+              "I. PISO DE NEGOCIACIÓN > OPERACIONES DE RUEDO > Bonos a Largo Plazo > BLP",
+              "I. PISO DE NEGOCIACIÓN > OPERACIONES DE RUEDO > Bonos BCB Prepagables > BRS",
+              "I. PISO DE NEGOCIACIÓN > OPERACIONES DE RUEDO > Bonos del Tesoro General de la Nación > BTS",
+              "I. PISO DE NEGOCIACIÓN > OPERACIONES DE RUEDO > Bonos Verdes, Sociales y/o Sostenibles > BVS",
+              "I. PISO DE NEGOCIACIÓN > OPERACIONES DE RUEDO > Cupones de Bonos > CUP",
+              "I. PISO DE NEGOCIACIÓN > OPERACIONES DE RUEDO > Depósitos a Plazo Fijo > DPF",
+              "I. PISO DE NEGOCIACIÓN > OPERACIONES DE RUEDO > Letras Banco Central de Bolivia > LBS",
+              "I. PISO DE NEGOCIACIÓN > OPERACIONES DE RUEDO > Letras BCB Prepagables > LRS",
+              "I. PISO DE NEGOCIACIÓN > OPERACIONES DE RUEDO > Letras del Tesoro > LTS",
+              "I. PISO DE NEGOCIACIÓN > OPERACIONES DE RUEDO > Pagarés Bursátiles > PGB",
+              "I. PISO DE NEGOCIACIÓN > OPERACIONES DE RUEDO > Valores de Titulación de Contenido Crediticio > VTD",
+              "I. PISO DE NEGOCIACIÓN > REPORTO SUBASTA SIMPLE > Bonos Bancarios Bursátiles > BBB",
+              "I. PISO DE NEGOCIACIÓN > REPORTO SUBASTA SIMPLE > Bonos Banco Central de Bolivia > BBS",
+              "I. PISO DE NEGOCIACIÓN > REPORTO SUBASTA SIMPLE > Bonos a Largo Plazo > BLP",
+              "I. PISO DE NEGOCIACIÓN > REPORTO SUBASTA SIMPLE > Bonos BCB Prepagables > BRS",
+              "I. PISO DE NEGOCIACIÓN > REPORTO SUBASTA SIMPLE > Bonos del Tesoro > BTS",
+              "I. PISO DE NEGOCIACIÓN > REPORTO SUBASTA SIMPLE > Bonos Verdes, Sociales y/o Sostenibles > BVS",
+              "I. PISO DE NEGOCIACIÓN > REPORTO SUBASTA SIMPLE > Depósitos a Plazo Fijo > DPF",
+              "I. PISO DE NEGOCIACIÓN > REPORTO SUBASTA SIMPLE > Letras Banco Central de Bolivia > LBS",
+              "I. PISO DE NEGOCIACIÓN > REPORTO SUBASTA SIMPLE > Letras del Tesoro > LTS",
+              "I. PISO DE NEGOCIACIÓN > REPORTO SUBASTA SIMPLE > Letras BCB Prepagables > LRS",
+              "I. PISO DE NEGOCIACIÓN > REPORTO SUBASTA SIMPLE > Pagarés Bursátiles > PGB",
+              "I. PISO DE NEGOCIACIÓN > REPORTO SUBASTA SIMPLE > Valores de Titulación de Contenido Crediticio > VTD",
+              "I. PISO DE NEGOCIACIÓN > REPORTO SUBASTA SIMPLE > Valores de Titulación de Contenido Crediticio > Subtotal Renta Fija",
+              "I. PISO DE NEGOCIACIÓN > MERCADO PRIMARIO EN RUEDO > Cuotas de Participación en Fondo Inv. Cerrado > Subtotal Renta Variable",
+              "I. PISO DE NEGOCIACIÓN > MERCADO PRIMARIO EN RUEDO > Cuotas de Participación en Fondo Inv. Cerrado > Total Piso de Negociación",
+              "II. MERCADO ELECTRÓNICO > SDC REPORTO > Bonos Bancarios Bursátiles > BBB",
+              "II. MERCADO ELECTRÓNICO > SDC REPORTO > Bonos Banco Central de Bolivia > BBS",
+              "II. MERCADO ELECTRÓNICO > SDC REPORTO > Bonos a Largo Plazo > BLP",
+              "II. MERCADO ELECTRÓNICO > SDC REPORTO > Bonos BCB Prepagables > BRS",
+              "II. MERCADO ELECTRÓNICO > SDC REPORTO > Bonos Municipales > BMS",
+              "II. MERCADO ELECTRÓNICO > SDC REPORTO > Bonos del Tesoro General de la Nación > BTS",
+              "II. MERCADO ELECTRÓNICO > SDC REPORTO > Cupones de Bonos > CUP",
+              "II. MERCADO ELECTRÓNICO > SDC REPORTO > Depósitos a Plazo Fijo > DPF",
+              "II. MERCADO ELECTRÓNICO > SDC REPORTO > Letras Banco Central de Bolivia > LBS",
+              "II. MERCADO ELECTRÓNICO > SDC REPORTO > Letras BCB Prepagables > LRS",
+              "II. MERCADO ELECTRÓNICO > SDC REPORTO > Pagarés Bursátiles > PGB",
+              "II. MERCADO ELECTRÓNICO > SDC REPORTO > Valores de Titulación de Contenido Crediticio > VTD",
+              "II. MERCADO ELECTRÓNICO > SDC SERIADOS > Bonos Bancarios Bursátiles > BBB",
+              "II. MERCADO ELECTRÓNICO > SDC SERIADOS > Bonos a Largo Plazo > BLP",
+              "II. MERCADO ELECTRÓNICO > SDC SERIADOS > Bonos del Tesoro General de la Nación > BTS",
+              "II. MERCADO ELECTRÓNICO > SDC SERIADOS > Cupones de Bonos > CUP",
+              "II. MERCADO ELECTRÓNICO > SDC SERIADOS > Depósitos a Plazo Fijo > DPF",
+              "II. MERCADO ELECTRÓNICO > SDC SERIADOS > Pagarés Bursátiles > PGB",
+              "II. MERCADO ELECTRÓNICO > SDC SERIADOS > Valores de Titulación de Contenido Crediticio > VTD",
+              "II. MERCADO ELECTRÓNICO > SDC SERIADOS > Valores de Titulación de Contenido Crediticio > Subtotal Renta Fija",
+              "II. MERCADO ELECTRÓNICO > SDC RENTA VARIABLE > Acciones > ACC",
+              "II. MERCADO ELECTRÓNICO > SDC RENTA VARIABLE > Cuotas de Participación en Fondo Inv. Cerrado > CFC",
+              "II. MERCADO ELECTRÓNICO > SDC RENTA VARIABLE > Cuotas de Participación en Fondo Inv. Cerrado > Subtotal Renta Variable",
+              "II. MERCADO ELECTRÓNICO > SDC RENTA VARIABLE > Cuotas de Participación en Fondo Inv. Cerrado > Total Mercado Electrónico",
+              "II. MERCADO ELECTRÓNICO > SDC RENTA VARIABLE > Cuotas de Participación en Fondo Inv. Cerrado > Total Consollidado"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (en dólares). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

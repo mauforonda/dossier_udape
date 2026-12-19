@@ -1,0 +1,116 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "precio_internacional_gas_licuado_petroleo",
+  "title": "Precio internacional de gas licuado de petróleo",
+  "description": "Datos mensuales de 1998 a 2018, en centavos de dólares por galón y dólares por barril. Desagregado por `medida`.",
+  "keywords": [
+    "sectorial",
+    "hidrocarburos",
+    "actividad_hidrocarburos"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c02020110.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c02020110",
+    "area": "sectorial",
+    "subarea": "hidrocarburos",
+    "actividad": "ACTIVIDAD HIDROCARBUROS",
+    "titulo_fuente": "PRECIO INTERNACIONAL DE GAS LICUADO DE PETRÓLEO",
+    "detalle_fuente": "(En centavos de dólares por galón y dólares por barril) (1998 – 2018)",
+    "actualizado_en_fuente": "2025-08-28",
+    "descargado": "2026-11-29T18:48:33Z",
+    "sha256_htm": "4ef21b5b0d298b6134dfc585d688ed2db6fb1ca3dd68dbac33cf33a086db2c5c"
+  },
+  "x-periodo": {
+    "inicio": 1998,
+    "fin": 2018,
+    "frecuencia": "mensual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En centavos de dólares por galón y dólares por barril"
+  ],
+  "x-filas": 2016,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `mes`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «50%+50% $us/Bbl»",
+      "sql": "select anio, mes, valor\nfrom 'datos/sectorial/hidrocarburos/precio_internacional_gas_licuado_petroleo/datos.parquet'\nwhere medida = 'GLP: 50% Propano + 50% Butano > 50%+50% $us/Bbl'\n  and mes is not null\norder by anio, mes;"
+    },
+    {
+      "titulo": "Comparar por `medida` en 2018, mes 12",
+      "sql": "select medida, valor\nfrom 'datos/sectorial/hidrocarburos/precio_internacional_gas_licuado_petroleo/datos.parquet'\nwhere medida is not null\n  and anio = 2018\n  and mes = 12\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Agencia Nacional de Hidrocarburos (ANH) en base al Platt's Oilgram Price Report."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "Media mensual de las cotizaciones diarias promedio.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "$us/Bbl: Dólares por Barril.",
+    "c$us/Gal: Centavos de Dólar por Galón."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 10478,
+      "hash": "sha256:646c89b54b2c73a98af023b4c0c2f120af14f604e5196b2e1a9c53c2ff17468d",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "PROPANO > Menor c$us/Gal",
+              "PROPANO > Mayor c$us/Gal",
+              "PROPANO > Media c$us/Gal",
+              "BUTANO > Menor c$us/Gal",
+              "BUTANO > Mayor c$us/Gal",
+              "BUTANO > Media c$us/Gal",
+              "GLP: 50% Propano + 50% Butano > 50%+50% c$us/Gal",
+              "GLP: 50% Propano + 50% Butano > 50%+50% $us/Bbl",
+              "PROPANO > Menor cUS$/Gal",
+              "PROPANO > Mayor cUS$/Gal",
+              "PROPANO > Media cUS$/Gal",
+              "BUTANO > Menor cUS$/Gal",
+              "BUTANO > Mayor cUS$/Gal",
+              "BUTANO > Media cUS$/Gal",
+              "GLP: 50% Propano + 50% Butano > 50%+50% cUS$/Gal"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en centavos de dólares por galón y dólares por barril). Nulo si la fuente no da un número."
+          }
+        ]
+      }
+    }
+  ]
+}

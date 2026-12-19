@@ -1,0 +1,197 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "movimiento_causas_tribunal_agroambiental",
+  "title": "Movimiento de causas en el tribunal agroambiental",
+  "description": "Datos de 2015 a 2025. Cuadro contable en una tabla, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "social",
+    "justicia_y_seguridad",
+    "justicia"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03080104.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03080104",
+    "area": "social",
+    "subarea": "justicia_y_seguridad",
+    "actividad": "JUSTICIA",
+    "titulo_fuente": "MOVIMIENTO DE CAUSAS EN EL TRIBUNAL AGROAMBIENTAL",
+    "detalle_fuente": "(2015 - 2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:02Z",
+    "sha256_htm": "17831b585f547e74b0761fe9f7aa6365312673e370864cc32cd84a2088b10123"
+  },
+  "x-territorio": "nacional",
+  "x-fuentes-citadas": [
+    "Fuente: Consejo de la Magistratura. Anuarios estadísticos judiciales de las gestiones 2015 a la 2023."
+  ],
+  "x-notas-generales": [
+    "Consejo de la Magistratura. Rendición Pública de Cuentas Final 2024 y 2025."
+  ],
+  "x-modelo": "codigo/modelos/c03080104.yaml",
+  "x-periodo": {
+    "inicio": 2015,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-filas": 99,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Causas atendidas en la gestión» en la tabla «Movimiento de causas en el Tribunal Agroambiental según instancia»",
+      "sql": "select anio, instancia, valor, preliminar\nfrom 'datos/social/justicia_y_seguridad/movimiento_causas_tribunal_agroambiental/causas.parquet'\nwhere variable = 'causas_atendidas'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Proporción de causas concluidas (%) = 100 × Causas concluidas / Causas atendidas en la gestión",
+      "sql": "with t as (\n  pivot (select anio, instancia, variable, valor\n         from 'datos/social/justicia_y_seguridad/movimiento_causas_tribunal_agroambiental/causas.parquet')\n  on variable using first(valor)\n)\nselect anio, instancia, proporcion_concluidas as publicado, 100 * causas_concluidas / causas_atendidas as calculado\nfrom t\norder by anio, instancia;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "causas",
+      "title": "Movimiento de causas en el Tribunal Agroambiental según instancia",
+      "description": "Causas atendidas y concluidas por instancia, y la proporción de causas concluidas. Las causas se suman entre instancias; la proporción es un indicador: 100 × concluidas / atendidas, también para el total.",
+      "path": "causas.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2299,
+      "hash": "sha256:e735b9e88728f312d62e7e9d7d0b3409cbfff964df621895849c504cd76e2f46",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "causas_atendidas",
+              "causas_concluidas",
+              "proporcion_concluidas"
+            ]
+          },
+          {
+            "name": "instancia",
+            "type": "string",
+            "description": "Desglose de la partida por `instancia`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "tribunal_agroambiental",
+                "label": "Tribunal Agroambiental"
+              },
+              {
+                "value": "juzgados_agroambientales",
+                "label": "Juzgados Agroambientales"
+              },
+              {
+                "value": "total",
+                "label": "Total"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "instancia"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2015,
+        "fin": 2025,
+        "frecuencia": "anual"
+      },
+      "x-filas": 99,
+      "x-notas": [
+        "Comprende las causas ingresadas en la gestión de referencia así como aquellas pendientes de la gestión anterior.",
+        "Se consideran concluidas las causas declaradas improcedentes, infundadas, fundadas, probadas, improbadas, infundadas, o aquellas anuladas. rechazadas, desistidas o las que finalizaron mediante otras formas previstas en la normativa vigente."
+      ],
+      "x-variables": [
+        {
+          "nombre": "causas_atendidas",
+          "rotulo": "Causas atendidas en la gestión",
+          "rotulo_fuente": "Tribunal Agroambiental",
+          "tipo": "basica",
+          "valores_instancia": [
+            "tribunal_agroambiental",
+            "juzgados_agroambientales",
+            "total"
+          ]
+        },
+        {
+          "nombre": "causas_concluidas",
+          "rotulo": "Causas concluidas",
+          "rotulo_fuente": "Tribunal Agroambiental",
+          "tipo": "basica",
+          "valores_instancia": [
+            "tribunal_agroambiental",
+            "juzgados_agroambientales",
+            "total"
+          ]
+        },
+        {
+          "nombre": "proporcion_concluidas",
+          "rotulo": "Proporción de causas concluidas (%)",
+          "rotulo_fuente": "Tribunal Agroambiental",
+          "tipo": "indicador",
+          "valores_instancia": [
+            "tribunal_agroambiental",
+            "juzgados_agroambientales",
+            "total"
+          ]
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "total = tribunal_agroambiental + juzgados_agroambientales",
+          "entre": "instancia",
+          "donde": {
+            "variable": "causas_atendidas"
+          },
+          "comprobada_en": 11,
+          "no_cumple": [],
+          "texto": "Total = Tribunal Agroambiental + Juzgados Agroambientales"
+        },
+        {
+          "formula": "total = tribunal_agroambiental + juzgados_agroambientales",
+          "entre": "instancia",
+          "donde": {
+            "variable": "causas_concluidas"
+          },
+          "comprobada_en": 11,
+          "no_cumple": [],
+          "texto": "Total = Tribunal Agroambiental + Juzgados Agroambientales"
+        },
+        {
+          "formula": "proporcion_concluidas = 100 * causas_concluidas / causas_atendidas",
+          "comprobada_en": 33,
+          "no_cumple": [],
+          "texto": "Proporción de causas concluidas (%) = 100 × Causas concluidas / Causas atendidas en la gestión"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "porcentaje_pacientes_curados_tuberculosis_pulmonar_extrapulmonar",
+  "title": "Porcentaje de pacientes curados de tuberculosis pulmonar y extrapulmonar, según departamento",
+  "description": "Datos anuales de 2012 a 2024. Desagregado por `departamento`, `concepto`.",
+  "keywords": [
+    "social",
+    "salud",
+    "enfermedades_transmisibles"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03040313.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03040313",
+    "area": "social",
+    "subarea": "salud",
+    "actividad": "ENFERMEDADES TRANSMISIBLES",
+    "titulo_fuente": "PORCENTAJE DE PACIENTES CURADOS DE TUBERCULOSIS PULMONAR Y EXTRAPULMONAR, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(2012 - 2024)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:48:56Z",
+    "sha256_htm": "fa984055239d65b9f2aa5ec90d1ce664c4a3e410d908fb185de41dfe4e8a7872"
+  },
+  "x-periodo": {
+    "inicio": 2012,
+    "fin": 2024,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2024
+    ]
+  },
+  "x-territorio": "departamento",
+  "x-filas": 260,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas con `departamento` nulo son del ámbito nacional (total o promedio publicado por la fuente); no las sume con las de los departamentos."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Porcentaje de curación de tuberculosis Pulmonar…»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/social/salud/porcentaje_pacientes_curados_tuberculosis_pulmonar_extrapulmonar/datos.parquet'\nwhere departamento is null\n  and concepto = 'Porcentaje de curación de tuberculosis Pulmonar bacteriológicamente confirmados'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2024",
+      "sql": "select departamento, valor\nfrom 'datos/social/salud/porcentaje_pacientes_curados_tuberculosis_pulmonar_extrapulmonar/datos.parquet'\nwhere concepto = 'Porcentaje de curación de tuberculosis Pulmonar bacteriológicamente confirmados'\n  and departamento is not null\n  and anio = 2024\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/salud/porcentaje_pacientes_curados_tuberculosis_pulmonar_extrapulmonar/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Salud y Deportes (MSyD)."
+  ],
+  "x-notas-generales": [
+    "Nota: En razón de que el tratamiento de la Tuberculosis dura mínimamente 6 meses, los resultados del tratamiento se miden con una gestión de retraso.",
+    "La definición de curación fue modificada a partir de la gestión 2018, la cual señala \"Paciente con TB pulmonar con bacteriología confirmada al inicio del tratamiento y que tiene baciloscopías negativas en los dos últimos meses de tratamiento y cultivo negativo al 4º mes (si se prolongó la fase intensiva deberá contar con cultivo negativo al 5º mes de tratamiento)\"."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3069,
+      "hash": "sha256:55446d4f0700f793eccbabfa5f4d0217402b9dea0887bf7f90f1f427af758ca0",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Porcentaje de curación de tuberculosis Pulmonar bacteriológicamente confirmados",
+              "Porcentaje de éxito del tratamiento de tuberculosis pulmonar y extrapulmonar"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

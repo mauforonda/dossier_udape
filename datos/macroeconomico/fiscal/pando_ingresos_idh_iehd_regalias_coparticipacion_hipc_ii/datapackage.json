@@ -1,0 +1,256 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "pando_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii",
+  "title": "Pando: ingresos por IDH, IEHD, regalías, coparticipación y HIPC ii",
+  "description": "Datos anuales de 2001 a 2025, en millones de bolivianos. Desagregado por `concepto`.",
+  "keywords": [
+    "macroeconomico",
+    "fiscal",
+    "coparticipacion_tributaria"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01030817.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01030817",
+    "area": "macroeconomico",
+    "subarea": "fiscal",
+    "actividad": "COPARTICIPACIÓN TRIBUTARIA",
+    "titulo_fuente": "PANDO: INGRESOS POR IDH, IEHD, REGALÍAS, COPARTICIPACIÓN Y HIPC II",
+    "detalle_fuente": "(En millones de bolivianos) (2001 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:04Z",
+    "sha256_htm": "0eb351055f38c24f1ddcfc8cb52b5574a707e25aadc0469abfc25042679d7506"
+  },
+  "x-periodo": {
+    "inicio": 2001,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En millones de bolivianos"
+  ],
+  "x-filas": 2075,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`, `concepto_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «MUNICIPIO: Primera Sección-Nueva Esperanza»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/fiscal/pando_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet'\nwhere concepto_ruta = 'MUNICIPIO: Primera Sección-Nueva Esperanza'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto_ruta` en 2025",
+      "sql": "select concepto_ruta, valor\nfrom 'datos/macroeconomico/fiscal/pando_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet'\nwhere not es_agregado\n  and concepto_ruta is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/macroeconomico/fiscal/pando_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Economía y Finanzas Públicas (MEFP)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    },
+    {
+      "id": "1",
+      "texto": "Impuesto Directo a los Hidrocarburos (IDH) se incorpora por Ley a partir de 2005.",
+      "marca_filas": true
+    }
+  ],
+  "x-advertencias": [
+    "En 2025 la fuente publica para Bolpebra un total de 10,7, pero coparticipación e IDH suman 4,25; por eso el total de provincias (237,4) tampoco es la suma de su detalle (230,9).",
+    "En «TOTAL PROVINCIAS» el valor publicado difiere de la suma de su detalle en: 2025.",
+    "En «MUNICIPIO: Segunda Sección-Bolpebra» el valor publicado difiere de la suma de su detalle en: 2025."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 8412,
+      "hash": "sha256:dd8f1a0e56ff54f6c03c100a3f9ef5fbb5569a7f7b714c4c3705ac544257abe0",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "TOTAL PROVINCIAS",
+              "Coparticipación tributaria",
+              "IDH",
+              "Ley Diálogo (HIPC)",
+              "TOTAL PROVINCIA: NICOLÁS SUAREZ",
+              "MUNICIPIO: Sección Capital-Cobija",
+              "MUNICIPIO: Primera Sección-Porvenir",
+              "MUNICIPIO: Segunda Sección-Bolpebra",
+              "MUNICIPIO: Tercera Sección-Bella Flor",
+              "TOTAL PROVINCIA: MANURIPI",
+              "MUNICIPIO: Primera Sección-Puerto Rico",
+              "MUNICIPIO: Segunda Sección-San Pedro",
+              "MUNICIPIO: Tercera Sección-Filadelfia",
+              "TOTAL PROVINCIA: MADRE DE DIOS",
+              "MUNICIPIO: Primera Sección-Puerto Gonzalo Moreno",
+              "MUNICIPIO: Segunda Sección-San Lorenzo",
+              "MUNICIPIO: Tercera Sección-Sena",
+              "TOTAL PROVINCIA: ABUNA",
+              "MUNICIPIO: Primera Sección-Santa Rosa del Abuná",
+              "MUNICIPIO: Segunda Sección-Ingavi",
+              "TOTAL PROVINCIA: FEDERICO ROMAN",
+              "MUNICIPIO: Primera Sección-Nueva Esperanza",
+              "MUNICIPIO: Segunda Sección-Villa Nueva (Loma Alta)",
+              "MUNICIPIO: Tercera Sección-Santos Mercado",
+              "TOTAL GOB. DEPARTAMENTAL",
+              "Regalías por Hidrocarburos",
+              "IEHD",
+              "UNIVERSIDADES PANDO",
+              "TOTAL DEPARTAMENTO"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "TOTAL PROVINCIAS",
+              "TOTAL PROVINCIAS > Coparticipación tributaria",
+              "TOTAL PROVINCIAS > IDH",
+              "TOTAL PROVINCIAS > Ley Diálogo (HIPC)",
+              "TOTAL PROVINCIA: NICOLÁS SUAREZ",
+              "MUNICIPIO: Sección Capital-Cobija",
+              "MUNICIPIO: Sección Capital-Cobija > Coparticipación tributaria",
+              "MUNICIPIO: Sección Capital-Cobija > IDH",
+              "MUNICIPIO: Sección Capital-Cobija > Ley Diálogo (HIPC)",
+              "MUNICIPIO: Primera Sección-Porvenir",
+              "MUNICIPIO: Primera Sección-Porvenir > Coparticipación tributaria",
+              "MUNICIPIO: Primera Sección-Porvenir > IDH",
+              "MUNICIPIO: Primera Sección-Porvenir > Ley Diálogo (HIPC)",
+              "MUNICIPIO: Segunda Sección-Bolpebra",
+              "MUNICIPIO: Segunda Sección-Bolpebra > Coparticipación tributaria",
+              "MUNICIPIO: Segunda Sección-Bolpebra > IDH",
+              "MUNICIPIO: Segunda Sección-Bolpebra > Ley Diálogo (HIPC)",
+              "MUNICIPIO: Tercera Sección-Bella Flor",
+              "MUNICIPIO: Tercera Sección-Bella Flor > Coparticipación tributaria",
+              "MUNICIPIO: Tercera Sección-Bella Flor > IDH",
+              "MUNICIPIO: Tercera Sección-Bella Flor > Ley Diálogo (HIPC)",
+              "TOTAL PROVINCIA: MANURIPI",
+              "MUNICIPIO: Primera Sección-Puerto Rico",
+              "MUNICIPIO: Primera Sección-Puerto Rico > Coparticipación tributaria",
+              "MUNICIPIO: Primera Sección-Puerto Rico > IDH",
+              "MUNICIPIO: Primera Sección-Puerto Rico > Ley Diálogo (HIPC)",
+              "MUNICIPIO: Segunda Sección-San Pedro",
+              "MUNICIPIO: Segunda Sección-San Pedro > Coparticipación tributaria",
+              "MUNICIPIO: Segunda Sección-San Pedro > IDH",
+              "MUNICIPIO: Segunda Sección-San Pedro > Ley Diálogo (HIPC)",
+              "MUNICIPIO: Tercera Sección-Filadelfia",
+              "MUNICIPIO: Tercera Sección-Filadelfia > Coparticipación tributaria",
+              "MUNICIPIO: Tercera Sección-Filadelfia > IDH",
+              "MUNICIPIO: Tercera Sección-Filadelfia > Ley Diálogo (HIPC)",
+              "TOTAL PROVINCIA: MADRE DE DIOS",
+              "MUNICIPIO: Primera Sección-Puerto Gonzalo Moreno",
+              "MUNICIPIO: Primera Sección-Puerto Gonzalo Moreno > Coparticipación tributaria",
+              "MUNICIPIO: Primera Sección-Puerto Gonzalo Moreno > IDH",
+              "MUNICIPIO: Primera Sección-Puerto Gonzalo Moreno > Ley Diálogo (HIPC)",
+              "MUNICIPIO: Segunda Sección-San Lorenzo",
+              "MUNICIPIO: Segunda Sección-San Lorenzo > Coparticipación tributaria",
+              "MUNICIPIO: Segunda Sección-San Lorenzo > IDH",
+              "MUNICIPIO: Segunda Sección-San Lorenzo > Ley Diálogo (HIPC)",
+              "MUNICIPIO: Tercera Sección-Sena",
+              "MUNICIPIO: Tercera Sección-Sena > Coparticipación tributaria",
+              "MUNICIPIO: Tercera Sección-Sena > IDH",
+              "MUNICIPIO: Tercera Sección-Sena > Ley Diálogo (HIPC)",
+              "TOTAL PROVINCIA: ABUNA",
+              "MUNICIPIO: Primera Sección-Santa Rosa del Abuná",
+              "MUNICIPIO: Primera Sección-Santa Rosa del Abuná > Coparticipación tributaria",
+              "MUNICIPIO: Primera Sección-Santa Rosa del Abuná > IDH",
+              "MUNICIPIO: Primera Sección-Santa Rosa del Abuná > Ley Diálogo (HIPC)",
+              "MUNICIPIO: Segunda Sección-Ingavi",
+              "MUNICIPIO: Segunda Sección-Ingavi > Coparticipación tributaria",
+              "MUNICIPIO: Segunda Sección-Ingavi > IDH",
+              "MUNICIPIO: Segunda Sección-Ingavi > Ley Diálogo (HIPC)",
+              "TOTAL PROVINCIA: FEDERICO ROMAN",
+              "MUNICIPIO: Primera Sección-Nueva Esperanza",
+              "MUNICIPIO: Primera Sección-Nueva Esperanza > Coparticipación tributaria",
+              "MUNICIPIO: Primera Sección-Nueva Esperanza > IDH",
+              "MUNICIPIO: Primera Sección-Nueva Esperanza > Ley Diálogo (HIPC)",
+              "MUNICIPIO: Segunda Sección-Villa Nueva (Loma Alta)",
+              "MUNICIPIO: Segunda Sección-Villa Nueva (Loma Alta) > Coparticipación tributaria",
+              "MUNICIPIO: Segunda Sección-Villa Nueva (Loma Alta) > IDH",
+              "MUNICIPIO: Segunda Sección-Villa Nueva (Loma Alta) > Ley Diálogo (HIPC)",
+              "MUNICIPIO: Tercera Sección-Santos Mercado",
+              "MUNICIPIO: Tercera Sección-Santos Mercado > Coparticipación tributaria",
+              "MUNICIPIO: Tercera Sección-Santos Mercado > IDH",
+              "MUNICIPIO: Tercera Sección-Santos Mercado > Ley Diálogo (HIPC)",
+              "TOTAL GOB. DEPARTAMENTAL",
+              "TOTAL GOB. DEPARTAMENTAL > Regalías por Hidrocarburos",
+              "TOTAL GOB. DEPARTAMENTAL > IDH",
+              "TOTAL GOB. DEPARTAMENTAL > IEHD",
+              "UNIVERSIDADES PANDO",
+              "UNIVERSIDADES PANDO > Coparticipación tributaria",
+              "UNIVERSIDADES PANDO > IDH",
+              "UNIVERSIDADES PANDO > IEHD",
+              "TOTAL DEPARTAMENTO",
+              "TOTAL DEPARTAMENTO > Coparticipación tributaria",
+              "TOTAL DEPARTAMENTO > IDH",
+              "TOTAL DEPARTAMENTO > Ley Diálogo (HIPC)",
+              "TOTAL DEPARTAMENTO > IEHD",
+              "TOTAL DEPARTAMENTO > Regalías por Hidrocarburos"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

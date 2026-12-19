@@ -1,0 +1,135 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "beneficiarios_pagos_renta_dignidad_departamento",
+  "title": "Beneficiarios y pagos de la Renta Dignidad, según departamento",
+  "description": "Datos anuales de 2008 a 2025. Desagregado por `departamento`, `concepto`.",
+  "keywords": [
+    "social",
+    "proteccion_social",
+    "indicadores_de_proteccion_social"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03070102.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03070102",
+    "area": "social",
+    "subarea": "proteccion_social",
+    "actividad": "INDICADORES DE PROTECCIÓN SOCIAL",
+    "titulo_fuente": "BENEFICIARIOS Y PAGOS DE LA RENTA DIGNIDAD, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(2008 - 2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:01Z",
+    "sha256_htm": "95e292239ba1abb9df99dddb5371a00e206fccf7c92f5015bebc7aadc8a4d621"
+  },
+  "x-periodo": {
+    "inicio": 2008,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2025
+    ]
+  },
+  "x-territorio": "departamento",
+  "x-filas": 324,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Las filas de total de la fuente que coinciden con la suma de los departamentos se retiraron: obtenga el total sumando."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «MONTO TRANSFERIDO A BENEFICIARIOS (En millones de Bs)» (Beni)",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/social/proteccion_social/beneficiarios_pagos_renta_dignidad_departamento/datos.parquet'\nwhere departamento = 'Beni'\n  and concepto = 'MONTO TRANSFERIDO A BENEFICIARIOS (En millones de Bs)'\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025",
+      "sql": "select departamento, valor\nfrom 'datos/social/proteccion_social/beneficiarios_pagos_renta_dignidad_departamento/datos.parquet'\nwhere concepto = 'MONTO TRANSFERIDO A BENEFICIARIOS (En millones de Bs)'\n  and departamento is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/proteccion_social/beneficiarios_pagos_renta_dignidad_departamento/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Autoridad de Fiscalización y Control de Pensiones y Seguros (APS)."
+  ],
+  "x-notas": [
+    {
+      "id": "*",
+      "texto": "Información actualizada al 20 de mayo de 2026.",
+      "marca_filas": false
+    },
+    {
+      "id": "**",
+      "texto": "Personas que a la fecha, cobraron al menos una vez la Renta Dignidad, según el lugar en el que se encuentra registrado cada Beneficiario.",
+      "marca_filas": true
+    },
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3665,
+      "hash": "sha256:9598b0952b2f820b4553d7e80521eaf22940c9de3bf278960356994f6269d4e0",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "NÚMERO DE BENEFICIARIOS",
+              "MONTO TRANSFERIDO A BENEFICIARIOS (En millones de Bs)"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

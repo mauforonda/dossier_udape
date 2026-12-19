@@ -1,0 +1,129 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "indices_cantidad_precio_valor_sector_hidrocarburos__variacion_pct_base_1988",
+  "title": "Índices de cantidad, precio y valor del sector hidrocarburos",
+  "description": "Datos trimestrales de 1981 a 2025, en variación porcentual con relación al periodo anterior; Base 1988; variación porcentual con relación al periodo anterior; Base 1990. Desagregado por `medida`.",
+  "keywords": [
+    "sectorial",
+    "hidrocarburos",
+    "actividad_hidrocarburos"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c02020103.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c02020103",
+    "area": "sectorial",
+    "subarea": "hidrocarburos",
+    "actividad": "ACTIVIDAD HIDROCARBUROS",
+    "titulo_fuente": "ÍNDICES DE CANTIDAD, PRECIO Y VALOR DEL SECTOR HIDROCARBUROS",
+    "detalle_fuente": "(Variación porcentual con relación al periodo anterior) (Base 1988) (1981 - 1988) y (Base 1990) (1989 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:32Z",
+    "sha256_htm": "66d7e4db23ded8952233c58c906c9b505e3dca093249f1287fa194fa24ba1b0d"
+  },
+  "x-periodo": {
+    "inicio": 1981,
+    "fin": 2025,
+    "frecuencia": "trimestral",
+    "anios_preliminares": [
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "Variación porcentual con relación al periodo anterior; Base 1988",
+    "Variación porcentual con relación al periodo anterior; Base 1990"
+  ],
+  "x-filas": 896,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `trimestre`, `medida`, `unidad`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "La unidad es relativa (porcentaje, índice, tasa, precio o promedio): no sume los valores entre filas.",
+    "El cuadro mezcla unidades: filtre por `unidad` antes de comparar o sumar.",
+    "Una fila con `trimestre` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «EXTRACCIÓN CANTIDAD»",
+      "sql": "select anio, trimestre, valor, preliminar\nfrom 'datos/sectorial/hidrocarburos/indices_cantidad_precio_valor_sector_hidrocarburos__variacion_pct_base_1988/datos.parquet'\nwhere medida = 'EXTRACCIÓN CANTIDAD'\n  and unidad = 'Variación porcentual con relación al periodo anterior; Base 1990'\n  and es_agregado = false\n  and trimestre is not null\norder by anio, trimestre;"
+    },
+    {
+      "titulo": "Comparar por `medida` en 2025, trimestre 4",
+      "sql": "select medida, valor\nfrom 'datos/sectorial/hidrocarburos/indices_cantidad_precio_valor_sector_hidrocarburos__variacion_pct_base_1988/datos.parquet'\nwhere unidad = 'Variación porcentual con relación al periodo anterior; Base 1990'\n  and es_agregado = false\n  and medida is not null\n  and anio = 2025\n  and trimestre = 4\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Instituto Nacional de Estadística (INE)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4860,
+      "hash": "sha256:b4ce098b1c6bfe49f9213bf0ec1aa561a2a654f3aba15a5524c392cdb5ac703a",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "trimestre",
+            "type": "integer",
+            "description": "Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "EXTRACCIÓN CANTIDAD",
+              "VENTA DE PRODUCTOS REFINADOS > CANTIDAD",
+              "VENTA DE PRODUCTOS REFINADOS > PRECIO",
+              "VENTA DE PRODUCTOS REFINADOS > VALOR"
+            ]
+          },
+          {
+            "name": "unidad",
+            "type": "string",
+            "description": "Unidad del valor de la fila.",
+            "categories": [
+              "Variación porcentual con relación al periodo anterior; Base 1988",
+              "Variación porcentual con relación al periodo anterior; Base 1990"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

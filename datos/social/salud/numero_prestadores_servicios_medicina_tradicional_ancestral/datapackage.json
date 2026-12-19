@@ -1,0 +1,134 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "numero_prestadores_servicios_medicina_tradicional_ancestral",
+  "title": "Número de prestadores de servicios de medicina tradicional ancestral matriculados según su clasificación",
+  "description": "Datos anuales de 2019 a 2023, en número (según el título). Desagregado por `departamento`, `sexo`, `medida`.",
+  "keywords": [
+    "social",
+    "salud",
+    "servicios_en_salud"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03040210.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03040210",
+    "area": "social",
+    "subarea": "salud",
+    "actividad": "SERVICIOS EN SALUD",
+    "titulo_fuente": "NÚMERO DE PRESTADORES DE SERVICIOS DE MEDICINA TRADICIONAL ANCESTRAL MATRICULADOS SEGÚN SU CLASIFICACIÓN",
+    "detalle_fuente": "(2019 - 2023)",
+    "actualizado_en_fuente": "2024-10-30",
+    "descargado": "2026-11-29T18:48:54Z",
+    "sha256_htm": "bb10e350ff341c4c3699a9b1d229446980b7aeba7b8b06c597e1fdc4db630054"
+  },
+  "x-periodo": {
+    "inicio": 2019,
+    "fin": 2023,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "departamento",
+  "x-unidades": [
+    "Número (según el título)"
+  ],
+  "x-filas": 677,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `sexo`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas con `departamento` nulo son del ámbito nacional (total o promedio publicado por la fuente); no las sume con las de los departamentos.",
+    "Una fila con `sexo` nulo no distingue esa dimensión: es el total o el promedio de sus categorías."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Médica(o) Tradicional Ancestral» (La Paz)",
+      "sql": "select anio, valor\nfrom 'datos/social/salud/numero_prestadores_servicios_medicina_tradicional_ancestral/datos.parquet'\nwhere departamento = 'La Paz'\n  and sexo is null\n  and medida = 'Médica(o) Tradicional Ancestral'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2023",
+      "sql": "select departamento, valor\nfrom 'datos/social/salud/numero_prestadores_servicios_medicina_tradicional_ancestral/datos.parquet'\nwhere sexo is null\n  and medida = 'Médica(o) Tradicional Ancestral'\n  and departamento is not null\n  and anio = 2023\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Salud y Deportes (MSyD)."
+  ],
+  "x-notas-generales": [
+    "Nota: A Partir de la Ley N° 459 de medicina tradicional se cuenta con información desde el 2019."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3047,
+      "hash": "sha256:199d771e1e7592d0a5939b61de429cf3ccb4daf14f1169ac3cd7066baed4ef4f",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Sexo: Hombres o Mujeres.",
+            "categories": [
+              "Hombres",
+              "Mujeres"
+            ]
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "Guía Espiritual",
+              "Naturista Tradicional",
+              "Médica(o) Tradicional Ancestral",
+              "Partera(o) Tradicional",
+              "Total"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (número (según el título)). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "guion"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

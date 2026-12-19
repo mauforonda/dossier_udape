@@ -1,0 +1,121 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "valor_mensual_compensacion_cotizaciones_emitidas_modalidad_mes_tipo",
+  "title": "Valor mensual de compensación de cotizaciones emitidas por modalidad, mes y tipo",
+  "description": "Datos mensuales de 2002 a 2025, en bolivianos. Desagregado por `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "financiero",
+    "pensiones_sistema_de_reparto"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01061008.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01061008",
+    "area": "macroeconomico",
+    "subarea": "financiero",
+    "actividad": "PENSIONES - SISTEMA DE REPARTO",
+    "titulo_fuente": "VALOR MENSUAL DE COMPENSACIÓN DE COTIZACIONES EMITIDAS POR MODALIDAD, MES Y TIPO",
+    "detalle_fuente": "(En bolivianos) (2002 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:31Z",
+    "sha256_htm": "eeb90773eadfe4e9ea49a837428f6c6a82da31db0cf654539ebf6d7daef7cddf"
+  },
+  "x-periodo": {
+    "inicio": 2002,
+    "fin": 2025,
+    "frecuencia": "mensual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En bolivianos"
+  ],
+  "x-filas": 2788,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `mes`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Una fila con `mes` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «CC Global»",
+      "sql": "select anio, mes, valor\nfrom 'datos/macroeconomico/financiero/valor_mensual_compensacion_cotizaciones_emitidas_modalidad_mes_tipo/datos.parquet'\nwhere medida = 'CC Global'\n  and es_agregado = true\n  and mes is not null\norder by anio, mes;"
+    },
+    {
+      "titulo": "Comparar por `medida` en 2025, mes 12",
+      "sql": "select medida, valor\nfrom 'datos/macroeconomico/financiero/valor_mensual_compensacion_cotizaciones_emitidas_modalidad_mes_tipo/datos.parquet'\nwhere es_agregado = true\n  and medida is not null\n  and anio = 2025\n  and mes = 12\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Servicio Nacional del Sistema de Reparto (SENASIR)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "Comprende el número de casos en función de la fecha de emisión de los certificados de Compensación de Cotizaciones.",
+      "marca_filas": false
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 15756,
+      "hash": "sha256:8a674e0855bbb1993a541ab3ff515bed0c42e42e28e48ab19a79ae5edf1eb85e",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "Modalidad Automática > CC Mensual",
+              "Modalidad Automática > CC Global",
+              "Modalidad Automática",
+              "Modalidad Manual > CC Mensual",
+              "Modalidad Manual > CC Global",
+              "Modalidad Manual",
+              "CC Mensual",
+              "CC Global",
+              "Total"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (en bolivianos). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "guion"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

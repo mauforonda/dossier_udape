@@ -1,0 +1,168 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "volumen_madera_extraida_especie__estructura_pct",
+  "title": "Volumen de madera extraída, según especie",
+  "description": "Datos anuales de 1998 a 2025, en estructura porcentual. Desagregado por `concepto`.",
+  "keywords": [
+    "sectorial",
+    "agropecuario_y_forestal",
+    "actividad_agropecuario_y_forestal"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c02040115.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c02040115",
+    "area": "sectorial",
+    "subarea": "agropecuario_y_forestal",
+    "actividad": "ACTIVIDAD AGROPECUARIO Y FORESTAL",
+    "titulo_fuente": "VOLUMEN DE MADERA EXTRAÍDA, SEGÚN ESPECIE",
+    "detalle_fuente": "(Estructura porcentual) (1998 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:35Z",
+    "sha256_htm": "366fe1c4c4b656606bb845684a8ef69878518a9dffb30f8b248b77087e4a268e"
+  },
+  "x-periodo": {
+    "inicio": 1998,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "Estructura porcentual"
+  ],
+  "x-filas": 1288,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "La unidad es relativa (porcentaje, índice, tasa, precio o promedio): no sume los valores entre filas."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/sectorial/agropecuario_y_forestal/volumen_madera_extraida_especie__estructura_pct/datos.parquet'\nwhere concepto = 'Total'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto` en 2025",
+      "sql": "select concepto, valor\nfrom 'datos/sectorial/agropecuario_y_forestal/volumen_madera_extraida_especie__estructura_pct/datos.parquet'\nwhere not es_agregado\n  and concepto is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/sectorial/agropecuario_y_forestal/volumen_madera_extraida_especie__estructura_pct/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Autoridad de Fiscalización y Control Social de Bosques y Tierras (ABT).",
+    "Fuente: Instituto Nacional de Estadística (INE) - Autoridad de Fiscalización y Control Social de Bosques y Tierras (ABT)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 5444,
+      "hash": "sha256:347edd7266c3994445b6130f040ef26031ea85902b809ce7fc0bc6bc7a12c0b1",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Total",
+              "Ajipa",
+              "Aliso",
+              "Almendrillo",
+              "Almendrillo Amarillo",
+              "Almendrillo macho",
+              "Bibosi",
+              "Bitumbo",
+              "Cachichira",
+              "Cambara",
+              "Cedro",
+              "Coloradillo",
+              "Copaibo",
+              "Coquino",
+              "Curupaú",
+              "Cuta",
+              "Enchoque",
+              "Eucalipto",
+              "Guayabochi",
+              "Hoja de Yuca",
+              "Isigo",
+              "Jorori",
+              "Mani",
+              "Mapajo",
+              "Mara",
+              "Mara macho",
+              "Masaranduba",
+              "Morado",
+              "Murure",
+              "Ochoo",
+              "Palo maria",
+              "Paquió",
+              "Quecho",
+              "Quina quina",
+              "Roble",
+              "Serebó",
+              "Sirari",
+              "Soto",
+              "Sujo",
+              "Tajibo",
+              "Tarara",
+              "Verdolago",
+              "Yesquero",
+              "Yesquero blanco",
+              "Yesquero Negro",
+              "Las demás especies"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (estructura porcentual). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "guion"
+            ]
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

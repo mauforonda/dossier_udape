@@ -1,0 +1,639 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "reservas_internacionales_sistema_bancario_consolidado",
+  "title": "Reservas internacionales del sistema bancario consolidado",
+  "description": "Datos de 1990 a 2014, en millones de dólares. Cuadro contable en tres tablas, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "monetario",
+    "reservas_internacionales_del_sistema_bancario_consolidado"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01040501.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01040501",
+    "area": "macroeconomico",
+    "subarea": "monetario",
+    "actividad": "RESERVAS INTERNACIONALES DEL SISTEMA BANCARIO CONSOLIDADO",
+    "titulo_fuente": "RESERVAS INTERNACIONALES DEL SISTEMA BANCARIO CONSOLIDADO",
+    "detalle_fuente": "(En millones de dólares) (1990 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:12Z",
+    "sha256_htm": "e5e7b7111c258b267e840c76c132ed7b2311ebd4cf99a4bd7083d3983351f4b6"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En millones de dólares"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Banco Central de Bolivia (BCB)."
+  ],
+  "x-notas-generales": [
+    "Iniciativa Multilateral de Alivio de Deuda del Grupo de los Ocho. En aplicación de Normas Internacionales, a partir del 31 de enero 2006, los aportes al FLAR no forman parte de las RIN y se incorporan a Otros Activos Externos Internacionales del BCB, que tienen un carácter menos \"líquido\" que las reservas. En fecha 28 de julio 2006, en base a recomendaciones del FMI, se procedió a la reclasificación de la cuenta \"intereses devengados s/asignaciones DEGs\", dejando la misma de formar parte de las RIN e incorporándose a la cuenta monetaria patrimonial del BCB \"Asignaciones DEG\". Esta reclasificación se aplica desde enero 2006."
+  ],
+  "x-modelo": "codigo/modelos/c01040501.yaml",
+  "x-periodo": {
+    "inicio": 1990,
+    "fin": 2014,
+    "frecuencia": "mensual"
+  },
+  "x-filas": 2140,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-advertencias": [
+    "En «Reservas internacionales del sistema bancario consolidado (1990–2012)», la relación Reservas o activos externos netos = Reservas o activos externos brutos − Obligaciones externas no se cumple en 1997. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Reservas internacionales del sistema bancario consolidado (1990–2012)», la relación Total = Banco Central de Bolivia + Bancos comerciales no se cumple en 1996. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Reservas internacionales del sistema bancario consolidado (1990–2012): cifras anuales», la relación Total = Banco Central de Bolivia + Bancos comerciales no se cumple en 1990 y 1991. Es una diferencia de la fuente; el paquete conserva los valores publicados."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Reservas o activos externos netos» en la tabla «Reservas internacionales del sistema bancario consolidado (1990–2012)»",
+      "sql": "select anio, sector, mes, dato, valor, preliminar\nfrom 'datos/macroeconomico/monetario/reservas_internacionales_sistema_bancario_consolidado/reservas_1990_2012.parquet'\nwhere variable = 'netos'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Reservas o activos externos netos = Reservas o activos externos brutos − Obligaciones externas",
+      "sql": "with t as (\n  pivot (select anio, sector, mes, dato, variable, valor\n         from 'datos/macroeconomico/monetario/reservas_internacionales_sistema_bancario_consolidado/reservas_1990_2012.parquet')\n  on variable using first(valor)\n)\nselect anio, sector, mes, dato, netos as publicado, brutos - obligaciones as calculado\nfrom t\norder by anio, sector, mes, dato;"
+    },
+    {
+      "titulo": "Serie de «Reservas o activos externos netos» en la tabla «Reservas internacionales del sistema bancario consolidado (1990–2012): cifras anuales»",
+      "sql": "select anio, sector, dato, valor, preliminar\nfrom 'datos/macroeconomico/monetario/reservas_internacionales_sistema_bancario_consolidado/reservas_1990_2012_anual.parquet'\nwhere variable = 'netos'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Reservas o activos externos netos = Reservas o activos externos brutos − Obligaciones externas",
+      "sql": "with t as (\n  pivot (select anio, sector, dato, variable, valor\n         from 'datos/macroeconomico/monetario/reservas_internacionales_sistema_bancario_consolidado/reservas_1990_2012_anual.parquet')\n  on variable using first(valor)\n)\nselect anio, sector, dato, netos as publicado, brutos - obligaciones as calculado\nfrom t\norder by anio, sector, dato;"
+    },
+    {
+      "titulo": "Serie de «Reservas o activos externos netos» en la tabla «Reservas internacionales del sistema bancario consolidado (desde 2013)»",
+      "sql": "select anio, sector, mes, dato, valor, preliminar\nfrom 'datos/macroeconomico/monetario/reservas_internacionales_sistema_bancario_consolidado/reservas_2013.parquet'\nwhere variable = 'netos'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Reservas o activos externos netos = Reservas o activos externos brutos − Obligaciones externas",
+      "sql": "with t as (\n  pivot (select anio, sector, mes, dato, variable, valor\n         from 'datos/macroeconomico/monetario/reservas_internacionales_sistema_bancario_consolidado/reservas_2013.parquet')\n  on variable using first(valor)\n)\nselect anio, sector, mes, dato, netos as publicado, brutos - obligaciones as calculado\nfrom t\norder by anio, sector, mes, dato;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "reservas_1990_2012",
+      "title": "Reservas internacionales del sistema bancario consolidado (1990–2012)",
+      "description": "Reservas internacionales del BCB y activos externos de las demás entidades del sistema financiero: netos, brutos y obligaciones externas, en millones de dólares. Hasta 1995 hay un dato por año, a fin de año; después, uno por mes. Las cifras anuales están en la tabla `reservas_1990_2012_anual`.",
+      "path": "reservas_1990_2012.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 10170,
+      "hash": "sha256:a011a7dfb32219f20a972adab13a70ed9c3fb8e02d4e7697ecb46e3c7999a2fa",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "netos",
+              "brutos",
+              "obligaciones"
+            ]
+          },
+          {
+            "name": "sector",
+            "type": "string",
+            "description": "Desglose de la partida por `sector`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "bcb",
+                "label": "Banco Central de Bolivia"
+              },
+              {
+                "value": "bancos",
+                "label": "Bancos comerciales"
+              },
+              {
+                "value": "total",
+                "label": "Total"
+              }
+            ]
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre)."
+          },
+          {
+            "name": "dato",
+            "type": "string",
+            "description": "Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "saldo",
+                "label": "Saldo a fin de periodo"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "mes",
+          "variable",
+          "sector",
+          "dato"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1996,
+        "fin": 2012,
+        "frecuencia": "mensual"
+      },
+      "x-filas": 1836,
+      "x-notas": [
+        "El total incluye Reservas Netas, Reservas Brutas y Obligaciones de Bancos Especializados",
+        "Por recomendación de una Misión de Salvaguardas del FMI , a partir del 30 de junio 2003 se excluyen los Pesos Andinos de los Activos Internacionales de Reserva, que pasan a formar parte de Otros Activos.",
+        "El incremento de RIN del BCB y la reducción del crédito interno neto (CIN) total y al SPNF en fecha 19 de enero 2006, corresponden al registro de la condonación de la deuda con el FMI en el marco de la"
+      ],
+      "x-variables": [
+        {
+          "nombre": "netos",
+          "rotulo": "Reservas o activos externos netos",
+          "rotulo_fuente": "1",
+          "tipo": "compuesta",
+          "valores_sector": [
+            "bcb",
+            "bancos",
+            "total"
+          ]
+        },
+        {
+          "nombre": "brutos",
+          "rotulo": "Reservas o activos externos brutos",
+          "rotulo_fuente": "2",
+          "tipo": "basica",
+          "valores_sector": [
+            "bcb",
+            "bancos",
+            "total"
+          ]
+        },
+        {
+          "nombre": "obligaciones",
+          "rotulo": "Obligaciones externas",
+          "rotulo_fuente": "3",
+          "tipo": "basica",
+          "valores_sector": [
+            "bcb",
+            "bancos",
+            "total"
+          ]
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "netos = brutos - obligaciones",
+          "comprobada_en": 612,
+          "no_cumple": [
+            {
+              "anio": 1997,
+              "sector": "total",
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 820.9,
+              "calculado": 821.1,
+              "diferencia": -0.2
+            }
+          ],
+          "texto": "Reservas o activos externos netos = Reservas o activos externos brutos − Obligaciones externas"
+        },
+        {
+          "formula": "total = bcb + bancos",
+          "entre": "sector",
+          "comprobada_en": 612,
+          "no_cumple": [
+            {
+              "anio": 1996,
+              "variable": "brutos",
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 751.0,
+              "calculado": 1115.1,
+              "diferencia": -364.1
+            },
+            {
+              "anio": 1996,
+              "variable": "brutos",
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 765.6,
+              "calculado": 1136.1,
+              "diferencia": -370.5
+            },
+            {
+              "anio": 1996,
+              "variable": "brutos",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 773.7,
+              "calculado": 1147.0,
+              "diferencia": -373.3
+            },
+            {
+              "anio": 1996,
+              "variable": "netos",
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 179.7,
+              "calculado": 591.7,
+              "diferencia": -412.0
+            },
+            {
+              "anio": 1996,
+              "variable": "netos",
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 207.2,
+              "calculado": 607.8,
+              "diferencia": -400.6
+            },
+            {
+              "anio": 1996,
+              "variable": "netos",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 236.8,
+              "calculado": 617.0,
+              "diferencia": -380.2
+            },
+            {
+              "anio": 1996,
+              "variable": "obligaciones",
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 571.3,
+              "calculado": 523.5,
+              "diferencia": 47.8
+            },
+            {
+              "anio": 1996,
+              "variable": "obligaciones",
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 558.4,
+              "calculado": 528.3,
+              "diferencia": 30.1
+            },
+            {
+              "anio": 1996,
+              "variable": "obligaciones",
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 537.0,
+              "calculado": 530.0,
+              "diferencia": 7.0
+            }
+          ],
+          "texto": "Total = Banco Central de Bolivia + Bancos comerciales"
+        }
+      ]
+    },
+    {
+      "name": "reservas_1990_2012_anual",
+      "title": "Reservas internacionales del sistema bancario consolidado (1990–2012): cifras anuales",
+      "description": "Reservas internacionales del BCB y activos externos de las demás entidades del sistema financiero: netos, brutos y obligaciones externas, en millones de dólares. Hasta 1995 hay un dato por año, a fin de año; después, uno por mes. Una cifra por año: el saldo a fin de año o el promedio del año, según la columna `dato`.",
+      "path": "reservas_1990_2012_anual.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2175,
+      "hash": "sha256:1126459ef8d7fe73905fda347ca868affdd6a890e79e5ed39838d0dc088adf87",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "netos",
+              "brutos",
+              "obligaciones"
+            ]
+          },
+          {
+            "name": "sector",
+            "type": "string",
+            "description": "Desglose de la partida por `sector`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "bcb",
+                "label": "Banco Central de Bolivia"
+              },
+              {
+                "value": "bancos",
+                "label": "Bancos comerciales"
+              },
+              {
+                "value": "total",
+                "label": "Total"
+              }
+            ]
+          },
+          {
+            "name": "dato",
+            "type": "string",
+            "description": "Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "saldo",
+                "label": "Saldo a fin de periodo"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "sector",
+          "dato"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1990,
+        "fin": 1995,
+        "frecuencia": "anual"
+      },
+      "x-filas": 54,
+      "x-notas": [
+        "El total incluye Reservas Netas, Reservas Brutas y Obligaciones de Bancos Especializados",
+        "Por recomendación de una Misión de Salvaguardas del FMI , a partir del 30 de junio 2003 se excluyen los Pesos Andinos de los Activos Internacionales de Reserva, que pasan a formar parte de Otros Activos.",
+        "El incremento de RIN del BCB y la reducción del crédito interno neto (CIN) total y al SPNF en fecha 19 de enero 2006, corresponden al registro de la condonación de la deuda con el FMI en el marco de la"
+      ],
+      "x-variables": [
+        {
+          "nombre": "netos",
+          "rotulo": "Reservas o activos externos netos",
+          "rotulo_fuente": "1",
+          "tipo": "compuesta",
+          "valores_sector": [
+            "bcb",
+            "bancos",
+            "total"
+          ]
+        },
+        {
+          "nombre": "brutos",
+          "rotulo": "Reservas o activos externos brutos",
+          "rotulo_fuente": "2",
+          "tipo": "basica",
+          "valores_sector": [
+            "bcb",
+            "bancos",
+            "total"
+          ]
+        },
+        {
+          "nombre": "obligaciones",
+          "rotulo": "Obligaciones externas",
+          "rotulo_fuente": "3",
+          "tipo": "basica",
+          "valores_sector": [
+            "bcb",
+            "bancos",
+            "total"
+          ]
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "netos = brutos - obligaciones",
+          "comprobada_en": 18,
+          "no_cumple": [],
+          "texto": "Reservas o activos externos netos = Reservas o activos externos brutos − Obligaciones externas"
+        },
+        {
+          "formula": "total = bcb + bancos",
+          "entre": "sector",
+          "comprobada_en": 18,
+          "no_cumple": [
+            {
+              "anio": 1990,
+              "variable": "brutos",
+              "dato": "saldo",
+              "publicado": 426.6,
+              "calculado": 424.8,
+              "diferencia": 1.8
+            },
+            {
+              "anio": 1990,
+              "variable": "netos",
+              "dato": "saldo",
+              "publicado": 157.1,
+              "calculado": 156.8,
+              "diferencia": 0.3
+            },
+            {
+              "anio": 1990,
+              "variable": "obligaciones",
+              "dato": "saldo",
+              "publicado": 269.6,
+              "calculado": 268.0,
+              "diferencia": 1.6
+            },
+            {
+              "anio": 1991,
+              "variable": "netos",
+              "dato": "saldo",
+              "publicado": 210.9,
+              "calculado": 210.7,
+              "diferencia": 0.2
+            }
+          ],
+          "texto": "Total = Banco Central de Bolivia + Bancos comerciales"
+        }
+      ]
+    },
+    {
+      "name": "reservas_2013",
+      "title": "Reservas internacionales del sistema bancario consolidado (desde 2013)",
+      "description": "Reservas internacionales del BCB y activos externos de las demás entidades del sistema financiero: netos, brutos y obligaciones externas, en millones de dólares. Hasta 1995 hay un dato por año, a fin de año; después, uno por mes.",
+      "path": "reservas_2013.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3321,
+      "hash": "sha256:3810858651df82b431cc4d79385aaf362dd4eb6f73e4a557fbfbbfedc59f5bcb",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "netos",
+              "brutos",
+              "obligaciones"
+            ]
+          },
+          {
+            "name": "sector",
+            "type": "string",
+            "description": "Desglose de la partida por `sector`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "bcb",
+                "label": "Banco Central de Bolivia"
+              },
+              {
+                "value": "eif_bancaria",
+                "label": "Entidades de intermediación financiera bancarias"
+              },
+              {
+                "value": "eif_no_bancaria",
+                "label": "Entidades de intermediación financiera no bancarias"
+              },
+              {
+                "value": "firp",
+                "label": "Fondo para la Revolución Industrial y Productiva (FINPRO)"
+              },
+              {
+                "value": "total",
+                "label": "Total"
+              }
+            ]
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre)."
+          },
+          {
+            "name": "dato",
+            "type": "string",
+            "description": "Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "saldo",
+                "label": "Saldo a fin de periodo"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "mes",
+          "variable",
+          "sector",
+          "dato"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2013,
+        "fin": 2014,
+        "frecuencia": "mensual"
+      },
+      "x-filas": 250,
+      "x-variables": [
+        {
+          "nombre": "netos",
+          "rotulo": "Reservas o activos externos netos",
+          "rotulo_fuente": "1",
+          "tipo": "compuesta",
+          "valores_sector": [
+            "bcb",
+            "eif_bancaria",
+            "eif_no_bancaria",
+            "firp",
+            "total"
+          ]
+        },
+        {
+          "nombre": "brutos",
+          "rotulo": "Reservas o activos externos brutos",
+          "rotulo_fuente": "2",
+          "tipo": "basica",
+          "valores_sector": [
+            "bcb",
+            "eif_bancaria",
+            "eif_no_bancaria",
+            "firp",
+            "total"
+          ]
+        },
+        {
+          "nombre": "obligaciones",
+          "rotulo": "Obligaciones externas",
+          "rotulo_fuente": "3",
+          "tipo": "basica",
+          "valores_sector": [
+            "bcb",
+            "eif_bancaria",
+            "eif_no_bancaria",
+            "firp",
+            "total"
+          ]
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "netos = brutos - obligaciones",
+          "comprobada_en": 88,
+          "no_cumple": [],
+          "texto": "Reservas o activos externos netos = Reservas o activos externos brutos − Obligaciones externas"
+        },
+        {
+          "formula": "total = bcb + eif_bancaria + eif_no_bancaria + firp",
+          "entre": "sector",
+          "comprobada_en": 57,
+          "no_cumple": [],
+          "texto": "Total = Banco Central de Bolivia + Entidades de intermediación financiera bancarias + Entidades de intermediación financiera no bancarias + Fondo para la Revolución Industrial y Productiva (FINPRO)"
+        }
+      ]
+    }
+  ]
+}

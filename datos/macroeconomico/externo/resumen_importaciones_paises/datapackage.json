@@ -1,0 +1,188 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "resumen_importaciones_paises",
+  "title": "Resumen de las importaciones por países",
+  "description": "Datos anuales de 1980 a 2025, en valores oficiales en millones de dólares. Desagregado por `pais`.",
+  "keywords": [
+    "macroeconomico",
+    "externo",
+    "balanza_comercial"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01020204.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01020204",
+    "area": "macroeconomico",
+    "subarea": "externo",
+    "actividad": "BALANZA COMERCIAL",
+    "titulo_fuente": "RESUMEN DE LAS IMPORTACIONES POR PAÍSES",
+    "detalle_fuente": "(Valores oficiales en millones de dólares) (1980 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:47:52Z",
+    "sha256_htm": "c9262218f6704847976c26dbd0eb839a1897a4ac88979f26d23148703e335703"
+  },
+  "x-periodo": {
+    "inicio": 1980,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2024,
+      2025
+    ]
+  },
+  "x-territorio": "país",
+  "x-unidades": [
+    "Valores oficiales en millones de dólares"
+  ],
+  "x-filas": 1242,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `pais`, `pais_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `pais_ruta` para filtrar sin ambigüedad cuando `pais` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «SUB-TOTAL»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/externo/resumen_importaciones_paises/datos.parquet'\nwhere pais_ruta = 'SUB-TOTAL'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `pais_ruta` en 2025",
+      "sql": "select pais_ruta, valor\nfrom 'datos/macroeconomico/externo/resumen_importaciones_paises/datos.parquet'\nwhere not es_agregado\n  and pais_ruta is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `pais_ruta`",
+      "sql": "select distinct pais_ruta, nivel\nfrom 'datos/macroeconomico/externo/resumen_importaciones_paises/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Instituto Nacional de Estadística (INE)."
+  ],
+  "x-notas": [
+    {
+      "id": "*",
+      "texto": "Incluye Efectos Personales.",
+      "marca_filas": true
+    },
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 7511,
+      "hash": "sha256:75a95a801c9154aa80b69a358c7870f3b83e0fb3a954194753e1bec0e4c0c632",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "pais",
+            "type": "string",
+            "description": "Pais de la fila.",
+            "categories": [
+              "Alemania",
+              "Argentina",
+              "Brasil",
+              "Bélgica",
+              "Canadá",
+              "China",
+              "Colombia",
+              "Corea (Sur), República de",
+              "Chile",
+              "Ecuador",
+              "España",
+              "Estados Unidos",
+              "Francia",
+              "Países Bajos (Holanda)",
+              "Italia",
+              "Japón",
+              "México",
+              "Paraguay",
+              "Perú",
+              "Reino Unido",
+              "Suecia",
+              "Uruguay",
+              "Venezuela",
+              "Resto de los países",
+              "SUB-TOTAL",
+              "EFECTOS PERSONALES",
+              "Total"
+            ]
+          },
+          {
+            "name": "pais_ruta",
+            "type": "string",
+            "description": "Ruta completa de `pais` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "SUB-TOTAL > Alemania",
+              "SUB-TOTAL > Argentina",
+              "SUB-TOTAL > Brasil",
+              "SUB-TOTAL > Bélgica",
+              "SUB-TOTAL > Canadá",
+              "SUB-TOTAL > China",
+              "SUB-TOTAL > Colombia",
+              "SUB-TOTAL > Corea (Sur), República de",
+              "SUB-TOTAL > Chile",
+              "SUB-TOTAL > Ecuador",
+              "SUB-TOTAL > España",
+              "SUB-TOTAL > Estados Unidos",
+              "SUB-TOTAL > Francia",
+              "SUB-TOTAL > Países Bajos (Holanda)",
+              "SUB-TOTAL > Italia",
+              "SUB-TOTAL > Japón",
+              "SUB-TOTAL > México",
+              "SUB-TOTAL > Paraguay",
+              "SUB-TOTAL > Perú",
+              "SUB-TOTAL > Reino Unido",
+              "SUB-TOTAL > Suecia",
+              "SUB-TOTAL > Uruguay",
+              "SUB-TOTAL > Venezuela",
+              "SUB-TOTAL > Resto de los países",
+              "SUB-TOTAL",
+              "EFECTOS PERSONALES",
+              "Total"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (valores oficiales en millones de dólares). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

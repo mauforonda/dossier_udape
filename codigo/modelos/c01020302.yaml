@@ -1,0 +1,426 @@
+# Reservas internacionales del BCB (millones de USD), 1980–2025. Revisado contra descarga/htm/c01020302.htm.
+# Tres tablas: la hoja cambia el orden y la composición de las partidas en 2000 y en 2020.
+
+tablas:
+- nombre: reservas_1980_1999
+  titulo: Reservas internacionales del BCB (1980–1999)
+  descripcion: Activos de reserva brutos del BCB, sus obligaciones de corto plazo y las reservas internacionales netas (RIN = brutas - obligaciones). Las variaciones y los cocientes son indicadores, no
+    partidas.
+  anios:
+  - 1980
+  - 1999
+  notas:
+  - texto: Excluye monedas y medallas.
+    variables:
+    - oro
+  - texto: En 1993 el Fondo Andino de Reservas (FAR) se convirtió en Fondo Latinoamericano de Reservas (FLAR).
+    variables:
+    - obligaciones_flar
+  - texto: Reservas suficientes para cubrir meses de importación.
+    variables:
+    - rin_meses_importacion
+  - texto: Se cuenta con el agregado monetario M4' a partir de 1990.
+    variables:
+    - rin_m4
+  - texto: 'Indicador: no se suma con las demás variables.'
+    variables:
+    - variacion_anual
+    - variacion_acumulada
+    - rin_meses_importacion
+    - rin_m4
+  filas:
+  - - RESERVAS BRUTAS
+    - reservas_brutas
+    - Reservas brutas
+  - - Divisas
+    - divisas
+    - Divisas
+  - - '- Depósitos Vista'
+    - depositos_vista
+    - Depósitos a la vista
+  - - '- Depósitos Overnight'
+    - depositos_overnight
+    - Depósitos overnight
+  - - '- Depósitos Plazo'
+    - depositos_plazo
+    - Depósitos a plazo
+  - - '- Treasury Note'
+    - treasury_note
+    - Treasury notes
+  - - '- Treasury Bill'
+    - treasury_bill
+    - Treasury bills
+  - - '- Billetes y Monedas'
+    - billetes_monedas
+    - Billetes y monedas
+  - - '- Certificados de Depósito'
+    - certificados_deposito
+    - Certificados de depósito
+  - - '- Agencias'
+    - agencias
+    - Títulos de agencias
+  - - '- Títulos varios'
+    - titulos_varios
+    - Títulos varios
+  - - Oro
+    - oro
+    - Oro
+  - - DEG
+    - deg
+    - Derechos especiales de giro (DEG)
+  - - Bonos
+    - bonos
+    - Bonos
+  - - Retenc.Gas
+    - retencion_gas
+    - Retención por exportación de gas
+  - - Pesos Andinos
+    - pesos_andinos
+    - Pesos andinos
+  - - Convenio Crédito Recíproco
+    - convenio_credito_reciproco
+    - Convenio de crédito recíproco
+  - - Swaps Tesoro EE.UU.
+    - swap_tesoro_eeuu
+    - Swaps con el Tesoro de EE.UU.
+  - - Fondo Integración y Desarrollo
+    - fondo_integracion_desarrollo
+    - Fondo de Integración y Desarrollo (Bolivia-Argentina)
+  - - Ajustes en Títulos y Valores
+    - ajustes_titulos_valores
+    - Ajustes en títulos y valores
+  - - Tramos de Reservas
+    - tramo_reservas
+    - Tramo de reservas en el FMI
+  - - OBLIGACIONES
+    - obligaciones
+    - Obligaciones
+  - - FMI
+    - obligaciones_fmi
+    - Obligaciones con el FMI
+  - - Otros Corto Plazo
+    - obligaciones_otros_corto_plazo
+    - Otras obligaciones de corto plazo
+  - - FLAR
+    - obligaciones_flar
+    - Obligaciones con el FLAR
+  - - Convenio Crédito Recíproco-ALADI
+    - obligaciones_aladi
+    - Obligaciones por el convenio de crédito recíproco ALADI
+  - - Swaps Tesoro EE.UU.
+    - obligaciones_swap_tesoro_eeuu
+    - Obligaciones por swaps con el Tesoro de EE.UU.
+  - - Encaje Legal M/E (Efectivo)
+    - obligaciones_encaje_legal_me
+    - Encaje legal en moneda extranjera (efectivo)
+  - - RESERVAS NETAS
+    - rin
+    - Reservas internacionales netas
+  - - Anual
+    - variacion_anual
+    - Variación anual de las RIN
+  - - Acumulada
+    - variacion_acumulada
+    - Variación acumulada de las RIN
+  - - RIN/Meses de Importación
+    - rin_meses_importacion
+    - RIN en meses de importación
+  - - RIN/M4' (En porcentaje)
+    - rin_m4
+    - RIN como porcentaje de M4'
+  identidades:
+  - reservas_brutas = divisas + oro + deg + bonos + retencion_gas + pesos_andinos + convenio_credito_reciproco + swap_tesoro_eeuu + fondo_integracion_desarrollo + ajustes_titulos_valores + tramo_reservas
+  - divisas = depositos_vista + depositos_overnight + depositos_plazo + treasury_note + treasury_bill + billetes_monedas + certificados_deposito + agencias + titulos_varios
+  - obligaciones = obligaciones_fmi + obligaciones_otros_corto_plazo + obligaciones_flar + obligaciones_aladi + obligaciones_swap_tesoro_eeuu + obligaciones_encaje_legal_me
+  - rin = reservas_brutas - obligaciones
+- nombre: reservas_2000_2019
+  titulo: Reservas internacionales del BCB (2000–2019)
+  descripcion: Activos de reserva brutos del BCB, sus obligaciones de corto plazo y las reservas internacionales netas (RIN = brutas - obligaciones). Las variaciones y los cocientes son indicadores, no
+    partidas.
+  anios:
+  - 2000
+  - 2019
+  notas:
+  - texto: Excluye monedas y medallas.
+    variables:
+    - oro
+  - texto: En 1993 el Fondo Andino de Reservas (FAR) se convirtió en Fondo Latinoamericano de Reservas (FLAR).
+    variables:
+    - obligaciones_flar
+  - texto: Reservas suficientes para cubrir meses de importación.
+    variables:
+    - rin_meses_importacion
+  - texto: Se cuenta con el agregado monetario M4' a partir de 1990.
+    variables:
+    - rin_m4
+  - texto: 'Indicador: no se suma con las demás variables.'
+    variables:
+    - variacion_anual
+    - variacion_acumulada
+    - rin_meses_importacion
+    - rin_m4
+  filas:
+  - - RESERVAS BRUTAS
+    - reservas_brutas
+    - Reservas brutas
+  - - DIVISAS
+    - divisas
+    - Divisas
+  - - Moneda y Depósitos
+    - moneda_depositos
+    - Moneda y depósitos
+  - - Billetes y Monedas
+    - billetes_monedas
+    - Billetes y monedas
+  - - Fondos en Custodia en Bancos
+    - billetes_custodia_bancos
+    - Billetes y monedas en custodia en bancos
+  - - Bóveda
+    - billetes_boveda
+    - Billetes y monedas en bóveda
+  - - Fondos Vista
+    - depositos_vista
+    - Depósitos a la vista
+  - - Depósitos Overnight
+    - depositos_overnight
+    - Depósitos overnight
+  - - Depósitos a Plazo
+    - depositos_plazo
+    - Depósitos a plazo
+  - - Valores
+    - valores
+    - Valores
+  - - Treasury Note
+    - treasury_note
+    - Treasury notes
+  - - Treasury Bill
+    - treasury_bill
+    - Treasury bills
+  - - Certificados de Depósito
+    - certificados_deposito
+    - Certificados de depósito
+  - - Agencias
+    - agencias
+    - Títulos de agencias
+  - - Otros
+    - valores_otros
+    - Otros valores
+  - - Otros Activos
+    - divisas_otros_activos
+    - Otros activos en divisas
+  - - Tramo de Reservas
+    - tramo_reservas
+    - Tramo de reservas en el FMI
+  - - ORO
+    - oro
+    - Oro
+  - - DEG
+    - deg
+    - Derechos especiales de giro (DEG)
+  - - Bonos Agencias Internacionales
+    - bonos
+    - Bonos de agencias internacionales
+  - - Ajustes en Títulos y Valores
+    - ajustes_titulos_valores
+    - Ajustes en títulos y valores
+  - - Swap Tesoro EEUU
+    - swap_tesoro_eeuu
+    - Swap con el Tesoro de EE.UU.
+  - - Retención Gas
+    - retencion_gas
+    - Retención por exportación de gas
+  - - Fondo Integración y Desarrollo (BOL-ARG)
+    - fondo_integracion_desarrollo
+    - Fondo de Integración y Desarrollo (Bolivia-Argentina)
+  - - Pesos Andinos
+    - pesos_andinos
+    - Pesos andinos
+  - - OBLIGACIONES
+    - obligaciones
+    - Obligaciones
+  - - Con el FMI
+    - obligaciones_fmi
+    - Obligaciones con el FMI
+  - - FLAR
+    - obligaciones_flar
+    - Obligaciones con el FLAR
+  - - Crédito Swap $US. 100 MM Tesoro EEUU
+    - obligaciones_swap_tesoro_eeuu
+    - Crédito swap de 100 millones de USD con el Tesoro de EE.UU.
+  - - Otros de Corto Plazo
+    - obligaciones_otros_corto_plazo
+    - Otras obligaciones de corto plazo
+  - - Convenio Crédito Recíproco - ALADI
+    - obligaciones_aladi
+    - Obligaciones por el convenio de crédito recíproco ALADI
+  - - RESERVAS INTERNACIONALES NETAS
+    - rin
+    - Reservas internacionales netas
+  - - Anual
+    - variacion_anual
+    - Variación anual de las RIN
+  - - Acumulada
+    - variacion_acumulada
+    - Variación acumulada de las RIN
+  - - RIN/Meses de Importación
+    - rin_meses_importacion
+    - RIN en meses de importación
+  - - RIN/M4' (En porcentaje)
+    - rin_m4
+    - RIN como porcentaje de M4'
+  identidades:
+  - reservas_brutas = divisas + tramo_reservas + oro + deg + bonos + ajustes_titulos_valores + swap_tesoro_eeuu + retencion_gas + fondo_integracion_desarrollo + pesos_andinos
+  - divisas = moneda_depositos + valores + divisas_otros_activos
+  - moneda_depositos = billetes_monedas + depositos_vista + depositos_overnight + depositos_plazo
+  - billetes_monedas = billetes_custodia_bancos + billetes_boveda
+  - valores = treasury_note + treasury_bill + certificados_deposito + agencias + valores_otros
+  - obligaciones = obligaciones_fmi + obligaciones_flar + obligaciones_swap_tesoro_eeuu + obligaciones_otros_corto_plazo + obligaciones_aladi
+  - rin = reservas_brutas - obligaciones
+  sin_desglose:
+  - variables:
+    - billetes_custodia_bancos
+    - billetes_boveda
+    anios:
+    - 2000
+    - 2004
+    motivo: De 2000 a 2004 la fuente publica «billetes y monedas» con su detalle en 0.
+- nombre: reservas_2020
+  titulo: Reservas internacionales del BCB (2020–)
+  descripcion: Activos de reserva brutos del BCB, sus obligaciones de corto plazo y las reservas internacionales netas (RIN = brutas - obligaciones). Las variaciones y los cocientes son indicadores, no
+    partidas.
+  anios:
+  - 2020
+  - 2100
+  notas:
+  - texto: En 1993 el Fondo Andino de Reservas (FAR) se convirtió en Fondo Latinoamericano de Reservas (FLAR).
+    variables:
+    - obligaciones_flar
+  - texto: Reservas suficientes para cubrir meses de importación.
+    variables:
+    - rin_meses_importacion
+  - texto: Se cuenta con el agregado monetario M4' a partir de 1990.
+    variables:
+    - rin_m4
+  - texto: 'Indicador: no se suma con las demás variables.'
+    variables:
+    - variacion_anual
+    - variacion_acumulada
+    - rin_meses_importacion
+    - rin_m4
+  filas:
+  - - RESERVAS BRUTAS
+    - reservas_brutas
+    - Reservas brutas
+  - - DIVISAS
+    - divisas
+    - Divisas
+  - - Moneda y Depósitos
+    - moneda_depositos
+    - Moneda y depósitos
+  - - Billetes y monedas
+    - billetes_monedas
+    - Billetes y monedas
+  - - Fondos en Custodia en Bancos
+    - billetes_custodia_bancos
+    - Billetes y monedas en custodia en bancos
+  - - Bóveda
+    - billetes_boveda
+    - Billetes y monedas en bóveda
+  - - Fondos Vista
+    - depositos_vista
+    - Depósitos a la vista
+  - - Depósitos Overnight
+    - depositos_overnight
+    - Depósitos overnight
+  - - Depósitos a plazo
+    - depositos_plazo
+    - Depósitos a plazo
+  - - Valores
+    - valores
+    - Valores
+  - - Treasury Note
+    - treasury_note
+    - Treasury notes
+  - - Treasury Bill
+    - treasury_bill
+    - Treasury bills
+  - - Certificados de Depósito
+    - certificados_deposito
+    - Certificados de depósito
+  - - Agencias
+    - agencias
+    - Títulos de agencias
+  - - Otros
+    - valores_otros
+    - Otros valores
+  - - Otros Activos
+    - divisas_otros_activos
+    - Otros activos en divisas
+  - - Tramo de Reservas
+    - tramo_reservas
+    - Tramo de reservas en el FMI
+  - - ORO
+    - oro
+    - Oro
+  - - DEG
+    - deg
+    - Derechos especiales de giro (DEG)
+  - - Bonos Agencias Internacionales
+    - bonos
+    - Bonos de agencias internacionales
+  - - Retención Gas
+    - retencion_gas
+    - Retención por exportación de gas
+  - - Ajustes en Títulos Valores
+    - ajustes_titulos_valores
+    - Ajustes en títulos y valores
+  - - Pesos Andinos - FAR1
+    - pesos_andinos
+    - Pesos andinos (FAR)
+  - - Convenio de Crédito Recíproco
+    - convenio_credito_reciproco
+    - Convenio de crédito recíproco
+  - - Fondo de Integración y Desarrollo
+    - fondo_integracion_desarrollo
+    - Fondo de Integración y Desarrollo (Bolivia-Argentina)
+  - - OBLIGACIONES
+    - obligaciones
+    - Obligaciones
+  - - Con el FMI
+    - obligaciones_fmi
+    - Obligaciones con el FMI
+  - - FLAR
+    - obligaciones_flar
+    - Obligaciones con el FLAR
+  - - Crédito Swap $US. 100 MM Tesoro EEUU
+    - obligaciones_swap_tesoro_eeuu
+    - Crédito swap de 100 millones de USD con el Tesoro de EE.UU.
+  - - Otros de Corto Plazo
+    - obligaciones_otros_corto_plazo
+    - Otras obligaciones de corto plazo
+  - - Convenio Crédito Recíproco - ALADI
+    - obligaciones_aladi
+    - Obligaciones por el convenio de crédito recíproco ALADI
+  - - RESERVAS INTERNACIONALES NETAS
+    - rin
+    - Reservas internacionales netas
+  - - Anual
+    - variacion_anual
+    - Variación anual de las RIN
+  - - Acumulada
+    - variacion_acumulada
+    - Variación acumulada de las RIN
+  - - RIN/Meses de Importación
+    - rin_meses_importacion
+    - RIN en meses de importación
+  - - RIN/M4' (En porcentaje)
+    - rin_m4
+    - RIN como porcentaje de M4'
+  identidades:
+  - reservas_brutas = divisas + tramo_reservas + oro + deg + bonos + retencion_gas + ajustes_titulos_valores + pesos_andinos + convenio_credito_reciproco + fondo_integracion_desarrollo
+  - divisas = moneda_depositos + valores + divisas_otros_activos
+  - moneda_depositos = billetes_monedas + depositos_vista + depositos_overnight + depositos_plazo
+  - billetes_monedas = billetes_custodia_bancos + billetes_boveda
+  - valores = treasury_note + treasury_bill + certificados_deposito + agencias + valores_otros
+  - obligaciones = obligaciones_fmi + obligaciones_flar + obligaciones_swap_tesoro_eeuu + obligaciones_otros_corto_plazo + obligaciones_aladi
+  - rin = reservas_brutas - obligaciones

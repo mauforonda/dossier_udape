@@ -1,0 +1,123 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "cedulas_identidad_emitidas_bolivianas_bolivianos_exterior_ano_sexo",
+  "title": "Cédulas de identidad emitidas a bolivianas y bolivianos en el exterior por año, según sexo",
+  "description": "Datos anuales de 2012 a 2025. Desagregado por `sexo`, `concepto`.",
+  "keywords": [
+    "social",
+    "ciudadania",
+    "indicadores_de_ciudadania"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03090103.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03090103",
+    "area": "social",
+    "subarea": "ciudadania",
+    "actividad": "INDICADORES DE CIUDADANÍA",
+    "titulo_fuente": "CÉDULAS DE IDENTIDAD EMITIDAS A BOLIVIANAS Y BOLIVIANOS EN EL EXTERIOR POR AÑO, SEGÚN SEXO",
+    "detalle_fuente": "(2012 - 2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:03Z",
+    "sha256_htm": "8285eb085b5287b967a535f6dae11dad36b06d1b459021dea28beb2335e5caa2"
+  },
+  "x-periodo": {
+    "inicio": 2012,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-filas": 168,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `sexo`, `concepto`, `concepto_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Una fila con `sexo` nulo no distingue esa dimensión: es el total o el promedio de sus categorías."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total de cédulas de identidad emitidas»",
+      "sql": "select anio, valor\nfrom 'datos/social/ciudadania/cedulas_identidad_emitidas_bolivianas_bolivianos_exterior_ano_sexo/datos.parquet'\nwhere sexo is null\n  and concepto_ruta = 'Total de cédulas de identidad emitidas'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/social/ciudadania/cedulas_identidad_emitidas_bolivianas_bolivianos_exterior_ano_sexo/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Gobierno (MG) - Servicio General de Identificación Personal (SEGIP)."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3231,
+      "hash": "sha256:d80066fcedf8f6d1ad9721ce4857ad59ec76d6eaba280183c0c88fb8b91bfdd7",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Sexo: Hombres o Mujeres.",
+            "categories": [
+              "Hombres",
+              "Mujeres"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Total de cédulas de identidad emitidas",
+              "Cédulas nuevas",
+              "Cédulas renovadas",
+              "Cédulas repuestas"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Total de cédulas de identidad emitidas",
+              "Total de cédulas de identidad emitidas > Total de cédulas de identidad emitidas",
+              "Total de cédulas de identidad emitidas > Cédulas nuevas",
+              "Cédulas nuevas",
+              "Total de cédulas de identidad emitidas > Cédulas renovadas",
+              "Cédulas renovadas",
+              "Total de cédulas de identidad emitidas > Cédulas repuestas",
+              "Cédulas repuestas"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

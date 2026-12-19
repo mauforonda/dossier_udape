@@ -1,0 +1,473 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "pib_actividad_economica__miles_bs",
+  "title": "Producto interno bruto por actividad económica",
+  "description": "Datos de 1980 a 2024, en miles de bolivianos. Cuadro contable en una tabla, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "real",
+    "producto_interno_bruto"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01010104.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01010104",
+    "area": "macroeconomico",
+    "subarea": "real",
+    "actividad": "PRODUCTO INTERNO BRUTO",
+    "titulo_fuente": "PRODUCTO INTERNO BRUTO POR ACTIVIDAD ECONÓMICA",
+    "detalle_fuente": "(En miles de bolivianos) (1980 - 2024)",
+    "actualizado_en_fuente": "2025-08-28",
+    "descargado": "2026-11-29T18:47:48Z",
+    "sha256_htm": "d0579399a146143370ef4adfdde5c7c2cafa0cecb4049491aff88cb7909a950a"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En miles de bolivianos"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Instituto Nacional de Estadística (INE)."
+  ],
+  "x-notas-generales": [
+    "n.d.: No Disponible."
+  ],
+  "x-modelo": "codigo/modelos/c01010104.yaml",
+  "x-periodo": {
+    "inicio": 1980,
+    "fin": 2024,
+    "frecuencia": "anual"
+  },
+  "x-filas": 1514,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Industrias» en la tabla «PIB por actividad económica a precios corrientes»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/real/pib_actividad_economica__miles_bs/pib_actividad.parquet'\nwhere variable = 'industrias'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Industrias = Agricultura, silvicultura, caza y pesca + Extracción de minas y canteras + Industrias manufactureras + Electricidad, gas y agua + Construcción y obras públicas + Comercio + Transporte, almacenamiento y comunicaciones + Establecimientos financieros, seguros, bienes inmuebles y servicios a las empresas + Servicios comunales, sociales, personales y doméstico + Restaurantes y hoteles + Servicios bancarios imputados (se restan)",
+      "sql": "with t as (\n  pivot (select anio, variable, valor\n         from 'datos/macroeconomico/real/pib_actividad_economica__miles_bs/pib_actividad.parquet')\n  on variable using first(valor)\n)\nselect anio, industrias as publicado, agropecuario + mineria_hidrocarburos + manufactura + electricidad_gas_agua + construccion + comercio + transporte_comunicaciones + financieros_inmuebles + servicios_comunales + restaurantes_hoteles + servicios_bancarios_imputados as calculado\nfrom t\norder by anio;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "pib_actividad",
+      "title": "PIB por actividad económica a precios corrientes",
+      "description": "Producto interno bruto por rama de actividad económica, con base 1990. El PIB a valores básicos es la suma de las industrias y de los servicios de la administración pública; los servicios bancarios imputados se publican en negativo y se suman. El PIB a precios de mercado agrega los impuestos indirectos (hasta 1989 en dos partidas). Hasta 1989 la industria manufacturera se desglosa solo en dos partidas. En miles de bolivianos corrientes.",
+      "path": "pib_actividad.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 10140,
+      "hash": "sha256:404f93f59507710d1d77416e0a74cd4ff82b4541bd231d9e6ef63efd5c8fbe3e",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "industrias",
+              "agropecuario",
+              "agropecuario_productos_agricolas_no_industriales",
+              "agropecuario_productos_agricolas_industriales",
+              "agropecuario_coca",
+              "agropecuario_productos_pecuarios",
+              "agropecuario_silvicultura_caza_pesca",
+              "mineria_hidrocarburos",
+              "mineria_hidrocarburos_petroleo_crudo_gas_natural",
+              "mineria_hidrocarburos_minerales_metalicos_no_metalicos",
+              "manufactura",
+              "manufactura_alimentos_bebidas_tabaco",
+              "manufactura_otras_industrias",
+              "manufactura_alimentos",
+              "manufactura_bebidas_tabaco",
+              "manufactura_textiles_prendas_vestir_productos",
+              "manufactura_madera_productos_madera",
+              "manufactura_productos_refinacion_petroleo",
+              "manufactura_productos_minerales_no_metalicos",
+              "manufactura_otras_industrias_manufactureras",
+              "electricidad_gas_agua",
+              "construccion",
+              "comercio",
+              "transporte_comunicaciones",
+              "transporte_comunicaciones_transporte_almacenamiento",
+              "transporte_comunicaciones_comunicaciones",
+              "financieros_inmuebles",
+              "financieros_inmuebles_servicios_financieros",
+              "financieros_inmuebles_servicios_empresas",
+              "financieros_inmuebles_propiedad_vivienda",
+              "servicios_comunales",
+              "restaurantes_hoteles",
+              "servicios_bancarios_imputados",
+              "administracion_publica",
+              "pib_valores_basicos",
+              "impuestos_linea_fiscal_iva_otros",
+              "derechos_importaciones",
+              "impuestos_indirectos",
+              "pib"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1980,
+        "fin": 2024,
+        "frecuencia": "anual",
+        "anios_preliminares": [
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024
+        ]
+      },
+      "x-filas": 1514,
+      "x-variables": [
+        {
+          "nombre": "industrias",
+          "rotulo": "Industrias",
+          "rotulo_fuente": "A. INDUSTRIAS",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "agropecuario",
+          "rotulo": "Agricultura, silvicultura, caza y pesca",
+          "rotulo_fuente": "1. AGRICULTURA, SILVICULTURA, CAZA Y PESCA",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "agropecuario_productos_agricolas_no_industriales",
+          "rotulo": "Productos Agrícolas No Industriales",
+          "rotulo_fuente": "- Productos Agrícolas No Industriales",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "agropecuario_productos_agricolas_industriales",
+          "rotulo": "Productos Agrícolas Industriales",
+          "rotulo_fuente": "- Productos Agrícolas Industriales",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "agropecuario_coca",
+          "rotulo": "Coca",
+          "rotulo_fuente": "- Coca",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "agropecuario_productos_pecuarios",
+          "rotulo": "Productos Pecuarios",
+          "rotulo_fuente": "- Productos Pecuarios",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "agropecuario_silvicultura_caza_pesca",
+          "rotulo": "Silvicultura, Caza y Pesca",
+          "rotulo_fuente": "- Silvicultura, Caza y Pesca",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "mineria_hidrocarburos",
+          "rotulo": "Extracción de minas y canteras",
+          "rotulo_fuente": "2. EXTRACCIÓN DE MINAS Y CANTERAS",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "mineria_hidrocarburos_petroleo_crudo_gas_natural",
+          "rotulo": "Petróleo Crudo y Gas Natural",
+          "rotulo_fuente": "- Petróleo Crudo y Gas Natural",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "mineria_hidrocarburos_minerales_metalicos_no_metalicos",
+          "rotulo": "Minerales Metálicos y No Metálicos",
+          "rotulo_fuente": "- Minerales Metálicos y No Metálicos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "manufactura",
+          "rotulo": "Industrias manufactureras",
+          "rotulo_fuente": "3. INDUSTRIAS MANUFACTURERAS",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "manufactura_alimentos_bebidas_tabaco",
+          "rotulo": "Alimentos, bebidas y tabaco (hasta 1989)",
+          "rotulo_fuente": "- Alimentos, Bebidas y Tabaco",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "manufactura_otras_industrias",
+          "rotulo": "Otras industrias (hasta 1989)",
+          "rotulo_fuente": "- Otras Industrias",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "manufactura_alimentos",
+          "rotulo": "Alimentos",
+          "rotulo_fuente": "- Alimentos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "manufactura_bebidas_tabaco",
+          "rotulo": "Bebidas y Tabaco",
+          "rotulo_fuente": "- Bebidas y Tabaco",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "manufactura_textiles_prendas_vestir_productos",
+          "rotulo": "Textiles, Prendas de Vestir y Productos del Cuero",
+          "rotulo_fuente": "- Textiles, Prendas de Vestir y Productos del Cuero",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "manufactura_madera_productos_madera",
+          "rotulo": "Madera y Productos de Madera",
+          "rotulo_fuente": "- Madera y Productos de Madera",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "manufactura_productos_refinacion_petroleo",
+          "rotulo": "Productos de Refinación del Petróleo",
+          "rotulo_fuente": "- Productos de Refinación del Petróleo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "manufactura_productos_minerales_no_metalicos",
+          "rotulo": "Productos de Minerales no Metálicos",
+          "rotulo_fuente": "- Productos de Minerales no Metálicos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "manufactura_otras_industrias_manufactureras",
+          "rotulo": "Otras Industrias Manufactureras",
+          "rotulo_fuente": "- Otras Industrias Manufactureras",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "electricidad_gas_agua",
+          "rotulo": "Electricidad, gas y agua",
+          "rotulo_fuente": "4. ELECTRICIDAD, GAS Y AGUA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "construccion",
+          "rotulo": "Construcción y obras públicas",
+          "rotulo_fuente": "5. CONSTRUCCIÓN | 5. CONSTRUCCIÓN Y OBRAS PÚBLICAS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "comercio",
+          "rotulo": "Comercio",
+          "rotulo_fuente": "6. COMERCIO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "transporte_comunicaciones",
+          "rotulo": "Transporte, almacenamiento y comunicaciones",
+          "rotulo_fuente": "7. TRANSPORTE, ALMACENAMIENTO Y COMUNICACIONES",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "transporte_comunicaciones_transporte_almacenamiento",
+          "rotulo": "Transporte y Almacenamiento",
+          "rotulo_fuente": "- Transporte y Almacenamiento",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "transporte_comunicaciones_comunicaciones",
+          "rotulo": "Comunicaciones",
+          "rotulo_fuente": "- Comunicaciones",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "financieros_inmuebles",
+          "rotulo": "Establecimientos financieros, seguros, bienes inmuebles y servicios a las empresas",
+          "rotulo_fuente": "INMUEBLES Y SERV. PRESTADOS A LAS EMPRESAS",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "financieros_inmuebles_servicios_financieros",
+          "rotulo": "Servicios Financieros",
+          "rotulo_fuente": "- Servicios Financieros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "financieros_inmuebles_servicios_empresas",
+          "rotulo": "Servicios a las Empresas",
+          "rotulo_fuente": "- Servicios a las Empresas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "financieros_inmuebles_propiedad_vivienda",
+          "rotulo": "Propiedad de Vivienda",
+          "rotulo_fuente": "- Propiedad de Vivienda",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "servicios_comunales",
+          "rotulo": "Servicios comunales, sociales, personales y doméstico",
+          "rotulo_fuente": "9. SERVICIOS COMUNALES, SOCIALES, PERSONALES Y DOMÉSTICO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "restaurantes_hoteles",
+          "rotulo": "Restaurantes y hoteles",
+          "rotulo_fuente": "10. RESTAURANTES Y HOTELES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "servicios_bancarios_imputados",
+          "rotulo": "Servicios bancarios imputados (se restan)",
+          "rotulo_fuente": "SERVICIOS BANCARIOS IMPUTADOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "administracion_publica",
+          "rotulo": "Servicios de la administración pública",
+          "rotulo_fuente": "B. SERVICIOS DE LA ADMINISTRACIÓN PÚBLICA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "pib_valores_basicos",
+          "rotulo": "PIB a valores básicos",
+          "rotulo_fuente": "PIB A VALORES BÁSICOS",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "impuestos_linea_fiscal_iva_otros",
+          "rotulo": "Línea fiscal homogénea, IVA y otros impuestos (hasta 1989)",
+          "rotulo_fuente": "Línea Fiscal Homogénea, IVA, Otros Impuestos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "derechos_importaciones",
+          "rotulo": "Derechos sobre importaciones (hasta 1989)",
+          "rotulo_fuente": "Derechos Sobre Importaciones",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "impuestos_indirectos",
+          "rotulo": "Derechos sobre importaciones, IVA no deducible, IT y otros impuestos indirectos",
+          "rotulo_fuente": "Der.s/M.IVAnd.IT y otros Imp.Indirectos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "pib",
+          "rotulo": "PIB a precios de mercado",
+          "rotulo_fuente": "PIB: Precios de Mercado",
+          "tipo": "compuesta"
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "industrias = agropecuario + mineria_hidrocarburos + manufactura + electricidad_gas_agua + construccion + comercio + transporte_comunicaciones + financieros_inmuebles + servicios_comunales + restaurantes_hoteles + servicios_bancarios_imputados",
+          "comprobada_en": 45,
+          "no_cumple": [],
+          "texto": "Industrias = Agricultura, silvicultura, caza y pesca + Extracción de minas y canteras + Industrias manufactureras + Electricidad, gas y agua + Construcción y obras públicas + Comercio + Transporte, almacenamiento y comunicaciones + Establecimientos financieros, seguros, bienes inmuebles y servicios a las empresas + Servicios comunales, sociales, personales y doméstico + Restaurantes y hoteles + Servicios bancarios imputados (se restan)"
+        },
+        {
+          "formula": "agropecuario = agropecuario_productos_agricolas_no_industriales + agropecuario_productos_agricolas_industriales + agropecuario_coca + agropecuario_productos_pecuarios + agropecuario_silvicultura_caza_pesca",
+          "comprobada_en": 45,
+          "no_cumple": [],
+          "texto": "Agricultura, silvicultura, caza y pesca = Productos Agrícolas No Industriales + Productos Agrícolas Industriales + Coca + Productos Pecuarios + Silvicultura, Caza y Pesca"
+        },
+        {
+          "formula": "mineria_hidrocarburos = mineria_hidrocarburos_petroleo_crudo_gas_natural + mineria_hidrocarburos_minerales_metalicos_no_metalicos",
+          "comprobada_en": 45,
+          "no_cumple": [],
+          "texto": "Extracción de minas y canteras = Petróleo Crudo y Gas Natural + Minerales Metálicos y No Metálicos"
+        },
+        {
+          "formula": "manufactura = manufactura_alimentos + manufactura_bebidas_tabaco + manufactura_textiles_prendas_vestir_productos + manufactura_madera_productos_madera + manufactura_productos_refinacion_petroleo + manufactura_productos_minerales_no_metalicos + manufactura_otras_industrias_manufactureras",
+          "anios": [
+            1990,
+            2100
+          ],
+          "comprobada_en": 35,
+          "no_cumple": [],
+          "texto": "Industrias manufactureras = Alimentos + Bebidas y Tabaco + Textiles, Prendas de Vestir y Productos del Cuero + Madera y Productos de Madera + Productos de Refinación del Petróleo + Productos de Minerales no Metálicos + Otras Industrias Manufactureras"
+        },
+        {
+          "formula": "manufactura = manufactura_alimentos_bebidas_tabaco + manufactura_otras_industrias",
+          "anios": [
+            1980,
+            1989
+          ],
+          "comprobada_en": 10,
+          "no_cumple": [],
+          "texto": "Industrias manufactureras = Alimentos, bebidas y tabaco (hasta 1989) + Otras industrias (hasta 1989)"
+        },
+        {
+          "formula": "transporte_comunicaciones = transporte_comunicaciones_transporte_almacenamiento + transporte_comunicaciones_comunicaciones",
+          "comprobada_en": 35,
+          "no_cumple": [],
+          "texto": "Transporte, almacenamiento y comunicaciones = Transporte y Almacenamiento + Comunicaciones"
+        },
+        {
+          "formula": "financieros_inmuebles = financieros_inmuebles_servicios_financieros + financieros_inmuebles_servicios_empresas + financieros_inmuebles_propiedad_vivienda",
+          "comprobada_en": 45,
+          "no_cumple": [],
+          "texto": "Establecimientos financieros, seguros, bienes inmuebles y servicios a las empresas = Servicios Financieros + Servicios a las Empresas + Propiedad de Vivienda"
+        },
+        {
+          "formula": "pib_valores_basicos = industrias + administracion_publica",
+          "comprobada_en": 45,
+          "no_cumple": [],
+          "texto": "PIB a valores básicos = Industrias + Servicios de la administración pública"
+        },
+        {
+          "formula": "pib = pib_valores_basicos + impuestos_indirectos",
+          "anios": [
+            1990,
+            2100
+          ],
+          "comprobada_en": 35,
+          "no_cumple": [],
+          "texto": "PIB a precios de mercado = PIB a valores básicos + Derechos sobre importaciones, IVA no deducible, IT y otros impuestos indirectos"
+        },
+        {
+          "formula": "pib = pib_valores_basicos + impuestos_linea_fiscal_iva_otros + derechos_importaciones",
+          "anios": [
+            1980,
+            1989
+          ],
+          "comprobada_en": 9,
+          "no_cumple": [],
+          "texto": "PIB a precios de mercado = PIB a valores básicos + Línea fiscal homogénea, IVA y otros impuestos (hasta 1989) + Derechos sobre importaciones (hasta 1989)"
+        }
+      ]
+    }
+  ]
+}

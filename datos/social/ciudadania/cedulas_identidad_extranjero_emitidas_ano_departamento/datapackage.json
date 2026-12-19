@@ -1,0 +1,119 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "cedulas_identidad_extranjero_emitidas_ano_departamento",
+  "title": "Cédulas de identidad de extranjero emitidas por año, según departamento",
+  "description": "Datos anuales de 2012 a 2025. Desagregado por `departamento`, `concepto`.",
+  "keywords": [
+    "social",
+    "ciudadania",
+    "indicadores_de_ciudadania"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03090104.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03090104",
+    "area": "social",
+    "subarea": "ciudadania",
+    "actividad": "INDICADORES DE CIUDADANÍA",
+    "titulo_fuente": "CÉDULAS DE IDENTIDAD DE EXTRANJERO EMITIDAS POR AÑO, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(2012 - 2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:03Z",
+    "sha256_htm": "8f3c023d0b3a8241f2322cf50479284aaa24244646d5c38d03ba993802f535b7"
+  },
+  "x-periodo": {
+    "inicio": 2012,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "departamento",
+  "x-filas": 504,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas con `departamento` nulo son del ámbito nacional (total o promedio publicado por la fuente); no las sume con las de los departamentos."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total cédulas» (Beni)",
+      "sql": "select anio, valor\nfrom 'datos/social/ciudadania/cedulas_identidad_extranjero_emitidas_ano_departamento/datos.parquet'\nwhere departamento = 'Beni'\n  and concepto = 'Total cédulas'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025",
+      "sql": "select departamento, valor\nfrom 'datos/social/ciudadania/cedulas_identidad_extranjero_emitidas_ano_departamento/datos.parquet'\nwhere concepto = 'Total cédulas'\n  and departamento is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/ciudadania/cedulas_identidad_extranjero_emitidas_ano_departamento/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Gobierno (MG) - Servicio General de Identificación Personal (SEGIP)."
+  ],
+  "x-notas-generales": [
+    "Nota.- La Cédula de Identidad de Extranjero – CIE, se otorga a personas extranjeras con residencia legal en Bolivia."
+  ],
+  "x-advertencias": [
+    "Algunos totales nacionales no coinciden con la suma de los departamentos; esos se conservan como filas con `departamento` nulo."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3169,
+      "hash": "sha256:f23cf058b2a6773c37f1cc72e760ca235e74fa72b6e7531bc762358b74044e16",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Total cédulas",
+              "Cédulas nuevas",
+              "Cédulas renovadas",
+              "Cédulas repuestas"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "indicadores_financieros_fondos_financieros_privados",
+  "title": "Indicadores financieros - fondos financieros privados",
+  "description": "Datos anuales de 1998 a 2013, en número de días y porcentaje. Desagregado por `concepto`, `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "financiero",
+    "sistema_no_bancario"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01060304.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01060304",
+    "area": "macroeconomico",
+    "subarea": "financiero",
+    "actividad": "SISTEMA NO BANCARIO",
+    "titulo_fuente": "INDICADORES FINANCIEROS - FONDOS FINANCIEROS PRIVADOS",
+    "detalle_fuente": "(En número de días y porcentaje) (1998 - 2013)",
+    "actualizado_en_fuente": "2025-03-05",
+    "descargado": "2026-11-29T18:48:23Z",
+    "sha256_htm": "a31dc8f280e1d7e068a812165c01211e360617ac2616b35be8c639b343f38522"
+  },
+  "x-periodo": {
+    "inicio": 1998,
+    "fin": 2013,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En número de días y porcentaje"
+  ],
+  "x-filas": 1381,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`, `concepto_ruta`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "La unidad es relativa (porcentaje, índice, tasa, precio o promedio): no sume los valores entre filas."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «SPREAD EFECTIVO»",
+      "sql": "select anio, valor\nfrom 'datos/macroeconomico/financiero/indicadores_financieros_fondos_financieros_privados/datos.parquet'\nwhere concepto_ruta = 'CÁLCULO DEL SPREAD EFECTIVO > SPREAD EFECTIVO'\n  and medida is null\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto_ruta` en 2013",
+      "sql": "select concepto_ruta, valor\nfrom 'datos/macroeconomico/financiero/indicadores_financieros_fondos_financieros_privados/datos.parquet'\nwhere medida is null\n  and not es_agregado\n  and concepto_ruta is not null\n  and anio = 2013\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/macroeconomico/financiero/indicadores_financieros_fondos_financieros_privados/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Autoridad de Supervisión del Sistema Financiero (ASFI) ex Superintendencia de Bancos y Entidades Financieras (SBEF)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "A partir de 31.12.02 excluye Cartera con atraso hasta 30 días, de acuerdo al D.S. 26838.",
+      "marca_filas": true
+    },
+    {
+      "id": "2",
+      "texto": "Obligaciones vista, caja de ahorros y DPFs a 30 Días",
+      "marca_filas": true
+    },
+    {
+      "id": "3",
+      "texto": "Anualizado",
+      "marca_filas": true
+    },
+    {
+      "id": "4",
+      "texto": "Abonos menos cargos por ajustes por inflación",
+      "marca_filas": true
+    },
+    {
+      "id": "5",
+      "texto": "Promedio obligaciones vista , caja de ahorros y DPFs",
+      "marca_filas": true
+    },
+    {
+      "id": "6",
+      "texto": "A partir de 01.2000 no incluye la cuenta 420.00",
+      "marca_filas": true
+    },
+    {
+      "id": "7",
+      "texto": "Ingresos provenientes de activos productivos / activos productivos promedio",
+      "marca_filas": true
+    },
+    {
+      "id": "8",
+      "texto": "Gastos financieros / activos promedios. A partir de 01.2000 no incluye la cuenta 420.00",
+      "marca_filas": true
+    },
+    {
+      "id": "9",
+      "texto": "((Ing. Finan. * Act. Prod. Prom.) - ( Ing. Finan. provenientes de Act. Prod. * Act. Prom.))/ ( Act. Prom. * Act. Prod. Prom.)",
+      "marca_filas": true
+    },
+    {
+      "id": "10",
+      "texto": "Ingresos Operativos Netos / Activos Promedio",
+      "marca_filas": true
+    },
+    {
+      "id": "11.1",
+      "texto": "A partir de 12.08; operaciones crediticias en MN y MNUFV: 1%; ME y MNMV: 2.5%",
+      "marca_filas": true
+    },
+    {
+      "id": "11.2",
+      "texto": "En MN y MNUFV, 0% créditos al sector productivo (directo y contingente) empresariales microcrédito y PYME, 0.25% créditos al sector no productivo (directo y contingente) empresariales microcrédito y PYME, vivienda y consumo (otorgados antes del 17.12.09),1.5% consumo (otorgados a partir del 17.12.2009 hasta el 16.12.2010) y 3% consumo (otorgados a partir del 17.12.2010). En ME y MNMV, 1% créditos (contingente), empresariales microcrédito y PYME, 2.5% créditos (directo) empresarial, microcrédito PYME, vivienda y consumo (otorgados antes del 17.12.09), 5% consumo (otorgados a partir del 17.12.2009 hasta el 16.12.2010) y 7% consumo (otorgados a partir del 17.12.2010).",
+      "marca_filas": true
+    },
+    {
+      "id": "12.1",
+      "texto": "El Fondo Financiero Privado FIE S.A., empezó a operar el 01.05.2010 como Banco FIE S.A.",
+      "marca_filas": false
+    },
+    {
+      "id": "12.2",
+      "texto": "En MN y MNUFV, 2.5% créditos al sector productivo (directo y contingente) empresariales microcrédito y PYME, 5% créditos al sector no productivo (directo y contingente) empresariales microcrédito y PYME, vivienda y consumo (otorgados antes del 17.12.09), 6.5% consumo (otorgados a partir del 17.12.2009 hasta el 16.12.2010) y 6.5% (otorgados a partir del 17.12.2010). En ME y MNMV, 5% créditos (directo y contingente), empresariales microcrédito y PYME, vivienda y consumo (otorgados antes del 17.12.09), 8% consumo (otorgados a partir del 17.12.2009 hasta el 16.12.2010) y 12% consumo (otorgados a partir del 17.12.2010).",
+      "marca_filas": true
+    },
+    {
+      "id": "13",
+      "texto": "El Fondo Financiero Privado FIE S.A., empezó a operar el 01.05.2010 como Banco FIE S.A.",
+      "marca_filas": true
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 12376,
+      "hash": "sha256:7f4a67c8e5a1f7674594ace19d50e1d19b0749e81b5ddf2d377cf9f9faebd827",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Disponibilidades/Activo",
+              "Cartera / Activo",
+              "Oblig.con el Público/Pasivo+Patrimonio",
+              "Oblig.con Bancos y Ent. Fin./Pasivo+Patrimonio",
+              "Títulos Valores en Circulación/Pasivo+Patrimonio",
+              "Obligaciones Subordinadas/Pasivo+Patrimonio",
+              "Oblig. Pers. Jurídicas e Institucionales/Total Oblig. Público",
+              "Oblig.Personas Naturales /Total Oblig. Público",
+              "Días de permanencia de los depósitos a plazo fijo",
+              "Cartera Vigente T./Cartera",
+              "Cartera con atraso hasta 30 días/Cartera",
+              "Cartera Vencida T. + Cartera Ejecución T./Cartera",
+              "Prod.Dev.por Cobrar Cartera/Cartera",
+              "Prev.Cartera Incobrable/Cartera",
+              "Calificación de Riesgo de Cartera 1",
+              "Calificación de Riesgo de Cartera 2",
+              "Calificación de Riesgo de Cartera 3",
+              "Calificación de Riesgo de Cartera 3A",
+              "Calificación de Riesgo de Cartera 3B",
+              "Calificación de Riesgo de Cartera 4",
+              "Calificación de Riesgo de Cartera 5",
+              "A Cartera con requerimiento de previsión del 1% a 2,5%",
+              "B Cartera con requerimiento de previsión del 5%",
+              "C Cartera con requerimiento de previsión del 10%",
+              "D Cartera con requerimiento de previsión del 20%",
+              "E Cartera con requerimiento de previsión del 30%",
+              "F Cartera con requerimiento de previsión del 50%",
+              "G Cartera con requerimiento de previsión del 80%",
+              "H Cartera con requerimiento de previsión del 100%",
+              "Disponibilidades/Oblig.a Corto Plazo",
+              "Disponib.+Inv.Temp./Oblig.a Corto Plazo",
+              "Disponib.+Inv.Temp./Pasivo-Título Valor Conv.Oblig.en Cap.",
+              "Disponibilidades+Inv.Temporarias/Activo",
+              "Patrimonio+Tit.Valor Conv.Oblig.en Cap./Activo",
+              "Patrimonio+Tit. Valor Conv.Oblig.en Cap./Activo+Contingente.",
+              "Cart.Vencida T.+Ejecución T./Patrim+Tit.Valor Conv.Oblig.en Cap.",
+              "Cart.Vencida T.+Ejec T.-Prev T./Patrim+Tit.Valor Conv.Oblig. en Cap.",
+              "Coeficiente de Adecuación Patrimonial",
+              "Activo Productivo/Activo+Contingente",
+              "Pasivo con Costo/Pasivo+Contingente",
+              "Activo Productivo-Pasivo con Costo/Pasivo con Costo",
+              "Activo improductivo/patrimonio + Tit Valor Conv. en Cap",
+              "Result.Fin antes de Incob./Activo+Contingente",
+              "Result.Fin.Después de Incob./Activo+Contingente",
+              "Result.de Operación Bruto/Activo+Contingente",
+              "Result.de Operación Neto antes del IUE/Activo+Contingente",
+              "Result.de Operación Neto Después del IUE/Activo+Conting.",
+              "Result.Neto de la Gestión/Activo+Contingente (ROA)",
+              "Resultado Neto de la Gestión/Patrimonio (ROE)",
+              "Ingresos Financieros/Activo+Contingente",
+              "Gastos Financieros/Activo+Contingente",
+              "Ajustes por inflación netos/Activo+Conting.",
+              "Cargos por Incob.Netos de Recuper./Activo+Conting.",
+              "Otros Ingresos Operativos Netos/Activo+Contingente",
+              "Gastos de Administración/Activo+Contingente",
+              "Ing.Extraord.y de Gest.Ant.Netos/Activo+Conting.",
+              "Deprec.y Desval.Bienes de Uso/Bienes de Uso-Terrenos",
+              "Productos por Cartera Vigente/Cartera Vigente",
+              "Prod. Cartera atraso 30 días/Cartera atraso 30 días",
+              "Productos por Cartera en Mora (Ven+Ejec)/Cartera en Mora (Ven+Ejec)",
+              "Int.Oblig.Púb.a la Vista/Oblig.Púb. a la Vista",
+              "Int.Deptos.Caja de Ahorro/Ob.Púb.Ctas.Ahorro",
+              "Int.Depósitos Púb.a Plazo/Dptos.Púb.a Plazo",
+              "Cargos por Oblig.con el B.C.B./Oblig.con el B.C.B.",
+              "Gastos de Administración/Activo Productivo Prom Neto de Conting.",
+              "Gastos de Administración/Cartera Bruta+Contingente",
+              "Gastos de Administración/Depósitos",
+              "Gastos de Personal/Gastos de Administración",
+              "Deprec.y Amortizaciones/Gastos de Administración",
+              "Otros Gastos Administración/Gastos de Administración",
+              "Gastos de Administración/Total Egresos",
+              "SPREAD EFECTIVO",
+              "MARGEN FINANCIERO",
+              "Margen Financiero en Activos Productivos",
+              "Ingreso Promedio en Activos Productivos",
+              "Costo Promedio de Fondos",
+              "Impacto Activos Improductivos",
+              "MARGEN OPERATIVO",
+              "Incobrabilidad",
+              "Gastos administrativos",
+              "Resultados extraordinarios",
+              "Resultados gestiones anteriores",
+              "Ajustes netos por inflación y por diferencia de cambio",
+              "UTILIDAD NETA",
+              "Oblig.con el Público y con Empresas con Particip.Estatal/Pasivo+Patrimonio",
+              "A Cartera con requerimiento de previsión conforme a",
+              "B Cartera con requerimiento de previsión conforme a",
+              "Disponib.+Inv.Temp./Pasivo",
+              "Patrimonio/Activo",
+              "Patrimonio/Activo+Contingente.",
+              "Cartera Vencida Total + Ejecución Total / Patrimonio",
+              "Cartera Vencida Total + Eje.Total - Prev/Patrimonio",
+              "Activo improductivo/Patrimonio",
+              "Ajustes netos por inflación y por diferencias de cambio/Activo+Conting.",
+              "Int.Oblig.con Emp.con participación Estatal/Oblig.c/emp.con particip.Estatal"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "ESTRUCTURA DE ACTIVOS > Disponibilidades/Activo",
+              "ESTRUCTURA DE ACTIVOS > Cartera / Activo",
+              "ESTRUCTURA DE PASIVOS > Oblig.con el Público/Pasivo+Patrimonio",
+              "ESTRUCTURA DE PASIVOS > Oblig.con Bancos y Ent. Fin./Pasivo+Patrimonio",
+              "ESTRUCTURA DE PASIVOS > Títulos Valores en Circulación/Pasivo+Patrimonio",
+              "ESTRUCTURA DE PASIVOS > Obligaciones Subordinadas/Pasivo+Patrimonio",
+              "ESTRUCTURA OBLIGACIONES CON EL PÚBLICO > Oblig. Pers. Jurídicas e Institucionales/Total Oblig. Público",
+              "ESTRUCTURA OBLIGACIONES CON EL PÚBLICO > Oblig.Personas Naturales /Total Oblig. Público",
+              "ESTRUCTURA OBLIGACIONES CON EL PÚBLICO > Días de permanencia de los depósitos a plazo fijo",
+              "CALIDAD DE CARTERA > Cartera Vigente T./Cartera",
+              "CALIDAD DE CARTERA > Cartera con atraso hasta 30 días/Cartera",
+              "CALIDAD DE CARTERA > Cartera Vencida T. + Cartera Ejecución T./Cartera",
+              "CALIDAD DE CARTERA > Prod.Dev.por Cobrar Cartera/Cartera",
+              "CALIDAD DE CARTERA > Prev.Cartera Incobrable/Cartera",
+              "CALIDAD DE CARTERA > Calificación de Riesgo de Cartera 1",
+              "CALIDAD DE CARTERA > Calificación de Riesgo de Cartera 2",
+              "CALIDAD DE CARTERA > Calificación de Riesgo de Cartera 3",
+              "CALIDAD DE CARTERA > Calificación de Riesgo de Cartera 3A",
+              "CALIDAD DE CARTERA > Calificación de Riesgo de Cartera 3B",
+              "CALIDAD DE CARTERA > Calificación de Riesgo de Cartera 4",
+              "CALIDAD DE CARTERA > Calificación de Riesgo de Cartera 5",
+              "CALIDAD DE CARTERA POR TIPO DE PREVISIÓN > A Cartera con requerimiento de previsión del 1% a 2,5%",
+              "CALIDAD DE CARTERA POR TIPO DE PREVISIÓN > B Cartera con requerimiento de previsión del 5%",
+              "CALIDAD DE CARTERA POR TIPO DE PREVISIÓN > C Cartera con requerimiento de previsión del 10%",
+              "CALIDAD DE CARTERA POR TIPO DE PREVISIÓN > D Cartera con requerimiento de previsión del 20%",
+              "CALIDAD DE CARTERA POR TIPO DE PREVISIÓN > E Cartera con requerimiento de previsión del 30%",
+              "CALIDAD DE CARTERA POR TIPO DE PREVISIÓN > F Cartera con requerimiento de previsión del 50%",
+              "CALIDAD DE CARTERA POR TIPO DE PREVISIÓN > G Cartera con requerimiento de previsión del 80%",
+              "CALIDAD DE CARTERA POR TIPO DE PREVISIÓN > H Cartera con requerimiento de previsión del 100%",
+              "LIQUIDEZ > Disponibilidades/Oblig.a Corto Plazo",
+              "LIQUIDEZ > Disponib.+Inv.Temp./Oblig.a Corto Plazo",
+              "LIQUIDEZ > Disponib.+Inv.Temp./Pasivo-Título Valor Conv.Oblig.en Cap.",
+              "LIQUIDEZ > Disponibilidades+Inv.Temporarias/Activo",
+              "SOLVENCIA > Patrimonio+Tit.Valor Conv.Oblig.en Cap./Activo",
+              "SOLVENCIA > Patrimonio+Tit. Valor Conv.Oblig.en Cap./Activo+Contingente.",
+              "SOLVENCIA > Cart.Vencida T.+Ejecución T./Patrim+Tit.Valor Conv.Oblig.en Cap.",
+              "SOLVENCIA > Cart.Vencida T.+Ejec T.-Prev T./Patrim+Tit.Valor Conv.Oblig. en Cap.",
+              "SOLVENCIA > Coeficiente de Adecuación Patrimonial",
+              "ESTRUCTURA FINANCIERA > Activo Productivo/Activo+Contingente",
+              "ESTRUCTURA FINANCIERA > Pasivo con Costo/Pasivo+Contingente",
+              "ESTRUCTURA FINANCIERA > Activo Productivo-Pasivo con Costo/Pasivo con Costo",
+              "ESTRUCTURA FINANCIERA > Activo improductivo/patrimonio + Tit Valor Conv. en Cap",
+              "RENTABILIDAD > Result.Fin antes de Incob./Activo+Contingente",
+              "RENTABILIDAD > Result.Fin.Después de Incob./Activo+Contingente",
+              "RENTABILIDAD > Result.de Operación Bruto/Activo+Contingente",
+              "RENTABILIDAD > Result.de Operación Neto antes del IUE/Activo+Contingente",
+              "RENTABILIDAD > Result.de Operación Neto Después del IUE/Activo+Conting.",
+              "RENTABILIDAD > Result.Neto de la Gestión/Activo+Contingente (ROA)",
+              "RENTABILIDAD > Resultado Neto de la Gestión/Patrimonio (ROE)",
+              "RESULTADOS > Ingresos Financieros/Activo+Contingente",
+              "RESULTADOS > Gastos Financieros/Activo+Contingente",
+              "RESULTADOS > Ajustes por inflación netos/Activo+Conting.",
+              "RESULTADOS > Cargos por Incob.Netos de Recuper./Activo+Conting.",
+              "RESULTADOS > Otros Ingresos Operativos Netos/Activo+Contingente",
+              "RESULTADOS > Gastos de Administración/Activo+Contingente",
+              "RESULTADOS > Ing.Extraord.y de Gest.Ant.Netos/Activo+Conting.",
+              "RESULTADOS > Deprec.y Desval.Bienes de Uso/Bienes de Uso-Terrenos",
+              "INGRESOS Y GASTOS FINANCIEROS > Productos por Cartera Vigente/Cartera Vigente",
+              "INGRESOS Y GASTOS FINANCIEROS > Prod. Cartera atraso 30 días/Cartera atraso 30 días",
+              "INGRESOS Y GASTOS FINANCIEROS > Productos por Cartera en Mora (Ven+Ejec)/Cartera en Mora (Ven+Ejec)",
+              "INGRESOS Y GASTOS FINANCIEROS > Int.Oblig.Púb.a la Vista/Oblig.Púb. a la Vista",
+              "INGRESOS Y GASTOS FINANCIEROS > Int.Deptos.Caja de Ahorro/Ob.Púb.Ctas.Ahorro",
+              "INGRESOS Y GASTOS FINANCIEROS > Int.Depósitos Púb.a Plazo/Dptos.Púb.a Plazo",
+              "INGRESOS Y GASTOS FINANCIEROS > Cargos por Oblig.con el B.C.B./Oblig.con el B.C.B.",
+              "EFICIENCIA ADMINISTRATIVA > RATIOS DE EFICIENCIA > Gastos de Administración/Activo+Contingente",
+              "EFICIENCIA ADMINISTRATIVA > RATIOS DE EFICIENCIA > Gastos de Administración/Activo Productivo Prom Neto de Conting.",
+              "EFICIENCIA ADMINISTRATIVA > RATIOS DE EFICIENCIA > Gastos de Administración/Cartera Bruta+Contingente",
+              "EFICIENCIA ADMINISTRATIVA > RATIOS DE EFICIENCIA > Gastos de Administración/Depósitos",
+              "EFICIENCIA ADMINISTRATIVA > ESTRUCTURA DE GASTOS DE ADMINISTRACIÓN > Gastos de Personal/Gastos de Administración",
+              "EFICIENCIA ADMINISTRATIVA > ESTRUCTURA DE GASTOS DE ADMINISTRACIÓN > Deprec.y Amortizaciones/Gastos de Administración",
+              "EFICIENCIA ADMINISTRATIVA > ESTRUCTURA DE GASTOS DE ADMINISTRACIÓN > Otros Gastos Administración/Gastos de Administración",
+              "EFICIENCIA ADMINISTRATIVA > ESTRUCTURA DE GASTOS DE ADMINISTRACIÓN > Gastos de Administración/Total Egresos",
+              "CÁLCULO DEL SPREAD EFECTIVO > SPREAD EFECTIVO",
+              "CÁLCULO DEL SPREAD EFECTIVO > SPREAD EFECTIVO > MARGEN FINANCIERO",
+              "CÁLCULO DEL SPREAD EFECTIVO > SPREAD EFECTIVO > MARGEN FINANCIERO > Margen Financiero en Activos Productivos",
+              "CÁLCULO DEL SPREAD EFECTIVO > SPREAD EFECTIVO > MARGEN FINANCIERO > Margen Financiero en Activos Productivos > Ingreso Promedio en Activos Productivos",
+              "CÁLCULO DEL SPREAD EFECTIVO > SPREAD EFECTIVO > MARGEN FINANCIERO > Margen Financiero en Activos Productivos > Costo Promedio de Fondos",
+              "CÁLCULO DEL SPREAD EFECTIVO > SPREAD EFECTIVO > MARGEN FINANCIERO > Margen Financiero en Activos Productivos > Impacto Activos Improductivos",
+              "CÁLCULO DEL SPREAD EFECTIVO > SPREAD EFECTIVO > MARGEN OPERATIVO",
+              "UTILIZACIÓN DEL SPREAD EFECTIVO > SPREAD EFECTIVO",
+              "UTILIZACIÓN DEL SPREAD EFECTIVO > SPREAD EFECTIVO > Incobrabilidad",
+              "UTILIZACIÓN DEL SPREAD EFECTIVO > SPREAD EFECTIVO > Gastos administrativos",
+              "UTILIZACIÓN DEL SPREAD EFECTIVO > SPREAD EFECTIVO > Resultados extraordinarios",
+              "UTILIZACIÓN DEL SPREAD EFECTIVO > SPREAD EFECTIVO > Resultados gestiones anteriores",
+              "UTILIZACIÓN DEL SPREAD EFECTIVO > SPREAD EFECTIVO > Ajustes netos por inflación y por diferencia de cambio",
+              "UTILIZACIÓN DEL SPREAD EFECTIVO > UTILIDAD NETA",
+              "ESTRUCTURA DE PASIVOS > Oblig.con el Público y con Empresas con Particip.Estatal/Pasivo+Patrimonio",
+              "CALIDAD DE CARTERA POR TIPO DE PREVISIÓN > A Cartera con requerimiento de previsión conforme a",
+              "CALIDAD DE CARTERA POR TIPO DE PREVISIÓN > B Cartera con requerimiento de previsión conforme a",
+              "LIQUIDEZ > Disponib.+Inv.Temp./Pasivo",
+              "SOLVENCIA > Patrimonio/Activo",
+              "SOLVENCIA > Patrimonio/Activo+Contingente.",
+              "SOLVENCIA > Cartera Vencida Total + Ejecución Total / Patrimonio",
+              "SOLVENCIA > Cartera Vencida Total + Eje.Total - Prev/Patrimonio",
+              "ESTRUCTURA FINANCIERA > Activo improductivo/Patrimonio",
+              "RESULTADOS > Ajustes netos por inflación y por diferencias de cambio/Activo+Conting.",
+              "INGRESOS Y GASTOS FINANCIEROS > Int.Oblig.con Emp.con participación Estatal/Oblig.c/emp.con particip.Estatal"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "FFP"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en número de días y porcentaje). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

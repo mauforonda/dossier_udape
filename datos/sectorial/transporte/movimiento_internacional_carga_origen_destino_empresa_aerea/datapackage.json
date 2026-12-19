@@ -1,0 +1,145 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "movimiento_internacional_carga_origen_destino_empresa_aerea",
+  "title": "Movimiento internacional de carga origen/destino según empresa aérea",
+  "description": "Datos anuales de 2002 a 2025, en toneladas. Desagregado por `concepto`.",
+  "keywords": [
+    "sectorial",
+    "transporte",
+    "actividad_transporte"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c02070106.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c02070106",
+    "area": "sectorial",
+    "subarea": "transporte",
+    "actividad": "ACTIVIDAD TRANSPORTE",
+    "titulo_fuente": "MOVIMIENTO INTERNACIONAL DE CARGA ORIGEN/DESTINO SEGÚN EMPRESA AÉREA",
+    "detalle_fuente": "(En toneladas) (2002 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:37Z",
+    "sha256_htm": "1a79d399fc5f853cb71a42dc2d4c5aa529d31dea6e2fa57529a0342a6c266576"
+  },
+  "x-periodo": {
+    "inicio": 2002,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En toneladas"
+  ],
+  "x-filas": 719,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total»",
+      "sql": "select anio, valor\nfrom 'datos/sectorial/transporte/movimiento_internacional_carga_origen_destino_empresa_aerea/datos.parquet'\nwhere concepto = 'Total'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto` en 2025",
+      "sql": "select concepto, valor\nfrom 'datos/sectorial/transporte/movimiento_internacional_carga_origen_destino_empresa_aerea/datos.parquet'\nwhere not es_agregado\n  and concepto is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/sectorial/transporte/movimiento_internacional_carga_origen_destino_empresa_aerea/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Dirección General de Aeronáutica Civil (DGAC)."
+  ],
+  "x-notas": [
+    {
+      "id": "*",
+      "texto": "Empresa aérea, excluisva para el transporte de carga.",
+      "marca_filas": true
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3564,
+      "hash": "sha256:e884b035fd2d62a74a67b66af7e9dcb1bee11fff3a0c399ed74a1078e3d33af8",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Total",
+              "AVIANCA ECUADOR",
+              "AEROSUR",
+              "ECOJET",
+              "AIR COMET",
+              "AMERICAN AIRLINES",
+              "AEROLINEAS ARGENTINAS",
+              "AUSTRAL",
+              "AVIANCA",
+              "COPA AIRLINES",
+              "VRG LINHAS AEREAS",
+              "SKY AIRLINES",
+              "LAN AIRLINES",
+              "LLOYD AEREO BOLIVIANO",
+              "LAN PERU",
+              "AERO CONTINENTE",
+              "BOLIVIANA DE AVIACION",
+              "PERUVIAN",
+              "TAM MERCOSUR",
+              "VARIG",
+              "TACA PERU",
+              "AIR EUROPA",
+              "AMASZONAS",
+              "AMASZONAS URUGUAY",
+              "TAM BRASIL",
+              "UNITED PARCEL SERVICES",
+              "TRANSPORTES AÉREOS BOLIVIANOS",
+              "FLORIDA WEST INTERNATIONAL AIRWAYS",
+              "AEROCARIBE DEL PERÚ",
+              "TRANSCARGA AIRWAYS"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (en toneladas). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "guion"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

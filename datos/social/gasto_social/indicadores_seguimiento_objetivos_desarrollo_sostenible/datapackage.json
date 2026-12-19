@@ -1,0 +1,1242 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "indicadores_seguimiento_objetivos_desarrollo_sostenible",
+  "title": "Indicadores de seguimiento de los objetivos de desarrollo sostenible",
+  "description": "Datos de 2011 a 2030. Cuadro contable en una tabla, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "social",
+    "gasto_social",
+    "objetivos_de_desarrollo_sostenible"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03100201.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03100201",
+    "area": "social",
+    "subarea": "gasto_social",
+    "actividad": "OBJETIVOS DE DESARROLLO SOSTENIBLE",
+    "titulo_fuente": "INDICADORES DE SEGUIMIENTO DE LOS OBJETIVOS DE DESARROLLO SOSTENIBLE",
+    "detalle_fuente": "(2015 - 2020)",
+    "actualizado_en_fuente": "2024-10-30",
+    "descargado": "2026-11-29T18:49:04Z",
+    "sha256_htm": "f21456ee7ced85267f987b19da8f9aa84daac1337018ac105d7ec90882900c25"
+  },
+  "x-territorio": "nacional",
+  "x-fuentes-citadas": [
+    "Fuente: Informe Nacional Voluntario 2021."
+  ],
+  "x-notas-generales": [
+    "MDS: Meta de Desarrollo Sostenible."
+  ],
+  "x-modelo": "codigo/modelos/c03100201.yaml",
+  "x-periodo": {
+    "inicio": 2011,
+    "fin": 2030,
+    "frecuencia": "anual"
+  },
+  "x-filas": 284,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-advertencias": [
+    "En «Indicadores de seguimiento de los Objetivos de Desarrollo Sostenible»: Cada indicador tiene su propia unidad, que va en su nombre. Las cifras de un mismo indicador son comparables entre sí; las de indicadores distintos, no.",
+    "En «Indicadores de seguimiento de los Objetivos de Desarrollo Sostenible»: El año de la meta es el que indica la hoja; si no indica ninguno, es 2030.",
+    "En «Indicadores de seguimiento de los Objetivos de Desarrollo Sostenible»: Dos celdas no son cifras y no están en el paquete: la meta del indicador 15 («<2,0») y la línea base del indicador 40 («Se encuentra en el documento»)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «1. Proporción de la población que vive por debajo del umbral nacional de pobreza extrema» en la tabla «Indicadores de seguimiento de los Objetivos de Desarrollo Sostenible»",
+      "sql": "select anio, desglose, referencia, valor, preliminar\nfrom 'datos/social/gasto_social/indicadores_seguimiento_objetivos_desarrollo_sostenible/indicadores.parquet'\nwhere variable = 'i001'\norder by all;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "indicadores",
+      "title": "Indicadores de seguimiento de los Objetivos de Desarrollo Sostenible",
+      "description": "Indicadores seleccionados por Bolivia para seguir los Objetivos de Desarrollo Sostenible: línea base, dato más reciente y meta, cada uno con su año. Algunos indicadores tienen desgloses (cultivos, sexo, razones mujer/hombre y rural/urbano).",
+      "path": "indicadores.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3666,
+      "hash": "sha256:a68ed8ee7d0a0cd424f7d306da43b779670a766f7739354c21eb8a67dac1f036",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "i001",
+              "i002",
+              "i003",
+              "i004",
+              "i005",
+              "i006",
+              "i007",
+              "i008",
+              "i009",
+              "i010",
+              "i011",
+              "i012",
+              "i013",
+              "i014",
+              "i015",
+              "i016",
+              "i017",
+              "i018",
+              "i019",
+              "i020",
+              "i021",
+              "i022",
+              "i023",
+              "i024",
+              "i025",
+              "i026",
+              "i027",
+              "i028",
+              "i029",
+              "i030",
+              "i031",
+              "i032",
+              "i033",
+              "i034",
+              "i035",
+              "i036",
+              "i037",
+              "i038",
+              "i039",
+              "i041",
+              "i042",
+              "i043",
+              "i044",
+              "i045",
+              "i046",
+              "i047",
+              "i048",
+              "i049",
+              "i050",
+              "i051",
+              "i052",
+              "i053",
+              "i054",
+              "i055",
+              "i056",
+              "i057",
+              "i058",
+              "i059",
+              "i060",
+              "i061",
+              "i062",
+              "i063",
+              "i064",
+              "i065",
+              "i066",
+              "i067",
+              "i068",
+              "i069",
+              "i070",
+              "i071",
+              "i072",
+              "i073",
+              "i074",
+              "i075",
+              "i076",
+              "i077",
+              "i078",
+              "i079",
+              "i080",
+              "i081",
+              "i082",
+              "i083",
+              "i084",
+              "i085",
+              "i086",
+              "i087",
+              "i088",
+              "i089",
+              "i090",
+              "i091",
+              "i092",
+              "i093",
+              "i094",
+              "i095",
+              "i096",
+              "i097",
+              "i098",
+              "i099",
+              "i100",
+              "i101",
+              "i102",
+              "i103",
+              "i104"
+            ]
+          },
+          {
+            "name": "desglose",
+            "type": "string",
+            "description": "Desglose de la partida por `desglose`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "total",
+                "label": "Total"
+              },
+              {
+                "value": "papa",
+                "label": "Papa"
+              },
+              {
+                "value": "maiz",
+                "label": "Maíz"
+              },
+              {
+                "value": "quinua",
+                "label": "Quinua"
+              },
+              {
+                "value": "trigo",
+                "label": "Trigo"
+              },
+              {
+                "value": "haba",
+                "label": "Haba"
+              },
+              {
+                "value": "cebolla",
+                "label": "Cebolla"
+              },
+              {
+                "value": "tomate",
+                "label": "Tomate"
+              },
+              {
+                "value": "banano",
+                "label": "Banano"
+              },
+              {
+                "value": "mujer_hombre",
+                "label": "Razón mujer/hombre"
+              },
+              {
+                "value": "rural_urbano",
+                "label": "Razón rural/urbano"
+              },
+              {
+                "value": "hombre",
+                "label": "Hombre"
+              },
+              {
+                "value": "mujer",
+                "label": "Mujer"
+              }
+            ]
+          },
+          {
+            "name": "referencia",
+            "type": "string",
+            "description": "Desglose por `referencia`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "dato_actual",
+                "label": "Dato actual"
+              },
+              {
+                "value": "linea_base",
+                "label": "Línea base"
+              },
+              {
+                "value": "meta_2030",
+                "label": "Meta al año indicado (2030 si la hoja no dice otro)"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "desglose",
+          "referencia"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2011,
+        "fin": 2030,
+        "frecuencia": "anual"
+      },
+      "x-filas": 284,
+      "x-notas": [
+        "De acuerdo al Informe de Seguimiento de la Educación en el Mundo 2016. La educación al servicio de los pueblos y el planeta, de UNESCO (2017), sugiere que cuando se efectúe el seguimiento de las competencias básicas de los adultos, se debe separar la aritmética elemental de la alfabetización. Información disponible 2016 y 2019.",
+        "Información disponible recién a partir del 2019.",
+        "La suscripción de instrumentos internacionales, puede referirse a la firma de: Acuerdos, Convenios, Notas Revérsales, Memorándums, Protocolos y Comunicados Conjuntos que son la materialización de la voluntad de ambos Estados por estrechar sus lazos a través de compromisos específicos que permiten ejecutar las acciones establecidas en la Agenda Bilateral y los objetivos comunes.",
+        "A marzo 2021"
+      ],
+      "x-variables": [
+        {
+          "nombre": "i001",
+          "rotulo": "1. Proporción de la población que vive por debajo del umbral nacional de pobreza extrema",
+          "rotulo_fuente": "1. Proporción de la población que vive por debajo del umbral nacional de pobreza extrema",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i002",
+          "rotulo": "2. Proporción de la población que vive por debajo del umbral nacional de pobreza moderada",
+          "rotulo_fuente": "2. Proporción de la población que vive por debajo del umbral nacional de pobreza moderada",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i003",
+          "rotulo": "3. Porcentaje de niños menores de cinco años con desnutrición crónica",
+          "rotulo_fuente": "3. Porcentaje de niños menores de cinco años con desnutrición crónica",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i004",
+          "rotulo": "4. Porcentaje de niños menores de cinco años con desnutrición aguda",
+          "rotulo_fuente": "4. Porcentaje de niños menores de cinco años con desnutrición aguda",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i005",
+          "rotulo": "5. Rendimiento de los principales cultivos (kilogramos por hectárea):",
+          "rotulo_fuente": "5. Rendimiento de los principales cultivos (kilogramos por hectárea):",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "papa",
+            "maiz",
+            "quinua",
+            "trigo",
+            "haba",
+            "cebolla",
+            "tomate",
+            "banano"
+          ]
+        },
+        {
+          "nombre": "i006",
+          "rotulo": "6. Superficie cultivada (millones de hectáreas)",
+          "rotulo_fuente": "6. Superficie cultivada (millones de hectáreas)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i007",
+          "rotulo": "7. Producción agrícola (millones de toneladas métricas)",
+          "rotulo_fuente": "7. Producción agrícola (millones de toneladas métricas)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i008",
+          "rotulo": "8. Cantidad total de accesiones caracterizadas fenotípicamente (miles de accesiones)",
+          "rotulo_fuente": "8. Cantidad total de accesiones caracterizadas fenotípicamente (miles de accesiones)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i009",
+          "rotulo": "9. Porcentaje de partos atendidos por personal calificado",
+          "rotulo_fuente": "9. Porcentaje de partos atendidos por personal calificado",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i010",
+          "rotulo": "10. Tasa de Mortalidad de la Niñez (Por 1.000 nacidos vivos)",
+          "rotulo_fuente": "10. Tasa de Mortalidad de la Niñez (Por 1.000 nacidos vivos)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i011",
+          "rotulo": "11. Tasa de Mortalidad Infantil (Por 1.000 nacidos vivos)",
+          "rotulo_fuente": "11. Tasa de Mortalidad Infantil (Por 1.000 nacidos vivos)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i012",
+          "rotulo": "12. Tasa de Mortalidad Neonatal (Por 1.000 nacidos vivos)",
+          "rotulo_fuente": "12. Tasa de Mortalidad Neonatal (Por 1.000 nacidos vivos)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i013",
+          "rotulo": "13. Incidencia de VIH/SIDA (Por mil habitantes)",
+          "rotulo_fuente": "13. Incidencia de VIH/SIDA (Por mil habitantes)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i014",
+          "rotulo": "14. Tasa de Incidencia de Tuberculosis (Por 100.000 habitantes)",
+          "rotulo_fuente": "14. Tasa de Incidencia de Tuberculosis (Por 100.000 habitantes)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i015",
+          "rotulo": "15. Índice Parasitario Anual (IPA) (Por 1.000 habitantes)",
+          "rotulo_fuente": "15. Índice Parasitario Anual (IPA) (Por 1.000 habitantes)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i016",
+          "rotulo": "16. Prevalencia de consumo de alcohol de la población en general (Porcentaje)",
+          "rotulo_fuente": "16. Prevalencia de consumo de alcohol de la población en general (Porcentaje)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i017",
+          "rotulo": "17. Porcentaje de mujeres de 15 a 49 años que usan algún método anticonceptivo moderno",
+          "rotulo_fuente": "17. Porcentaje de mujeres de 15 a 49 años que usan algún método anticonceptivo moderno",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i018",
+          "rotulo": "18. Tasa de Fecundidad de Adolescentes (Nacimientos por 1.000 mujeres)",
+          "rotulo_fuente": "18. Tasa de Fecundidad de Adolescentes (Nacimientos por 1.000 mujeres)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i019",
+          "rotulo": "19. Tasa de embarazo en adolescentes (En Porcentaje)",
+          "rotulo_fuente": "19. Tasa de embarazo en adolescentes (En Porcentaje)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i020",
+          "rotulo": "20. Densidad de recursos humanos en salud por cada 10.000 habitantes",
+          "rotulo_fuente": "20. Densidad de recursos humanos en salud por cada 10.000 habitantes",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i021",
+          "rotulo": "21. Tasa de asistencia de educación regular de 4 a 17 años",
+          "rotulo_fuente": "21. Tasa de asistencia de educación regular de 4 a 17 años",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i022",
+          "rotulo": "22. Tasa de abandono escolar de 4 a 17 años",
+          "rotulo_fuente": "22. Tasa de abandono escolar de 4 a 17 años",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i023",
+          "rotulo": "23. Tasa de abandono del nivel inicial",
+          "rotulo_fuente": "23. Tasa de abandono del nivel inicial",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i024",
+          "rotulo": "24. Tasa de participación en la enseñanza organizada (un año antes de la edad oficial de ingreso en la enseñanza primaria)",
+          "rotulo_fuente": "24. Tasa de participación en la enseñanza organizada (un año antes de la edad oficial de ingreso en la enseñanza primaria)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i025",
+          "rotulo": "25. Tasa de matriculación en la educación superior, población de 19 a 23 años",
+          "rotulo_fuente": "25. Tasa de matriculación en la educación superior, población de 19 a 23 años",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i026",
+          "rotulo": "26. Proporción de la población de 19 a 23 años con más de 12 años de estudio",
+          "rotulo_fuente": "26. Proporción de la población de 19 a 23 años con más de 12 años de estudio",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i027",
+          "rotulo": "27. Personas matriculadas con 15 o más años de edad en educación alternativa técnica",
+          "rotulo_fuente": "27. Personas matriculadas con 15 o más años de edad en educación alternativa técnica",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i028",
+          "rotulo": "28. Porcentaje de la población joven y adulta que utiliza teléfono celular",
+          "rotulo_fuente": "28. Porcentaje de la población joven y adulta que utiliza teléfono celular",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i029",
+          "rotulo": "29. Porcentaje de la población joven y adulta que utiliza computadora",
+          "rotulo_fuente": "29. Porcentaje de la población joven y adulta que utiliza computadora",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i030",
+          "rotulo": "30. Porcentaje de la población joven y adulta que utiliza internet",
+          "rotulo_fuente": "30. Porcentaje de la población joven y adulta que utiliza internet",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i031",
+          "rotulo": "31. Ratios en la tasa de asistencia de 4 a 17 años de edad",
+          "rotulo_fuente": "31. Ratios en la tasa de asistencia de 4 a 17 años de edad",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total",
+            "mujer_hombre",
+            "rural_urbano"
+          ]
+        },
+        {
+          "nombre": "i032",
+          "rotulo": "32. Ratios en la tasa de abandono de la población de 4 - 17 años de edad",
+          "rotulo_fuente": "32. Ratios en la tasa de abandono de la población de 4 - 17 años de edad",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total",
+            "mujer_hombre",
+            "rural_urbano"
+          ]
+        },
+        {
+          "nombre": "i033",
+          "rotulo": "33. Ratios en la tasa de abandono de nivel inicial",
+          "rotulo_fuente": "33. Ratios en la tasa de abandono de nivel inicial",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total",
+            "mujer_hombre",
+            "rural_urbano"
+          ]
+        },
+        {
+          "nombre": "i034",
+          "rotulo": "34. Ratios en la población matriculada en educación superior, de 19 a 23 años",
+          "rotulo_fuente": "34. Ratios en la población matriculada en educación superior, de 19 a 23 años",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total",
+            "mujer_hombre",
+            "rural_urbano"
+          ]
+        },
+        {
+          "nombre": "i035",
+          "rotulo": "35. Tasa de alfabetismo de 15 a 24 años",
+          "rotulo_fuente": "35. Tasa de alfabetismo de 15 a 24 años",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i036",
+          "rotulo": "36. Porcentaje de jóvenes de 15 a 24 años con nociones elementales de aritmética*",
+          "rotulo_fuente": "36. Porcentaje de jóvenes de 15 a 24 años con nociones elementales de aritmética*",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i037",
+          "rotulo": "37. Personas jóvenes y adultas que concluyen el programa post-alfabetización",
+          "rotulo_fuente": "37. Personas jóvenes y adultas que concluyen el programa post-alfabetización",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i038",
+          "rotulo": "38. Porcentaje de docentes con formación Post-Gradual",
+          "rotulo_fuente": "38. Porcentaje de docentes con formación Post-Gradual",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i039",
+          "rotulo": "39. Porcentaje de maestros de secundaria con formación para el bachillerato técnico humanístico",
+          "rotulo_fuente": "39. Porcentaje de maestros de secundaria con formación para el bachillerato técnico humanístico",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i041",
+          "rotulo": "41. Porcentaje de mujeres casadas o en unión libre que han vivido o viven en situaciones de violencia en su relación de pareja",
+          "rotulo_fuente": "41. Porcentaje de mujeres casadas o en unión libre que han vivido o viven en situaciones de violencia en su relación de pareja",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i042",
+          "rotulo": "42. Porcentaje de mujeres de 15 años o más de edad que ha vivido algún tipo de violencia en el ámbito social",
+          "rotulo_fuente": "42. Porcentaje de mujeres de 15 años o más de edad que ha vivido algún tipo de violencia en el ámbito social",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i043",
+          "rotulo": "43. Porcentaje de mujeres de 15 años o más de edad que ha vivido algún tipo de violencia en el ámbito educativo",
+          "rotulo_fuente": "43. Porcentaje de mujeres de 15 años o más de edad que ha vivido algún tipo de violencia en el ámbito educativo",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i044",
+          "rotulo": "44. Porcentaje de mujeres de 15 años o más de edad que ha vivido algún tipo de violencia en el ámbito laboral",
+          "rotulo_fuente": "44. Porcentaje de mujeres de 15 años o más de edad que ha vivido algún tipo de violencia en el ámbito laboral",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i045",
+          "rotulo": "45. Número de delitos relacionados con la violencia hacia las mujeres",
+          "rotulo_fuente": "45. Número de delitos relacionados con la violencia hacia las mujeres",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i046",
+          "rotulo": "46. Número de delitos relacionados con feminicidio",
+          "rotulo_fuente": "46. Número de delitos relacionados con feminicidio",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i047",
+          "rotulo": "47. Porcentaje de mujeres electas a la Asamblea Legislativa Plurinacional (ALP)",
+          "rotulo_fuente": "47. Porcentaje de mujeres electas a la Asamblea Legislativa Plurinacional (ALP)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i048",
+          "rotulo": "48. Porcentaje de autoridades del Órgano Judicial que son mujeres",
+          "rotulo_fuente": "48. Porcentaje de autoridades del Órgano Judicial que son mujeres",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i049",
+          "rotulo": "49. Proporción de mujeres en cargos directivos",
+          "rotulo_fuente": "49. Proporción de mujeres en cargos directivos",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i050",
+          "rotulo": "50. Proporción de mujeres propietarias de la tierra (En porcentaje)",
+          "rotulo_fuente": "50. Proporción de mujeres propietarias de la tierra (En porcentaje)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i051",
+          "rotulo": "51. Porcentaje de población con acceso a fuentes mejoradas de agua",
+          "rotulo_fuente": "51. Porcentaje de población con acceso a fuentes mejoradas de agua",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i052",
+          "rotulo": "52. Porcentaje de población con acceso a saneamiento básico",
+          "rotulo_fuente": "52. Porcentaje de población con acceso a saneamiento básico",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i053",
+          "rotulo": "53. Porcentaje de puntos de monitoreo con calidad hídrica buena",
+          "rotulo_fuente": "53. Porcentaje de puntos de monitoreo con calidad hídrica buena",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i054",
+          "rotulo": "54. Cobertura del servicio básico de electricidad",
+          "rotulo_fuente": "54. Cobertura del servicio básico de electricidad",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i055",
+          "rotulo": "55. Porcentaje de potencia instalada con hidroeléctricas",
+          "rotulo_fuente": "55. Porcentaje de potencia instalada con hidroeléctricas",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i056",
+          "rotulo": "56. Porcentaje de potencia instalada con energías alternativas",
+          "rotulo_fuente": "56. Porcentaje de potencia instalada con energías alternativas",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i057",
+          "rotulo": "57. Potencia instalada en el Sistema Interconectado Nacional (SIN)",
+          "rotulo_fuente": "57. Potencia instalada en el Sistema Interconectado Nacional (SIN)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i058",
+          "rotulo": "58. Líneas de transmisión extendidas",
+          "rotulo_fuente": "58. Líneas de transmisión extendidas",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i059",
+          "rotulo": "59. Tasa de crecimiento del PIB Real per cápita (En porcentaje)",
+          "rotulo_fuente": "59. Tasa de crecimiento del PIB Real per cápita (En porcentaje)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i060",
+          "rotulo": "60. Tasa de crecimiento anual de PIB real por persona ocupada",
+          "rotulo_fuente": "60. Tasa de crecimiento anual de PIB real por persona ocupada",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i061",
+          "rotulo": "61. Proporción de empleo informal en el empleo total",
+          "rotulo_fuente": "61. Proporción de empleo informal en el empleo total",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i062",
+          "rotulo": "62. Ingreso medio por hora de empleadas y empleados (Bs/Hora)",
+          "rotulo_fuente": "62. Ingreso medio por hora de empleadas y empleados (Bs/Hora)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "hombre",
+            "mujer"
+          ]
+        },
+        {
+          "nombre": "i063",
+          "rotulo": "63. Tasa de desocupación (En porcentaje)",
+          "rotulo_fuente": "63. Tasa de desocupación (En porcentaje)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i064",
+          "rotulo": "64. Proporción de jóvenes (entre 15 y 24 años) que no cursan estudios, no están empleados ni reciben capacitación",
+          "rotulo_fuente": "64. Proporción de jóvenes (entre 15 y 24 años) que no cursan estudios, no están empleados ni reciben capacitación",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i065",
+          "rotulo": "65. Proporción de niños entre 5 y 17 años que realizan trabajo infantil.",
+          "rotulo_fuente": "65. Proporción de niños entre 5 y 17 años que realizan trabajo infantil.",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i066",
+          "rotulo": "66. Porcentaje de municipios con atención de servicios financieros",
+          "rotulo_fuente": "66. Porcentaje de municipios con atención de servicios financieros",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i067",
+          "rotulo": "67. Kilómetros de carreteras y puentes construidos vinculados a la Red Vial Fundamental",
+          "rotulo_fuente": "67. Kilómetros de carreteras y puentes construidos vinculados a la Red Vial Fundamental",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i068",
+          "rotulo": "68. Producto Interno Bruto – PIB del sector agropecuario y agroindustrial (En millones de dólares)",
+          "rotulo_fuente": "68. Producto Interno Bruto – PIB del sector agropecuario y agroindustrial (En millones de dólares)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i069",
+          "rotulo": "69. Porcentaje de participación de la industria manufacturera en el PIB",
+          "rotulo_fuente": "69. Porcentaje de participación de la industria manufacturera en el PIB",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i070",
+          "rotulo": "70. Valor Bruto de Producción de las MyPES de la Industria Manufacturera (En millones de dólares)",
+          "rotulo_fuente": "70. Valor Bruto de Producción de las MyPES de la Industria Manufacturera (En millones de dólares)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i071",
+          "rotulo": "71. Número de Pequeñas y Medianas Empresas (PyMEs) que acceden a financiamiento",
+          "rotulo_fuente": "71. Número de Pequeñas y Medianas Empresas (PyMEs) que acceden a financiamiento",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i072",
+          "rotulo": "72. Número de Micro y Pequeñas Empresas (MyPEs) que acceden a financiamiento",
+          "rotulo_fuente": "72. Número de Micro y Pequeñas Empresas (MyPEs) que acceden a financiamiento",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i073",
+          "rotulo": "73. Cumplimiento al nivel mínimo de Cartera Banco PYME (En porcentaje)",
+          "rotulo_fuente": "73. Cumplimiento al nivel mínimo de Cartera Banco PYME (En porcentaje)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i074",
+          "rotulo": "74. Porcentaje de localidades con población mayor a 50 habitantes, con servicio de comunicación telefónica",
+          "rotulo_fuente": "74. Porcentaje de localidades con población mayor a 50 habitantes, con servicio de comunicación telefónica",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i075",
+          "rotulo": "75. Porcentaje de localidades con población mayor a 50 habitantes, con servicio de Internet",
+          "rotulo_fuente": "75. Porcentaje de localidades con población mayor a 50 habitantes, con servicio de Internet",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i076",
+          "rotulo": "76. Tasa de crecimiento de gastos o ingresos per cápita entre el 40 por ciento más bajo de la población y el total de la población",
+          "rotulo_fuente": "76. Tasa de crecimiento de gastos o ingresos per cápita entre el 40 por ciento más bajo de la población y el total de la población",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i077",
+          "rotulo": "77. Coeficiente de Gini",
+          "rotulo_fuente": "77. Coeficiente de Gini",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i078",
+          "rotulo": "78. Porcentaje de población en estrato de ingresos medios",
+          "rotulo_fuente": "78. Porcentaje de población en estrato de ingresos medios",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i079",
+          "rotulo": "79. Coeficiente de Adecuación Patrimonial (CAP) (En porcentaje)",
+          "rotulo_fuente": "79. Coeficiente de Adecuación Patrimonial (CAP) (En porcentaje)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i080",
+          "rotulo": "80. Índice de Mora del Sistema de Intermediación Financiera (En porcentaje)",
+          "rotulo_fuente": "80. Índice de Mora del Sistema de Intermediación Financiera (En porcentaje)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i081",
+          "rotulo": "81. Déficit habitacional",
+          "rotulo_fuente": "81. Déficit habitacional",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i082",
+          "rotulo": "82. Porcentaje de hogares con vivienda propia",
+          "rotulo_fuente": "82. Porcentaje de hogares con vivienda propia",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i083",
+          "rotulo": "83. Porcentaje de hogares con viviendas inadecuadas",
+          "rotulo_fuente": "83. Porcentaje de hogares con viviendas inadecuadas",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i084",
+          "rotulo": "84. Población primaria afectada debido a desastres por cada 100.000 personas de la población total",
+          "rotulo_fuente": "84. Población primaria afectada debido a desastres por cada 100.000 personas de la población total",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i085",
+          "rotulo": "85. Pérdidas económicas por daños y pérdidas atribuidos a desastres en relación al PIB (En porcentaje)",
+          "rotulo_fuente": "85. Pérdidas económicas por daños y pérdidas atribuidos a desastres en relación al PIB (En porcentaje)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i086",
+          "rotulo": "86. Porcentaje de municipios de la Red MoniCA que no superan el Índice de Contaminación Atmosférica (ICA) = 300 Riesgo Muy Alto",
+          "rotulo_fuente": "86. Porcentaje de municipios de la Red MoniCA que no superan el Índice de Contaminación Atmosférica (ICA) = 300 Riesgo Muy Alto",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i087",
+          "rotulo": "87. Ratio de deforestación ilegal respecto a la deforestación total (En porcentaje)",
+          "rotulo_fuente": "87. Ratio de deforestación ilegal respecto a la deforestación total (En porcentaje)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i088",
+          "rotulo": "88. Superficie forestada y reforestada (Ha)",
+          "rotulo_fuente": "88. Superficie forestada y reforestada (Ha)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i089",
+          "rotulo": "89. Tasa de prevalencia delictiva (En porcentaje)",
+          "rotulo_fuente": "89. Tasa de prevalencia delictiva (En porcentaje)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i090",
+          "rotulo": "90. Percepción de inseguridad (En porcentaje)",
+          "rotulo_fuente": "90. Percepción de inseguridad (En porcentaje)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i091",
+          "rotulo": "91. Tasa de denuncias por delitos de violencia familiar y doméstica (Por cada 100.000 habitantes)",
+          "rotulo_fuente": "91. Tasa de denuncias por delitos de violencia familiar y doméstica (Por cada 100.000 habitantes)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i092",
+          "rotulo": "92. Tasa de denuncias de trata de personas (Por cada 100.000 personas)",
+          "rotulo_fuente": "92. Tasa de denuncias de trata de personas (Por cada 100.000 personas)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i093",
+          "rotulo": "93. Tasa de denuncia de tráfico de personas y delitos conexos (Por cada 100.000 personas)",
+          "rotulo_fuente": "93. Tasa de denuncia de tráfico de personas y delitos conexos (Por cada 100.000 personas)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i094",
+          "rotulo": "94. Tasa de denuncias de violación a infante, niña, niño o adolescente (Por cada 100.000 personas)",
+          "rotulo_fuente": "94. Tasa de denuncias de violación a infante, niña, niño o adolescente (Por cada 100.000 personas)",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i095",
+          "rotulo": "95. Porcentaje de causas resueltas",
+          "rotulo_fuente": "95. Porcentaje de causas resueltas",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i096",
+          "rotulo": "96. Porcentaje de privados de libertad con sentencia ejecutoriada",
+          "rotulo_fuente": "96. Porcentaje de privados de libertad con sentencia ejecutoriada",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i097",
+          "rotulo": "97. Cantidad de entidades públicas que rinden cuentas",
+          "rotulo_fuente": "97. Cantidad de entidades públicas que rinden cuentas",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i098",
+          "rotulo": "98. Ingresos totales del Gobierno General como proporción del PIB",
+          "rotulo_fuente": "98. Ingresos totales del Gobierno General como proporción del PIB",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i099",
+          "rotulo": "99. Proporción del presupuesto nacional financiado por impuestos internos",
+          "rotulo_fuente": "99. Proporción del presupuesto nacional financiado por impuestos internos",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i100",
+          "rotulo": "100. Inversión extranjera directa en proporción al PIB",
+          "rotulo_fuente": "100. Inversión extranjera directa en proporción al PIB",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i101",
+          "rotulo": "101. Volumen de remesas en proporción al PIB",
+          "rotulo_fuente": "101. Volumen de remesas en proporción al PIB",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i102",
+          "rotulo": "102. Servicio de la deuda externa pública en proporción a las exportaciones de bienes y servicios",
+          "rotulo_fuente": "102. Servicio de la deuda externa pública en proporción a las exportaciones de bienes y servicios",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i103",
+          "rotulo": "103. Número de instrumentos internacionales***, bilaterales, suscritos en materia de ciencia y tecnología.",
+          "rotulo_fuente": "103. Número de instrumentos internacionales***, bilaterales, suscritos en materia de ciencia y tecnología.",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "i104",
+          "rotulo": "104. Número de programas de asistencia técnica ejecutados en el marco de la cooperación Sur – Sur.",
+          "rotulo_fuente": "104. Número de programas de asistencia técnica ejecutados en el marco de la cooperación Sur – Sur.",
+          "tipo": "indicador",
+          "valores_desglose": [
+            "total"
+          ]
+        }
+      ]
+    }
+  ]
+}

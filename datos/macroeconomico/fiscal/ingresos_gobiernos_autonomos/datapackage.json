@@ -1,0 +1,182 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "ingresos_gobiernos_autonomos",
+  "title": "Ingresos de gobiernos autónomos",
+  "description": "Datos anuales de 2017 a 2025, en millones de bolivianos. Desagregado por `entidad`.",
+  "keywords": [
+    "macroeconomico",
+    "fiscal",
+    "coparticipacion_tributaria"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01030818.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01030818",
+    "area": "macroeconomico",
+    "subarea": "fiscal",
+    "actividad": "COPARTICIPACIÓN TRIBUTARIA",
+    "titulo_fuente": "INGRESOS DE GOBIERNOS AUTÓNOMOS",
+    "detalle_fuente": "(En millones de bolivianos) (2017 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:04Z",
+    "sha256_htm": "8833303d7460a44b074f62adb6c1bbbae48dffc40a3519b04acb4a7b1190c57c"
+  },
+  "x-periodo": {
+    "inicio": 2017,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En millones de bolivianos"
+  ],
+  "x-filas": 270,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `entidad`, `entidad_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `entidad_ruta` para filtrar sin ambigüedad cuando `entidad` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «GAIOC Guaraní Chaqueño de Huacaya»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/fiscal/ingresos_gobiernos_autonomos/datos.parquet'\nwhere entidad_ruta = 'GAIOC Guaraní Chaqueño de Huacaya'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `entidad_ruta` en 2025",
+      "sql": "select entidad_ruta, valor\nfrom 'datos/macroeconomico/fiscal/ingresos_gobiernos_autonomos/datos.parquet'\nwhere not es_agregado\n  and entidad_ruta is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `entidad_ruta`",
+      "sql": "select distinct entidad_ruta, nivel\nfrom 'datos/macroeconomico/fiscal/ingresos_gobiernos_autonomos/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Economía y Finanzas Públicas (MEFP)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "Nota. A partir de 2017, el Municipio de Charagua se constituye en Gobierno Autónomo Indígena Originario Campesino Charagua Iyambae (GAIOC Charagua Iyambae).",
+    "A partir de abril de 2018, el Municipio de Chipaya se constituye en Gobierno Autónomo Indígena Originario Campesino de la Nación Originaria Uru Chipaya (GAIOC de Uru Chipaya).",
+    "A partir de 2018, se desprende del Municipio de Mizque el Gobierno Autónomo Indígena Originario Campesino del Territorio de Raqaypampa(GAIOC de Raqaypampa).",
+    "A partir de 2021, el Municipio de Salinas de G. Mendoza se constituye en Gobierno Autónomo Indígena Originario Campesino de Salinas (GAIOC de Salinas).",
+    "A partir de mayo 2021, el Municipio de Gutiérrez se constituye en Gobierno Autónomo Indígena Guaraní Kereimba Iyaambae (GAIOC Guaraní Kereimba Iyaambae).",
+    "A partir de septiembre de 2022, se desprende del Municipio de Tomave el Gobierno Autónomo Indígena Originario Campesino de Jatun Ayllu Yura (GAIOC de Jatun Ayllu Yura).",
+    "A partir de 2024, el Municipio de Huacaya se constituye en Gobierno Autónomo Indígena Originario Campesino de Guaraní Chaqueño de Guacaya (GAIOC de Guaraní Chaqueño de Guacaya) .",
+    "A partir de 2024, se consolida la creación del Gobierno Autónomo Indígena Originario Campesino Territorio Indígena Multiétnico(GAIOC de Territorio Indígena Multiétnico)."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3888,
+      "hash": "sha256:c58aabb39227d6093f4d18fb94f5c8a74bac6dbe22d17dcdd2fdc6dc4be60eae",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "entidad",
+            "type": "string",
+            "description": "Entidad de la fila.",
+            "categories": [
+              "GOBIERNOS AUTÓNOMOS INDÍGENAS ORIGINARIOS CAMPESINOS (GAIOC)",
+              "Coparticipación tributaria",
+              "IDH",
+              "GAIOC del Territorio de Raqaypampa",
+              "GAIOC de la Nación Originaria Uru Chipaya",
+              "GAIOC de Salinas",
+              "GAIOC de Charagua Iyambae",
+              "GAIOC Guaraní Kereimba Iyaambae",
+              "GAIOC de Jatun Ayllu Yura",
+              "GAIOC Territorio Indígena Multiétnico",
+              "GAIOC Guaraní Chaqueño de Huacaya",
+              "GOBIERNOS AUTÓNOMOS REGIONALES (GAR)",
+              "GAR del Gran Chaco",
+              "Regalías por Hidrocarburos"
+            ]
+          },
+          {
+            "name": "entidad_ruta",
+            "type": "string",
+            "description": "Ruta completa de `entidad` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "GOBIERNOS AUTÓNOMOS INDÍGENAS ORIGINARIOS CAMPESINOS (GAIOC)",
+              "GOBIERNOS AUTÓNOMOS INDÍGENAS ORIGINARIOS CAMPESINOS (GAIOC) > Coparticipación tributaria",
+              "GOBIERNOS AUTÓNOMOS INDÍGENAS ORIGINARIOS CAMPESINOS (GAIOC) > IDH",
+              "GAIOC del Territorio de Raqaypampa",
+              "GAIOC del Territorio de Raqaypampa > Coparticipación tributaria",
+              "GAIOC del Territorio de Raqaypampa > IDH",
+              "GAIOC de la Nación Originaria Uru Chipaya",
+              "GAIOC de la Nación Originaria Uru Chipaya > Coparticipación tributaria",
+              "GAIOC de la Nación Originaria Uru Chipaya > IDH",
+              "GAIOC de Salinas",
+              "GAIOC de Salinas > Coparticipación tributaria",
+              "GAIOC de Salinas > IDH",
+              "GAIOC de Charagua Iyambae",
+              "GAIOC de Charagua Iyambae > Coparticipación tributaria",
+              "GAIOC de Charagua Iyambae > IDH",
+              "GAIOC Guaraní Kereimba Iyaambae",
+              "GAIOC Guaraní Kereimba Iyaambae > Coparticipación tributaria",
+              "GAIOC Guaraní Kereimba Iyaambae > IDH",
+              "GAIOC de Jatun Ayllu Yura",
+              "GAIOC de Jatun Ayllu Yura > Coparticipación tributaria",
+              "GAIOC de Jatun Ayllu Yura > IDH",
+              "GAIOC Territorio Indígena Multiétnico",
+              "GAIOC Territorio Indígena Multiétnico > Coparticipación tributaria",
+              "GAIOC Territorio Indígena Multiétnico > IDH",
+              "GAIOC Guaraní Chaqueño de Huacaya",
+              "GAIOC Guaraní Chaqueño de Huacaya > Coparticipación tributaria",
+              "GAIOC Guaraní Chaqueño de Huacaya > IDH",
+              "GOBIERNOS AUTÓNOMOS REGIONALES (GAR)",
+              "GOBIERNOS AUTÓNOMOS REGIONALES (GAR) > GAR del Gran Chaco",
+              "GOBIERNOS AUTÓNOMOS REGIONALES (GAR) > GAR del Gran Chaco > Regalías por Hidrocarburos"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

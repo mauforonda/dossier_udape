@@ -1,0 +1,131 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "afiliados_presupuesto_ejecutado_seguro_salud_para_adulto_mayor_sspam",
+  "title": "Afiliados y presupuesto ejecutado del seguro de salud para el adulto mayor (sspam)",
+  "description": "Datos anuales de 2008 a 2013. Desagregado por `departamento`, `concepto`, `medida`.",
+  "keywords": [
+    "social",
+    "salud",
+    "servicios_en_salud"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03040205.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03040205",
+    "area": "social",
+    "subarea": "salud",
+    "actividad": "SERVICIOS EN SALUD",
+    "titulo_fuente": "AFILIADOS Y PRESUPUESTO EJECUTADO DEL SEGURO DE SALUD PARA EL ADULTO MAYOR (SSPAM)",
+    "detalle_fuente": "(2008 - 2013)",
+    "actualizado_en_fuente": "2024-10-30",
+    "descargado": "2026-11-29T18:48:54Z",
+    "sha256_htm": "5e36f992fe1ba64f3b238044224a224f3a41d3df25a0c82b1a10a14114ef8755"
+  },
+  "x-periodo": {
+    "inicio": 2008,
+    "fin": 2013,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "departamento",
+  "x-filas": 120,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas con `departamento` nulo son del ámbito nacional (total o promedio publicado por la fuente); no las sume con las de los departamentos."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Presupuesto Ejecutado» (Total)",
+      "sql": "select anio, valor\nfrom 'datos/social/salud/afiliados_presupuesto_ejecutado_seguro_salud_para_adulto_mayor_sspam/datos.parquet'\nwhere departamento is null\n  and concepto = 'Presupuesto Ejecutado'\n  and medida = 'Total'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/salud/afiliados_presupuesto_ejecutado_seguro_salud_para_adulto_mayor_sspam/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Salud y Deportes (MSyD)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "Los datos de presupuesto ejecutado fueron calculados con información del Ministerio de Economía y Finanzas Públicas (MEFP).",
+      "marca_filas": true
+    }
+  ],
+  "x-notas-generales": [
+    "Nota: Los datos de afiliación fueron extraídos de SICOFS y SEDES."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2813,
+      "hash": "sha256:a7e5657f6bc393a0dc22b75f3f45a1eac38a01a66fa93c08fc85f9312c5e86eb",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Total",
+              "Presupuesto Ejecutado"
+            ]
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "Afiliaciones",
+              "Total"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

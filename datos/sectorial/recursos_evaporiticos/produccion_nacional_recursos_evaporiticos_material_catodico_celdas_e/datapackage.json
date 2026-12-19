@@ -1,0 +1,126 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "produccion_nacional_recursos_evaporiticos_material_catodico_celdas_e",
+  "title": "Producción nacional de recursos evaporíticos, material catódico, celdas e hidróxido",
+  "description": "Datos mensuales de 2017 a 2025. Desagregado por `medida`.",
+  "keywords": [
+    "sectorial",
+    "recursos_evaporiticos",
+    "recursos_evaporiticos"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c02090101.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c02090101",
+    "area": "sectorial",
+    "subarea": "recursos_evaporiticos",
+    "actividad": "RECURSOS EVAPORÍTICOS",
+    "titulo_fuente": "PRODUCCIÓN NACIONAL DE RECURSOS EVAPORÍTICOS, MATERIAL CATÓDICO, CELDAS E HIDRÓXIDO",
+    "detalle_fuente": "(2017 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:40Z",
+    "sha256_htm": "728f30e451afb6e332c0a9a06bb93953d1f768de29b2c601d5001438aeeacb13"
+  },
+  "x-periodo": {
+    "inicio": 2017,
+    "fin": 2025,
+    "frecuencia": "mensual"
+  },
+  "x-territorio": "nacional",
+  "x-filas": 1871,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `mes`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Una fila con `mes` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «CARBONATO DE LITIO GRADO TÉCNICO (Tm)»",
+      "sql": "select anio, mes, valor\nfrom 'datos/sectorial/recursos_evaporiticos/produccion_nacional_recursos_evaporiticos_material_catodico_celdas_e/datos.parquet'\nwhere medida = 'CARBONATO DE LITIO GRADO TÉCNICO (Tm)'\n  and es_agregado = false\n  and mes is not null\norder by anio, mes;"
+    },
+    {
+      "titulo": "Comparar por `medida` en 2025, mes 12",
+      "sql": "select medida, valor\nfrom 'datos/sectorial/recursos_evaporiticos/produccion_nacional_recursos_evaporiticos_material_catodico_celdas_e/datos.parquet'\nwhere es_agregado = false\n  and medida is not null\n  and anio = 2025\n  and mes = 12\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Yacimientos de Litio Bolivianos (YLB)."
+  ],
+  "x-notas-generales": [
+    "Tm: Tonelada métrica.",
+    "LCO: Óxido de Cobalto Litio.",
+    "LFP: Fosfato de Hierro Litio.",
+    "LMO: Óxido Manganeso Litio.",
+    "NMC: Óxido de Níquel Manganeso Cobalto Litio.",
+    "Nota: Las diferencias entre los tipos de Cloruro de Potasio se basan en los niveles de concentración de los componentes del producto o sus propiedades físico químicas."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4877,
+      "hash": "sha256:0361c2418fd514636cf96712bb3279722244afd8e63ce5226ae9d3105bf2f89d",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "CARBONATO DE LITIO GRADO TÉCNICO (Tm)",
+              "CLORURO DE POTASIO (Tm)",
+              "MATERIAL CATÓDICO > LMO Oxido de Manganeso Litio (Kg)",
+              "MATERIAL CATÓDICO > NMC Oxido de Niquel Manganeso Cobalto Litio 622 (kg)",
+              "MATERIAL CATÓDICO > NMC Oxido de Niquel Manganeso Cobalto Litio 111 (Kg)",
+              "CELDAS > Celda cilíndrica LCO 18650 (Pza)",
+              "CELDAS > Celda cilíndrica NMC 18650 (Pza)",
+              "CELDAS > Celda cilíndrica NMC 21700 (Pza)",
+              "CELDAS > Celda cilíndrica LCO 21700 (Pza)",
+              "CELDAS > Celda cilíndrica LMO 21700 (Pza)",
+              "CELDAS > Celda cilíndrica LFP21700 (Pza)",
+              "CELDAS > Celda prismática LFP 1865130 (Pza)",
+              "CELDAS > Celda prismática NMC 1865130 (Pza)",
+              "CELDAS > Celda prismática LMO 1865130 (Pza)",
+              "CELDAS > Celda prismática Pouch de LCO 478270 (Pza)",
+              "HIDROXIDO DE LITIO MONOHIDRATADO (Kg)"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "guion"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "instituciones_financieras_desarrollo_indicadores_financieros",
+  "title": "Instituciones financieras de desarrollo - indicadores financieros",
+  "description": "Datos anuales de 2014 a 2025, en porcentaje. Desagregado por `concepto`.",
+  "keywords": [
+    "macroeconomico",
+    "financiero",
+    "instituciones_financieras_de_desarrollo_ifds"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01060406.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01060406",
+    "area": "macroeconomico",
+    "subarea": "financiero",
+    "actividad": "INSTITUCIONES FINANCIERAS DE DESARROLLO (IFD’S)",
+    "titulo_fuente": "INSTITUCIONES FINANCIERAS DE DESARROLLO - INDICADORES FINANCIEROS",
+    "detalle_fuente": "(En porcentaje) (2014 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:24Z",
+    "sha256_htm": "166f5f226b6d97b0b87acbffde6f1b2a9ae296ec43e0c54f511d24c8deba29f5"
+  },
+  "x-periodo": {
+    "inicio": 2014,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En porcentaje"
+  ],
+  "x-filas": 956,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`, `concepto_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "La unidad es relativa (porcentaje, índice, tasa, precio o promedio): no sume los valores entre filas."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «SPREAD EFECTIVO»",
+      "sql": "select anio, valor\nfrom 'datos/macroeconomico/financiero/instituciones_financieras_desarrollo_indicadores_financieros/datos.parquet'\nwhere concepto_ruta = 'EFICIENCIA ADMINISTRATIVA > UTILIZACIÓN DEL SPREAD EFECTIVO > SPREAD EFECTIVO'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto_ruta` en 2025",
+      "sql": "select concepto_ruta, valor\nfrom 'datos/macroeconomico/financiero/instituciones_financieras_desarrollo_indicadores_financieros/datos.parquet'\nwhere not es_agregado\n  and concepto_ruta is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/macroeconomico/financiero/instituciones_financieras_desarrollo_indicadores_financieros/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Asociación de Instituciones Financieras de Desarrollo (FINRURAL)."
+  ],
+  "x-notas-generales": [
+    "Nota: La información corresponde al 31 de diciembre de cada año."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 8692,
+      "hash": "sha256:826b6c3ea14c3c602bf91361de4e78c3df9e13e09cec0ba51d948a601efc59fd",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Disponibilidades / Total Activo",
+              "Inversiones Temporarias/Total Activo",
+              "Cartera / Total Activo",
+              "Otras Cuentas por cobrar / Total Activo",
+              "Bienes Realizables / Total Activo",
+              "Inversiones Permanentes / Total Activo",
+              "Bienes de Uso / Total Activo",
+              "Otros Activos / Total Activo",
+              "Oblig.con el público/Pasivo+Patrimonio",
+              "Oblig.con Bancos y Ent. Fin./Pasivo+Patrimonio",
+              "Obligaciones Subordinadas/Pasivo+Patrimonio",
+              "Cartera Vigente / Cartera Bruta",
+              "Cartera reprogramada o reestructurada / Cartera Bruta",
+              "Cartera Vencida / Cartera Bruta",
+              "Cartera en Ejecución / Cartera Bruta",
+              "Cartera Vencida Total + Ejecución Total / Cartera Bruta",
+              "Cartera Reprog. o Reestructurada Vigente / Cartera Vigente Total",
+              "Cartera Reprog. o Reestruct. Vencida y Ejec. / Cartera Reprog. o Reestruct. Total",
+              "Prod. Financieros Devengados por Cobrar Cartera / Cartera Bruta",
+              "Prev.Cartera Incobrable / Cartera Bruta",
+              "Previsión cartera incobrable / Cartera en Mora",
+              "Disponibilidades / Pasivo",
+              "Disponibilidades + Inversiones Temporarias / Pasivo",
+              "Disponibilidades + Inversiones Temporarias / Activo",
+              "Patrimonio/Activo",
+              "Patrimonio/Activo+Contingente",
+              "Cartera Vencida+Ejecución/Patrimonio",
+              "Cartera vencida + Ejec. reprog. o reestruct. / Patrimonio",
+              "Cartera Vencida+Ejecución-Prev/Patrimonio",
+              "Coeficiente de Adecuación Patrimonial",
+              "Activo Productivo / Activo + Contingente",
+              "Pasivo con Costo / Pasivo + Contingente",
+              "Activo Productivo - Pasivo con Costo / Pasivo con Costo",
+              "Activo Improductivo / Patrimonio",
+              "Resultado Financiero Bruto / (Activo+Contingente)",
+              "Resultado de Operación Bruto / (Activo+Contingente)",
+              "Result. de Operación después de Incobrables / (Activo+Contingente)",
+              "Resultado de Operación Neto / (Activo+Contingente)",
+              "Result. de Operación Neto antes de Impuestos (Activo+Contingente)",
+              "Resultado Neto de la Gestión / (Activo+Contingente) [ROA]",
+              "Resultado Neto de la Gestión / Patrimonio [ROE]",
+              "Ingresos Financieros / Activo+Contingente",
+              "Ingresos Financieros / Cartera Bruta",
+              "Resultado Neto / Ingresos Financieros",
+              "Gastos Financieros / Activo+Contingente",
+              "Gastos Financieros / Pasivos con costo promedio",
+              "Ajustes netos por inflación y por diferencias de cambio / Activo+Contingente",
+              "Cargos por Incob.Netos de Recuper. / Activo+Contingente",
+              "Otros Ingresos Operativos Netos / Activo+Contingente",
+              "Gastos de Administración/(Activo+Contingente)",
+              "Ing.Extraord. Y de Gest.Ant.Netos / Activo+Contingente",
+              "Deprec.y Desval.Bienes de Uso / Bienes de uso-Terrenos",
+              "Productos por Cartera Vigente / Cartera Vigente",
+              "Productos por Cartera Reprog. Y Reestruct. Vigente / Cartera Reprog.y Reestruct. Vigente",
+              "Productos por Cartera Vencida y en Ejecución / Cartera Vencida y en Ejecución",
+              "Productos por Cartera Reprog. Y Reestruct. Vencida y en Ejec. / Cartera Reprog.y Reestruct. Vencida y en Ejec.",
+              "Int. Penales Cartera Vencida Total /Productos cartera vencida total",
+              "Int. Penales Cartera en Ejecución Total /Productos cartera en Ejecución",
+              "Int. Penales Cartera Vencida Total y en Ejecución Total /Productos cartera vencida total y en ejecución total",
+              "Int.Oblig.con Emp.con participación Estatal / Oblig.c/emp.con particip. Estatal",
+              "Cargos por Oblig.con el BCB / Oblig.con el BCB",
+              "Gastos de Administración/Activo Productivo Promedio neto de Contingente",
+              "Gastos de Administración/(Cartera+Contingente)",
+              "Gastos de Personal/Gastos de Administración",
+              "Deprec.y Amortizaciones/Gastos de Administración",
+              "Otros Gastos Administración/Gastos de Administración",
+              "Gastos de Administración/Total Egresos",
+              "SPREAD EFECTIVO",
+              "MARGEN FINANCIERO",
+              "Margen Financiero en Activos ProductivosPromedio Neto de Contingente",
+              "Ingreso Financiero Promedio en Activos Productivos Neto de Contingente",
+              "Costo Promedio de Fondos",
+              "MARGEN OPERATIVO",
+              "Incobrabilidad",
+              "Gastos administrativos",
+              "Resultados extraordinarios",
+              "Resultados gestiones anteriores"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "ESTRUCTURA DE ACTIVOS > Disponibilidades / Total Activo",
+              "ESTRUCTURA DE ACTIVOS > Inversiones Temporarias/Total Activo",
+              "ESTRUCTURA DE ACTIVOS > Cartera / Total Activo",
+              "ESTRUCTURA DE ACTIVOS > Otras Cuentas por cobrar / Total Activo",
+              "ESTRUCTURA DE ACTIVOS > Bienes Realizables / Total Activo",
+              "ESTRUCTURA DE ACTIVOS > Inversiones Permanentes / Total Activo",
+              "ESTRUCTURA DE ACTIVOS > Bienes de Uso / Total Activo",
+              "ESTRUCTURA DE ACTIVOS > Otros Activos / Total Activo",
+              "ESTRUCTURA DE PASIVOS > Oblig.con el público/Pasivo+Patrimonio",
+              "ESTRUCTURA DE PASIVOS > Oblig.con Bancos y Ent. Fin./Pasivo+Patrimonio",
+              "ESTRUCTURA DE PASIVOS > Obligaciones Subordinadas/Pasivo+Patrimonio",
+              "CALIDAD DE CARTERA > Cartera Vigente / Cartera Bruta",
+              "CALIDAD DE CARTERA > Cartera reprogramada o reestructurada / Cartera Bruta",
+              "CALIDAD DE CARTERA > Cartera Vencida / Cartera Bruta",
+              "CALIDAD DE CARTERA > Cartera en Ejecución / Cartera Bruta",
+              "CALIDAD DE CARTERA > Cartera Vencida Total + Ejecución Total / Cartera Bruta",
+              "CALIDAD DE CARTERA > Cartera Reprog. o Reestructurada Vigente / Cartera Vigente Total",
+              "CALIDAD DE CARTERA > Cartera Reprog. o Reestruct. Vencida y Ejec. / Cartera Reprog. o Reestruct. Total",
+              "CALIDAD DE CARTERA > Prod. Financieros Devengados por Cobrar Cartera / Cartera Bruta",
+              "CALIDAD DE CARTERA > Prev.Cartera Incobrable / Cartera Bruta",
+              "CALIDAD DE CARTERA > Previsión cartera incobrable / Cartera en Mora",
+              "LIQUIDEZ > Disponibilidades / Pasivo",
+              "LIQUIDEZ > Disponibilidades + Inversiones Temporarias / Pasivo",
+              "LIQUIDEZ > Disponibilidades + Inversiones Temporarias / Activo",
+              "SOLVENCIA > Patrimonio/Activo",
+              "SOLVENCIA > Patrimonio/Activo+Contingente",
+              "SOLVENCIA > Cartera Vencida+Ejecución/Patrimonio",
+              "SOLVENCIA > Cartera vencida + Ejec. reprog. o reestruct. / Patrimonio",
+              "SOLVENCIA > Cartera Vencida+Ejecución-Prev/Patrimonio",
+              "SOLVENCIA > Coeficiente de Adecuación Patrimonial",
+              "ESTRUCTURA FINANCIERA > Coeficiente de Adecuación Patrimonial",
+              "ESTRUCTURA FINANCIERA > Activo Productivo / Activo + Contingente",
+              "ESTRUCTURA FINANCIERA > Pasivo con Costo / Pasivo + Contingente",
+              "ESTRUCTURA FINANCIERA > Activo Productivo - Pasivo con Costo / Pasivo con Costo",
+              "ESTRUCTURA FINANCIERA > Activo Improductivo / Patrimonio",
+              "RENTABILIDAD > Resultado Financiero Bruto / (Activo+Contingente)",
+              "RENTABILIDAD > Resultado de Operación Bruto / (Activo+Contingente)",
+              "RENTABILIDAD > Result. de Operación después de Incobrables / (Activo+Contingente)",
+              "RENTABILIDAD > Resultado de Operación Neto / (Activo+Contingente)",
+              "RENTABILIDAD > Result. de Operación Neto antes de Impuestos (Activo+Contingente)",
+              "RENTABILIDAD > Resultado Neto de la Gestión / (Activo+Contingente) [ROA]",
+              "RENTABILIDAD > Resultado Neto de la Gestión / Patrimonio [ROE]",
+              "RESULTADOS > Ingresos Financieros / Activo+Contingente",
+              "RESULTADOS > Ingresos Financieros / Cartera Bruta",
+              "RESULTADOS > Resultado Neto / Ingresos Financieros",
+              "RESULTADOS > Gastos Financieros / Activo+Contingente",
+              "RESULTADOS > Gastos Financieros / Pasivos con costo promedio",
+              "RESULTADOS > Ajustes netos por inflación y por diferencias de cambio / Activo+Contingente",
+              "RESULTADOS > Cargos por Incob.Netos de Recuper. / Activo+Contingente",
+              "RESULTADOS > Otros Ingresos Operativos Netos / Activo+Contingente",
+              "RESULTADOS > Gastos de Administración/(Activo+Contingente)",
+              "RESULTADOS > Ing.Extraord. Y de Gest.Ant.Netos / Activo+Contingente",
+              "RESULTADOS > Deprec.y Desval.Bienes de Uso / Bienes de uso-Terrenos",
+              "INGRESOS Y GASTOS FINANCIEROS > Productos por Cartera Vigente / Cartera Vigente",
+              "INGRESOS Y GASTOS FINANCIEROS > Productos por Cartera Reprog. Y Reestruct. Vigente / Cartera Reprog.y Reestruct. Vigente",
+              "INGRESOS Y GASTOS FINANCIEROS > Productos por Cartera Vencida y en Ejecución / Cartera Vencida y en Ejecución",
+              "INGRESOS Y GASTOS FINANCIEROS > Productos por Cartera Reprog. Y Reestruct. Vencida y en Ejec. / Cartera Reprog.y Reestruct. Vencida y en Ejec.",
+              "INGRESOS Y GASTOS FINANCIEROS > Int. Penales Cartera Vencida Total /Productos cartera vencida total",
+              "INGRESOS Y GASTOS FINANCIEROS > Int. Penales Cartera en Ejecución Total /Productos cartera en Ejecución",
+              "INGRESOS Y GASTOS FINANCIEROS > Int. Penales Cartera Vencida Total y en Ejecución Total /Productos cartera vencida total y en ejecución total",
+              "INGRESOS Y GASTOS FINANCIEROS > Int.Oblig.con Emp.con participación Estatal / Oblig.c/emp.con particip. Estatal",
+              "INGRESOS Y GASTOS FINANCIEROS > Cargos por Oblig.con el BCB / Oblig.con el BCB",
+              "EFICIENCIA ADMINISTRATIVA > RATIOS DE EFICIENCIA > Gastos de Administración/(Activo+Contingente)",
+              "EFICIENCIA ADMINISTRATIVA > RATIOS DE EFICIENCIA > Gastos de Administración/Activo Productivo Promedio neto de Contingente",
+              "EFICIENCIA ADMINISTRATIVA > RATIOS DE EFICIENCIA > Gastos de Administración/(Cartera+Contingente)",
+              "EFICIENCIA ADMINISTRATIVA > ESTRUCTURA DE GASTOS DE ADMINISTRACION > Gastos de Personal/Gastos de Administración",
+              "EFICIENCIA ADMINISTRATIVA > ESTRUCTURA DE GASTOS DE ADMINISTRACION > Deprec.y Amortizaciones/Gastos de Administración",
+              "EFICIENCIA ADMINISTRATIVA > ESTRUCTURA DE GASTOS DE ADMINISTRACION > Otros Gastos Administración/Gastos de Administración",
+              "EFICIENCIA ADMINISTRATIVA > ESTRUCTURA DE GASTOS DE ADMINISTRACION > Gastos de Administración/Total Egresos",
+              "EFICIENCIA ADMINISTRATIVA > CÁLCULO DEL SPREAD EFECTIVO > SPREAD EFECTIVO",
+              "EFICIENCIA ADMINISTRATIVA > CÁLCULO DEL SPREAD EFECTIVO > SPREAD EFECTIVO > MARGEN FINANCIERO",
+              "EFICIENCIA ADMINISTRATIVA > CÁLCULO DEL SPREAD EFECTIVO > SPREAD EFECTIVO > MARGEN FINANCIERO > Margen Financiero en Activos ProductivosPromedio Neto de Contingente",
+              "EFICIENCIA ADMINISTRATIVA > CÁLCULO DEL SPREAD EFECTIVO > SPREAD EFECTIVO > MARGEN FINANCIERO > Margen Financiero en Activos ProductivosPromedio Neto de Contingente > Ingreso Financiero Promedio en Activos Productivos Neto de Contingente",
+              "EFICIENCIA ADMINISTRATIVA > CÁLCULO DEL SPREAD EFECTIVO > SPREAD EFECTIVO > MARGEN FINANCIERO > Margen Financiero en Activos ProductivosPromedio Neto de Contingente > Costo Promedio de Fondos",
+              "EFICIENCIA ADMINISTRATIVA > CÁLCULO DEL SPREAD EFECTIVO > SPREAD EFECTIVO > MARGEN OPERATIVO",
+              "EFICIENCIA ADMINISTRATIVA > UTILIZACIÓN DEL SPREAD EFECTIVO > SPREAD EFECTIVO",
+              "EFICIENCIA ADMINISTRATIVA > UTILIZACIÓN DEL SPREAD EFECTIVO > SPREAD EFECTIVO > Incobrabilidad",
+              "EFICIENCIA ADMINISTRATIVA > UTILIZACIÓN DEL SPREAD EFECTIVO > SPREAD EFECTIVO > Gastos administrativos",
+              "EFICIENCIA ADMINISTRATIVA > UTILIZACIÓN DEL SPREAD EFECTIVO > SPREAD EFECTIVO > Resultados extraordinarios",
+              "EFICIENCIA ADMINISTRATIVA > UTILIZACIÓN DEL SPREAD EFECTIVO > SPREAD EFECTIVO > Resultados gestiones anteriores"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en porcentaje). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

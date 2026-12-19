@@ -1,0 +1,115 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "beneficiarios_montos_pagados_acumulados_bono_contra_hambre_sexo",
+  "title": "Beneficiarios y montos pagados acumulados del bono contra el hambre por sexo, según departamento",
+  "description": "Beneficiarios y montos pagados acumulados del bono contra el hambre por sexo, según departamento. Desagregado por `departamento`, `sexo`, `medida`.",
+  "keywords": [
+    "social",
+    "proteccion_social",
+    "indicadores_de_proteccion_social"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03070108.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03070108",
+    "area": "social",
+    "subarea": "proteccion_social",
+    "actividad": "INDICADORES DE PROTECCIÓN SOCIAL",
+    "titulo_fuente": "BENEFICIARIOS Y MONTOS PAGADOS ACUMULADOS DEL BONO CONTRA EL HAMBRE POR SEXO, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(Acumulado) (2020 - 2021)",
+    "actualizado_en_fuente": "2025-08-28",
+    "descargado": "2026-11-29T18:49:02Z",
+    "sha256_htm": "5356561201556a53e6b984e686f101ac4f92e5d911b326ef52d760e2b225b2ec"
+  },
+  "x-territorio": "departamento",
+  "x-filas": 54,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `periodo`, `departamento`, `sexo`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas de total de la fuente que coinciden con la suma de los departamentos se retiraron: obtenga el total sumando.",
+    "Una fila con `sexo` nulo no distingue esa dimensión: es el total o el promedio de sus categorías."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Beneficiarios» (Beni)",
+      "sql": "select periodo, valor\nfrom 'datos/social/proteccion_social/beneficiarios_montos_pagados_acumulados_bono_contra_hambre_sexo/datos.parquet'\nwhere departamento = 'Beni'\n  and sexo is null\n  and medida = 'Beneficiarios'\n  and es_agregado = true\norder by periodo;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en periodo 2020-2021",
+      "sql": "select departamento, valor\nfrom 'datos/social/proteccion_social/beneficiarios_montos_pagados_acumulados_bono_contra_hambre_sexo/datos.parquet'\nwhere sexo is null\n  and medida = 'Beneficiarios'\n  and departamento is not null\n  and periodo = '2020-2021'\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Gestora Pública de la Seguridad Social de Largo Plazo (GESTORA)."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2335,
+      "hash": "sha256:18db2b718e6b0ce1ce6c2f5fe9aab7bb6333044852f7267e014c1178e81a62a7",
+      "schema": {
+        "fields": [
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.",
+            "categories": [
+              "2020-2021"
+            ]
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Sexo: Hombres o Mujeres.",
+            "categories": [
+              "Mujeres",
+              "Hombres"
+            ]
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "Beneficiarios",
+              "Montos Pagados (En millones de Bs)"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "poblacion_penitenciaria_situacion_juridica_departamento",
+  "title": "Población penitenciaria por situación jurídica, según departamento",
+  "description": "Datos anuales de 2015 a 2025. Desagregado por `departamento`, `concepto`.",
+  "keywords": [
+    "social",
+    "justicia_y_seguridad",
+    "seguridad_ciudadana"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03080220.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03080220",
+    "area": "social",
+    "subarea": "justicia_y_seguridad",
+    "actividad": "SEGURIDAD CIUDADANA",
+    "titulo_fuente": "POBLACIÓN PENITENCIARIA POR SITUACIÓN JURÍDICA, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(2015 - 2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:03Z",
+    "sha256_htm": "1df66270b8ff964070930192cda3b8007c2897c5b5fc501bb0146330f0b9e78f"
+  },
+  "x-periodo": {
+    "inicio": 2015,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "departamento",
+  "x-filas": 330,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas con `departamento` nulo son del ámbito nacional (total o promedio publicado por la fuente); no las sume con las de los departamentos."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Población penitenciaria con detención preventiva»",
+      "sql": "select anio, valor\nfrom 'datos/social/justicia_y_seguridad/poblacion_penitenciaria_situacion_juridica_departamento/datos.parquet'\nwhere departamento is null\n  and concepto = 'Población penitenciaria con detención preventiva'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025",
+      "sql": "select departamento, valor\nfrom 'datos/social/justicia_y_seguridad/poblacion_penitenciaria_situacion_juridica_departamento/datos.parquet'\nwhere concepto = 'Población penitenciaria con detención preventiva'\n  and departamento is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/justicia_y_seguridad/poblacion_penitenciaria_situacion_juridica_departamento/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Gobierno (MG), Dirección General de Régimen Penitenciario (DGRP)."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3262,
+      "hash": "sha256:8f52442e7d641622a6ea01109087b7fa968305bd5872952f62214ab57af5cf59",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Población penitenciaria con sentencia",
+              "Población penitenciaria con detención preventiva",
+              "Proporción de población penitenciaria con detención preventiva (en porcentaje)"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

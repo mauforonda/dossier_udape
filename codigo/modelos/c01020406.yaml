@@ -1,0 +1,114 @@
+# Deuda pública externa de mediano y largo plazo por deudor (versión desde 2021) (c01020406). Un bloque por año; las columnas son los movimientos del año.
+# Revisado contra descarga/htm/c01020406.htm.
+
+columnas:
+  tipo: posiciones
+  nombre: concepto
+  encabezado: ADEUDADO AL
+  posiciones:
+    1: saldo_inicial
+    2: desembolsos
+    3: amortizaciones
+    4: intereses_comisiones
+    5: variaciones_cambiarias
+    6: saldo_final
+  etiquetas:
+    saldo_inicial: Saldo adeudado al inicio del año
+    desembolsos: Desembolsos
+    amortizaciones: Amortizaciones
+    intereses_comisiones: Intereses y comisiones pagados
+    variaciones_cambiarias: Variaciones cambiarias
+    saldo_final: Saldo adeudado al final del año
+tablas:
+- nombre: deuda
+  titulo: Deuda pública externa de mediano y largo plazo por deudor (versión desde 2021)
+  descripcion: Saldo de la deuda pública externa de mediano y largo plazo y sus movimientos en el año, en millones de dólares. La lista de filas cambia de un año a otro. Los intereses y comisiones se pagan
+    pero no cambian el saldo. Por deudor.
+  anios:
+  - 1990
+  - 2100
+  notas:
+  - El registro de la deuda pública externa de mediano y largo plazo, corresponde a préstamos, emisión de títulos u otros instrumentos de financiamiento, que por su naturaleza fueron aprobados por la Asamblea
+    Legislativa Plurinacional conforme a la Constitución Política del Estado.
+  filas:
+  - - TGN
+    - tgn
+    - TGN
+  - - ENDE
+    - ende
+    - ENDE
+  - - GOB. AUT. MUN. LA PAZ
+    - gob_aut_mun_paz
+    - Gob. aut. mun. la paz
+  - - EMPRESA SIDERÚRGICA DEL MUTÚN
+    - empresa_siderurgica_mutun
+    - Empresa siderúrgica del mutún
+  - - YPFB
+    - ypfb
+    - YPFB
+  - - GOB. AUT. MUN. SANTA CRUZ
+    - gob_aut_mun_santa_cruz
+    - Gob. aut. mun. santa cruz
+  - - GOB. AUT. MUN. EL ALTO
+    - gob_aut_mun_alto
+    - Gob. aut. mun. el alto
+  - - GOB. AUT. DEPT. SANTA CRUZ
+    - gob_aut_dept_santa_cruz
+    - Gob. aut. dept. santa cruz
+  - - BANCO DE DESARROLLO
+    - banco_desarrollo
+    - Banco de desarrollo
+  - - GOB. AUT. DEPT. CHUQUISACA
+    - gob_aut_dept_chuquisaca
+    - Gob. aut. dept. chuquisaca
+  - - GOB. AUT. DEPT. COCHABAMBA
+    - gob_aut_dept_cochabamba
+    - Gob. aut. dept. cochabamba
+  - - GOB. AUT. DEPT. BENI
+    - gob_aut_dept_beni
+    - Gob. aut. dept. beni
+  - - FNDR
+    - fndr
+    - Fndr
+  - - SAGUAPAC
+    - saguapac
+    - Saguapac
+  - - GOB. AUT. DEPT. POTOSÍ
+    - gob_aut_dept_potosi
+    - Gob. aut. dept. potosí
+  - - GOB. AUT. DEPT. LA PAZ
+    - gob_aut_dept_paz
+    - Gob. aut. dept. la paz
+  - - GOB. AUT. MUN. TARIJA
+    - gob_aut_mun_tarija
+    - Gob. aut. mun. tarija
+  - - GOB. AUT. MUN. COCHABAMBA
+    - gob_aut_mun_cochabamba
+    - Gob. aut. mun. cochabamba
+  - - GOB. AUT. DEPT. PANDO
+    - gob_aut_dept_pando
+    - Gob. aut. dept. pando
+  - - GOB. AUT. DEPT. ORURO
+    - gob_aut_dept_oruro
+    - Gob. aut. dept. oruro
+  - - GOB. AUT. MUN. POTOSÍ
+    - gob_aut_mun_potosi
+    - Gob. aut. mun. potosí
+  - - GOB. AUT. DEPT. TARIJA
+    - gob_aut_dept_tarija
+    - Gob. aut. dept. tarija
+  - - GOB. AUT. MUN. SUCRE
+    - gob_aut_mun_sucre
+    - Gob. aut. mun. sucre
+  - - GOB. AUT. MUN. ORURO
+    - gob_aut_mun_oruro
+    - Gob. aut. mun. oruro
+  - - OTROS
+    - otros
+    - Otros
+  - - TOTAL MEDIANO Y LARGO PLAZO
+    - total_mediano_largo_plazo
+    - Total mediano y largo plazo
+  identidades:
+  - formula: saldo_final = saldo_inicial + desembolsos - amortizaciones + variaciones_cambiarias
+    entre: concepto

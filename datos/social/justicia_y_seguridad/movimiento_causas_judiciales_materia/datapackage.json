@@ -1,0 +1,285 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "movimiento_causas_judiciales_materia",
+  "title": "Movimiento de causas judiciales, según materia",
+  "description": "Datos de 2018 a 2023. Cuadro contable en una tabla, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "social",
+    "justicia_y_seguridad",
+    "justicia"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03080102.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03080102",
+    "area": "social",
+    "subarea": "justicia_y_seguridad",
+    "actividad": "JUSTICIA",
+    "titulo_fuente": "MOVIMIENTO DE CAUSAS JUDICIALES, SEGÚN MATERIA",
+    "detalle_fuente": "(2018 - 2023)",
+    "actualizado_en_fuente": "2025-08-28",
+    "descargado": "2026-11-29T18:49:02Z",
+    "sha256_htm": "d16c2a261bbb06ae1ddabbb97caff77f1b5487786471a733e87cbb74e3a8fa90"
+  },
+  "x-territorio": "nacional",
+  "x-fuentes-citadas": [
+    "Fuente: Consejo de la Magistratura (CM). Anuarios estadísticos judiciales de las gestiones 2018 a la 2023."
+  ],
+  "x-modelo": "codigo/modelos/c03080102.yaml",
+  "x-periodo": {
+    "inicio": 2018,
+    "fin": 2023,
+    "frecuencia": "anual"
+  },
+  "x-filas": 288,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Causas atendidas en la gestión» en la tabla «Movimiento de causas judiciales según materia»",
+      "sql": "select anio, materia, valor, preliminar\nfrom 'datos/social/justicia_y_seguridad/movimiento_causas_judiciales_materia/causas.parquet'\nwhere variable = 'causas_atendidas'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Proporción de causas resueltas (%) = 100 × Causas resueltas / Causas atendidas en la gestión",
+      "sql": "with t as (\n  pivot (select anio, materia, variable, valor\n         from 'datos/social/justicia_y_seguridad/movimiento_causas_judiciales_materia/causas.parquet')\n  on variable using first(valor)\n)\nselect anio, materia, proporcion_resueltas as publicado, 100 * causas_resueltas / causas_atendidas as calculado\nfrom t\norder by anio, materia;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "causas",
+      "title": "Movimiento de causas judiciales según materia",
+      "description": "Causas atendidas y resueltas por materia, y la proporción de causas resueltas. Las causas se suman entre materias; la proporción es un indicador: 100 × resueltas / atendidas, también para el total.",
+      "path": "causas.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3282,
+      "hash": "sha256:2681bbff24ae69bae5c02363440f2d1d6bd8dc4bafcf9e3e6520078cf43ae064",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "causas_atendidas",
+              "causas_resueltas",
+              "proporcion_resueltas"
+            ]
+          },
+          {
+            "name": "materia",
+            "type": "string",
+            "description": "Desglose de la partida por `materia`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "publico_civil_comercial",
+                "label": "Público Civil y Comercial"
+              },
+              {
+                "value": "publico_familia",
+                "label": "Público de Familia"
+              },
+              {
+                "value": "publico_ninez_adolescencia",
+                "label": "Público Niñez y Adolescencia"
+              },
+              {
+                "value": "partido_trabajo_seguridad_social",
+                "label": "Partido de Trabajo y Seguridad Social"
+              },
+              {
+                "value": "partido_administrativo_coactivo",
+                "label": "Partido Administrativo Coactivo y Tributario"
+              },
+              {
+                "value": "instruccion_penal",
+                "label": "Instrucción Penal"
+              },
+              {
+                "value": "instruccion_violencia_contra_mujer",
+                "label": "Instrucción Violencia Contra la Mujer"
+              },
+              {
+                "value": "instruccion_anticorrupcion",
+                "label": "Instrucción Anticorrupción"
+              },
+              {
+                "value": "sentencia_penal",
+                "label": "Sentencia Penal"
+              },
+              {
+                "value": "sentencia_violencia_contra_mujer",
+                "label": "Sentencia Violencia Contra la Mujer"
+              },
+              {
+                "value": "sentencia_anticorrupcion",
+                "label": "Sentencia Anticorrupción"
+              },
+              {
+                "value": "tribunal_sentencia_penal",
+                "label": "Tribunal de Sentencia Penal"
+              },
+              {
+                "value": "tribunal_sentencia_violencia_contra",
+                "label": "Tribunal de Sentencia Violencia Contra la Mujer"
+              },
+              {
+                "value": "tribunal_sentencia_anticorrupcion",
+                "label": "Tribunal de Sentencia Anticorrupción"
+              },
+              {
+                "value": "ejecucion_penal",
+                "label": "Ejecución Penal"
+              },
+              {
+                "value": "total",
+                "label": "Total"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "materia"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2018,
+        "fin": 2023,
+        "frecuencia": "anual"
+      },
+      "x-filas": 288,
+      "x-notas": [
+        "Comprende las causas ingresadas en la gestión de referencia así como aquellas pendientes de la gestión anterior, tanto en ciudades capitales como en provincias.",
+        "Se consideran resueltas las causas con sentencia o auto definitivo, y las que finalizaron mediante otras formas como la conciliación, perención, desistimiento, acumulación, retiro de la demanda, y excusa o recusación, entre otras."
+      ],
+      "x-variables": [
+        {
+          "nombre": "causas_atendidas",
+          "rotulo": "Causas atendidas en la gestión",
+          "rotulo_fuente": "Público Civil y Comercial",
+          "tipo": "basica",
+          "valores_materia": [
+            "publico_civil_comercial",
+            "publico_familia",
+            "publico_ninez_adolescencia",
+            "partido_trabajo_seguridad_social",
+            "partido_administrativo_coactivo",
+            "instruccion_penal",
+            "instruccion_violencia_contra_mujer",
+            "instruccion_anticorrupcion",
+            "sentencia_penal",
+            "sentencia_violencia_contra_mujer",
+            "sentencia_anticorrupcion",
+            "tribunal_sentencia_penal",
+            "tribunal_sentencia_violencia_contra",
+            "tribunal_sentencia_anticorrupcion",
+            "ejecucion_penal",
+            "total"
+          ]
+        },
+        {
+          "nombre": "causas_resueltas",
+          "rotulo": "Causas resueltas",
+          "rotulo_fuente": "Público Civil y Comercial",
+          "tipo": "basica",
+          "valores_materia": [
+            "publico_civil_comercial",
+            "publico_familia",
+            "publico_ninez_adolescencia",
+            "partido_trabajo_seguridad_social",
+            "partido_administrativo_coactivo",
+            "instruccion_penal",
+            "instruccion_violencia_contra_mujer",
+            "instruccion_anticorrupcion",
+            "sentencia_penal",
+            "sentencia_violencia_contra_mujer",
+            "sentencia_anticorrupcion",
+            "tribunal_sentencia_penal",
+            "tribunal_sentencia_violencia_contra",
+            "tribunal_sentencia_anticorrupcion",
+            "ejecucion_penal",
+            "total"
+          ]
+        },
+        {
+          "nombre": "proporcion_resueltas",
+          "rotulo": "Proporción de causas resueltas (%)",
+          "rotulo_fuente": "Público Civil y Comercial",
+          "tipo": "indicador",
+          "valores_materia": [
+            "publico_civil_comercial",
+            "publico_familia",
+            "publico_ninez_adolescencia",
+            "partido_trabajo_seguridad_social",
+            "partido_administrativo_coactivo",
+            "instruccion_penal",
+            "instruccion_violencia_contra_mujer",
+            "instruccion_anticorrupcion",
+            "sentencia_penal",
+            "sentencia_violencia_contra_mujer",
+            "sentencia_anticorrupcion",
+            "tribunal_sentencia_penal",
+            "tribunal_sentencia_violencia_contra",
+            "tribunal_sentencia_anticorrupcion",
+            "ejecucion_penal",
+            "total"
+          ]
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "total = publico_civil_comercial + publico_familia + publico_ninez_adolescencia + partido_trabajo_seguridad_social + partido_administrativo_coactivo + instruccion_penal + instruccion_violencia_contra_mujer + instruccion_anticorrupcion + sentencia_penal + sentencia_violencia_contra_mujer + sentencia_anticorrupcion + tribunal_sentencia_penal + tribunal_sentencia_violencia_contra + tribunal_sentencia_anticorrupcion + ejecucion_penal",
+          "entre": "materia",
+          "donde": {
+            "variable": "causas_atendidas"
+          },
+          "comprobada_en": 6,
+          "no_cumple": [],
+          "texto": "Total = Público Civil y Comercial + Público de Familia + Público Niñez y Adolescencia + Partido de Trabajo y Seguridad Social + Partido Administrativo Coactivo y Tributario + Instrucción Penal + Instrucción Violencia Contra la Mujer + Instrucción Anticorrupción + Sentencia Penal + Sentencia Violencia Contra la Mujer + Sentencia Anticorrupción + Tribunal de Sentencia Penal + Tribunal de Sentencia Violencia Contra la Mujer + Tribunal de Sentencia Anticorrupción + Ejecución Penal"
+        },
+        {
+          "formula": "total = publico_civil_comercial + publico_familia + publico_ninez_adolescencia + partido_trabajo_seguridad_social + partido_administrativo_coactivo + instruccion_penal + instruccion_violencia_contra_mujer + instruccion_anticorrupcion + sentencia_penal + sentencia_violencia_contra_mujer + sentencia_anticorrupcion + tribunal_sentencia_penal + tribunal_sentencia_violencia_contra + tribunal_sentencia_anticorrupcion + ejecucion_penal",
+          "entre": "materia",
+          "donde": {
+            "variable": "causas_resueltas"
+          },
+          "comprobada_en": 6,
+          "no_cumple": [],
+          "texto": "Total = Público Civil y Comercial + Público de Familia + Público Niñez y Adolescencia + Partido de Trabajo y Seguridad Social + Partido Administrativo Coactivo y Tributario + Instrucción Penal + Instrucción Violencia Contra la Mujer + Instrucción Anticorrupción + Sentencia Penal + Sentencia Violencia Contra la Mujer + Sentencia Anticorrupción + Tribunal de Sentencia Penal + Tribunal de Sentencia Violencia Contra la Mujer + Tribunal de Sentencia Anticorrupción + Ejecución Penal"
+        },
+        {
+          "formula": "proporcion_resueltas = 100 * causas_resueltas / causas_atendidas",
+          "comprobada_en": 96,
+          "no_cumple": [],
+          "texto": "Proporción de causas resueltas (%) = 100 × Causas resueltas / Causas atendidas en la gestión"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2006_2006",
+  "title": "Perfil de pobreza estimado por el método de línea de pobreza según área geográfica",
+  "description": "Datos de 2006. Desagregado por `area_geografica`, `sexo`, `concepto`, `medida`.",
+  "keywords": [
+    "social",
+    "pobreza_y_desigualdad",
+    "perfil_de_pobreza"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03060209.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03060209",
+    "area": "social",
+    "subarea": "pobreza_y_desigualdad",
+    "actividad": "PERFIL DE POBREZA",
+    "titulo_fuente": "PERFIL DE POBREZA ESTIMADO POR EL MÉTODO DE LÍNEA DE POBREZA SEGÚN ÁREA GEOGRÁFICA",
+    "detalle_fuente": "(2006)",
+    "actualizado_en_fuente": "2024-10-30",
+    "descargado": "2026-11-29T18:48:59Z",
+    "sha256_htm": "5a3236b453f401b53f81c54987bf69f4fe259bb2843f8005ab108b70cfa369ad"
+  },
+  "x-periodo": {
+    "inicio": 2006,
+    "fin": 2006,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-filas": 924,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `seccion`, `anio`, `area_geografica`, `sexo`, `concepto`, `concepto_ruta`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "`area_geografica` nulo: la fila no se desglosa por esa dimensión; es total solo si `es_agregado = true`.",
+    "`sexo` nulo: la fila no se desglosa por esa dimensión; es total solo si `es_agregado = true`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «% de personas» (Rural)",
+      "sql": "select anio, valor\nfrom 'datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2006_2006/datos.parquet'\nwhere seccion = 'PERFIL DE POBREZA ESTIMADO POR EL MÉTODO DE LÍNEA DE POBREZA SEGÚN ÁREA GEOGRÁFICA: ÁREA RURAL'\n  and area_geografica = 'Rural'\n  and sexo is null\n  and concepto_ruta is null\n  and medida = '% de personas'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto_ruta` en 2006",
+      "sql": "select concepto_ruta, valor\nfrom 'datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2006_2006/datos.parquet'\nwhere seccion = 'PERFIL DE POBREZA ESTIMADO POR EL MÉTODO DE LÍNEA DE POBREZA SEGÚN ÁREA GEOGRÁFICA: ÁREA RURAL'\n  and area_geografica = 'Rural'\n  and sexo is null\n  and medida = '% de personas'\n  and not es_agregado\n  and concepto_ruta is not null\n  and anio = 2006\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/social/pobreza_y_desigualdad/perfil_pobreza_estimado_metodo_linea_pobreza_area_geografica__2006_2006/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Elaborado con información del Instituto Nacional de Estadística (INE), Encuesta de Hogares 2006."
+  ],
+  "x-notas-generales": [
+    "Definición de Indicadores:",
+    "Incidencia de Pobreza: Porcentaje de la población que se encuentra por debajo de la línea de pobreza la cual es calculada en función a un ingreso mínimo requerido para satisfacer las necesidades básicas.",
+    "Incidencia de Pobreza Extrema: Porcentaje de la población cuyo ingreso total es tan bajo que aún destinándolo exclusivamente a la alimentación, no llegará a satisfacer los requerimientos nutricionales mínimos.",
+    "Brecha de Pobreza: Es la distancia entre la línea de pobreza y el ingreso de los pobres ponderada por la incidencia de la pobreza.",
+    "Severidad de Pobreza: Es la distancia entre la línea de pobreza y el ingreso de los pobres elevada al cuadrado ponderada por la incidencia de la pobreza."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 8649,
+      "hash": "sha256:410d7cf979ebd4123a64d3d66c93c93305f4f55e7402f194a89d2b365bef227d",
+      "schema": {
+        "fields": [
+          {
+            "name": "seccion",
+            "type": "string",
+            "description": "Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.",
+            "categories": [
+              "PERFIL DE POBREZA ESTIMADO POR EL MÉTODO DE LÍNEA DE POBREZA SEGÚN ÁREA GEOGRÁFICA: TOTAL",
+              "PERFIL DE POBREZA ESTIMADO POR EL MÉTODO DE LÍNEA DE POBREZA SEGÚN ÁREA GEOGRÁFICA: ÁREA URBANA",
+              "PERFIL DE POBREZA ESTIMADO POR EL MÉTODO DE LÍNEA DE POBREZA SEGÚN ÁREA GEOGRÁFICA: ÁREA RURAL"
+            ]
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "area_geografica",
+            "type": "string",
+            "description": "Área geográfica: Urbana o Rural.",
+            "categories": [
+              "Urbana",
+              "Rural"
+            ]
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Sexo: Hombres o Mujeres.",
+            "categories": [
+              "Hombres",
+              "Mujeres"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Total",
+              "Altiplano",
+              "Valles",
+              "Llanos",
+              "Fuera del Eje Central",
+              "Dentro del Eje Central",
+              "Menor a 5 años",
+              "Entre 6 a 11 años",
+              "Entre 12 y 17 años",
+              "Entre 18 y 28 años",
+              "Entre 29 y 59 años",
+              "Mayor a 60 años",
+              "Por género",
+              "Ninguno",
+              "De 1 a 5 años de escolaridad",
+              "De 6 a 8 años de escolaridad",
+              "De 9 a 12 años de escolaridad",
+              "Más de 12 años de escolaridad",
+              "Ocupado",
+              "Desocupado",
+              "Inactivo",
+              "Agricultura, Silvicultura, Caza y Pesca",
+              "Extracción de Minas y Canteras",
+              "Industria Manufacturera",
+              "Electricidad, Gas y Agua",
+              "Construcción",
+              "Comercio",
+              "Transporte y Almacenamiento",
+              "Finanzas",
+              "Servicios",
+              "No transables",
+              "Transables",
+              "Obrero",
+              "Empleado",
+              "Cuenta Propia",
+              "Patrón Empleador o Socio",
+              "Trabajador Familiar",
+              "Empleado del Hogar",
+              "Informal",
+              "Formal",
+              "Empleada de Hogar",
+              "Indígena",
+              "No Indígena"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Total",
+              "Piso Ecológico > Altiplano",
+              "Piso Ecológico > Valles",
+              "Piso Ecológico > Llanos",
+              "Por Región de Residencia > Fuera del Eje Central",
+              "Por Región de Residencia > Dentro del Eje Central",
+              "Por Grupo Etáreo > Menor a 5 años",
+              "Por Grupo Etáreo > Entre 6 a 11 años",
+              "Por Grupo Etáreo > Entre 12 y 17 años",
+              "Por Grupo Etáreo > Entre 18 y 28 años",
+              "Por Grupo Etáreo > Entre 29 y 59 años",
+              "Por Grupo Etáreo > Mayor a 60 años",
+              "Por género",
+              "Por Nivel de Escolaridad Alcanzado > Ninguno",
+              "Por Nivel de Escolaridad Alcanzado > De 1 a 5 años de escolaridad",
+              "Por Nivel de Escolaridad Alcanzado > De 6 a 8 años de escolaridad",
+              "Por Nivel de Escolaridad Alcanzado > De 9 a 12 años de escolaridad",
+              "Por Nivel de Escolaridad Alcanzado > Más de 12 años de escolaridad",
+              "Por Condición de Actividad > Ocupado",
+              "Por Condición de Actividad > Desocupado",
+              "Por Condición de Actividad > Inactivo",
+              "Por Rama de Actividad > Agricultura, Silvicultura, Caza y Pesca",
+              "Por Rama de Actividad > Extracción de Minas y Canteras",
+              "Por Rama de Actividad > Industria Manufacturera",
+              "Por Rama de Actividad > Electricidad, Gas y Agua",
+              "Por Rama de Actividad > Construcción",
+              "Por Rama de Actividad > Comercio",
+              "Por Rama de Actividad > Transporte y Almacenamiento",
+              "Por Rama de Actividad > Finanzas",
+              "Por Rama de Actividad > Servicios",
+              "Transabilidad del Sector > No transables",
+              "Transabilidad del Sector > Transables",
+              "Por Categoría Ocupacional > Obrero",
+              "Por Categoría Ocupacional > Empleado",
+              "Por Categoría Ocupacional > Cuenta Propia",
+              "Por Categoría Ocupacional > Patrón Empleador o Socio",
+              "Por Categoría Ocupacional > Trabajador Familiar",
+              "Por Categoría Ocupacional > Empleado del Hogar",
+              "Ocupación Formal o Informal > Informal",
+              "Ocupación Formal o Informal > Formal",
+              "Ocupación Formal o Informal > Empleada de Hogar",
+              "Idioma que habla > Indígena",
+              "Idioma que habla > No Indígena"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "Nº de personas (En miles)",
+              "% de personas",
+              "Ingreso Per Cápita del Hogar (Bs)",
+              "Incidencia de Pobreza (%)",
+              "Incidencia de Pobreza Extrema (%)",
+              "Brecha de Pobreza (%)",
+              "Severidad de Pobreza (%)"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

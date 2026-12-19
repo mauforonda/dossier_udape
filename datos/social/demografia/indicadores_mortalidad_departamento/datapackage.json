@@ -1,0 +1,127 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "indicadores_mortalidad_departamento",
+  "title": "Indicadores de mortalidad, según departamento",
+  "description": "Datos anuales de 2024 a 2026. Desagregado por `departamento`, `sexo`, `concepto`.",
+  "keywords": [
+    "social",
+    "demografia",
+    "censos_y_proyecciones_de_poblacion"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03010114.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03010114",
+    "area": "social",
+    "subarea": "demografia",
+    "actividad": "CENSOS Y PROYECCIONES DE POBLACIÓN",
+    "titulo_fuente": "INDICADORES DE MORTALIDAD, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(2015- 2022)",
+    "actualizado_en_fuente": "2024-10-30",
+    "descargado": "2026-11-29T18:48:41Z",
+    "sha256_htm": "466d9bf2f61ed31387e08bda952263212545604aaa4d7a01cc603380917ab1d6"
+  },
+  "x-periodo": {
+    "inicio": 2024,
+    "fin": 2026,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "departamento",
+  "x-filas": 150,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `sexo`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas con `departamento` nulo son del ámbito nacional (total o promedio publicado por la fuente); no las sume con las de los departamentos.",
+    "`sexo` nulo: la fila no se desglosa por esa dimensión; es total solo si `es_agregado = true`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Defunciones»",
+      "sql": "select anio, valor\nfrom 'datos/social/demografia/indicadores_mortalidad_departamento/datos.parquet'\nwhere departamento is null\n  and sexo is null\n  and concepto = 'Defunciones'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2026",
+      "sql": "select departamento, valor\nfrom 'datos/social/demografia/indicadores_mortalidad_departamento/datos.parquet'\nwhere sexo is null\n  and concepto = 'Defunciones'\n  and departamento is not null\n  and anio = 2026\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/demografia/indicadores_mortalidad_departamento/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Instituto Nacional de Estadística (INE)."
+  ],
+  "x-notas-generales": [
+    "Definiciones:",
+    "Tasa Bruta de Mortalidad. Es el número de muertes por cada 1.000 habitantes durante un año determinado.",
+    "Esperanza de Vida al Nacer. Es una estimación del número promedio de años de vida que un recién nacido podría esperar vivir."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2681,
+      "hash": "sha256:ea35c970b13af70068c18cb04c63076bca39b0678ada9bd4ca765dbb37007591",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Sexo: Hombres o Mujeres.",
+            "categories": [
+              "Hombres",
+              "Mujeres"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Defunciones",
+              "Tasa Bruta de Mortalidad (Por 1.000)",
+              "Esperanza de Vida al Nacer (Años)"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

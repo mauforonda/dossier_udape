@@ -1,0 +1,185 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "estudiantes_matriculados_escuela_gestion_publica_plurinacional",
+  "title": "Estudiantes matriculados en la escuela de gestión pública plurinacional, según departamento, sexo, modalidad y evento de capacitación",
+  "description": "Datos anuales de 2009 a 2025. Desagregado por `departamento`, `sexo`, `concepto`.",
+  "keywords": [
+    "social",
+    "educacion",
+    "educacion_superior"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03030529.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03030529",
+    "area": "social",
+    "subarea": "educacion",
+    "actividad": "EDUCACIÓN SUPERIOR",
+    "titulo_fuente": "ESTUDIANTES MATRICULADOS EN LA ESCUELA DE GESTIÓN PÚBLICA PLURINACIONAL, SEGÚN DEPARTAMENTO, SEXO, MODALIDAD Y EVENTO DE CAPACITACIÓN",
+    "detalle_fuente": "(2009 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:53Z",
+    "sha256_htm": "3ee5561ae7f583e7aef457bcdd9a5cd3f2a2593710095bed4718ada67a3f29ea"
+  },
+  "x-periodo": {
+    "inicio": 2009,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2025
+    ]
+  },
+  "x-territorio": "departamento",
+  "x-filas": 330,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `sexo`, `concepto`, `concepto_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "`departamento` nulo: con `es_agregado = true` es un total o promedio; con `es_agregado = false` es una partida sin departamento asignado, que forma parte de las sumas.",
+    "`sexo` nulo: la fila no se desglosa por esa dimensión; es total solo si `es_agregado = true`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Cursos cortos»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/social/educacion/estudiantes_matriculados_escuela_gestion_publica_plurinacional/datos.parquet'\nwhere departamento is null\n  and sexo is null\n  and concepto_ruta = 'Evento de capacitación > Cursos cortos'\n  and es_agregado = false\norder by anio;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/social/educacion/estudiantes_matriculados_escuela_gestion_publica_plurinacional/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Educación (ME)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    },
+    {
+      "id": "1",
+      "texto": "La información según modalidad corresponde al segundo periodo de la gestión 2015.",
+      "marca_filas": true
+    },
+    {
+      "id": "2",
+      "texto": "Corresponda a cursos virtuales de personal en el exterior.",
+      "marca_filas": true
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4773,
+      "hash": "sha256:f4518ec46a1df7798097961077e2248d47f434089f52a1e60734a5c2c630330b",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando",
+              "Otros"
+            ]
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Sexo: Hombres o Mujeres.",
+            "categories": [
+              "Hombres",
+              "Mujeres"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Total",
+              "Sexo",
+              "Presencial",
+              "Semi - presencial",
+              "Virtual",
+              "Diplomados",
+              "Cursos de especialización",
+              "Cursos cortos",
+              "Idiomas"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Total",
+              "Sexo",
+              "Modalidad > Presencial",
+              "Modalidad > Semi - presencial",
+              "Modalidad > Virtual",
+              "Evento de capacitación > Diplomados",
+              "Evento de capacitación > Cursos de especialización",
+              "Evento de capacitación > Cursos cortos",
+              "Evento de capacitación > Idiomas"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "guion"
+            ]
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

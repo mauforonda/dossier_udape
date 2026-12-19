@@ -1,0 +1,34 @@
+# PIB por actividad económica en volumen encadenado (c01010128). Revisado contra descarga/htm/c01010128.htm.
+
+tablas:
+  - nombre: pib_actividad
+    titulo: PIB por actividad económica en volumen encadenado
+    descripcion: >-
+      Medidas de volumen encadenadas (base 2017) del PIB, el valor agregado bruto por actividad y los
+      impuestos netos sobre los productos. No son aditivas: los componentes suman su total solo en el
+      año de referencia, 2017.
+    anios: [2017, 2100]
+    filas:
+      - ["PRODUCTO INTERNO BRUTO", pib, "Producto interno bruto"]
+      - ["Impuestos a los productos netos de subvenciones", impuestos_netos_productos, "Impuestos sobre los productos netos de subvenciones"]
+      - ["VALOR AGREGADO BRUTO", vab, "Valor agregado bruto"]
+      - ["Agricultura, ganadería, silvicultura y pesca", vab_agropecuario, "Agricultura, ganadería, silvicultura y pesca"]
+      - ["Actividad extractiva", vab_extractiva, "Actividad extractiva"]
+      - ["Industrias manufactureras", vab_manufactura, "Industrias manufactureras"]
+      - ["Suministro de electricidad, agua y recolección de desechos sólidos", vab_electricidad_agua, "Suministro de electricidad, agua y recolección de desechos sólidos"]
+      - ["Construcción", vab_construccion, "Construcción"]
+      - ["Comercio; reparación de vehículos automotores y motocicletas", vab_comercio, "Comercio; reparación de vehículos automotores y motocicletas"]
+      - ["Transporte y almacenamiento", vab_transporte, "Transporte y almacenamiento"]
+      - ["Actividades de alojamiento y de servicio de comidas y bebidas", vab_alojamiento_comidas, "Actividades de alojamiento y de servicio de comidas y bebidas"]
+      - ["Comunicación e informaciones", vab_comunicacion, "Comunicación e informaciones"]
+      - ["Actividades financieras y de seguros", vab_financieras, "Actividades financieras y de seguros"]
+      - ["Actividades inmobiliarias, empresariales y de alquiler", vab_inmobiliarias, "Actividades inmobiliarias, empresariales y de alquiler"]
+      - ["Administración pública", vab_administracion_publica, "Administración pública"]
+      - ["Enseñanza", vab_ensenanza, "Enseñanza"]
+      - ["Actividades de atención de la salud humana y de asistencia social", vab_salud, "Actividades de atención de la salud humana y de asistencia social"]
+      - ["Actividades artísticas, de entretenimiento, recreativas y otros servicios", vab_otros_servicios, "Actividades artísticas, de entretenimiento, recreativas y otros servicios"]
+    identidades:
+      - formula: pib = vab + impuestos_netos_productos
+        anios: [2017, 2017]
+      - formula: vab = vab_agropecuario + vab_extractiva + vab_manufactura + vab_electricidad_agua + vab_construccion + vab_comercio + vab_transporte + vab_alojamiento_comidas + vab_comunicacion + vab_financieras + vab_inmobiliarias + vab_administracion_publica + vab_ensenanza + vab_salud + vab_otros_servicios
+        anios: [2017, 2017]

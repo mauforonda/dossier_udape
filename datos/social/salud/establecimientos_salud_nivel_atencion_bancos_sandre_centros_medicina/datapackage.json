@@ -1,0 +1,164 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "establecimientos_salud_nivel_atencion_bancos_sandre_centros_medicina",
+  "title": "Establecimientos de salud por nivel de atención, bancos de sandre y centros de medicina nuclear del sistema nacional de salud, según departamento",
+  "description": "Datos anuales de 2010 a 2025. Desagregado por `departamento`, `concepto`.",
+  "keywords": [
+    "social",
+    "salud",
+    "infraestructura_y_recursos_humanos"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03040102.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03040102",
+    "area": "social",
+    "subarea": "salud",
+    "actividad": "INFRAESTRUCTURA Y RECURSOS HUMANOS",
+    "titulo_fuente": "ESTABLECIMIENTOS DE SALUD POR NIVEL DE ATENCIÓN, BANCOS DE SANDRE Y CENTROS DE MEDICINA NUCLEAR DEL SISTEMA NACIONAL DE SALUD, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(2010 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:54Z",
+    "sha256_htm": "3dfb2f786ef1d6f34ec92354c16411fc63df9f13889bcfdb0c12ef18b4cb0f92"
+  },
+  "x-periodo": {
+    "inicio": 2010,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "departamento",
+  "x-filas": 800,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas con `departamento` nulo son del ámbito nacional (total o promedio publicado por la fuente); no las sume con las de los departamentos."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total de Establecimientos de Salud, Bancos de Sangre y…» (Beni)",
+      "sql": "select anio, valor\nfrom 'datos/social/salud/establecimientos_salud_nivel_atencion_bancos_sandre_centros_medicina/datos.parquet'\nwhere departamento = 'Beni'\n  and concepto = 'Total de Establecimientos de Salud, Bancos de Sangre y Centros de Medicina Nuclear del Sistema Nacional de Salud'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025",
+      "sql": "select departamento, valor\nfrom 'datos/social/salud/establecimientos_salud_nivel_atencion_bancos_sandre_centros_medicina/datos.parquet'\nwhere concepto = 'Total de Establecimientos de Salud, Bancos de Sangre y Centros de Medicina Nuclear del Sistema Nacional de Salud'\n  and departamento is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/salud/establecimientos_salud_nivel_atencion_bancos_sandre_centros_medicina/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Salud y Deportes (MSyD)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "Establecimiento de 1er. Nivel: Incluyen los Centros de Salud y Puestos de Salud. A partir del 2016 incluye además Centro con Características Particulares, Centro de Salud Ambulatorio, Centro de Salud con Internación, Centro de Salud Integral, Clínica, Consultorio Vecinal, Policlínico y Policonsultorio.",
+      "marca_filas": true
+    },
+    {
+      "id": "2",
+      "texto": "Establecimientos de 2do. Nivel: Hasta el 2014 fue denominado Hospital Básico.",
+      "marca_filas": true
+    },
+    {
+      "id": "3",
+      "texto": "Establecimientos de Salud de 3er. Nivel comprende el Hospital General.",
+      "marca_filas": true
+    },
+    {
+      "id": "4",
+      "texto": "Según las normas de caracterización, a partir del 2017, los Bancos de Sangre que pertenecían a los establecimientos de salud de 1er. Nivel y denominados Institutos Especializados, se registran por separado.",
+      "marca_filas": true
+    },
+    {
+      "id": "5",
+      "texto": "A partir de la gestión 2022 se implementan los Centros de Medicina Nuclear en los Departamento de La Paz y Santa Cruz.",
+      "marca_filas": true
+    },
+    {
+      "id": "6",
+      "texto": "A partir de la gestión 2024 se implementa el Instituto de Cuarto Nivel de atención en salud en la ciudad de La Paz.",
+      "marca_filas": true
+    }
+  ],
+  "x-notas-generales": [
+    "Nota.- Del total de Establecimientos de Salud, se excluyen los Centros de Aislamientos, CCESD, IDE, Laboratorios y Vacunatorios."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3832,
+      "hash": "sha256:958fa20032eebaf02c4b5cc645c7cf2aafd481fc699411885ac9346cff0dceb4",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Total de Establecimientos de Salud, Bancos de Sangre y Centros de Medicina Nuclear del Sistema Nacional de Salud",
+              "Establecimientos de Salud de 1er. Nivel",
+              "Establecimientos de Salud de 2do. Nivel",
+              "Establecimientos de Salud de 3er. Nivel",
+              "Institutos de 4to. Nivel",
+              "Bancos de Sangre",
+              "Centros de Medicina Nuclear"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "guion"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

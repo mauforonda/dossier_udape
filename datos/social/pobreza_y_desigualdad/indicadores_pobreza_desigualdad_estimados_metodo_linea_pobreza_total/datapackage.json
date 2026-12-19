@@ -1,0 +1,202 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "indicadores_pobreza_desigualdad_estimados_metodo_linea_pobreza_total",
+  "title": "Indicadores de pobreza y desigualdad estimados por el método de línea de pobreza - total ciudades capitales",
+  "description": "Datos mensuales de 1989 a 2025, en porcentaje. Desagregado por `indicador`.",
+  "keywords": [
+    "social",
+    "pobreza_y_desigualdad",
+    "pobreza_ciudades_capitales"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03060301.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03060301",
+    "area": "social",
+    "subarea": "pobreza_y_desigualdad",
+    "actividad": "POBREZA - CIUDADES CAPITALES",
+    "titulo_fuente": "INDICADORES DE POBREZA Y DESIGUALDAD ESTIMADOS POR EL MÉTODO DE LÍNEA DE POBREZA - TOTAL CIUDADES CAPITALES",
+    "detalle_fuente": "(En porcentaje) (1989 - 2025)",
+    "actualizado_en_fuente": "2026-10-19",
+    "descargado": "2026-11-29T18:49:00Z",
+    "sha256_htm": "00307baa8022c1d4097d2aebdf878819fc10360068d8abda30327e482b69bf98"
+  },
+  "x-periodo": {
+    "inicio": 1989,
+    "fin": 2025,
+    "frecuencia": "mensual",
+    "anios_sin_datos": [
+      1998,
+      2003,
+      2010
+    ]
+  },
+  "x-territorio": "ciudad",
+  "x-unidades": [
+    "En porcentaje"
+  ],
+  "x-filas": 185,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `serie`, `anio`, `mes`, `periodo`, `indicador`, `indicador_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `indicador_ruta` para filtrar sin ambigüedad cuando `indicador` se repite en distintos grupos.",
+    "La unidad es relativa (porcentaje, índice, tasa, precio o promedio): no sume los valores entre filas.",
+    "Una fila con `mes` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Pobreza»",
+      "sql": "select anio, mes, periodo, valor\nfrom 'datos/social/pobreza_y_desigualdad/indicadores_pobreza_desigualdad_estimados_metodo_linea_pobreza_total/datos.parquet'\nwhere serie = '1'\n  and indicador_ruta = 'Pobreza'\n  and mes is null\norder by anio, mes, periodo;"
+    },
+    {
+      "titulo": "Comparar por `indicador_ruta` en 2018, periodo Nov-Dic. 2018",
+      "sql": "select indicador_ruta, valor\nfrom 'datos/social/pobreza_y_desigualdad/indicadores_pobreza_desigualdad_estimados_metodo_linea_pobreza_total/datos.parquet'\nwhere serie = '1'\n  and indicador_ruta is not null\n  and anio = 2018\n  and mes is null\n  and periodo = 'Nov-Dic. 2018'\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `indicador_ruta`",
+      "sql": "select distinct indicador_ruta, nivel\nfrom 'datos/social/pobreza_y_desigualdad/indicadores_pobreza_desigualdad_estimados_metodo_linea_pobreza_total/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Elaborado con nformación del Instituto Nacional de Estadística (INE), Encuesta Integrada de Hogares 1989-1995, Encuesta Nacional de Empleo ENE 1996-1997, Encuesta de Hogares Programa Medición de Condiciones de Vida 1999-2002 y Encuesta de Hogares 2003-2015.",
+    "Fuente: Elaborado con información del Instituto Nacional de Estadística (INE), Encuesta Integrada de Hogares 1989-1995, Encuesta Nacional de Empleo ENE 1996-1997, Encuesta de Hogares Programa Medición de Condiciones de Vida 1999-2002 y Encuesta de Hogares 2003-2023.",
+    "Fuente: Elaborado con información del Instituto Nacional de Estadística (INE), Encuesta Integrada de Hogares 1989-1995, Encuesta Nacional de Empleo ENE 1996-1997, Encuesta de Hogares Programa Medición de Condiciones de Vida 1999-2002 y Encuesta de Hogares 2003-2025."
+  ],
+  "x-notas": [
+    {
+      "id": "*",
+      "texto": "Serie construida con la Canasta Básica Alimentaria 1990 para el área urbana y 1997 para el área rural.",
+      "marca_filas": true
+    },
+    {
+      "id": "p",
+      "texto": "Preliminar",
+      "marca_filas": false
+    },
+    {
+      "id": "**",
+      "texto": "Serie construida con la Canasta Básica Alimentaria 2015-2016 para las áreas urbana y rural. Contempla los factores de expansión basados en las Estimaciones y Proyecciones Revisión 2025.",
+      "marca_filas": true
+    }
+  ],
+  "x-notas-generales": [
+    "P90: Percentil 90",
+    "P10: Percentil 10",
+    "D10: Decil 10",
+    "D1: Decil 1"
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4336,
+      "hash": "sha256:cf523e7ebb60a95b87c98417cfbedd6c19bdfe39c897d70855471fe8ab60a561",
+      "schema": {
+        "fields": [
+          {
+            "name": "serie",
+            "type": "string",
+            "description": "Serie con cifras distintas para los mismos periodos (cambio de base o metodología). Elija una sola serie. serie 1: bloques de 1989-2018; serie 2: bloques de 2016-2025.",
+            "categories": [
+              "1",
+              "2"
+            ]
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.",
+            "categories": [
+              "May-Oct.93",
+              "May-Oct.94",
+              "Oct-Nov. 2001",
+              "Nov-Dic. 2002",
+              "Nov03- Oct. 04",
+              "Nov-Dic 2005",
+              "Nov-Dic 2006",
+              "Nov-Dic 2007",
+              "Nov-Dic 2008",
+              "Nov-Dic 2009",
+              "Nov-Dic 2011",
+              "Oct-Nov 2012",
+              "Oct-Nov 2013",
+              "Oct-Nov 2014",
+              "Oct-Nov 2015",
+              "Nov-Dic. 2016",
+              "Nov-Dic. 2017",
+              "Nov-Dic. 2018",
+              "Nov-Dic. 2019",
+              "Nov-Dic. 2020",
+              "Nov-Dic. 2021",
+              "Nov-Dic. 2022",
+              "Nov-Dic. 2023",
+              "Nov-Dic. 2024"
+            ]
+          },
+          {
+            "name": "indicador",
+            "type": "string",
+            "description": "Indicador de la fila.",
+            "categories": [
+              "Pobreza",
+              "Pobreza Extrema",
+              "Gini",
+              "P90/P10",
+              "D10/D1"
+            ]
+          },
+          {
+            "name": "indicador_ruta",
+            "type": "string",
+            "description": "Ruta completa de `indicador` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Pobreza",
+              "Pobreza Extrema",
+              "Desigualdad > Gini",
+              "Desigualdad > P90/P10",
+              "Desigualdad > D10/D1"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en porcentaje). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

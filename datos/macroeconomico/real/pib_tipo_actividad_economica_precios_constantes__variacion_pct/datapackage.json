@@ -1,0 +1,231 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "pib_tipo_actividad_economica_precios_constantes__variacion_pct",
+  "title": "Producto interno bruto por tipo de actividad económica a precios constantes",
+  "description": "Datos anuales de 1981 a 2024, en variación porcentual período anterior. Desagregado por `rama_actividad`.",
+  "keywords": [
+    "macroeconomico",
+    "real",
+    "producto_interno_bruto"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01010102.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01010102",
+    "area": "macroeconomico",
+    "subarea": "real",
+    "actividad": "PRODUCTO INTERNO BRUTO",
+    "titulo_fuente": "PRODUCTO INTERNO BRUTO POR TIPO DE ACTIVIDAD ECONÓMICA A PRECIOS CONSTANTES",
+    "detalle_fuente": "(Variación porcentual con relación al período anterior) (1981 - 2024)",
+    "actualizado_en_fuente": "2025-08-28",
+    "descargado": "2026-11-29T18:47:48Z",
+    "sha256_htm": "3b3fb21fd68592609556c657f5fcf0d2ab7ecc0f2fad8b85e59b766d4259502c"
+  },
+  "x-periodo": {
+    "inicio": 1981,
+    "fin": 2024,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "Variación porcentual período anterior"
+  ],
+  "x-filas": 1486,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `seccion`, `anio`, `rama_actividad`, `rama_actividad_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `rama_actividad_ruta` para filtrar sin ambigüedad cuando `rama_actividad` se repite en distintos grupos.",
+    "La unidad es relativa (porcentaje, índice, tasa, precio o promedio): no sume los valores entre filas."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «A. INDUSTRIAS» (PRODUCTO INTERNO BRUTO POR TIPO DE ACTIVIDAD ECONÓMICA A…)",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/real/pib_tipo_actividad_economica_precios_constantes__variacion_pct/datos.parquet'\nwhere seccion = 'PRODUCTO INTERNO BRUTO POR TIPO DE ACTIVIDAD ECONÓMICA A PRECIOS CONSTANTES'\n  and rama_actividad_ruta = 'A. INDUSTRIAS'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `rama_actividad_ruta` en 2019",
+      "sql": "select rama_actividad_ruta, valor\nfrom 'datos/macroeconomico/real/pib_tipo_actividad_economica_precios_constantes__variacion_pct/datos.parquet'\nwhere seccion = 'PRODUCTO INTERNO BRUTO POR TIPO DE ACTIVIDAD ECONÓMICA A PRECIOS CONSTANTES'\n  and not es_agregado\n  and rama_actividad_ruta is not null\n  and anio = 2019\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `rama_actividad_ruta`",
+      "sql": "select distinct rama_actividad_ruta, nivel\nfrom 'datos/macroeconomico/real/pib_tipo_actividad_economica_precios_constantes__variacion_pct/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente : Instituto Nacional de Estadística (INE)..",
+    "Fuente: Instituto Nacional de Estadística (INE)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "n.d.: No Disponible."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 10539,
+      "hash": "sha256:58a31b7068972c1f8eeb8bdf9880a323675a876095d93190e1001f816d968cc9",
+      "schema": {
+        "fields": [
+          {
+            "name": "seccion",
+            "type": "string",
+            "description": "Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.",
+            "categories": [
+              "PRODUCTO INTERNO BRUTO POR TIPO DE ACTIVIDAD ECONÓMICA A PRECIOS CONSTANTES",
+              "PRODUCTO INTERNO BRUTO POR ACTIVIDAD ECONÓMICA"
+            ]
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "rama_actividad",
+            "type": "string",
+            "description": "Rama actividad de la fila.",
+            "categories": [
+              "A. INDUSTRIAS",
+              "1. AGRICULTURA, SILVICULTURA, CAZA Y PESCA",
+              "- Productos Agrícolas No Industriales",
+              "- Productos Agrícolas Industriales",
+              "- Coca",
+              "- Productos Pecuarios",
+              "- Silvicultura, Caza y Pesca",
+              "2. EXTRACCIÓN DE MINAS Y CANTERAS",
+              "- Petróleo Crudo y Gas Natural",
+              "- Minerales Metálicos y No Metálicos",
+              "3. INDUSTRIAS MANUFACTURERAS",
+              "- Alimentos, Bebidas y Tabaco",
+              "- Otras Industrias",
+              "4. ELECTRICIDAD, GAS Y AGUA",
+              "5. CONSTRUCCIÓN Y OBRAS PÚBLICAS",
+              "6. COMERCIO",
+              "7. TRANSPORTE, ALMACENAMIENTO Y COMUNICACIONES",
+              "8. ESTABLECIMIENTOS FINANCIEROS, SEGUROS, BIENES INMUEBLES Y SERV. PRESTADOS A LAS EMPRESAS",
+              "- Servicios Financieros",
+              "- Servicios a las Empresas",
+              "- Propiedad de Vivienda",
+              "9. SERVICIOS COMUNALES, SOCIALES, PERSONALES Y DOMÉSTICO",
+              "10. RESTAURANTES Y HOTELES",
+              "SERVICIOS BANCARIOS IMPUTADOS",
+              "B. SERVICIOS DE LA ADMINISTRACIÓN PÚBLICA",
+              "PIB A VALORES BÁSICOS",
+              "Línea Fiscal Homogénea, IVA, Otros Impuestos",
+              "Derechos Sobre Importaciones",
+              "PIB: Precios de Mercado",
+              "- Alimentos",
+              "- Bebidas y Tabaco",
+              "- Textiles, Prendas de Vestir y Productos del Cuero",
+              "- Madera y Productos de Madera",
+              "- Productos de Refinación del Petróleo",
+              "- Productos de Minerales no Metálicos",
+              "- Otras Industrias Manufactureras",
+              "- Transporte y Almacenamiento",
+              "- Comunicaciones",
+              "Der.s/M.IVAnd.IT y otros Imp.Indirectos",
+              "5. CONSTRUCCIÓN"
+            ]
+          },
+          {
+            "name": "rama_actividad_ruta",
+            "type": "string",
+            "description": "Ruta completa de `rama_actividad` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "A. INDUSTRIAS",
+              "A. INDUSTRIAS > 1. AGRICULTURA, SILVICULTURA, CAZA Y PESCA",
+              "A. INDUSTRIAS > 1. AGRICULTURA, SILVICULTURA, CAZA Y PESCA > - Productos Agrícolas No Industriales",
+              "A. INDUSTRIAS > 1. AGRICULTURA, SILVICULTURA, CAZA Y PESCA > - Productos Agrícolas Industriales",
+              "A. INDUSTRIAS > 1. AGRICULTURA, SILVICULTURA, CAZA Y PESCA > - Coca",
+              "A. INDUSTRIAS > 1. AGRICULTURA, SILVICULTURA, CAZA Y PESCA > - Productos Pecuarios",
+              "A. INDUSTRIAS > 1. AGRICULTURA, SILVICULTURA, CAZA Y PESCA > - Silvicultura, Caza y Pesca",
+              "A. INDUSTRIAS > 2. EXTRACCIÓN DE MINAS Y CANTERAS",
+              "A. INDUSTRIAS > 2. EXTRACCIÓN DE MINAS Y CANTERAS > - Petróleo Crudo y Gas Natural",
+              "A. INDUSTRIAS > 2. EXTRACCIÓN DE MINAS Y CANTERAS > - Minerales Metálicos y No Metálicos",
+              "A. INDUSTRIAS > 3. INDUSTRIAS MANUFACTURERAS",
+              "A. INDUSTRIAS > 3. INDUSTRIAS MANUFACTURERAS > - Alimentos, Bebidas y Tabaco",
+              "A. INDUSTRIAS > 3. INDUSTRIAS MANUFACTURERAS > - Otras Industrias",
+              "A. INDUSTRIAS > 4. ELECTRICIDAD, GAS Y AGUA",
+              "A. INDUSTRIAS > 5. CONSTRUCCIÓN Y OBRAS PÚBLICAS",
+              "A. INDUSTRIAS > 6. COMERCIO",
+              "A. INDUSTRIAS > 7. TRANSPORTE, ALMACENAMIENTO Y COMUNICACIONES",
+              "A. INDUSTRIAS > 8. ESTABLECIMIENTOS FINANCIEROS, SEGUROS, BIENES INMUEBLES Y SERV. PRESTADOS A LAS EMPRESAS",
+              "A. INDUSTRIAS > 8. ESTABLECIMIENTOS FINANCIEROS, SEGUROS, BIENES INMUEBLES Y SERV. PRESTADOS A LAS EMPRESAS > - Servicios Financieros",
+              "A. INDUSTRIAS > 8. ESTABLECIMIENTOS FINANCIEROS, SEGUROS, BIENES INMUEBLES Y SERV. PRESTADOS A LAS EMPRESAS > - Servicios a las Empresas",
+              "A. INDUSTRIAS > 8. ESTABLECIMIENTOS FINANCIEROS, SEGUROS, BIENES INMUEBLES Y SERV. PRESTADOS A LAS EMPRESAS > - Propiedad de Vivienda",
+              "A. INDUSTRIAS > 9. SERVICIOS COMUNALES, SOCIALES, PERSONALES Y DOMÉSTICO",
+              "A. INDUSTRIAS > 10. RESTAURANTES Y HOTELES",
+              "A. INDUSTRIAS > SERVICIOS BANCARIOS IMPUTADOS",
+              "B. SERVICIOS DE LA ADMINISTRACIÓN PÚBLICA",
+              "PIB A VALORES BÁSICOS",
+              "Línea Fiscal Homogénea, IVA, Otros Impuestos",
+              "Derechos Sobre Importaciones",
+              "PIB: Precios de Mercado",
+              "A. INDUSTRIAS > 3. INDUSTRIAS MANUFACTURERAS > - Alimentos",
+              "A. INDUSTRIAS > 3. INDUSTRIAS MANUFACTURERAS > - Bebidas y Tabaco",
+              "A. INDUSTRIAS > 3. INDUSTRIAS MANUFACTURERAS > - Textiles, Prendas de Vestir y Productos del Cuero",
+              "A. INDUSTRIAS > 3. INDUSTRIAS MANUFACTURERAS > - Madera y Productos de Madera",
+              "A. INDUSTRIAS > 3. INDUSTRIAS MANUFACTURERAS > - Productos de Refinación del Petróleo",
+              "A. INDUSTRIAS > 3. INDUSTRIAS MANUFACTURERAS > - Productos de Minerales no Metálicos",
+              "A. INDUSTRIAS > 3. INDUSTRIAS MANUFACTURERAS > - Otras Industrias Manufactureras",
+              "A. INDUSTRIAS > 7. TRANSPORTE, ALMACENAMIENTO Y COMUNICACIONES > - Transporte y Almacenamiento",
+              "A. INDUSTRIAS > 7. TRANSPORTE, ALMACENAMIENTO Y COMUNICACIONES > - Comunicaciones",
+              "Der.s/M.IVAnd.IT y otros Imp.Indirectos",
+              "A. INDUSTRIAS > 5. CONSTRUCCIÓN"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (variación porcentual período anterior). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

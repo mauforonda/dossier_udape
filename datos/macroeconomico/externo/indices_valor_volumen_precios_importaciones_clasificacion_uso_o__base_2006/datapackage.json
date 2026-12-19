@@ -1,0 +1,168 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "indices_valor_volumen_precios_importaciones_clasificacion_uso_o__base_2006",
+  "title": "Índices de valor, volumen y precios de las importaciones, según clasificación de uso o destino económico (cuode)",
+  "description": "Datos anuales de 2000 a 2013, en base 2006. Desagregado por `concepto`, `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "externo",
+    "comercio_exterior"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01020603.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01020603",
+    "area": "macroeconomico",
+    "subarea": "externo",
+    "actividad": "COMERCIO EXTERIOR",
+    "titulo_fuente": "ÍNDICES DE VALOR, VOLUMEN Y PRECIOS DE LAS IMPORTACIONES, SEGÚN CLASIFICACIÓN DE USO O DESTINO ECONÓMICO (CUODE)",
+    "detalle_fuente": "(Base 2006) (2000 - 2013)",
+    "actualizado_en_fuente": "2025-02-03",
+    "descargado": "2026-11-29T18:47:57Z",
+    "sha256_htm": "661a162e0ba305f38c34dfa7136c4156dad775b44149a88978af0df126292791"
+  },
+  "x-periodo": {
+    "inicio": 2000,
+    "fin": 2013,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2012,
+      2013
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "Base 2006"
+  ],
+  "x-filas": 630,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`, `concepto_ruta`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "La unidad es relativa (porcentaje, índice, tasa, precio o promedio): no sume los valores entre filas."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «ÍNDICE GENERAL» (PRECIO)",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/externo/indices_valor_volumen_precios_importaciones_clasificacion_uso_o__base_2006/datos.parquet'\nwhere concepto_ruta = 'ÍNDICE GENERAL'\n  and medida = 'PRECIO'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto_ruta` en 2013",
+      "sql": "select concepto_ruta, valor\nfrom 'datos/macroeconomico/externo/indices_valor_volumen_precios_importaciones_clasificacion_uso_o__base_2006/datos.parquet'\nwhere medida = 'PRECIO'\n  and not es_agregado\n  and concepto_ruta is not null\n  and anio = 2013\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/macroeconomico/externo/indices_valor_volumen_precios_importaciones_clasificacion_uso_o__base_2006/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Instituto Nacional de Estadística (INE)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "Nota: A partir del año 2008, el INE realizó el cambio de año base para el cálculo éstos índices de 1990 a 2006.",
+    "Nota: A partir del año 2008, el INE realizó el cambio de año base para el cálculo de estos índices de 1990=100 a 2006=100. Los índices de los años 2012 y 2013, corresponden a los calculados por el Instituto Nacional de Estadística con información preliminar. Estos índices no fueron recalculados por el INE con las últimas estadísticas oficiales para los años 2012 y 2013."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 5569,
+      "hash": "sha256:495e75c336b957d175ab8dc714890cc097f57fbb141b50e12cab4f9c5ff0be2a",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "ÍNDICE GENERAL",
+              "Bienes de Consumo",
+              "Bienes de Consumo no Duradero",
+              "Bienes de Consumo Duradero",
+              "Materias Primas y Productos Intermedios",
+              "Combustibles, Lubricantes y Productos Conexos.",
+              "Materias Primas y Productos Intermedios para la Agricultura",
+              "Materias Primas y Productos Intermedios para la Industria",
+              "Materiales de Construcción",
+              "Partes y Accesorios de Equipo de Transporte",
+              "Bienes de Capital",
+              "Bienes de Capital para la Agricultura",
+              "Bienes de Capital para la Industria",
+              "Equipo de Transporte",
+              "Diversos"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "ÍNDICE GENERAL",
+              "ÍNDICE GENERAL > Bienes de Consumo",
+              "ÍNDICE GENERAL > Bienes de Consumo > Bienes de Consumo no Duradero",
+              "ÍNDICE GENERAL > Bienes de Consumo > Bienes de Consumo Duradero",
+              "ÍNDICE GENERAL > Materias Primas y Productos Intermedios",
+              "ÍNDICE GENERAL > Materias Primas y Productos Intermedios > Combustibles, Lubricantes y Productos Conexos.",
+              "ÍNDICE GENERAL > Materias Primas y Productos Intermedios > Materias Primas y Productos Intermedios para la Agricultura",
+              "ÍNDICE GENERAL > Materias Primas y Productos Intermedios > Materias Primas y Productos Intermedios para la Industria",
+              "ÍNDICE GENERAL > Materias Primas y Productos Intermedios > Materiales de Construcción",
+              "ÍNDICE GENERAL > Materias Primas y Productos Intermedios > Partes y Accesorios de Equipo de Transporte",
+              "ÍNDICE GENERAL > Bienes de Capital",
+              "ÍNDICE GENERAL > Bienes de Capital > Bienes de Capital para la Agricultura",
+              "ÍNDICE GENERAL > Bienes de Capital > Bienes de Capital para la Industria",
+              "ÍNDICE GENERAL > Bienes de Capital > Equipo de Transporte",
+              "ÍNDICE GENERAL > Diversos"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "VALOR",
+              "VOLUMEN",
+              "PRECIO"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (base 2006). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

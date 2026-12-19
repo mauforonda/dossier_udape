@@ -1,0 +1,181 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "evolucion_matricula_universitaria_total_universidad_sede_sexo",
+  "title": "Evolución de la matrícula universitaria total según universidad, sede y sexo",
+  "description": "Datos anuales de 2001 a 2025. Desagregado por `sexo`, `concepto`.",
+  "keywords": [
+    "social",
+    "educacion",
+    "educacion_superior"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03030501.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03030501",
+    "area": "social",
+    "subarea": "educacion",
+    "actividad": "EDUCACIÓN SUPERIOR",
+    "titulo_fuente": "EVOLUCIÓN DE LA MATRÍCULA UNIVERSITARIA TOTAL SEGÚN UNIVERSIDAD, SEDE Y SEXO",
+    "detalle_fuente": "(2001 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:52Z",
+    "sha256_htm": "ee1d44086c896886972bfc7d7e2ea4d7d720928a4c72587b5bc91bde96c175c1"
+  },
+  "x-periodo": {
+    "inicio": 2001,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2025
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-filas": 1275,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `sexo`, `concepto`, `concepto_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "`sexo` nulo: la fila no se desglosa por esa dimensión; es total solo si `es_agregado = true`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Hombres»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/social/educacion/evolucion_matricula_universitaria_total_universidad_sede_sexo/datos.parquet'\nwhere sexo = 'Hombres'\n  and concepto_ruta is null\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto_ruta` en 2025",
+      "sql": "select concepto_ruta, valor\nfrom 'datos/social/educacion/evolucion_matricula_universitaria_total_universidad_sede_sexo/datos.parquet'\nwhere sexo = 'Hombres'\n  and not es_agregado\n  and concepto_ruta is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/social/educacion/evolucion_matricula_universitaria_total_universidad_sede_sexo/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Comité Ejecutivo de la Universidad Boliviana (CEUB)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "La información corresponde a las universidades adscritas al Comité Ejecutivo de la Universidad Boliviana.",
+      "marca_filas": false
+    },
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "n.d: No disponible"
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 8221,
+      "hash": "sha256:5d19189d0c7341fa5e3c8547dc3e987b2809f4b6b7519ffeb7b0493d4752af63",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Sexo: Hombres o Mujeres.",
+            "categories": [
+              "Hombres",
+              "Mujeres"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Total",
+              "Universidad Mayor, Real y Pontificia de San Francisco Xavier",
+              "Universidad Mayor de San Andrés",
+              "Universidad Mayor de San Simón",
+              "Universidad Autónoma Gabriel René Moreno",
+              "Universidad Autónoma Tomas Frías",
+              "Universidad Técnica de Oruro",
+              "Universidad Autónoma Juan Misael Saracho",
+              "Universidad Autónoma del Beni Mcal. José Ballivián",
+              "Universidad Nacional de Siglo XX",
+              "Universidad Amazónica de Pando",
+              "Universidad Pública de El Alto",
+              "Universidad Católica de Bolivia",
+              "Escuela Militar de Ingeniería",
+              "Universidad Policial Mcal. Antonio José de Sucre",
+              "Capital",
+              "Desconcentrada"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Total",
+              "Universidad Mayor, Real y Pontificia de San Francisco Xavier",
+              "Universidad Mayor de San Andrés",
+              "Universidad Mayor de San Simón",
+              "Universidad Autónoma Gabriel René Moreno",
+              "Universidad Autónoma Tomas Frías",
+              "Universidad Técnica de Oruro",
+              "Universidad Autónoma Juan Misael Saracho",
+              "Universidad Autónoma del Beni Mcal. José Ballivián",
+              "Universidad Nacional de Siglo XX",
+              "Universidad Amazónica de Pando",
+              "Universidad Pública de El Alto",
+              "Universidad Católica de Bolivia",
+              "Escuela Militar de Ingeniería",
+              "Universidad Policial Mcal. Antonio José de Sucre",
+              "Sede > Capital",
+              "Sede > Desconcentrada"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "guion",
+              "no disponible"
+            ]
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

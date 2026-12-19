@@ -1,0 +1,321 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "principales_estadisticas_e_indicadores_educativos",
+  "title": "Principales estadísticas e indicadores educativos",
+  "description": "Datos anuales de 2010 a 2025. Desagregado por `indicador`.",
+  "keywords": [
+    "social",
+    "educacion",
+    "resumen_de_indicadores_de_educacion"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03030101.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03030101",
+    "area": "social",
+    "subarea": "educacion",
+    "actividad": "RESUMEN DE INDICADORES DE EDUCACIÓN",
+    "titulo_fuente": "PRINCIPALES ESTADÍSTICAS E INDICADORES EDUCATIVOS",
+    "detalle_fuente": "(2010 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:47Z",
+    "sha256_htm": "ec382135cab3314e96858dbd1d9428855f5bfbd5657aaea079dbc7e6f4f8118e"
+  },
+  "x-periodo": {
+    "inicio": 2010,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2025
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-filas": 1244,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `indicador`, `indicador_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `indicador_ruta` para filtrar sin ambigüedad cuando `indicador` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Población matriculada»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/social/educacion/principales_estadisticas_e_indicadores_educativos/datos.parquet'\nwhere indicador_ruta = 'Educación Regular > Población matriculada'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `indicador_ruta` en 2025",
+      "sql": "select indicador_ruta, valor\nfrom 'datos/social/educacion/principales_estadisticas_e_indicadores_educativos/datos.parquet'\nwhere not es_agregado\n  and indicador_ruta is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `indicador_ruta`",
+      "sql": "select distinct indicador_ruta, nivel\nfrom 'datos/social/educacion/principales_estadisticas_e_indicadores_educativos/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Educación (ME), Instituto Nacional de Estadística (INE)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "A partir del año 2016 se consideran factores de expansión basados en las Estimaciones y Proyecciones de Población Revisión 2025.",
+      "marca_filas": true
+    },
+    {
+      "id": "2",
+      "texto": "Superior, comprende Universidad (Licenciatura y Postgrado), Técnico (Medio y Superior), Colegio Militar y Academia de Policías.",
+      "marca_filas": false
+    },
+    {
+      "id": "3",
+      "texto": "Otros cursos: Estudios técnicos, no se exige el sexto grado de secundaria concluido, por esa razón no se toma en cuenta como nivel superior.",
+      "marca_filas": false
+    },
+    {
+      "id": "4",
+      "texto": "A partir de la gestión 2011, se adopta la estructura definida en la Ley N° 070 de la Educación \"Avelino Siñani-Elizardo Pérez\", de 20 de diciembre de 2010, es decir: Inicial 2 años, Primaria 6 años y Secundaria 6 años. Para fines comparativos, los datos para el periodo 2000 - 2010 fueron ajustados según la nueva estructura del Subsistema de Educación Regular.",
+      "marca_filas": true
+    },
+    {
+      "id": "5",
+      "texto": "El personal docente corresponde sólo al Sector Público.",
+      "marca_filas": true
+    },
+    {
+      "id": "6",
+      "texto": "Para el cálculo de la serie de docentes, se contabiliza a estos de manera independiente de acuerdo a los niveles en los que imparten clases.",
+      "marca_filas": true
+    },
+    {
+      "id": "7",
+      "texto": "Se incorpora información de las Universidades Públicas: Universidad Mayor, Real y Pontificia de San Francisco Xavier (UMRPSFXCH), Universidad Mayor de San Andrés (UMSA), Universidad Mayor de San Simón (UMSS), Universidad Autónoma Gabriel René Moreno (UAGRM), Universidad Autónoma Tomas Frías (UATF), Universidad Técnica de Oruro (UTO), Universidad Autónoma Juan Misael Saracho (UAJMS), Universidad Autónoma del Beni Mcal. José Ballivián (UABJB), Universidad Nacional de Siglo XX (UNSXX), Universidad Amazónica de Pando (UAP), Universidad Pública de El Alto (UPEA) y univeridades adscritas al CEUB: Universidad Católica de Bolivia (UCB), Escuela Militar de Ingeniería (EMI), Universidad Policial Mcal. Antonio José de Sucre (UNIPOL).",
+      "marca_filas": true
+    },
+    {
+      "id": "8",
+      "texto": "La Educación Alternativa incorpora el área humanística con niveles primaria y secundaria y el área técnica con niveles técnico básico, auxiliar y medio",
+      "marca_filas": true
+    },
+    {
+      "id": "9",
+      "texto": "La Educación Especial incorpora en el área de discapacidad a la auditiva, visual, sordo ceguera, intelectual, mental-psíquica, autista (trastorno de espectro) y y múltiple, así como dificultades permanentes y talento extraordinario.",
+      "marca_filas": true
+    },
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "n.d.: No disponible.",
+    "ESFM: Escuela Superior de Formación de Maestros.",
+    "UA: Unidad Académica.",
+    "Definición de Indicadores:",
+    "Tasa de abandono: Número de alumnos matriculados en un determinado nivel de educación que dejaron de asistir/Número de alumnos matriculados en un determinado nivel de educación.",
+    "Tasa de promoción: Número de alumnos matriculados en un determinado nivel de educación que fueron promovidos al grado inmediato superior/Número de alumnos matriculados en un determinado nivel de educación.",
+    "Tasa de reprobación: Número de alumnos matriculados de un determinado nivel de educación que reprobaron/Número de alumnos matriculados en un determinado nivel de educación.",
+    "Cobertura Neta: Número de alumnos matriculados en un determinado nivel de educativo y que tiene la edad correspondiente a ese nivel / Población en el mismo grupo de edad.",
+    "Cobertura Bruta: Número de alumnos matriculados en un determinado nivel de educativo / Población que tiene la edad correspondiente a ese nivel.",
+    "Tasa de término neta de sexto de primaria: Número de alumnos promovidos de 6to de primaria de 11 años / Población de 11 años de edad.",
+    "Tasa de término bruta de sexto de primaria: Número de alumnos promovidos de 6to de primaria / Población de 11 años de edad.",
+    "Tasa de término neta de sexto de secundaria: Número de alumnos promovidos de 6to de secundaria de 17 años / Población de 17 años de edad.",
+    "Tasa de término bruta de sexto de secundaria: Número de alumnos promovidos de 6to de secundaria / Población de 17 años de edad.",
+    "Docente pertinente: Aquel que ejerce en el nivel de acuerdo a su formación."
+  ],
+  "x-advertencias": [
+    "La fila «Nivel de instrucción alcanzado» es la población de 19 años o más, en miles; su detalle (ninguno, primaria, secundaria, superior, otros) son porcentajes de esa población que suman 100. No sume el detalle con el total.",
+    "«Docentes pertinentes» y su detalle por nivel son porcentajes: el total no es la suma de los niveles."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 9279,
+      "hash": "sha256:4e1b7d37519db8c8f8a2d604270eaeb103519345c3890cf1f317d66edd7c7bb4",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "indicador",
+            "type": "string",
+            "description": "Indicador de la fila.",
+            "categories": [
+              "Tasa de alfabetismo de la población de 15 años y más (%)",
+              "Nivel de instrucción alcanzado de la población de 19 años o más de edad (población en miles)",
+              "Ninguno (%)",
+              "Primaria",
+              "Secundaria",
+              "Superior (2) (%)",
+              "Otros cursos (3) (%)",
+              "Años promedio de estudio de la población de 19 años y más",
+              "Población matriculada",
+              "Inicial",
+              "Tasa de Abandono (%)",
+              "Tasa de Promoción (%)",
+              "Tasa de Reprobación (%)",
+              "Tasa de Cobertura Neta (%)",
+              "Tasa de Cobertura Bruta (%)",
+              "Tasa de Término Neta Sexto Primaria (%)",
+              "Tasa de Término Bruta Sexto Primaria (%)",
+              "Tasa de Término Neta Sexto Secundaria (%)",
+              "Tasa de Término Bruta Sexto Secundaria (%)",
+              "Tasa de asistencia de la población de 6 a 19 años (%)",
+              "Docentes",
+              "Docentes y personal administrativo",
+              "Docentes pertinentes (%)",
+              "Docentes con formación post-gradual (%)",
+              "Docentes y personal administrativo formado en el manejo y uso de una lengua originaria (%)",
+              "Docentes con formación en Bachillerato Técnico Humanístico (%)",
+              "Número de Estudiantes por Docente - Sector Público",
+              "Unidades Educativas",
+              "Inicial y Primaria",
+              "Inicial y Secundaria",
+              "Primaria y Secundaria",
+              "Inicial, Primaria y Secundaria",
+              "Unidades Educativas que ofertan el Bachillerato Técnico Humanístico (%)",
+              "Número de Estudiantes por Unidad Educativa - Sector Público",
+              "Establecimientos Educativos",
+              "Matrícula Total",
+              "Matrícula nueva",
+              "Titulados",
+              "Número de universidades",
+              "Número de institutos técnicos y tecnológicos",
+              "Egresados",
+              "Número de ESFM y UA",
+              "Número de institutos de formación artística",
+              "Número de Centros"
+            ]
+          },
+          {
+            "name": "indicador_ruta",
+            "type": "string",
+            "description": "Ruta completa de `indicador` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Indicadores educativos poblacionales > Tasa de alfabetismo de la población de 15 años y más (%)",
+              "Indicadores educativos poblacionales > Nivel de instrucción alcanzado de la población de 19 años o más de edad (población en miles)",
+              "Indicadores educativos poblacionales > Nivel de instrucción alcanzado de la población de 19 años o más de edad (población en miles) > Ninguno (%)",
+              "Indicadores educativos poblacionales > Nivel de instrucción alcanzado de la población de 19 años o más de edad (población en miles) > Primaria",
+              "Indicadores educativos poblacionales > Nivel de instrucción alcanzado de la población de 19 años o más de edad (población en miles) > Secundaria",
+              "Indicadores educativos poblacionales > Nivel de instrucción alcanzado de la población de 19 años o más de edad (población en miles) > Superior (2) (%)",
+              "Indicadores educativos poblacionales > Nivel de instrucción alcanzado de la población de 19 años o más de edad (población en miles) > Otros cursos (3) (%)",
+              "Indicadores educativos poblacionales > Años promedio de estudio de la población de 19 años y más",
+              "Educación Regular > Población matriculada",
+              "Educación Regular > Población matriculada > Inicial",
+              "Educación Regular > Población matriculada > Primaria",
+              "Educación Regular > Población matriculada > Secundaria",
+              "Educación Regular > Tasa de Abandono (%)",
+              "Educación Regular > Tasa de Promoción (%)",
+              "Educación Regular > Tasa de Reprobación (%)",
+              "Educación Regular > Tasa de Cobertura Neta (%)",
+              "Educación Regular > Tasa de Cobertura Bruta (%)",
+              "Educación Regular > Tasa de Término Neta Sexto Primaria (%)",
+              "Educación Regular > Tasa de Término Bruta Sexto Primaria (%)",
+              "Educación Regular > Tasa de Término Neta Sexto Secundaria (%)",
+              "Educación Regular > Tasa de Término Bruta Sexto Secundaria (%)",
+              "Educación Regular > Tasa de asistencia de la población de 6 a 19 años (%)",
+              "Recursos humanos > Docentes",
+              "Recursos humanos > Docentes > Inicial",
+              "Recursos humanos > Docentes > Primaria",
+              "Recursos humanos > Docentes > Secundaria",
+              "Recursos humanos > Docentes y personal administrativo",
+              "Recursos humanos > Docentes pertinentes (%)",
+              "Recursos humanos > Docentes pertinentes (%) > Inicial",
+              "Recursos humanos > Docentes pertinentes (%) > Primaria",
+              "Recursos humanos > Docentes pertinentes (%) > Secundaria",
+              "Recursos humanos > Docentes con formación post-gradual (%)",
+              "Recursos humanos > Docentes y personal administrativo formado en el manejo y uso de una lengua originaria (%)",
+              "Recursos humanos > Docentes con formación en Bachillerato Técnico Humanístico (%)",
+              "Recursos humanos > Número de Estudiantes por Docente - Sector Público",
+              "Recursos físicos > Unidades Educativas",
+              "Recursos físicos > Unidades Educativas > Inicial",
+              "Recursos físicos > Unidades Educativas > Primaria",
+              "Recursos físicos > Unidades Educativas > Inicial y Primaria",
+              "Recursos físicos > Unidades Educativas > Secundaria",
+              "Recursos físicos > Unidades Educativas > Inicial y Secundaria",
+              "Recursos físicos > Unidades Educativas > Primaria y Secundaria",
+              "Recursos físicos > Unidades Educativas > Inicial, Primaria y Secundaria",
+              "Recursos físicos > Unidades Educativas que ofertan el Bachillerato Técnico Humanístico (%)",
+              "Recursos físicos > Número de Estudiantes por Unidad Educativa - Sector Público",
+              "Recursos físicos > Establecimientos Educativos",
+              "Universidades Públicas > Matrícula Total",
+              "Universidades Públicas > Matrícula nueva",
+              "Universidades Públicas > Titulados",
+              "Universidades Públicas > Docentes",
+              "Universidades Privadas > Matrícula Total",
+              "Universidades Privadas > Matrícula nueva",
+              "Universidades Privadas > Titulados",
+              "Universidades Privadas > Docentes",
+              "Universidades Privadas > Número de universidades",
+              "Universidades Indígenas Bolivianas Comunitarias Interculturales Productivas - UNIBOL > Matrícula Total",
+              "Universidades Indígenas Bolivianas Comunitarias Interculturales Productivas - UNIBOL > Matrícula nueva",
+              "Universidades Indígenas Bolivianas Comunitarias Interculturales Productivas - UNIBOL > Titulados",
+              "Universidades Indígenas Bolivianas Comunitarias Interculturales Productivas - UNIBOL > Docentes",
+              "Institutos Técnico y Tecnológicos > Matrícula Total",
+              "Institutos Técnico y Tecnológicos > Titulados",
+              "Institutos Técnico y Tecnológicos > Número de institutos técnicos y tecnológicos",
+              "Institutos Técnico y Tecnológicos > Docentes",
+              "Escuelas Superiores de Formación de Maestros > Matrícula Total",
+              "Escuelas Superiores de Formación de Maestros > Matrícula nueva",
+              "Escuelas Superiores de Formación de Maestros > Egresados",
+              "Escuelas Superiores de Formación de Maestros > Número de ESFM y UA",
+              "Escuelas Superiores de Formación de Maestros > Docentes",
+              "Institutos de Formación Artística > Matrícula Total",
+              "Institutos de Formación Artística > Titulados",
+              "Institutos de Formación Artística > Número de institutos de formación artística",
+              "Institutos de Formación Artística > Docentes",
+              "Educación Alternativa > Matrícula Total",
+              "Educación Alternativa > Número de Centros",
+              "Educación Alternativa > Docentes",
+              "Educación Especial > Matrícula Total",
+              "Educación Especial > Número de Centros",
+              "Educación Especial > Docentes"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible",
+              "guion"
+            ]
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

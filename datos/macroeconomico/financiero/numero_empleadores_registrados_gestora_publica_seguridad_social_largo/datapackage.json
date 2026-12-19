@@ -1,0 +1,196 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "numero_empleadores_registrados_gestora_publica_seguridad_social_largo",
+  "title": "Número de empleadores registrados en la gestora pública de la seguridad social de largo plazo por departamento y por sectores",
+  "description": "Datos anuales de 1997 a 2025, en número (según el título). Desagregado por `departamento`, `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "financiero",
+    "pensiones_sistema_integral_de_pensiones"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01060904.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01060904",
+    "area": "macroeconomico",
+    "subarea": "financiero",
+    "actividad": "PENSIONES - SISTEMA INTEGRAL DE PENSIONES",
+    "titulo_fuente": "NÚMERO DE EMPLEADORES REGISTRADOS EN LA GESTORA PÚBLICA DE LA SEGURIDAD SOCIAL DE LARGO PLAZO POR DEPARTAMENTO Y POR SECTORES",
+    "detalle_fuente": "(De 1997 - septiembre de 2003 y de 2012 a 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:25Z",
+    "sha256_htm": "fc152eae59d0cc81afcb918f62180bb2004b8df9ad753dfec34ee995c31e4c9d"
+  },
+  "x-periodo": {
+    "inicio": 1997,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_sin_datos": [
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011
+    ]
+  },
+  "x-territorio": "departamento",
+  "x-unidades": [
+    "Número (según el título)"
+  ],
+  "x-filas": 1134,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `seccion`, `anio`, `periodo`, `departamento`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas de total de la fuente que coinciden con la suma de los departamentos se retiraron: obtenga el total sumando."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «AFP FUTURO DE BOLIVIA SECTORES» (Beni)",
+      "sql": "select anio, periodo, valor\nfrom 'datos/macroeconomico/financiero/numero_empleadores_registrados_gestora_publica_seguridad_social_largo/datos.parquet'\nwhere seccion = 'NÚMERO DE EMPLEADORES REGISTRADOS EN LAS ADMINISTRADORAS DE FONDOS DE PENSIONES POR DEPARTAMENTO Y SEGÚN SECTORES'\n  and departamento = 'Beni'\n  and medida = 'AFP FUTURO DE BOLIVIA SECTORES'\n  and es_agregado = true\norder by anio, periodo;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2021",
+      "sql": "select departamento, valor\nfrom 'datos/macroeconomico/financiero/numero_empleadores_registrados_gestora_publica_seguridad_social_largo/datos.parquet'\nwhere seccion = 'NÚMERO DE EMPLEADORES REGISTRADOS EN LAS ADMINISTRADORAS DE FONDOS DE PENSIONES POR DEPARTAMENTO Y SEGÚN SECTORES'\n  and medida = 'AFP FUTURO DE BOLIVIA SECTORES'\n  and departamento is not null\n  and anio = 2021\n  and periodo is null\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Superintendencia de Pensiones, Valores y Seguros.",
+    "Fuente: Autoridad de Fiscalización y Control de Pensiones y Seguros (APS)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "Comprende a afiliados que trabajan en: Asociaciones, Instituciones de la Iglesia, Colegios Profesionales, Embajadas, Fundaciones, Hogares de niños y ancianos, Institutos, ONGs, Agencias Internacionales, Agregadurías, Consulados, Cámaras Nacionales y Departamentales, Instituciones Militares y Sindicatos.",
+      "marca_filas": true
+    },
+    {
+      "id": "2",
+      "texto": "Los años 2002 y 2003, la Intendencia de Pensiones publicó un cuadro unificado de empleadores. Por tanto, la Intendencia de Pensiones con el objeto de evitar una duplicidad de empresas, optó por mostrar un cuadro concentrando los datos de todo el período.",
+      "marca_filas": true
+    }
+  ],
+  "x-notas-generales": [
+    "Nota: Datos a fin de periodo.",
+    "n.d.: No disponible.",
+    "Nota: Datos a fin de período para el cuadro anual. Los datos que se presentan al 31/12/2002, son el resultado de la depuración de las bases de datos individuales de las AFP Futuro y AFP Previsión.",
+    "Nota: A partir de la gestión 2012, la APS pública información de empleadores registrados por AFP, departamento y sector.",
+    "Aclaración: - Existe diferencia en el número de registros entre la gestión 2013 respecto a la gestión 2012, debido a que se depuró una cantidad considerable de registros que a la mencionada fecha de depuración se encontraban inactivos (con baja en el SIN y Fundempresa).",
+    "- La información correspondiente a la gestión 2020 y 2021 fue reprocesada por la APS.",
+    "Nota: A partir de septiembre de 2022, en cumplimiento al Decreto Supremo N° 4585, de 15/09/2021, la Gestora Pública de la Seguridad Social de Largo Plazo inició parcialmente operaciones en cuanto a la administración de los Regímenes Contributivo y Semicontributivo del Sistema Integral de Pensiones."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6954,
+      "hash": "sha256:e0fcb636c6af9ef68651e6a0e031fdfa3d8a6945a06c6a285afb4ac9a027a978",
+      "schema": {
+        "fields": [
+          {
+            "name": "seccion",
+            "type": "string",
+            "description": "Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.",
+            "categories": [
+              "NÚMERO DE EMPLEADORES REGISTRADOS EN LAS ADMINISTRADORAS DE FONDOS DE PENSIONES POR DEPARTAMENTO Y SEGÚN SECTOR",
+              "NÚMERO DE EMPLEADORES REGISTRADOS EN LAS ADMINISTRADORAS DE FONDOS DE PENSIONES POR DEPARTAMENTO Y SEGÚN SECTORES",
+              "NÚMERO DE EMPLEADORES REGISTRADOS EN LAS ADMINISTRADORAS DE FONDOS DE PENSIONES Y GESTORA PÚBLICA DE LA SEGURIDAD SOCIAL DE LARGO PLAZO POR DEPARTAMENTO Y SEGÚN SECTORES",
+              "NÚMERO DE EMPLEADORES REGISTRADOS EN LA GESTORA PÚBLICA DE LA SEGURIDAD SOCIAL DE LARGO PLAZO POR DEPARTAMENTO Y SEGÚN SECTORES"
+            ]
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.",
+            "categories": [
+              "DEL 01/05/1997 AL 31/12/2002",
+              "DEL 01/05/1997 AL 30/09/2003"
+            ]
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "La Paz",
+              "Cochabamba",
+              "Santa Cruz",
+              "Oruro",
+              "Beni",
+              "Pando",
+              "Chuquisaca",
+              "Potosí",
+              "Tarija"
+            ]
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "AFP FUTURO DE BOLIVIA > SECTORES > Público",
+              "AFP FUTURO DE BOLIVIA > SECTORES > Privado",
+              "AFP FUTURO DE BOLIVIA > Otros",
+              "AFP FUTURO DE BOLIVIA",
+              "AFP PREVISIÓN BBVA > SECTORES > Público",
+              "AFP PREVISIÓN BBVA > SECTORES > Privado",
+              "AFP PREVISIÓN BBVA > Otros",
+              "AFP PREVISIÓN BBVA",
+              "SECTORES > Público",
+              "SECTORES > Privado",
+              "Otros",
+              "Total",
+              "AFP FUTURO DE BOLIVIA SECTORES > Público",
+              "AFP FUTURO DE BOLIVIA SECTORES > Privado",
+              "AFP FUTURO DE BOLIVIA SECTORES",
+              "AFP PREVISIÓN BBVA SECTORES > Público",
+              "AFP PREVISIÓN BBVA SECTORES > Privado",
+              "AFP PREVISIÓN BBVA SECTORES",
+              "GESTORA PÚBLICA DE LA SEGURIDAD SOCIAL DE LARGO PLAZO SECTORES > Público",
+              "GESTORA PÚBLICA DE LA SEGURIDAD SOCIAL DE LARGO PLAZO SECTORES > Privado",
+              "GESTORA PÚBLICA DE LA SEGURIDAD SOCIAL DE LARGO PLAZO SECTORES"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (número (según el título)). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

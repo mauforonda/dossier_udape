@@ -1,0 +1,139 @@
+# Valor agregado bruto por actividad económica a precios corrientes (c01010120). Base 2017. Revisado contra descarga/htm/c01010120.htm.
+
+tablas:
+- nombre: vab_actividad
+  titulo: Valor agregado bruto por actividad económica a precios corrientes
+  descripcion: Valor agregado bruto por actividad económica detallada, a precios corrientes (base 2017), en millones de bolivianos.
+  anios:
+  - 2017
+  - 2100
+  notas: []
+  filas:
+  - - VALOR AGREGADO BRUTO
+    - vab
+    - Valor agregado bruto
+  - - Agricultura y actividades de servicios conexos
+    - vab_agricultura_actividades_servicios
+    - Agricultura y actividades de servicios conexos
+  - - Agricultura de la coca
+    - vab_agricultura_coca
+    - Agricultura de la coca
+  - - Ganadería y actividades de servicios conexos
+    - vab_ganaderia_actividades_servicios_conexos
+    - Ganadería y actividades de servicios conexos
+  - - Silvicultura, pesca, caza y actividades de servicios conexos
+    - vab_silvicultura_pesca_caza_actividades
+    - Silvicultura, pesca, caza y actividades de servicios conexos
+  - - Extracción de petróleo crudo y gas natural, actividades de apoyo para la extracción de petróleo y gas natural
+    - vab_extraccion_petroleo_crudo_gas_natural
+    - Extracción de petróleo crudo y gas natural, actividades de apoyo para la extracción de petróleo y gas natural
+  - - Extracción minera
+    - vab_extraccion_minera
+    - Extracción minera
+  - - Elaboración de carnes frescas y elaboradas
+    - vab_elaboracion_carnes_frescas_elaboradas
+    - Elaboración de carnes frescas y elaboradas
+  - - Elaboración de productos lácteos
+    - vab_elaboracion_productos_lacteos
+    - Elaboración de productos lácteos
+  - - Elaboración de productos de molinería, panadería y beneficiado
+    - vab_elaboracion_productos_molineria
+    - Elaboración de productos de molinería, panadería y beneficiado
+  - - Elaboración azúcar y melazas
+    - vab_elaboracion_azucar_melazas
+    - Elaboración azúcar y melazas
+  - - Elaboración de aceites de origen vegetal y animal; grasas no comestibles de origen animal
+    - vab_elaboracion_aceites_origen_vegetal
+    - Elaboración de aceites de origen vegetal y animal; grasas no comestibles de origen animal
+  - - Elaboración de productos alimenticios diversos
+    - vab_elaboracion_productos_alimenticios
+    - Elaboración de productos alimenticios diversos
+  - - Elaboración de bebidas y productos de tabaco
+    - vab_elaboracion_bebidas_productos_tabaco
+    - Elaboración de bebidas y productos de tabaco
+  - - Fabricación de productos textiles
+    - vab_fabricacion_productos_textiles
+    - Fabricación de productos textiles
+  - - Producción de madera y fabricación de productos de madera y corcho, excepto muebles; fabricación de artículos de paja y de materiales trenzables
+    - vab_produccion_madera_fabricacion_productos
+    - Producción de madera y fabricación de productos de madera y corcho, excepto muebles; fabricación de artículos de paja y de materiales trenzables
+  - - Fabricación de papel y productos de papel; impresión
+    - vab_fabricacion_papel_productos_papel
+    - Fabricación de papel y productos de papel; impresión
+  - - Fabricación de productos de refinación del petróleo y otros combustibles.
+    - vab_fabricacion_productos_refinacion
+    - Fabricación de productos de refinación del petróleo y otros combustibles
+  - - Fabricación de sustancias y productos químicos, productos farmacéuticos, productos de caucho y plásticos
+    - vab_fabricacion_sustancias_productos
+    - Fabricación de sustancias y productos químicos, productos farmacéuticos, productos de caucho y plásticos
+  - - Fabricación de productos de minerales no metálicos
+    - vab_fabricacion_productos_minerales_no
+    - Fabricación de productos de minerales no metálicos
+  - - Fabricación de metales comunes
+    - vab_fabricacion_metales_comunes
+    - Fabricación de metales comunes
+  - - Fabricación de maquinaria y equipo
+    - vab_fabricacion_maquinaria_equipo
+    - Fabricación de maquinaria y equipo
+  - - Fabricación de productos manufacturados diversos
+    - vab_fabricacion_productos_manufacturados
+    - Fabricación de productos manufacturados diversos
+  - - Generación de electricidad y servicios de distribución de electricidad, agua y recolección de desechos sólidos
+    - vab_generacion_electricidad_servicios
+    - Generación de electricidad y servicios de distribución de electricidad, agua y recolección de desechos sólidos
+  - - Construcción de edificios y actividades especializadas de construcción
+    - vab_construccion_edificios_actividades
+    - Construcción de edificios y actividades especializadas de construcción
+  - - Construcción de obras civiles
+    - vab_construccion_obras_civiles
+    - Construcción de obras civiles
+  - - Comercio, reparación de vehículos automotores y motocicletas
+    - vab_comercio_reparacion_vehiculos
+    - Comercio, reparación de vehículos automotores y motocicletas
+  - - Transporte y almacenamiento
+    - vab_transporte_almacenamiento
+    - Transporte y almacenamiento
+  - - Actividades de alojamiento y de servicio de comidas y bebidas
+    - vab_actividades_alojamiento_servicio_comidas
+    - Actividades de alojamiento y de servicio de comidas y bebidas
+  - - Comunicación e información
+    - vab_comunicacion_informacion
+    - Comunicación e información
+  - - Actividades financieras y de seguros
+    - vab_actividades_financieras_seguros
+    - Actividades financieras y de seguros
+  - - Actividades inmobiliarias
+    - vab_actividades_inmobiliarias
+    - Actividades inmobiliarias
+  - - Actividades profesionales, científicas y técnicas, actividades de servicios administrativos y de apoyo
+    - vab_actividades_profesionales_cientificas
+    - Actividades profesionales, científicas y técnicas, actividades de servicios administrativos y de apoyo
+  - - Administración pública
+    - vab_administracion_publica
+    - Administración pública
+  - - Educación de mercado
+    - vab_educacion_mercado
+    - Educación de mercado
+  - - Educación de no mercado
+    - vab_educacion_no_mercado
+    - Educación de no mercado
+  - - Salud de mercado
+    - vab_salud_mercado
+    - Salud de mercado
+  - - Salud de no mercado
+    - vab_salud_no_mercado
+    - Salud de no mercado
+  - - Actividades comunales, sociales y personales
+    - vab_actividades_comunales_sociales
+    - Actividades comunales, sociales y personales
+  - - Actividades de los hogares como empleadores de personal doméstico
+    - vab_actividades_hogares_como_empleadores
+    - Actividades de los hogares como empleadores de personal doméstico
+  identidades:
+  - vab = vab_agricultura_actividades_servicios + vab_agricultura_coca + vab_ganaderia_actividades_servicios_conexos + vab_silvicultura_pesca_caza_actividades + vab_extraccion_petroleo_crudo_gas_natural
+    + vab_extraccion_minera + vab_elaboracion_carnes_frescas_elaboradas + vab_elaboracion_productos_lacteos + vab_elaboracion_productos_molineria + vab_elaboracion_azucar_melazas + vab_elaboracion_aceites_origen_vegetal
+    + vab_elaboracion_productos_alimenticios + vab_elaboracion_bebidas_productos_tabaco + vab_fabricacion_productos_textiles + vab_produccion_madera_fabricacion_productos + vab_fabricacion_papel_productos_papel
+    + vab_fabricacion_productos_refinacion + vab_fabricacion_sustancias_productos + vab_fabricacion_productos_minerales_no + vab_fabricacion_metales_comunes + vab_fabricacion_maquinaria_equipo + vab_fabricacion_productos_manufacturados
+    + vab_generacion_electricidad_servicios + vab_construccion_edificios_actividades + vab_construccion_obras_civiles + vab_comercio_reparacion_vehiculos + vab_transporte_almacenamiento + vab_actividades_alojamiento_servicio_comidas
+    + vab_comunicacion_informacion + vab_actividades_financieras_seguros + vab_actividades_inmobiliarias + vab_actividades_profesionales_cientificas + vab_administracion_publica + vab_educacion_mercado
+    + vab_educacion_no_mercado + vab_salud_mercado + vab_salud_no_mercado + vab_actividades_comunales_sociales + vab_actividades_hogares_como_empleadores

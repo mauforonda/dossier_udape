@@ -1,0 +1,177 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "comercializacion_mensual_derivados_petroleo",
+  "title": "Comercialización mensual de derivados de petróleo",
+  "description": "Datos mensuales de 1997 a 2025, en metros cúbicos; en MPC.",
+  "keywords": [
+    "sectorial",
+    "hidrocarburos",
+    "actividad_hidrocarburos"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c02020104.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c02020104",
+    "area": "sectorial",
+    "subarea": "hidrocarburos",
+    "actividad": "ACTIVIDAD HIDROCARBUROS",
+    "titulo_fuente": "COMERCIALIZACIÓN MENSUAL DE DERIVADOS DE PETRÓLEO",
+    "detalle_fuente": "(En metros cúbicos) (1997 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:32Z",
+    "sha256_htm": "1ea342d344ced2b88163883e11ea7fd66f2070b0f62f36d2fb0860b9e91b1bd2"
+  },
+  "x-periodo": {
+    "inicio": 1997,
+    "fin": 2025,
+    "frecuencia": "mensual",
+    "anios_preliminares": [
+      2024,
+      2025
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En metros cúbicos",
+    "En MPC"
+  ],
+  "x-filas": 2574,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `producto`, `anio`, `mes`, `unidad`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "El cuadro mezcla unidades: filtre por `unidad` antes de comparar o sumar.",
+    "Una fila con `mes` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie temporal",
+      "sql": "select anio, mes, valor, preliminar\nfrom 'datos/sectorial/hidrocarburos/comercializacion_mensual_derivados_petroleo/datos.parquet'\nwhere producto = 'DIÉSEL OIL'\n  and unidad = 'En metros cúbicos'\n  and es_agregado = false\n  and mes is not null\norder by anio, mes;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Yacimientos Petrolíferos Fiscales Bolivianos (YPFB) hasta 2016. Instituto Nacional de Estadistica (INE) desde 2017.",
+    "Fuente: Ministerio de Hidrocarburos y Energías (MHE) hasta 2016. Instituto Nacional de Estadistica (INE) desde 2017.",
+    "Fuente 1997 a 2000: Instituto Nacional de Estadistica (INE).",
+    "Fuente: Ministerio de Hidrocarburos y Energías (MHE) desde 2001 hasta 2016. Instituto Nacional de Estadistica (INE) desde 2017.",
+    "Fuente 1997 a 2009 y desde 2017 : Instituto Nacional de Estadistica (INE).",
+    "Fuente: Ministerio de Hidrocarburos y Energías (MHE) desde 2010 hasta 2016.",
+    "Fuente: Instituto Nacional de Estadisticas (INE)."
+  ],
+  "x-notas": [
+    {
+      "id": "*.1",
+      "texto": "Incluye Gasolina Especial, Gasolina Especial+, Super Etanol 92, Gasolina 91, Gasolina Premium, Gasolina Premium+ y Gasolina Ultra Premium 100.",
+      "marca_filas": false
+    },
+    {
+      "id": "*.2",
+      "texto": "Incluye Diesel Oil, Diesel+, Diesel ULS, Diesel ULS+ y desde 2017 Gas Oil.",
+      "marca_filas": false
+    },
+    {
+      "id": "*.3",
+      "texto": "Solo considera la comercializacion en el mercado interno.",
+      "marca_filas": false
+    },
+    {
+      "id": "*.4",
+      "texto": "Se contabiliza las categorías: Industrial, GNV, Comercial y Doméstico.",
+      "marca_filas": false
+    },
+    {
+      "id": "**",
+      "texto": "Solamente se comercializó Gasolina 91 en las gestiones 2017 y 2018.",
+      "marca_filas": true
+    },
+    {
+      "id": "***",
+      "texto": "A partir de noviembre 2018, se incluye la gasolina Super Etanol 92.",
+      "marca_filas": true
+    },
+    {
+      "id": "****",
+      "texto": "A partir de mayo 2019, se incluye la Gasolina Especial+.",
+      "marca_filas": true
+    },
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "(*****) A partir de enero 2024, se incluye la Gasolina Premium+ y desde septiembre 2024, se incluye Gasolina Ultra Premium 100.",
+    "MPC: Miles de Pies Cúbicos."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 13593,
+      "hash": "sha256:08ce848630d4c6cd5535fe76992a45be6fc905b34fd1469f148595270aa940c4",
+      "schema": {
+        "fields": [
+          {
+            "name": "producto",
+            "type": "string",
+            "description": "producto",
+            "categories": [
+              "GASOLINAS AUTOMOTRICES",
+              "DIÉSEL OIL",
+              "JET FUEL",
+              "GASOLINA DE AVIACIÓN",
+              "GAS LICUADO DE PETRÓLEO - GLP",
+              "KEROSENE",
+              "GAS NATURAL EN MPC"
+            ]
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "unidad",
+            "type": "string",
+            "description": "Unidad del valor de la fila.",
+            "categories": [
+              "En metros cúbicos",
+              "En MPC"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

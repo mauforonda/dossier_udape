@@ -1,0 +1,143 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "promedio_cotizaciones_minerales_mercado_internacional",
+  "title": "Promedio de cotizaciones de minerales en el mercado internacional",
+  "description": "Datos mensuales de 1987 a 2025, en dólares por Unidad de Medida. Desagregado por `concepto`, `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "externo",
+    "balanza_comercial"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01020215.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01020215",
+    "area": "macroeconomico",
+    "subarea": "externo",
+    "actividad": "BALANZA COMERCIAL",
+    "titulo_fuente": "PROMEDIO DE COTIZACIONES DE MINERALES EN EL MERCADO INTERNACIONAL",
+    "detalle_fuente": "(Dólares por unidad de medida) (1987 – 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:47:55Z",
+    "sha256_htm": "16acdfe05e8d4c5de714e3f37e3354219a35d10c21169a97cd9d7f7a64f2175e"
+  },
+  "x-periodo": {
+    "inicio": 1987,
+    "fin": 2025,
+    "frecuencia": "mensual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "Dólares por Unidad de Medida"
+  ],
+  "x-filas": 5672,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `mes`, `concepto`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Una fila con `mes` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «BISMUTO (L.F.)»",
+      "sql": "select anio, mes, valor\nfrom 'datos/macroeconomico/externo/promedio_cotizaciones_minerales_mercado_internacional/datos.parquet'\nwhere concepto is null\n  and medida = 'BISMUTO (L.F.)'\n  and es_agregado = false\n  and oculta_en_fuente = false\n  and mes is not null\norder by anio, mes;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/macroeconomico/externo/promedio_cotizaciones_minerales_mercado_internacional/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Minería y Metalurgia (MMM)."
+  ],
+  "x-notas-generales": [
+    "(L.F.) : Libra Fina. (O.T.) : Onza Troy. (U.L.F.) : Unidades largas finas. (T.M.) : Toneladas Métricas.",
+    "n.d.: No Disponible.",
+    "(L.F.) : Libra Fina. (O.T.) : Onza Troy. (U.L.F.) : Unidades largas finas.",
+    "(L.F.) : Libra Fina. (O.T.) : Onza Troy. (U.L.F.) : Unidades largas finas. (T.M.F.) : Tonelada Métrica Fina. (T.M.): Tonelada Métrica."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 18344,
+      "hash": "sha256:ab305b14794c3240178f20eba49813f4d0abe320d41b01a266c064c9247e6450",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "1999",
+              "2000"
+            ]
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "ESTAÑO (L.F.)",
+              "COBRE (L.F.)",
+              "PLOMO (L.F.)",
+              "ZINC (L.F.)",
+              "PLATA (O.T.)",
+              "WÓLFRAM (U.L.F.)",
+              "BISMUTO (L.F.)",
+              "ANTIMONIO (U.L.F.)",
+              "ORO (O.T.)",
+              "AZUFRE (T.M.)",
+              "CALICHE (T.M.)",
+              "BARITINA Ley hasta 95% (T.M.)",
+              "MANGANESO (U.L.F.)",
+              "CADMIO (EUROPA) (L.F.)",
+              "CADMIO (L.F.)",
+              "WÓLFRAM (T.M.F.)",
+              "ANTIMONIO (T.M.F.)",
+              "HIERRO (T.M.)"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (dólares por Unidad de Medida). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "oculta_en_fuente",
+            "type": "boolean",
+            "description": "Verdadero si la fila existe en el archivo pero la web no la muestra; compruébela antes de sumarla."
+          }
+        ]
+      }
+    }
+  ]
+}

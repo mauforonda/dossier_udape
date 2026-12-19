@@ -1,0 +1,101 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "emision_pasaportes_diplomaticos_oficiales_ano_tipo_sexo",
+  "title": "Emisión de pasaportes diplomáticos y oficiales por año, según tipo y sexo",
+  "description": "Datos anuales de 2006 a 2025. Desagregado por `sexo`, `concepto`.",
+  "keywords": [
+    "social",
+    "ciudadania",
+    "indicadores_de_ciudadania"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03090107.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03090107",
+    "area": "social",
+    "subarea": "ciudadania",
+    "actividad": "INDICADORES DE CIUDADANÍA",
+    "titulo_fuente": "EMISIÓN DE PASAPORTES DIPLOMÁTICOS Y OFICIALES POR AÑO, SEGÚN TIPO Y SEXO",
+    "detalle_fuente": "(2006-2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:03Z",
+    "sha256_htm": "f06aca5bcc5efa7187fb3e6c028e7568f52960b756b1d34e3d1c1cb801587082"
+  },
+  "x-periodo": {
+    "inicio": 2006,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-filas": 180,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `sexo`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Una fila con `sexo` nulo no distingue esa dimensión: es el total o el promedio de sus categorías."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Diplomáticos»",
+      "sql": "select anio, valor\nfrom 'datos/social/ciudadania/emision_pasaportes_diplomaticos_oficiales_ano_tipo_sexo/datos.parquet'\nwhere sexo is null\n  and concepto = 'Diplomáticos'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/ciudadania/emision_pasaportes_diplomaticos_oficiales_ano_tipo_sexo/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Relaciones Exteriores (MRE)."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2158,
+      "hash": "sha256:4826304f5ca0645f9a2ac094df59831cb643b526ea9eb35753fe912782bfe902",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Sexo: Hombres o Mujeres.",
+            "categories": [
+              "Mujeres",
+              "Hombres"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Total",
+              "Diplomáticos",
+              "Oficiales"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

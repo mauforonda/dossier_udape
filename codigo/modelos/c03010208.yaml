@@ -1,0 +1,85 @@
+# Distribución porcentual de defunciones según sexo y edad (c03010208). Revisado contra descarga/htm/c03010208.htm.
+# La hoja tiene dos distribuciones: por sexo (Hombres + Mujeres = 100) y, para cada sexo, por edad (suma 100).
+
+rotulos_numericos: true
+tablas:
+- nombre: por_sexo
+  titulo: Distribución de las defunciones por sexo
+  descripcion: 'Porcentaje de las defunciones de cada año que corresponde a hombres y a mujeres.'
+  anios: [2000, 2100]
+  dimensiones:
+    sexo: {total: Total, hombres: Hombres, mujeres: Mujeres}
+  filas:
+  - ['Total', porcentaje, 'Porcentaje de las defunciones', total]
+  - ['Hombres', porcentaje, null, hombres]
+  - ['Mujeres', porcentaje, null, mujeres]
+  identidades:
+  - formula: total = hombres + mujeres
+    entre: sexo
+- nombre: por_edad
+  titulo: Distribución de las defunciones por edad, para cada sexo
+  descripcion: 'Porcentaje de las defunciones de cada sexo (y del total) que corresponde a cada grupo de edad. Cada sexo suma 100.'
+  anios: [2000, 2100]
+  dimensiones:
+    sexo: {total: Total, hombres: Hombres, mujeres: Mujeres}
+    edad:
+      total: Todas las edades
+      e0: 0 años
+      e1: 1 año
+      e2: 2 años
+      e3: 3 años
+      e4: 4 años
+      e5_9: 5 a 9 años
+      e10_19: 10 a 19 años
+      e20_29: 20 a 29 años
+      e30_39: 30 a 39 años
+      e40_49: 40 a 49 años
+      e50_59: 50 a 59 años
+      e60_mas: 60 años o más
+      sin_especificar: Edad sin especificar
+  filas:
+  - ['Total', porcentaje, 'Porcentaje de las defunciones del sexo', total, total]
+  - ['0', porcentaje, null, total, e0]
+  - ['1', porcentaje, null, total, e1]
+  - ['2', porcentaje, null, total, e2]
+  - ['3', porcentaje, null, total, e3]
+  - ['4', porcentaje, null, total, e4]
+  - ['5 - 9', porcentaje, null, total, e5_9]
+  - ['10 - 19', porcentaje, null, total, e10_19]
+  - ['20-29', porcentaje, null, total, e20_29]
+  - ['30-39', porcentaje, null, total, e30_39]
+  - ['40-49', porcentaje, null, total, e40_49]
+  - ['50-59', porcentaje, null, total, e50_59]
+  - ['60 o más', porcentaje, null, total, e60_mas]
+  - ['Sin especificar edad', porcentaje, null, total, sin_especificar]
+  - ['Hombres', porcentaje, null, hombres, total]
+  - ['0', porcentaje, null, hombres, e0]
+  - ['1', porcentaje, null, hombres, e1]
+  - ['2', porcentaje, null, hombres, e2]
+  - ['3', porcentaje, null, hombres, e3]
+  - ['4', porcentaje, null, hombres, e4]
+  - ['5 - 9', porcentaje, null, hombres, e5_9]
+  - ['10 - 19', porcentaje, null, hombres, e10_19]
+  - ['20-29', porcentaje, null, hombres, e20_29]
+  - ['30-39', porcentaje, null, hombres, e30_39]
+  - ['40-49', porcentaje, null, hombres, e40_49]
+  - ['50-59', porcentaje, null, hombres, e50_59]
+  - ['60 o más', porcentaje, null, hombres, e60_mas]
+  - ['Sin especificar edad', porcentaje, null, hombres, sin_especificar]
+  - ['Mujeres', porcentaje, null, mujeres, total]
+  - ['0', porcentaje, null, mujeres, e0]
+  - ['1', porcentaje, null, mujeres, e1]
+  - ['2', porcentaje, null, mujeres, e2]
+  - ['3', porcentaje, null, mujeres, e3]
+  - ['4', porcentaje, null, mujeres, e4]
+  - ['5 - 9', porcentaje, null, mujeres, e5_9]
+  - ['10 - 19', porcentaje, null, mujeres, e10_19]
+  - ['20-29', porcentaje, null, mujeres, e20_29]
+  - ['30-39', porcentaje, null, mujeres, e30_39]
+  - ['40-49', porcentaje, null, mujeres, e40_49]
+  - ['50-59', porcentaje, null, mujeres, e50_59]
+  - ['60 o más', porcentaje, null, mujeres, e60_mas]
+  - ['Sin especificar edad', porcentaje, null, mujeres, sin_especificar]
+  identidades:
+  - formula: total = e0 + e1 + e2 + e3 + e4 + e5_9 + e10_19 + e20_29 + e30_39 + e40_49 + e50_59 + e60_mas + sin_especificar
+    entre: edad

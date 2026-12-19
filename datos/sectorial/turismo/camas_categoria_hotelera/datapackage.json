@@ -1,0 +1,191 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "camas_categoria_hotelera",
+  "title": "Camas según categoría hotelera",
+  "description": "Datos anuales de 1997 a 2025, en número de camas. Desagregado por `concepto`.",
+  "keywords": [
+    "sectorial",
+    "turismo",
+    "actividad_turismo"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c02060104.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c02060104",
+    "area": "sectorial",
+    "subarea": "turismo",
+    "actividad": "ACTIVIDAD TURISMO",
+    "titulo_fuente": "CAMAS SEGÚN CATEGORÍA HOTELERA",
+    "detalle_fuente": "(En número de camas) (1997 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:36Z",
+    "sha256_htm": "3a0d5d5e87ade9cd0f53da6ddf3fc73a2956726425584ec6e51c0fc6f396d838"
+  },
+  "x-periodo": {
+    "inicio": 1997,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En número de camas"
+  ],
+  "x-filas": 510,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`, `concepto_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «ALOJAMIENTOS»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/sectorial/turismo/camas_categoria_hotelera/datos.parquet'\nwhere concepto_ruta = 'ALOJAMIENTOS'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto_ruta` en 2025",
+      "sql": "select concepto_ruta, valor\nfrom 'datos/sectorial/turismo/camas_categoria_hotelera/datos.parquet'\nwhere not es_agregado\n  and concepto_ruta is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/sectorial/turismo/camas_categoria_hotelera/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Instituto Nacional de Estadística (INE)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "Corresponde a la Capacidad Hotelera de establecimientos de hospedaje turístico en ciudades capitales y El Alto que estan registrados en las Direcciones de Turismo de las Gobiernos Autónomos Departamentales.",
+      "marca_filas": false
+    },
+    {
+      "id": "2",
+      "texto": "Por recategorización de establecimientos de hospedaje, se considera Casa de Huéspedes.",
+      "marca_filas": true
+    },
+    {
+      "id": "3.1",
+      "texto": "A partir del año 2006 no reportan información de Alojamientos Clase C.",
+      "marca_filas": true
+    },
+    {
+      "id": "3.2",
+      "texto": "Por recategorización a partir de 2020 las Residenciales se categorizan de 1 a 3 estrellas.",
+      "marca_filas": true
+    },
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 5042,
+      "hash": "sha256:1efda332db87c1af5c22054d4616e4b4b3107a8e90fa304a708beb3056bb812f",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "HOTELES",
+              "CINCO ESTRELLAS",
+              "CUATRO ESTRELLAS",
+              "TRES ESTRELLAS",
+              "DOS ESTRELLAS",
+              "UNA ESTRELLA",
+              "APART - HOTELES",
+              "RESIDENCIALES",
+              "ALOJAMIENTOS",
+              "CLASE A",
+              "CLASE B",
+              "CLASE C",
+              "CASA DE HUÉSPEDES",
+              "Total"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "HOTELES",
+              "HOTELES > CINCO ESTRELLAS",
+              "HOTELES > CUATRO ESTRELLAS",
+              "HOTELES > TRES ESTRELLAS",
+              "HOTELES > DOS ESTRELLAS",
+              "HOTELES > UNA ESTRELLA",
+              "APART - HOTELES",
+              "RESIDENCIALES",
+              "RESIDENCIALES > CUATRO ESTRELLAS",
+              "RESIDENCIALES > TRES ESTRELLAS",
+              "RESIDENCIALES > DOS ESTRELLAS",
+              "RESIDENCIALES > UNA ESTRELLA",
+              "ALOJAMIENTOS",
+              "ALOJAMIENTOS > CLASE A",
+              "ALOJAMIENTOS > CLASE B",
+              "ALOJAMIENTOS > CLASE C",
+              "CASA DE HUÉSPEDES",
+              "Total",
+              "RESIDENCIALES > CINCO ESTRELLAS"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (en número de camas). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "guion"
+            ]
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

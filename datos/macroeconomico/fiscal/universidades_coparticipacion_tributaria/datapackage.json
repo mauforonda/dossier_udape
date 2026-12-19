@@ -1,0 +1,247 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "universidades_coparticipacion_tributaria",
+  "title": "Universidades - coparticipación tributaria",
+  "description": "Datos anuales de 1994 a 2025, en millones de bolivianos. Desagregado por `entidad`.",
+  "keywords": [
+    "macroeconomico",
+    "fiscal",
+    "coparticipacion_tributaria"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01030803.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01030803",
+    "area": "macroeconomico",
+    "subarea": "fiscal",
+    "actividad": "COPARTICIPACIÓN TRIBUTARIA",
+    "titulo_fuente": "UNIVERSIDADES - COPARTICIPACIÓN TRIBUTARIA",
+    "detalle_fuente": "(En millones de bolivianos) (1994 - 2025)",
+    "actualizado_en_fuente": "2026-10-23",
+    "descargado": "2026-11-29T18:48:01Z",
+    "sha256_htm": "c500d0b233ecb18337564ed2a892de2d3d3b2d19688a87ab75c255e284184168"
+  },
+  "x-periodo": {
+    "inicio": 1994,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En millones de bolivianos"
+  ],
+  "x-filas": 2304,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `entidad`, `entidad_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `entidad_ruta` para filtrar sin ambigüedad cuando `entidad` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «TOTAL UNIVERSIDADES»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/fiscal/universidades_coparticipacion_tributaria/datos.parquet'\nwhere entidad_ruta = 'TOTAL UNIVERSIDADES'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `entidad_ruta` en 2025",
+      "sql": "select entidad_ruta, valor\nfrom 'datos/macroeconomico/fiscal/universidades_coparticipacion_tributaria/datos.parquet'\nwhere not es_agregado\n  and entidad_ruta is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `entidad_ruta`",
+      "sql": "select distinct entidad_ruta, nivel\nfrom 'datos/macroeconomico/fiscal/universidades_coparticipacion_tributaria/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Economía y Finanzas Públicas (MEFP)"
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    },
+    {
+      "id": "1",
+      "texto": "Los datos corresponden a julio-diciembre.",
+      "marca_filas": true
+    }
+  ],
+  "x-notas-generales": [
+    "n.d.: no disponible."
+  ],
+  "x-advertencias": [
+    "En 2012 y 2013 la fuente publica el total de algunas universidades (Mayor de San Andrés, Pública de El Alto, Mayor de San Simón, San Francisco Xavier) con todo su detalle en 0,0. Use el total de la universidad para esos años.",
+    "En «UNIVERSIDAD MAYOR SAN FRANCISCO XAVIER» el valor publicado difiere de la suma de su detalle en: 2013.",
+    "En «UNIVERSIDAD MAYOR DE SAN ANDRÉS» el valor publicado difiere de la suma de su detalle en: 2012, 2013.",
+    "En «UNIVERSIDAD PÚBLICA DE EL ALTO» el valor publicado difiere de la suma de su detalle en: 2012, 2013.",
+    "En «UNIVERSIDAD MAYOR SAN SIMÓN» el valor publicado difiere de la suma de su detalle en: 2013.",
+    "En «UNIVERSIDAD TÉCNICA DE ORURO» el valor publicado difiere de la suma de su detalle en: 2013.",
+    "En «UNIVERSIDAD AUTÓNOMA TOMAS FRIAS» el valor publicado difiere de la suma de su detalle en: 2013.",
+    "En «UNIVERSIDAD JUAN MISAEL SARACHO» el valor publicado difiere de la suma de su detalle en: 2013."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 7395,
+      "hash": "sha256:8d308b064f2797938b85b23d4dad86fa450b8e896d4d8ccf848bfc7007711841",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "entidad",
+            "type": "string",
+            "description": "Entidad de la fila.",
+            "categories": [
+              "UNIVERSIDAD MAYOR SAN FRANCISCO XAVIER",
+              "a) Transferencias",
+              ". Líquido remitido",
+              ". Comisiones bancarias",
+              "- IVA IT YPFB de la gestión",
+              "b) Deuda por IVA-IT YPFB",
+              "UNIVERSIDAD MAYOR DE SAN ANDRÉS",
+              "UNIVERSIDAD PÚBLICA DE EL ALTO",
+              "UNIVERSIDAD MAYOR SAN SIMÓN",
+              "UNIVERSIDAD TÉCNICA DE ORURO",
+              "UNIVERSIDAD AUTÓNOMA TOMAS FRIAS",
+              "UNIVERSIDAD JUAN MISAEL SARACHO",
+              "UNIVERSIDAD GABRIEL RENE MORENO",
+              "UNIVERSIDAD TÉCNICA DEL BENI",
+              "UNIVERSIDAD DE PANDO",
+              "UNIVERSIDAD NACIONAL SIGLO XX",
+              "TOTAL UNIVERSIDADES"
+            ]
+          },
+          {
+            "name": "entidad_ruta",
+            "type": "string",
+            "description": "Ruta completa de `entidad` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "UNIVERSIDAD MAYOR SAN FRANCISCO XAVIER",
+              "UNIVERSIDAD MAYOR SAN FRANCISCO XAVIER > a) Transferencias",
+              "UNIVERSIDAD MAYOR SAN FRANCISCO XAVIER > a) Transferencias > . Líquido remitido",
+              "UNIVERSIDAD MAYOR SAN FRANCISCO XAVIER > a) Transferencias > . Comisiones bancarias",
+              "UNIVERSIDAD MAYOR SAN FRANCISCO XAVIER > a) Transferencias > - IVA IT YPFB de la gestión",
+              "UNIVERSIDAD MAYOR SAN FRANCISCO XAVIER > b) Deuda por IVA-IT YPFB",
+              "UNIVERSIDAD MAYOR DE SAN ANDRÉS",
+              "UNIVERSIDAD MAYOR DE SAN ANDRÉS > a) Transferencias",
+              "UNIVERSIDAD MAYOR DE SAN ANDRÉS > a) Transferencias > . Líquido remitido",
+              "UNIVERSIDAD MAYOR DE SAN ANDRÉS > a) Transferencias > . Comisiones bancarias",
+              "UNIVERSIDAD MAYOR DE SAN ANDRÉS > a) Transferencias > - IVA IT YPFB de la gestión",
+              "UNIVERSIDAD MAYOR DE SAN ANDRÉS > b) Deuda por IVA-IT YPFB",
+              "UNIVERSIDAD PÚBLICA DE EL ALTO",
+              "UNIVERSIDAD PÚBLICA DE EL ALTO > a) Transferencias",
+              "UNIVERSIDAD PÚBLICA DE EL ALTO > a) Transferencias > . Líquido remitido",
+              "UNIVERSIDAD PÚBLICA DE EL ALTO > a) Transferencias > . Comisiones bancarias",
+              "UNIVERSIDAD PÚBLICA DE EL ALTO > a) Transferencias > - IVA IT YPFB de la gestión",
+              "UNIVERSIDAD PÚBLICA DE EL ALTO > b) Deuda por IVA-IT YPFB",
+              "UNIVERSIDAD MAYOR SAN SIMÓN",
+              "UNIVERSIDAD MAYOR SAN SIMÓN > a) Transferencias",
+              "UNIVERSIDAD MAYOR SAN SIMÓN > a) Transferencias > . Líquido remitido",
+              "UNIVERSIDAD MAYOR SAN SIMÓN > a) Transferencias > . Comisiones bancarias",
+              "UNIVERSIDAD MAYOR SAN SIMÓN > a) Transferencias > - IVA IT YPFB de la gestión",
+              "UNIVERSIDAD MAYOR SAN SIMÓN > b) Deuda por IVA-IT YPFB",
+              "UNIVERSIDAD TÉCNICA DE ORURO",
+              "UNIVERSIDAD TÉCNICA DE ORURO > a) Transferencias",
+              "UNIVERSIDAD TÉCNICA DE ORURO > a) Transferencias > . Líquido remitido",
+              "UNIVERSIDAD TÉCNICA DE ORURO > a) Transferencias > . Comisiones bancarias",
+              "UNIVERSIDAD TÉCNICA DE ORURO > a) Transferencias > - IVA IT YPFB de la gestión",
+              "UNIVERSIDAD TÉCNICA DE ORURO > b) Deuda por IVA-IT YPFB",
+              "UNIVERSIDAD AUTÓNOMA TOMAS FRIAS",
+              "UNIVERSIDAD AUTÓNOMA TOMAS FRIAS > a) Transferencias",
+              "UNIVERSIDAD AUTÓNOMA TOMAS FRIAS > a) Transferencias > . Líquido remitido",
+              "UNIVERSIDAD AUTÓNOMA TOMAS FRIAS > a) Transferencias > . Comisiones bancarias",
+              "UNIVERSIDAD AUTÓNOMA TOMAS FRIAS > a) Transferencias > - IVA IT YPFB de la gestión",
+              "UNIVERSIDAD AUTÓNOMA TOMAS FRIAS > b) Deuda por IVA-IT YPFB",
+              "UNIVERSIDAD JUAN MISAEL SARACHO",
+              "UNIVERSIDAD JUAN MISAEL SARACHO > a) Transferencias",
+              "UNIVERSIDAD JUAN MISAEL SARACHO > a) Transferencias > . Líquido remitido",
+              "UNIVERSIDAD JUAN MISAEL SARACHO > a) Transferencias > . Comisiones bancarias",
+              "UNIVERSIDAD JUAN MISAEL SARACHO > a) Transferencias > - IVA IT YPFB de la gestión",
+              "UNIVERSIDAD JUAN MISAEL SARACHO > b) Deuda por IVA-IT YPFB",
+              "UNIVERSIDAD GABRIEL RENE MORENO",
+              "UNIVERSIDAD GABRIEL RENE MORENO > a) Transferencias",
+              "UNIVERSIDAD GABRIEL RENE MORENO > a) Transferencias > . Líquido remitido",
+              "UNIVERSIDAD GABRIEL RENE MORENO > a) Transferencias > . Comisiones bancarias",
+              "UNIVERSIDAD GABRIEL RENE MORENO > a) Transferencias > - IVA IT YPFB de la gestión",
+              "UNIVERSIDAD GABRIEL RENE MORENO > b) Deuda por IVA-IT YPFB",
+              "UNIVERSIDAD TÉCNICA DEL BENI",
+              "UNIVERSIDAD TÉCNICA DEL BENI > a) Transferencias",
+              "UNIVERSIDAD TÉCNICA DEL BENI > a) Transferencias > . Líquido remitido",
+              "UNIVERSIDAD TÉCNICA DEL BENI > a) Transferencias > . Comisiones bancarias",
+              "UNIVERSIDAD TÉCNICA DEL BENI > a) Transferencias > - IVA IT YPFB de la gestión",
+              "UNIVERSIDAD TÉCNICA DEL BENI > b) Deuda por IVA-IT YPFB",
+              "UNIVERSIDAD DE PANDO",
+              "UNIVERSIDAD DE PANDO > a) Transferencias",
+              "UNIVERSIDAD DE PANDO > a) Transferencias > . Líquido remitido",
+              "UNIVERSIDAD DE PANDO > a) Transferencias > . Comisiones bancarias",
+              "UNIVERSIDAD DE PANDO > a) Transferencias > - IVA IT YPFB de la gestión",
+              "UNIVERSIDAD DE PANDO > b) Deuda por IVA-IT YPFB",
+              "UNIVERSIDAD NACIONAL SIGLO XX",
+              "UNIVERSIDAD NACIONAL SIGLO XX > a) Transferencias",
+              "UNIVERSIDAD NACIONAL SIGLO XX > a) Transferencias > . Líquido remitido",
+              "UNIVERSIDAD NACIONAL SIGLO XX > a) Transferencias > . Comisiones bancarias",
+              "UNIVERSIDAD NACIONAL SIGLO XX > a) Transferencias > - IVA IT YPFB de la gestión",
+              "UNIVERSIDAD NACIONAL SIGLO XX > b) Deuda por IVA-IT YPFB",
+              "TOTAL UNIVERSIDADES",
+              "TOTAL UNIVERSIDADES > a) Transferencias",
+              "TOTAL UNIVERSIDADES > a) Transferencias > . Líquido remitido",
+              "TOTAL UNIVERSIDADES > a) Transferencias > . Comisiones bancarias",
+              "TOTAL UNIVERSIDADES > a) Transferencias > - IVA IT YPFB de la gestión",
+              "TOTAL UNIVERSIDADES > b) Deuda por IVA-IT YPFB"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

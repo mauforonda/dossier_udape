@@ -1,0 +1,112 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "delitos_contra_libertad_sexual_cometidos_contra_ninas_ninos",
+  "title": "Delitos contra la libertad sexual cometidos contra niñas, niños y adolescentes menores de 18 años, según departamento",
+  "description": "Datos anuales de 2021 a 2023. Desagregado por `departamento`.",
+  "keywords": [
+    "social",
+    "justicia_y_seguridad",
+    "seguridad_ciudadana"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03080212.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03080212",
+    "area": "social",
+    "subarea": "justicia_y_seguridad",
+    "actividad": "SEGURIDAD CIUDADANA",
+    "titulo_fuente": "DELITOS CONTRA LA LIBERTAD SEXUAL COMETIDOS CONTRA NIÑAS, NIÑOS Y ADOLESCENTES MENORES DE 18 AÑOS, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(2021 - 2023)",
+    "actualizado_en_fuente": "2024-10-30",
+    "descargado": "2026-11-29T18:49:03Z",
+    "sha256_htm": "71db856e079b064a8fe014abaaee078e1befe29cf3efc3476bdf7fcd8b2ad094"
+  },
+  "x-periodo": {
+    "inicio": 2021,
+    "fin": 2023,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2023
+    ]
+  },
+  "x-territorio": "departamento",
+  "x-filas": 27,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Las filas de total de la fuente que coinciden con la suma de los departamentos se retiraron: obtenga el total sumando."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Beni»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/social/justicia_y_seguridad/delitos_contra_libertad_sexual_cometidos_contra_ninas_ninos/datos.parquet'\nwhere departamento = 'Beni'\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2023",
+      "sql": "select departamento, valor\nfrom 'datos/social/justicia_y_seguridad/delitos_contra_libertad_sexual_cometidos_contra_ninas_ninos/datos.parquet'\nwhere departamento is not null\n  and anio = 2023\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Fiscalía General del Estado (FGE)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar",
+      "marca_filas": false
+    },
+    {
+      "id": "*",
+      "texto": "Los delitos contra la libertad sexual comprende: abuso deshonesto, abuso sexual, acoso sexual, acoso sexual abusivo, estupro, violación y violación de infante niño niña o adolescente.",
+      "marca_filas": false
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 1500,
+      "hash": "sha256:0f471691b62d4e13c437ddd64096fa450c0e8285203d9872b460fb7ccd391b5c",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          }
+        ]
+      }
+    }
+  ]
+}

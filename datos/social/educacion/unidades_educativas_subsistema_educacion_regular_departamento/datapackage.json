@@ -1,0 +1,136 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "unidades_educativas_subsistema_educacion_regular_departamento",
+  "title": "Unidades educativas del subsistema de educación regular, según departamento y dependencia",
+  "description": "Datos anuales de 2000 a 2025. Desagregado por `departamento`, `concepto`.",
+  "keywords": [
+    "social",
+    "educacion",
+    "educacion_regular"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03030243.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03030243",
+    "area": "social",
+    "subarea": "educacion",
+    "actividad": "EDUCACIÓN REGULAR",
+    "titulo_fuente": "UNIDADES EDUCATIVAS DEL SUBSISTEMA DE EDUCACIÓN REGULAR, SEGÚN DEPARTAMENTO Y DEPENDENCIA",
+    "detalle_fuente": "(2000 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:50Z",
+    "sha256_htm": "65968b6a39d7c02641810ad6b106c4b38e2b15e3f84ba40001b417efe39b9f6f"
+  },
+  "x-periodo": {
+    "inicio": 2000,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2025
+    ]
+  },
+  "x-territorio": "departamento",
+  "x-filas": 702,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas de total de la fuente que coinciden con la suma de los departamentos se retiraron: obtenga el total sumando."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Beni»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/social/educacion/unidades_educativas_subsistema_educacion_regular_departamento/datos.parquet'\nwhere departamento = 'Beni'\n  and concepto is null\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025",
+      "sql": "select departamento, valor\nfrom 'datos/social/educacion/unidades_educativas_subsistema_educacion_regular_departamento/datos.parquet'\nwhere concepto is null\n  and departamento is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/educacion/unidades_educativas_subsistema_educacion_regular_departamento/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Educación (ME)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "El año 2012 se realizó un operativo de depuración de unidades educativas, razón por la cual el número de unidades educativas y locales educativos cae en relación a la gestión 2011.",
+      "marca_filas": true
+    },
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3764,
+      "hash": "sha256:1f6c5ab1c3227f6cf619a4a757896a9d297aace5c175bc74f5e270a73d2597e4",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Fiscal",
+              "Privado"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

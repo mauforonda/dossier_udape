@@ -1,0 +1,105 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "emision_distribucion_porcentual_pasaportes_corrientes_ano_departamento",
+  "title": "Emisión y distribución porcentual de pasaportes corrientes por año, según departamento",
+  "description": "Datos anuales de 2018 a 2025. Desagregado por `departamento`, `concepto`.",
+  "keywords": [
+    "social",
+    "ciudadania",
+    "indicadores_de_ciudadania"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03090106.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03090106",
+    "area": "social",
+    "subarea": "ciudadania",
+    "actividad": "INDICADORES DE CIUDADANÍA",
+    "titulo_fuente": "EMISIÓN Y DISTRIBUCIÓN PORCENTUAL DE PASAPORTES CORRIENTES POR AÑO, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(2010-2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:03Z",
+    "sha256_htm": "aa7a4b4a2341db97bc78ab6e04c8fd9410654296c9aec5d4ee1c68f84c420707"
+  },
+  "x-periodo": {
+    "inicio": 2018,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "departamento",
+  "x-filas": 144,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Las filas de total de la fuente que coinciden con la suma de los departamentos se retiraron: obtenga el total sumando."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Distribución porcentual» (Beni)",
+      "sql": "select anio, valor\nfrom 'datos/social/ciudadania/emision_distribucion_porcentual_pasaportes_corrientes_ano_departamento/datos.parquet'\nwhere departamento = 'Beni'\n  and concepto = 'Distribución porcentual'\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025",
+      "sql": "select departamento, valor\nfrom 'datos/social/ciudadania/emision_distribucion_porcentual_pasaportes_corrientes_ano_departamento/datos.parquet'\nwhere concepto = 'Distribución porcentual'\n  and departamento is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/ciudadania/emision_distribucion_porcentual_pasaportes_corrientes_ano_departamento/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Gobierno (MG), Dirección General de Migración (DIGEMIG)."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2112,
+      "hash": "sha256:f23ca1e80d4090863ed6725823474ee71efd09197c8d7ca3f26cb8a8c43910a0",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Emisión de pasaportes",
+              "Distribución porcentual"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          }
+        ]
+      }
+    }
+  ]
+}

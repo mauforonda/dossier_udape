@@ -1,0 +1,88 @@
+# Licencias para conducir emitidas dentro y fuera del territorio nacional (c03090105).
+# Revisado contra descarga/htm/c03090105.htm. El total se desglosa por lugar (Bolivia o exterior) y por sexo;
+# las licencias nuevas, renovadas y repuestas, por departamento.
+
+tablas:
+- nombre: licencias
+  titulo: Licencias para conducir emitidas
+  descripcion: 'Licencias para conducir emitidas por año: el total por lugar de emisión (Bolivia o el exterior) y por sexo, y las licencias nuevas, renovadas y repuestas por departamento.'
+  anios: [2012, 2100]
+  dimensiones:
+    tramite:
+      total: Todas las licencias
+      nueva: Licencias nuevas
+      renovada: Licencias renovadas
+      repuesta: Licencias repuestas (duplicadas)
+    lugar:
+      total: Todos los lugares
+      bolivia: Bolivia
+      chuquisaca: Chuquisaca
+      la_paz: La Paz
+      cochabamba: Cochabamba
+      oruro: Oruro
+      potosi: Potosí
+      tarija: Tarija
+      santa_cruz: Santa Cruz
+      beni: Beni
+      pando: Pando
+      exterior: Exterior del país
+    sexo:
+      total: Ambos sexos
+      hombres: Hombres
+      mujeres: Mujeres
+  filas:
+  - ['Total', licencias, 'Licencias para conducir emitidas', total, total, total]
+  - ['Bolivia', licencias, null, total, bolivia, total]
+  - ['Exterior del país', licencias, null, total, exterior, total]
+  - ['Hombres', licencias, null, total, total, hombres]
+  - ['Mujeres', licencias, null, total, total, mujeres]
+  - ['Total nuevas', licencias, null, nueva, total, total]
+  - ['Chuquisaca', licencias, null, nueva, chuquisaca, total]
+  - ['La Paz', licencias, null, nueva, la_paz, total]
+  - ['Cochabamba', licencias, null, nueva, cochabamba, total]
+  - ['Oruro', licencias, null, nueva, oruro, total]
+  - ['Potosí', licencias, null, nueva, potosi, total]
+  - ['Tarija', licencias, null, nueva, tarija, total]
+  - ['Santa Cruz', licencias, null, nueva, santa_cruz, total]
+  - ['Beni', licencias, null, nueva, beni, total]
+  - ['Pando', licencias, null, nueva, pando, total]
+  - ['Exterior del país', licencias, null, nueva, exterior, total]
+  - ['Total renovadas', licencias, null, renovada, total, total]
+  - ['Chuquisaca', licencias, null, renovada, chuquisaca, total]
+  - ['La Paz', licencias, null, renovada, la_paz, total]
+  - ['Cochabamba', licencias, null, renovada, cochabamba, total]
+  - ['Oruro', licencias, null, renovada, oruro, total]
+  - ['Potosí', licencias, null, renovada, potosi, total]
+  - ['Tarija', licencias, null, renovada, tarija, total]
+  - ['Santa Cruz', licencias, null, renovada, santa_cruz, total]
+  - ['Beni', licencias, null, renovada, beni, total]
+  - ['Pando', licencias, null, renovada, pando, total]
+  - ['Exterior del país', licencias, null, renovada, exterior, total]
+  - ['Total repuestas', licencias, null, repuesta, total, total]
+  - ['Chuquisaca', licencias, null, repuesta, chuquisaca, total]
+  - ['La Paz', licencias, null, repuesta, la_paz, total]
+  - ['Cochabamba', licencias, null, repuesta, cochabamba, total]
+  - ['Oruro', licencias, null, repuesta, oruro, total]
+  - ['Potosí', licencias, null, repuesta, potosi, total]
+  - ['Tarija', licencias, null, repuesta, tarija, total]
+  - ['Santa Cruz', licencias, null, repuesta, santa_cruz, total]
+  - ['Beni', licencias, null, repuesta, beni, total]
+  - ['Pando', licencias, null, repuesta, pando, total]
+  - ['Exterior del país', licencias, null, repuesta, exterior, total]
+  identidades:
+  - formula: total = hombres + mujeres
+    entre: sexo
+  - formula: total = nueva + renovada + repuesta
+    entre: tramite
+  - formula: total = bolivia + exterior
+    entre: lugar
+    donde: {tramite: total}
+  - formula: total = chuquisaca + la_paz + cochabamba + oruro + potosi + tarija + santa_cruz + beni + pando + exterior
+    entre: lugar
+    donde: {tramite: nueva}
+  - formula: total = chuquisaca + la_paz + cochabamba + oruro + potosi + tarija + santa_cruz + beni + pando + exterior
+    entre: lugar
+    donde: {tramite: renovada}
+  - formula: total = chuquisaca + la_paz + cochabamba + oruro + potosi + tarija + santa_cruz + beni + pando + exterior
+    entre: lugar
+    donde: {tramite: repuesta}

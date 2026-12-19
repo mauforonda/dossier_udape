@@ -1,0 +1,138 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "acciones_programa_nacional_salud_oral_departamento",
+  "title": "Acciones del programa nacional de salud oral, según departamento",
+  "description": "Datos anuales de 2010 a 2025. Desagregado por `departamento`, `concepto`.",
+  "keywords": [
+    "social",
+    "salud",
+    "servicios_en_salud"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03040208.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03040208",
+    "area": "social",
+    "subarea": "salud",
+    "actividad": "SERVICIOS EN SALUD",
+    "titulo_fuente": "ACCIONES DEL PROGRAMA NACIONAL DE SALUD ORAL, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(2010 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:54Z",
+    "sha256_htm": "3f3783d112645c8e2b50cc1a78bdb7b349a8a303136445b54a430178c2cb98dc"
+  },
+  "x-periodo": {
+    "inicio": 2010,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "departamento",
+  "x-filas": 435,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas con `departamento` nulo son del ámbito nacional (total o promedio publicado por la fuente); no las sume con las de los departamentos."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Acciones de Promoción» (Beni)",
+      "sql": "select anio, valor\nfrom 'datos/social/salud/acciones_programa_nacional_salud_oral_departamento/datos.parquet'\nwhere departamento = 'Beni'\n  and concepto = 'Acciones de Promoción'\n  and es_agregado = false\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025",
+      "sql": "select departamento, valor\nfrom 'datos/social/salud/acciones_programa_nacional_salud_oral_departamento/datos.parquet'\nwhere concepto = 'Acciones de Promoción'\n  and departamento is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/salud/acciones_programa_nacional_salud_oral_departamento/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Salud y Deportes (MSyD)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "Debido a la pandemia en el 2020 no se realizaron acciones de atención primaria, ni la entrega solidaria de prótesis dental.",
+      "marca_filas": true
+    }
+  ],
+  "x-notas-generales": [
+    "Nota: Para la gestión 2020 no se reportaron acciones de atención primaria y entrega solidaria de prótesis dentales."
+  ],
+  "x-advertencias": [
+    "Algunos totales nacionales no coinciden con la suma de los departamentos; esos se conservan como filas con `departamento` nulo."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3716,
+      "hash": "sha256:bb9c74f22ef87baff48985c0f4c7b17f611aa2b74b04faa5a6e8f0c798e60a60",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Acciones de Promoción",
+              "Acciones de Atención Primaria",
+              "Acciones de Entrega Solidaria de Prótesis Dental"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "guion"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

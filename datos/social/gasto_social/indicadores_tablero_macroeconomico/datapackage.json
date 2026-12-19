@@ -1,0 +1,177 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "indicadores_tablero_macroeconomico",
+  "title": "Indicadores del tablero macroeconómico",
+  "description": "Datos anuales de 2005 a 2020. Desagregado por `indicador`.",
+  "keywords": [
+    "social",
+    "gasto_social",
+    "objetivos_de_desarrollo_sostenible"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03100202.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03100202",
+    "area": "social",
+    "subarea": "gasto_social",
+    "actividad": "OBJETIVOS DE DESARROLLO SOSTENIBLE",
+    "titulo_fuente": "INDICADORES DEL TABLERO MACROECONÓMICO",
+    "detalle_fuente": "(2005 - 2020)",
+    "actualizado_en_fuente": "2025-08-28",
+    "descargado": "2026-11-29T18:49:04Z",
+    "sha256_htm": "e8891be35c2071ef6627274b455dccef16b76fa499aadd30e02a1314dc4fae3c"
+  },
+  "x-periodo": {
+    "inicio": 2005,
+    "fin": 2020,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-filas": 458,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `indicador`, `indicador_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `indicador_ruta` para filtrar sin ambigüedad cuando `indicador` se repite en distintos grupos."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Aceite de soya ($us por TM)»",
+      "sql": "select anio, valor\nfrom 'datos/social/gasto_social/indicadores_tablero_macroeconomico/datos.parquet'\nwhere indicador_ruta = 'Precios de Commodities (Exportación) > Aceite de soya ($us por TM)'\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `indicador_ruta` en 2020",
+      "sql": "select indicador_ruta, valor\nfrom 'datos/social/gasto_social/indicadores_tablero_macroeconomico/datos.parquet'\nwhere indicador_ruta is not null\n  and anio = 2020\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `indicador_ruta`",
+      "sql": "select distinct indicador_ruta, nivel\nfrom 'datos/social/gasto_social/indicadores_tablero_macroeconomico/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Economía y Finanzas Públicas (MEFP), Instituto Nacional de Estadística (INE), Banco Central de Bolivia (BCB), Servicio de Impuestos Nacionales (IN), Aduana Nacional, Yacimientos Petrolíferos Fiscales Bolivianos (YPFB) y Fondo Monetario Internacional (FMI)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "A partir del 2016 el Banco Central de Bolivia adopta los lineamientos del Sexto Manual de Balanza de Pagos y Posición de Inversión Internacional (MBP6) del FMI, para el registro de la Balanza de Pagos. La serie remitida por el BCB bajo esta nueva metodología inicia en el año 2014",
+      "marca_filas": true
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 5604,
+      "hash": "sha256:7e67e801ddfa49d9b8e8286e812480589032a01fe15086a53ec6347b8118ad74",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "indicador",
+            "type": "string",
+            "description": "Indicador de la fila.",
+            "categories": [
+              "Comercio de bienes (% del PIB)",
+              "Balanza de cuenta corriente (% del PIB)",
+              "Inversión extranjera directa, flujos netos (% del PIB)",
+              "Reservas Internacionales en meses de importación de bienes y servicios",
+              "Servicio de la deuda externa pública (% exportaciones de bienes y servicios)",
+              "Deuda externa pública (% del PIB)",
+              "Tipo de cambio oficial (Bs por $us, promedio anual)",
+              "Crecimiento del agregado monetario M'3 (%)",
+              "Ratio M'3/RIN",
+              "Recaudación de impuestos (% del PIB)",
+              "Resultado fiscal global (% del PIB)",
+              "PIB (tasa de crecimiento anual, %)",
+              "Formación Bruta de Capital Fijo (tasa de crecimiento anual, %)",
+              "Consumo de los Hogares (tasa de crecimiento anual, %)",
+              "Consumo de gobierno (tasa de crecimiento anual, %)",
+              "Exportaciones de bienes y servicios (tasa de crecimiento anual, %)",
+              "Importaciones de bienes y servicios (tasa de crecimiento anual, %)",
+              "Inflación, Índice de Precios al Consumidor (variación % anual)",
+              "Gas Natural - Contrato a Brasil ($us por millón de BTU)",
+              "Gas Natural - Contrato a la Argentina ($us por millón de BTU)",
+              "Soya en grano ($us por TM)",
+              "Torta de soya ($us por TM)",
+              "Aceite de soya ($us por TM)",
+              "Zinc ($us por TM)",
+              "Estaño ($us por TM)",
+              "Plomo ($us por TM)",
+              "Oro ($us por onza troy)",
+              "Plata ($us por onza troy)",
+              "Tasa de desocupación en el área urbana (%)"
+            ]
+          },
+          {
+            "name": "indicador_ruta",
+            "type": "string",
+            "description": "Ruta completa de `indicador` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Sector Externo > Comercio de bienes (% del PIB)",
+              "Sector Externo > Balanza de cuenta corriente (% del PIB)",
+              "Sector Externo > Inversión extranjera directa, flujos netos (% del PIB)",
+              "Sector Externo > Reservas Internacionales en meses de importación de bienes y servicios",
+              "Sector Externo > Servicio de la deuda externa pública (% exportaciones de bienes y servicios)",
+              "Sector Externo > Deuda externa pública (% del PIB)",
+              "Sector Externo > Tipo de cambio oficial (Bs por $us, promedio anual)",
+              "Sector Financiero > Crecimiento del agregado monetario M'3 (%)",
+              "Sector Financiero > Ratio M'3/RIN",
+              "Sector Fiscal > Recaudación de impuestos (% del PIB)",
+              "Sector Fiscal > Resultado fiscal global (% del PIB)",
+              "Sector Real y Precios > PIB (tasa de crecimiento anual, %)",
+              "Sector Real y Precios > Formación Bruta de Capital Fijo (tasa de crecimiento anual, %)",
+              "Sector Real y Precios > Consumo de los Hogares (tasa de crecimiento anual, %)",
+              "Sector Real y Precios > Consumo de gobierno (tasa de crecimiento anual, %)",
+              "Sector Real y Precios > Exportaciones de bienes y servicios (tasa de crecimiento anual, %)",
+              "Sector Real y Precios > Importaciones de bienes y servicios (tasa de crecimiento anual, %)",
+              "Sector Real y Precios > Inflación, Índice de Precios al Consumidor (variación % anual)",
+              "Precios de Commodities (Exportación) > Gas Natural - Contrato a Brasil ($us por millón de BTU)",
+              "Precios de Commodities (Exportación) > Gas Natural - Contrato a la Argentina ($us por millón de BTU)",
+              "Precios de Commodities (Exportación) > Soya en grano ($us por TM)",
+              "Precios de Commodities (Exportación) > Torta de soya ($us por TM)",
+              "Precios de Commodities (Exportación) > Aceite de soya ($us por TM)",
+              "Precios de Commodities (Exportación) > Zinc ($us por TM)",
+              "Precios de Commodities (Exportación) > Estaño ($us por TM)",
+              "Precios de Commodities (Exportación) > Plomo ($us por TM)",
+              "Precios de Commodities (Exportación) > Oro ($us por onza troy)",
+              "Precios de Commodities (Exportación) > Plata ($us por onza troy)",
+              "Desempleo > Tasa de desocupación en el área urbana (%)"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

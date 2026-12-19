@@ -1,0 +1,654 @@
+# Balanza cambiaria (c01020301). Un bloque anual 1985–1995 y, desde 1996, un bloque por año con columnas
+# por mes. Revisado contra descarga/htm/c01020301.htm.
+
+columnas:
+  tipo: entidad
+  nombre: periodo
+  tambien_anios: true
+  renombrar:
+    ENE: ene
+    FEB: feb
+    MAR: mar
+    ABR: abr
+    MAY: may
+    JUN: jun
+    JUL: jul
+    AGO: ago
+    SEP: sep
+    OCT: oct
+    nov: nov
+    DIC: dic
+    TOTAL: anual
+  etiquetas:
+    ene: Enero
+    feb: Febrero
+    mar: Marzo
+    abr: Abril
+    may: Mayo
+    jun: Junio
+    jul: Julio
+    ago: Agosto
+    sep: Septiembre
+    oct: Octubre
+    nov: Noviembre
+    dic: Diciembre
+    anual: Total del año
+tablas:
+- nombre: anual
+  titulo: Balanza cambiaria anual (1985–1995)
+  descripcion: Ingresos y egresos de divisas registrados por el BCB y su flujo neto, en millones de dólares. El detalle de partidas cambia de un periodo a otro; solo están declaradas las relaciones que
+    valen en todas las estructuras.
+  anios:
+  - 1985
+  - 1995
+  notas:
+  - Para el periodo 1985 - 1987 corresponde a retenciones por exportación de gas y pago de obligaciones a la Rep. Argentina.
+  - Incluye donación de Argentina por compensación en la disminución del precio del gas.
+  - Mecanismo utilizado por el sector público y privado, incluye negociación con Brasil.
+  - Mecanismo utilizado por el sector público y privado.
+  - Mecanismo utilizado tanto por el Sector Público como Privado.
+  - No incluye operaciones con la República Argentina.
+  - No incluye operaciones con la Rep. Argentina.
+  - Incluye remesas.
+  - Incluye Fondos RAL.
+  - Incluye el servicio de la deuda a la Rep. Argentina.
+  - Incluye pago especial por compensación por la disminución del precio del gas a partir de marzo/93.
+  - Incluye pago especial por compensación de precio del gas a partir de mar/93.
+  - Incluye transferencias.
+  - Bonos y Pesos Andinos desde 1989.
+  - Incluye donación de Argentina de $us54 millones por compensación por la disminución del precio del gas (en cuotas mensuales a partir de mayo/94).
+  - Incluye donación Argentina $us 54.0 millones por compensación de precio del gas (en cuotas mensuales a partir de may/94).
+  - A partir de nov/94 se ajustan Inversiones con títulos "T. Notes y T. Bills" del Tesoro americano.
+  - Incluye entrega directa, bancos-cheques, remesas, encaje legal, captación bancos y prepagos-bancos.
+  - Incluye redención anticipada y vencimientos de CDDs. en ME, a partir de enero de 1995.
+  - Incluye redención anticipada y vencimientos de CDDs. en M/E, a partir de enero de 1995.
+  - Se refiere al monto adjudicado.
+  - VINTO-COMIBOL desde 1993.
+  - Incluye redención anticipada y vencimientos de CDDs en M/E, a partir de enero de 1995.
+  - Incluye compensación por disminución en el precio del gas, pago especial (11 cuotas iguales de $us10 millones a partir de marzo/93).
+  - Se refiere a valores nominales netos.
+  - Incluye Donación Argentina $us54 millones, por compensación de la disminución en el precio del gas (en cuotas mensuales a partir de mayo/94).
+  - A partir de julio/01 incluye Bonos del TGN (BTS).
+  - Incluye haberes, viáticos, becas, seguros, servicios técnicos, fletes y transportes, gastos portuarios y cuotas a organismos internacionales.
+  filas:
+  - - I. INGRESO DE DIVISAS
+    - ingreso_divisas
+    - Ingreso de divisas
+  - - I.A EXPORTACIONES
+    - exportaciones
+    - A exportaciones
+  - - BIENES
+    - bienes
+    - Bienes
+  - - .1 Sector Público
+    - 1_sector_publico
+    - .1 Sector Público
+  - - ENAF-COMIBOL(7)
+    - exportaciones_enaf_comibol
+    - Enaf-comibol
+  - - YPFB Libre Disponibilidad
+    - ypfb_libre_disponibilidad
+    - YPFB Libre Disponibilidad
+  - - YPFB Otros (1)
+    - ypfb_otros
+    - YPFB Otros
+  - - BAMIN
+    - exportaciones_bamin
+    - Bamin
+  - - Otras Empresas
+    - exportaciones_otras_empresas
+    - Otras Empresas
+  - - I. Sector Privado
+    - sector_privado
+    - Sector Privado
+  - - Minería Mediana
+    - mineria_mediana
+    - Minería Mediana
+  - - Agropecuarios
+    - agropecuarios
+    - Agropecuarios
+  - - Otros
+    - sector_privado_otros
+    - Otros
+  - - I. Convenio Crédito Recíproco (2)
+    - convenio_credito_reciproco
+    - Convenio Crédito Recíproco
+  - - SERVICIOS
+    - servicios
+    - Servicios
+  - - Corrientes
+    - corrientes
+    - Corrientes
+  - - .2 Financieros
+    - 2_financieros
+    - .2 Financieros
+  - - I.B DONACIONES (9)
+    - b_donaciones
+    - B donaciones
+  - - I.C COMPRA VENTANILLA BCB (6)
+    - c_compra_ventanilla_bcb
+    - C compra ventanilla BCB
+  - - I.D BANCOS-CHEQUES
+    - d_bancos_cheques
+    - D bancos-cheques
+  - - Encaje Legal
+    - encaje_legal
+    - Encaje Legal
+  - - Captación Bancos
+    - captacion_bancos
+    - Captación Bancos
+  - - I.E DESEMBOLSO DEUDA EXTERNA
+    - desembolso_deuda_externa
+    - E desembolso deuda externa
+  - - Mediano y Largo Plazo
+    - desembolso_deuda_mediano_largo_plazo
+    - Mediano y Largo Plazo
+  - - .1 Sect. Púb. no Financiero
+    - 1_sect_pub_no_financiero
+    - .1 Sect. Púb. no Financiero
+  - - I. Sect. Pub. Financiero
+    - sect_pub_financiero
+    - Sect. Pub. Financiero
+  - - Corto Plazo
+    - sect_pub_financiero_corto_plazo
+    - Corto Plazo
+  - - F.M.I
+    - i
+    - M.i
+  - - F.A.R
+    - r
+    - A.r
+  - - I.F OTROS (8)
+    - f_otros
+    - F otros
+  - - I.G AGENCIAS
+    - g_agencias
+    - G agencias
+  - - I.H CEDES
+    - h_cedes
+    - H cedes
+  - - I.I REVERSION BOLSÍN
+    - i_reversion_bolsin
+    - I reversion bolsín
+  - - II. EGRESO DE DIVISAS
+    - egreso_divisas
+    - Egreso de divisas
+  - - II.A IMPORTACIÓN
+    - importacion
+    - A importación
+  - - I BIENES
+    - i_bienes
+    - I bienes
+  - - I.1 Sector Público
+    - sector_publico
+    - 1 Sector Público
+  - - ENAF-COMIBOL
+    - sector_publico_enaf_comibol
+    - Enaf-comibol
+  - - YPFB
+    - ypfb
+    - YPFB
+  - - BAMIN
+    - sector_publico_bamin
+    - Bamin
+  - - Otras Empresas
+    - sector_publico_otras_empresas
+    - Otras Empresas
+  - - II. Sector Privado
+    - sector_privado_2
+    - Sector Privado
+  - - II. Bolsín
+    - bolsin
+    - Bolsín
+  - - II. Convenio Cred.Rec.(2)(3)
+    - convenio_cred_rec
+    - Convenio Cred.Rec.
+  - - II. Conv.Cred.Rec.-Arg.(1)(2)
+    - conv_cred_rec_arg
+    - Conv.Cred.Rec.-Arg.
+  - - I SERVICIOS CORRIENTES
+    - i_servicios_corrientes
+    - I servicios corrientes
+  - - Varios (10)
+    - varios
+    - Varios
+  - - Contratistas YPFB
+    - contratistas_ypfb
+    - Contratistas YPFB
+  - - Otros
+    - conv_cred_rec_arg_otros
+    - Otros
+  - - II.B SERVICIO DEUDA EXTERNA
+    - b_servicio_deuda_externa
+    - B servicio deuda externa
+  - - I Capital
+    - i_capital
+    - I Capital
+  - - Mediano y Largo Plazo (4)
+    - b_servicio_deuda_mediano_largo_plazo
+    - Mediano y Largo Plazo
+  - - Corto Plazo
+    - b_servicio_deuda_corto_plazo
+    - Corto Plazo
+  - - I Intereses
+    - i_intereses
+    - I Intereses
+  - - Mediano y Largo Plazo (4)
+    - b_servicio_deuda_mediano_largo_plazo_2
+    - Mediano y Largo Plazo
+  - - Corto Plazo
+    - b_servicio_deuda_corto_plazo_2
+    - Corto Plazo
+  - - Otros-Cargos FMI
+    - otros_cargos_fmi
+    - Otros-Cargos FMI
+  - - II.C SECTOR PRIVADO
+    - c_sector_privado
+    - C sector privado
+  - - II.D BOLSÍN REZAGADO
+    - d_bolsin_rezagado
+    - D bolsín rezagado
+  - - II.E AGENCIAS
+    - agencias
+    - E agencias
+  - - II.F CEDES
+    - f_cedes
+    - F cedes
+  - - II.G LETRAS DE TESORERÍA
+    - g_letras_tesoreria
+    - G letras de tesorería
+  - - II.H OTROS
+    - h_otros
+    - H otros
+  - - I Recompra DEG-Bonos-$ Andinos (5)
+    - i_recompra_deg_bonos_andinos
+    - I Recompra DEG-Bonos-$ Andinos
+  - - I Otros
+    - i_otros
+    - I Otros
+  - - II.I FMI
+    - i_fmi
+    - I fmi
+  - - FLUJO NETO DE DIVISAS
+    - flujo_neto_divisas
+    - Flujo neto de divisas
+  identidades:
+  - flujo_neto_divisas = ingreso_divisas - egreso_divisas
+  columnas_por_anio: true
+- nombre: mensual
+  titulo: Balanza cambiaria mensual (desde 1996)
+  descripcion: Ingresos y egresos de divisas registrados por el BCB y su flujo neto, en millones de dólares. El detalle de partidas cambia de un periodo a otro; solo están declaradas las relaciones que
+    valen en todas las estructuras.
+  anios:
+  - 1996
+  - 2100
+  notas:
+  - Para el periodo 1985 - 1987 corresponde a retenciones por exportación de gas y pago de obligaciones a la Rep. Argentina.
+  - Incluye donación de Argentina por compensación en la disminución del precio del gas.
+  - Mecanismo utilizado por el sector público y privado, incluye negociación con Brasil.
+  - Mecanismo utilizado por el sector público y privado.
+  - Mecanismo utilizado tanto por el Sector Público como Privado.
+  - No incluye operaciones con la República Argentina.
+  - No incluye operaciones con la Rep. Argentina.
+  - Incluye remesas.
+  - Incluye Fondos RAL.
+  - Incluye el servicio de la deuda a la Rep. Argentina.
+  - Incluye pago especial por compensación por la disminución del precio del gas a partir de marzo/93.
+  - Incluye pago especial por compensación de precio del gas a partir de mar/93.
+  - Incluye transferencias.
+  - Bonos y Pesos Andinos desde 1989.
+  - Incluye donación de Argentina de $us54 millones por compensación por la disminución del precio del gas (en cuotas mensuales a partir de mayo/94).
+  - Incluye donación Argentina $us 54.0 millones por compensación de precio del gas (en cuotas mensuales a partir de may/94).
+  - A partir de nov/94 se ajustan Inversiones con títulos "T. Notes y T. Bills" del Tesoro americano.
+  - Incluye entrega directa, bancos-cheques, remesas, encaje legal, captación bancos y prepagos-bancos.
+  - Incluye redención anticipada y vencimientos de CDDs. en ME, a partir de enero de 1995.
+  - Incluye redención anticipada y vencimientos de CDDs. en M/E, a partir de enero de 1995.
+  - Se refiere al monto adjudicado.
+  - VINTO-COMIBOL desde 1993.
+  - Incluye redención anticipada y vencimientos de CDDs en M/E, a partir de enero de 1995.
+  - Incluye compensación por disminución en el precio del gas, pago especial (11 cuotas iguales de $us10 millones a partir de marzo/93).
+  - Se refiere a valores nominales netos.
+  - Incluye Donación Argentina $us54 millones, por compensación de la disminución en el precio del gas (en cuotas mensuales a partir de mayo/94).
+  - A partir de julio/01 incluye Bonos del TGN (BTS).
+  - Incluye haberes, viáticos, becas, seguros, servicios técnicos, fletes y transportes, gastos portuarios y cuotas a organismos internacionales.
+  filas:
+  - - I. INGRESO DE DIVISAS
+    - ingreso_divisas
+    - Ingreso de divisas
+  - - I.A. POR EXPORTACIONES
+    - exportaciones
+    - A. por exportaciones
+  - - . DE BIENES
+    - exportaciones_bienes
+    - . de bienes
+  - - I.A EXPORTACIONES
+    - exportaciones_2
+    - A exportaciones
+  - - BIENES
+    - exportaciones_bienes_2
+    - Bienes
+  - - .1 Sector Público
+    - exportaciones_1_sector_publico
+    - .1 Sector Público
+  - - ENAF-COMIBOL
+    - enaf_comibol
+    - Enaf-comibol
+  - - Y.P.F.B. Libre Disponibilidad
+    - b_libre_disponibilidad
+    - P.F.B. Libre Disponibilidad
+  - - Y.P.F.B. Otros
+    - b_otros
+    - P.F.B. Otros
+  - - Otros Sector Público
+    - otros_sector_publico
+    - Otros Sector Público
+  - - I. Sector Privado
+    - sector_privado
+    - Sector Privado
+  - - Minería mediana
+    - mineria_mediana
+    - Minería mediana
+  - - Agropecuarios
+    - agropecuarios
+    - Agropecuarios
+  - - Otros
+    - sector_privado_otros
+    - Otros
+  - - I. Convenio Créd. Recíp. (1)
+    - convenio_cred_recip
+    - Convenio Créd. Recíp.
+  - - . DE SERVICIOS
+    - convenio_cred_recip_servicios
+    - . de servicios
+  - - .1 Corrientes
+    - 1_corrientes
+    - .1 Corrientes
+  - - SERVICIOS
+    - convenio_cred_recip_servicios_2
+    - Servicios
+  - - Corrientes
+    - corrientes
+    - Corrientes
+  - - .2 Financieros
+    - 2_financieros
+    - .2 Financieros
+  - - I.B. RENTA
+    - renta
+    - B. renta
+  - - I.C DONACIONES
+    - c_donaciones
+    - C donaciones
+  - - I.B. DONACIONES (5)
+    - donaciones
+    - B. donaciones
+  - - I.D. BANCOS-CHEQUES
+    - bancos_cheques
+    - D. bancos-cheques
+  - - Encaje legal
+    - encaje_legal
+    - Encaje legal
+  - - Captación Bancos (3)
+    - captacion_bancos
+    - Captación Bancos
+  - - I.E. DESEMBOLSO DEUDA EXTERNA
+    - desembolso_deuda_externa
+    - E. desembolso deuda externa
+  - - . LARGO PLAZO
+    - desembolso_deuda_largo_plazo
+    - . largo plazo
+  - - SPNF
+    - desembolso_deuda_spnf
+    - SPNF
+  - - SPNF.
+    - desembolso_deuda_spnf_2
+    - SPNF.
+  - - BCB
+    - bcb
+    - BCB
+  - - . FMI
+    - desembolso_deuda_fmi
+    - . fmi
+  - - . Corto Plazo
+    - desembolso_deuda_corto_plazo
+    - . Corto Plazo
+  - - I.F. REMESAS FAMILIARES
+    - remesas_familiares
+    - F. remesas familiares
+  - - I.G. CERTIFICADOS DE DEPÓSITO (CD)
+    - certificados_deposito_cd
+    - G. certificados de depósito (cd)
+  - - . FMI-BCB
+    - fmi_bcb
+    - . fmi-bcb
+  - - I.G. CEDES
+    - cedes
+    - G. cedes
+  - - I.H. LETRAS DE TESORERÍA (LT's)
+    - letras_tesoreria_lt_s
+    - H. LETRAS DE TESORERÍA (LT's)
+  - - I.I. BONOS DE TESORERÍA (LT's) (8)
+    - bonos_tesoreria_lt_s
+    - I. BONOS DE TESORERÍA (LT's)
+  - - I.J. OTROS
+    - otros
+    - J. otros
+  - - TÍTULOS Y VALORES (7)
+    - otros_titulos_valores
+    - Títulos y valores
+  - - OTROS(4)
+    - otros_2
+    - Otros
+  - - CONVENIO CRED. RECIP.
+    - otros_convenio_cred_recip
+    - Convenio cred. recip.
+  - - I.B DONACIONES (1)
+    - b_donaciones
+    - B donaciones
+  - - I.C ENCAJE LEGAL
+    - c_encaje_legal
+    - C encaje legal
+  - - I.D CAPTACION BANCOS
+    - d_captacion_bancos
+    - D captacion bancos
+  - - I.E DESEMBOLSO DEUDA EXTERNA
+    - desembolso_deuda_externa_2
+    - E desembolso deuda externa
+  - - Largo Plazo
+    - desembolso_deuda_largo_plazo_2
+    - Largo Plazo
+  - - .1 Sect.Pub. no Financiero
+    - 1_sect_pub_no_financiero
+    - .1 Sect.Pub. no Financiero
+  - - I. Sect. Pub. Financiero
+    - sect_pub_financiero
+    - Sect. Pub. Financiero
+  - - Corto Plazo (BCB-Cr.Puente)
+    - corto_plazo_bcb_cr_puente
+    - Corto Plazo (BCB-Cr.Puente)
+  - - I.F TÍTULOS Y VALORES
+    - f_titulos_valores
+    - F títulos y valores
+  - - I.G AGENCIAS
+    - g_agencias
+    - G agencias
+  - - I.H CEDES
+    - h_cedes
+    - H cedes
+  - - I.I LETRAS DE TESORERÍA
+    - i_letras_tesoreria
+    - I letras de tesorería
+  - - I.J VARIOS
+    - j_varios
+    - J varios
+  - - I.K FMI-SAF-ESAF
+    - k_fmi_saf_esaf
+    - K fmi-saf-esaf
+  - - II. EGRESO DE DIVISAS
+    - egreso_divisas
+    - Egreso de divisas
+  - - II.A. POR IMPORTACIÓN
+    - importacion
+    - A. por importación
+  - - I. DE BIENES
+    - bienes
+    - De bienes
+  - - I.1 SECTOR PÚBLICO
+    - sector_publico
+    - 1 sector público
+  - - COMIBOL-ENAF
+    - comibol_enaf
+    - Comibol-enaf
+  - - Y.P.F.B.
+    - b
+    - P.f.b.
+  - - OTRAS EMPRESAS
+    - otras_empresas
+    - Otras empresas
+  - - CONV.CRED.RECIP.(1),(2)
+    - sector_publico_conv_cred_recip_1
+    - Conv.cred.recip.(1),
+  - - II.A IMPORTACIÓN
+    - importacion_2
+    - A importación
+  - - I BIENES
+    - i_bienes
+    - I bienes
+  - - .1 Sector Público
+    - importacion_1_sector_publico
+    - .1 Sector Público
+  - - II. Bolsín
+    - bolsin
+    - Bolsín
+  - - II. CONV.CRED.RECIP.(1),(2)
+    - conv_cred_recip_1
+    - Conv.cred.recip.(1),
+  - - I. DE SERVICIOS CORRIENTES
+    - servicios_corrientes
+    - De servicios corrientes
+  - - Haberes
+    - haberes
+    - Haberes
+  - - Servicio Técnico
+    - servicio_tecnico
+    - Servicio Técnico
+  - - Fletes y transportes
+    - fletes_transportes
+    - Fletes y transportes
+  - - Gastos portuarios
+    - gastos_portuarios
+    - Gastos portuarios
+  - - Cuota a Organismos Internacionales
+    - cuota_organismos_internacionales
+    - Cuota a Organismos Internacionales
+  - - Otros
+    - servicios_corrientes_otros
+    - Otros
+  - - II.B. SERVICIO DEUDA EXTERNA
+    - servicio_deuda_externa
+    - B. servicio deuda externa
+  - - I. CAPITAL
+    - capital
+    - Capital
+  - - I SERVICIOS CORRIENTES
+    - i_servicios_corrientes
+    - I servicios corrientes
+  - - II.B SERVICIO DEUDA EXTERNA
+    - b_servicio_deuda_externa
+    - B servicio deuda externa
+  - - I Capital
+    - i_capital
+    - I Capital
+  - - Mediano y Largo Plazo
+    - b_servicio_deuda_mediano_largo_plazo
+    - Mediano y Largo Plazo
+  - - Corto plazo
+    - b_servicio_deuda_corto_plazo
+    - Corto plazo
+  - - FMI
+    - b_servicio_deuda_fmi
+    - Fmi
+  - - I. INTERESES
+    - intereses
+    - Intereses
+  - - Corto Plazo - BCB
+    - intereses_corto_plazo_bcb
+    - Corto Plazo - BCB
+  - - I Intereses
+    - i_intereses
+    - I Intereses
+  - - Mediano y Largo Plazo
+    - intereses_mediano_largo_plazo
+    - Mediano y Largo Plazo
+  - - Corto plazo
+    - intereses_corto_plazo
+    - Corto plazo
+  - - FMI
+    - intereses_fmi
+    - Fmi
+  - - Corto Plazo - BCB
+    - intereses_corto_plazo_bcb_2
+    - Corto Plazo - BCB
+  - - II.C SECTOR PRIVADO-BANCOS
+    - c_sector_privado_bancos
+    - C sector privado-bancos
+  - - Retiro encaje legal
+    - retiro_encaje_legal
+    - Retiro encaje legal
+  - - Operaciones bancarias (3)
+    - operaciones_bancarias
+    - Operaciones bancarias
+  - - II.F CERTIFICADOS DE DEPÓSITO
+    - f_certificados_deposito
+    - F certificados de depósito
+  - - II.C OPERACIONES BANCARIAS
+    - c_operaciones_bancarias
+    - C operaciones bancarias
+  - - II.D AGENCIAS
+    - d_agencias
+    - D agencias
+  - - II.E TÍTULOS Y VALORES
+    - titulos_valores
+    - E títulos y valores
+  - - II.F CEDES
+    - f_cedes
+    - F cedes
+  - - II.G LETRAS DE TESORERÍA (LT's)
+    - g_letras_tesoreria_lt_s
+    - G LETRAS DE TESORERÍA (LT's)
+  - - II.H Bonos de Tesorería (LT's) (8)
+    - h_bonos_tesoreria_lt_s
+    - H Bonos de Tesorería (LT's)
+  - - II.H OTROS
+    - h_otros
+    - H otros
+  - - Títulos valores (7)
+    - h_otros_titulos_valores
+    - Títulos valores
+  - - Otros (6)
+    - h_otros_otros
+    - Otros
+  - - II.J YPFB Costos Recuperables
+    - j_ypfb_costos_recuperables
+    - J YPFB Costos Recuperables
+  - - y Retribuciones a Empresas
+    - retribuciones_empresas
+    - Y Retribuciones a Empresas
+  - - III. F.M.I - S.A.F.
+    - i_s_f
+    - F.m.i - s.a.f.
+  - - IV. F.M.I -E.S.A.F.
+    - i_s_f_2
+    - F.m.i -e.s.a.f.
+  - - II.G LETRAS DE TESORERÍA
+    - g_letras_tesoreria
+    - G letras de tesorería
+  - - II.H VARIOS (Incluye FMI)
+    - h_varios_incluye_fmi
+    - H VARIOS (Incluye FMI)
+  - - FLUJO NETO DE DIVISAS
+    - flujo_neto_divisas
+    - Flujo neto de divisas
+  identidades:
+  - formula: anual = ene + feb + mar + abr + may + jun + jul + ago + sep + oct + nov + dic
+    entre: periodo
+  - flujo_neto_divisas = ingreso_divisas - egreso_divisas

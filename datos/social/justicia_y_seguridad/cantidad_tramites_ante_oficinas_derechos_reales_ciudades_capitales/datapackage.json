@@ -1,0 +1,92 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "cantidad_tramites_ante_oficinas_derechos_reales_ciudades_capitales",
+  "title": "Cantidad de trámites ante las oficinas de derechos reales en ciudades capitales y provincias",
+  "description": "Datos anuales de 2020 a 2023. Desagregado por `departamento`.",
+  "keywords": [
+    "social",
+    "justicia_y_seguridad",
+    "justicia"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03080105.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03080105",
+    "area": "social",
+    "subarea": "justicia_y_seguridad",
+    "actividad": "JUSTICIA",
+    "titulo_fuente": "CANTIDAD DE TRÁMITES ANTE LAS OFICINAS DE DERECHOS REALES EN CIUDADES CAPITALES Y PROVINCIAS",
+    "detalle_fuente": "(2020 - 2023)",
+    "actualizado_en_fuente": "2025-08-28",
+    "descargado": "2026-11-29T18:49:02Z",
+    "sha256_htm": "2e7d1b0646b9ef925afa879bbbe4c0b882d26b555950714036b782d98dbc2887"
+  },
+  "x-periodo": {
+    "inicio": 2020,
+    "fin": 2023,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "departamento",
+  "x-filas": 36,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Las filas de total de la fuente que coinciden con la suma de los departamentos se retiraron: obtenga el total sumando."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Beni»",
+      "sql": "select anio, valor\nfrom 'datos/social/justicia_y_seguridad/cantidad_tramites_ante_oficinas_derechos_reales_ciudades_capitales/datos.parquet'\nwhere departamento = 'Beni'\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2023",
+      "sql": "select departamento, valor\nfrom 'datos/social/justicia_y_seguridad/cantidad_tramites_ante_oficinas_derechos_reales_ciudades_capitales/datos.parquet'\nwhere departamento is not null\n  and anio = 2023\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Consejo de la Magistratura (CM). Anuario Estadístico Judicial 2023."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 1382,
+      "hash": "sha256:c3ce5dc73333734b1ba7d9218fff125ea78a2202eca16de41777fc7d2b6168b0",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          }
+        ]
+      }
+    }
+  ]
+}

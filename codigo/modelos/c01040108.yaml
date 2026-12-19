@@ -1,0 +1,231 @@
+# Pasivos del sistema bancario, primera parte (c01040108). Cuadro traspuesto: periodos en las filas y
+# partidas por moneda en las columnas. Revisado contra descarga/htm/c01040108.htm.
+
+transpuesta:
+  encabezado: A fin de
+tablas:
+- nombre: pasivos_1980_1999
+  titulo: Pasivos del sistema bancario (1980–1999)
+  descripcion: 'Obligaciones del sistema bancario con el sector privado: medio circulante (billetes y monedas en poder del público y depósitos a la vista) y cuasidinero (caja de ahorro, plazo fijo y otras
+    obligaciones), por moneda, en miles de bolivianos. Hasta 1988 hay un dato por año, a fin de año; desde 1989, uno por mes y el promedio del año.'
+  anios:
+  - 1980
+  - 1999
+  dimensiones:
+    moneda:
+      total: Total
+      mn: Moneda nacional (MN)
+      me: Moneda extranjera (ME)
+      cmv: Moneda nacional con mantenimiento de valor (CMV)
+  notas:
+  - Monetario, Especializados, FONDESIF y NAFIBO.
+  - Hasta noviembre de 1987 esta cuenta estaba conformada solamente por cuentas corrientes, después se agregaron los depósitos vista y cheques certificados.
+  - Incluye Certificados de Devolución de Depósitos (CDD).
+  - Hasta 1984 las cifras están expresadas en millones de Pesos Bolivianos.
+  filas:
+  - - '1'
+    - medio_circulante
+    - Medio circulante
+    - total
+  - - '2'
+    - billetes_monedas
+    - Billetes y monedas en poder del público
+    - total
+  - - '3'
+    - depositos_vista
+    - Depósitos a la vista
+    - total
+  - - '4'
+    - depositos_vista
+    - null
+    - mn
+  - - '5'
+    - depositos_vista
+    - null
+    - me
+  - - '6'
+    - depositos_vista
+    - null
+    - cmv
+  - - '7'
+    - cuasidinero
+    - Cuasidinero
+    - total
+  - - '8'
+    - depositos_ahorro
+    - Depósitos en caja de ahorro
+    - total
+  - - '9'
+    - depositos_ahorro
+    - null
+    - mn
+  - - '10'
+    - depositos_ahorro
+    - null
+    - me
+  - - '11'
+    - depositos_ahorro
+    - null
+    - cmv
+  - - '13'
+    - depositos_plazo_fijo
+    - Depósitos a plazo fijo
+    - total
+  - - '14'
+    - depositos_plazo_fijo
+    - null
+    - mn
+  - - '15'
+    - depositos_plazo_fijo
+    - null
+    - me
+  - - '16'
+    - depositos_plazo_fijo
+    - null
+    - cmv
+  - - '18'
+    - otras_obligaciones
+    - Otras obligaciones
+    - total
+  - - '19'
+    - otras_obligaciones
+    - null
+    - mn
+  - - '20'
+    - otras_obligaciones
+    - null
+    - me
+  - - '21'
+    - otras_obligaciones
+    - null
+    - cmv
+  identidades:
+  - formula: medio_circulante = billetes_monedas + depositos_vista
+    donde:
+      moneda: total
+  - formula: cuasidinero = depositos_ahorro + depositos_plazo_fijo + otras_obligaciones
+    donde:
+      moneda: total
+  - formula: total = mn + me + cmv
+    entre: moneda
+- nombre: pasivos_2000
+  titulo: Pasivos del sistema bancario (desde 2000)
+  descripcion: 'Obligaciones del sistema bancario con el sector privado: medio circulante (billetes y monedas en poder del público y depósitos a la vista) y cuasidinero (caja de ahorro, plazo fijo y otras
+    obligaciones), por moneda, en miles de bolivianos. Hasta 1988 hay un dato por año, a fin de año; desde 1989, uno por mes y el promedio del año.'
+  anios:
+  - 2000
+  - 2100
+  dimensiones:
+    moneda:
+      total: Total
+      mn: Moneda nacional (MN)
+      me: Moneda extranjera (ME)
+      cmv: Moneda nacional con mantenimiento de valor (CMV)
+      ufv: Unidad de Fomento a la Vivienda (UFV)
+  notas:
+  - Monetario, Especializados, FONDESIF y NAFIBO.
+  - Hasta noviembre de 1987 esta cuenta estaba conformada solamente por cuentas corrientes, después se agregaron los depósitos vista y cheques certificados.
+  - Incluye Certificados de Devolución de Depósitos (CDD).
+  - Hasta 1984 las cifras están expresadas en millones de Pesos Bolivianos.
+  filas:
+  - - '1'
+    - medio_circulante
+    - Medio circulante
+    - total
+  - - '2'
+    - billetes_monedas
+    - Billetes y monedas en poder del público
+    - total
+  - - '3'
+    - depositos_vista
+    - Depósitos a la vista
+    - total
+  - - '4'
+    - depositos_vista
+    - null
+    - mn
+  - - '5'
+    - depositos_vista
+    - null
+    - me
+  - - '6'
+    - depositos_vista
+    - null
+    - cmv
+  - - '7'
+    - depositos_vista
+    - null
+    - ufv
+  - - '8'
+    - cuasidinero
+    - Cuasidinero
+    - total
+  - - '9'
+    - depositos_ahorro
+    - Depósitos en caja de ahorro
+    - total
+  - - '10'
+    - depositos_ahorro
+    - null
+    - mn
+  - - '11'
+    - depositos_ahorro
+    - null
+    - me
+  - - '12'
+    - depositos_ahorro
+    - null
+    - cmv
+  - - '13'
+    - depositos_ahorro
+    - null
+    - ufv
+  - - '14'
+    - depositos_plazo_fijo
+    - Depósitos a plazo fijo
+    - total
+  - - '15'
+    - depositos_plazo_fijo
+    - null
+    - mn
+  - - '16'
+    - depositos_plazo_fijo
+    - null
+    - me
+  - - '17'
+    - depositos_plazo_fijo
+    - null
+    - cmv
+  - - '18'
+    - depositos_plazo_fijo
+    - null
+    - ufv
+  - - '19'
+    - otras_obligaciones
+    - Otras obligaciones
+    - total
+  - - '20'
+    - otras_obligaciones
+    - null
+    - mn
+  - - '21'
+    - otras_obligaciones
+    - null
+    - me
+  - - '22'
+    - otras_obligaciones
+    - null
+    - cmv
+  - - '23'
+    - otras_obligaciones
+    - null
+    - ufv
+  identidades:
+  - formula: medio_circulante = billetes_monedas + depositos_vista
+    donde:
+      moneda: total
+  - formula: cuasidinero = depositos_ahorro + depositos_plazo_fijo + otras_obligaciones
+    donde:
+      moneda: total
+  - formula: total = mn + me + cmv + ufv
+    entre: moneda

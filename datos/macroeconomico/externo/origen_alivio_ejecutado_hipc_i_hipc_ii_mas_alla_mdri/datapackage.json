@@ -1,0 +1,688 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "origen_alivio_ejecutado_hipc_i_hipc_ii_mas_alla_mdri",
+  "title": "Origen del alivio ejecutado HIPC i, HIPC ii, más allá y MDRI",
+  "description": "Datos de 1998 a 2025, en miles de dólares. Cuadro contable en una tabla, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "externo",
+    "deuda_externa"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01020403.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01020403",
+    "area": "macroeconomico",
+    "subarea": "externo",
+    "actividad": "DEUDA EXTERNA",
+    "titulo_fuente": "ORIGEN DEL ALIVIO EJECUTADO HIPC I, HIPC II, MÁS ALLÁ Y MDRI",
+    "detalle_fuente": "(En miles de dólares) (1998 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:47:57Z",
+    "sha256_htm": "c200808d82ef2670a8fef814c82479fa15ac6d1225eac8b2a88df7088e120906"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En miles de dólares"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Banco Central de Bolivia (BCB)."
+  ],
+  "x-notas-generales": [
+    "HIPC: Iniciativa de Alivio de la Deuda Externa para países altamente endeudados (HIPC I y HIPC II); Países Pobres Altamente Endeudados por sus siglas en inglés: Highly Indebted Poor Countries. MÁS ALLÁ: Iniciativas y enfoques que van más allá de la Iniciativa para los Países Pobres Altamente Endeudados (HIPC). MDRI: Iniciativa para la Reducción de la Deuda Multilateral, Multilateral Debt Relief Initiative en inglés.",
+    "HIPC: Iniciativa de Alivio de la Deuda Externa para países altamente endeudados (HIPC I e HIPC II); Países Pobres Altamente Endeudados por sus siglas en inglés: Highly Indebted Poor Countries. MÁS ALLÁ: Iniciativas y enfoques que van más allá de la Iniciativa para los Países Pobres Altamente Endeudados (HIPC). MDRI: Iniciativa para la Reducción de la Deuda Multilateral, Multilateral Debt Relief Initiative en inglés."
+  ],
+  "x-modelo": "codigo/modelos/c01020403.yaml",
+  "x-periodo": {
+    "inicio": 1998,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-filas": 7304,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-advertencias": [
+    "En «Alivio de deuda ejecutado por programa y acreedor», la relación Total = Capital + Interés no se cumple en 2022, 2024 y 2025. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Alivio de deuda ejecutado por programa y acreedor», la relación Acreedores bilaterales = Club de París + Fuera del Club de París no se cumple en 2012, 2014, 2024 y 2025. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Alivio de deuda ejecutado por programa y acreedor», la relación Club de París = Alemania + Austria + Bélgica + Brasil + Canadá + Dinamarca + España + Estados Unidos + Francia + Holanda + Inglaterra + Italia + Japón + Suecia no se cumple en 2012 y 2022. Es una diferencia de la fuente; el paquete conserva los valores publicados."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Acreedores multilaterales» en la tabla «Alivio de deuda ejecutado por programa y acreedor»",
+      "sql": "select anio, programa, componente, valor, preliminar\nfrom 'datos/macroeconomico/externo/origen_alivio_ejecutado_hipc_i_hipc_ii_mas_alla_mdri/alivio.parquet'\nwhere variable = 'multilaterales'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Acreedores multilaterales = BID + IDA + FMI + CAF + Otros acreedores multilaterales",
+      "sql": "with t as (\n  pivot (select anio, programa, componente, variable, valor\n         from 'datos/macroeconomico/externo/origen_alivio_ejecutado_hipc_i_hipc_ii_mas_alla_mdri/alivio.parquet')\n  on variable using first(valor)\n)\nselect anio, programa, componente, multilaterales as publicado, bid + ida + fmi + caf + multilaterales_otros as calculado\nfrom t\norder by anio, programa, componente;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "alivio",
+      "title": "Alivio de deuda ejecutado por programa y acreedor",
+      "description": "Alivio de deuda externa ejecutado en los programas HIPC I, HIPC II, Más allá del HIPC y MDRI, por acreedor, en miles de dólares. Cada valor se publica como capital, interés y total.",
+      "path": "alivio.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 7875,
+      "hash": "sha256:6d38ae76e533d54753bc226129ed6d1d1fdae59d1037c90c635ae256c2604a50",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "multilaterales",
+              "bid",
+              "ida",
+              "fmi",
+              "caf",
+              "multilaterales_otros",
+              "bilaterales",
+              "club_paris",
+              "alemania",
+              "austria",
+              "belgica",
+              "brasil",
+              "canada",
+              "dinamarca",
+              "espana",
+              "estados_unidos",
+              "francia",
+              "holanda",
+              "inglaterra",
+              "italia",
+              "japon",
+              "suecia",
+              "club_paris_otros",
+              "no_club_paris",
+              "china",
+              "taiwan",
+              "total"
+            ]
+          },
+          {
+            "name": "programa",
+            "type": "string",
+            "description": "Desglose de la partida por `programa`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "hipc1",
+                "label": "HIPC I"
+              },
+              {
+                "value": "hipc2",
+                "label": "HIPC II"
+              },
+              {
+                "value": "mas_alla",
+                "label": "Más allá del HIPC"
+              },
+              {
+                "value": "mdri",
+                "label": "MDRI"
+              },
+              {
+                "value": "todos",
+                "label": "Todos los programas"
+              }
+            ]
+          },
+          {
+            "name": "componente",
+            "type": "string",
+            "description": "Desglose por `componente`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "Capital",
+                "label": "Capital"
+              },
+              {
+                "value": "Interes",
+                "label": "Interés"
+              },
+              {
+                "value": "Total",
+                "label": "Total"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "programa",
+          "componente"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1998,
+        "fin": 2025,
+        "frecuencia": "anual",
+        "anios_preliminares": [
+          2022,
+          2023,
+          2024,
+          2025
+        ]
+      },
+      "x-filas": 7304,
+      "x-notas": [
+        "El BCB no publicó la desagregación por país del Alivio Bilateral, por tanto se actualizó sólo el total Bilaterales."
+      ],
+      "x-variables": [
+        {
+          "nombre": "multilaterales",
+          "rotulo": "Acreedores multilaterales",
+          "rotulo_fuente": "Multilaterales",
+          "tipo": "compuesta",
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla",
+            "mdri"
+          ]
+        },
+        {
+          "nombre": "bid",
+          "rotulo": "BID",
+          "rotulo_fuente": "BID",
+          "tipo": "basica",
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla",
+            "mdri"
+          ]
+        },
+        {
+          "nombre": "ida",
+          "rotulo": "IDA",
+          "rotulo_fuente": "IDA",
+          "tipo": "basica",
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla",
+            "mdri"
+          ]
+        },
+        {
+          "nombre": "fmi",
+          "rotulo": "FMI",
+          "rotulo_fuente": "FMI",
+          "tipo": "basica",
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla",
+            "mdri"
+          ]
+        },
+        {
+          "nombre": "caf",
+          "rotulo": "CAF",
+          "rotulo_fuente": "CAF",
+          "tipo": "basica",
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla"
+          ]
+        },
+        {
+          "nombre": "multilaterales_otros",
+          "rotulo": "Otros acreedores multilaterales",
+          "rotulo_fuente": "Otros",
+          "tipo": "basica",
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla"
+          ]
+        },
+        {
+          "nombre": "bilaterales",
+          "rotulo": "Acreedores bilaterales",
+          "rotulo_fuente": "Bilaterales",
+          "tipo": "compuesta",
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla"
+          ]
+        },
+        {
+          "nombre": "club_paris",
+          "rotulo": "Club de París",
+          "rotulo_fuente": "Club de París",
+          "tipo": "compuesta",
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla"
+          ]
+        },
+        {
+          "nombre": "alemania",
+          "rotulo": "Alemania",
+          "rotulo_fuente": "Alemania",
+          "tipo": "basica",
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla"
+          ]
+        },
+        {
+          "nombre": "austria",
+          "rotulo": "Austria",
+          "rotulo_fuente": "Austria",
+          "tipo": "basica",
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla"
+          ]
+        },
+        {
+          "nombre": "belgica",
+          "rotulo": "Bélgica",
+          "rotulo_fuente": "Bélgica",
+          "tipo": "basica",
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla"
+          ]
+        },
+        {
+          "nombre": "brasil",
+          "rotulo": "Brasil",
+          "rotulo_fuente": "Brasil",
+          "tipo": "basica",
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla"
+          ]
+        },
+        {
+          "nombre": "canada",
+          "rotulo": "Canadá",
+          "rotulo_fuente": "Canadá",
+          "tipo": "basica",
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla"
+          ]
+        },
+        {
+          "nombre": "dinamarca",
+          "rotulo": "Dinamarca",
+          "rotulo_fuente": "Dinamarca",
+          "tipo": "basica",
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla"
+          ]
+        },
+        {
+          "nombre": "espana",
+          "rotulo": "España",
+          "rotulo_fuente": "España",
+          "tipo": "basica",
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla"
+          ]
+        },
+        {
+          "nombre": "estados_unidos",
+          "rotulo": "Estados Unidos",
+          "rotulo_fuente": "Estados Unidos",
+          "tipo": "basica",
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla"
+          ]
+        },
+        {
+          "nombre": "francia",
+          "rotulo": "Francia",
+          "rotulo_fuente": "Francia",
+          "tipo": "basica",
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla"
+          ]
+        },
+        {
+          "nombre": "holanda",
+          "rotulo": "Holanda",
+          "rotulo_fuente": "Holanda",
+          "tipo": "basica",
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla"
+          ]
+        },
+        {
+          "nombre": "inglaterra",
+          "rotulo": "Inglaterra",
+          "rotulo_fuente": "Inglaterra",
+          "tipo": "basica",
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla"
+          ]
+        },
+        {
+          "nombre": "italia",
+          "rotulo": "Italia",
+          "rotulo_fuente": "Italia",
+          "tipo": "basica",
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla"
+          ]
+        },
+        {
+          "nombre": "japon",
+          "rotulo": "Japón",
+          "rotulo_fuente": "Japón",
+          "tipo": "basica",
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla"
+          ]
+        },
+        {
+          "nombre": "suecia",
+          "rotulo": "Suecia",
+          "rotulo_fuente": "Suecia",
+          "tipo": "basica",
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla"
+          ]
+        },
+        {
+          "nombre": "club_paris_otros",
+          "rotulo": "Otros acreedores del Club de París",
+          "rotulo_fuente": "Otros",
+          "tipo": "basica",
+          "notas": [
+            "La fuente publica esta fila en negrita bajo el Club de París, pero no entra en su suma: el total del Club de París es la suma de los países listados."
+          ],
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla"
+          ]
+        },
+        {
+          "nombre": "no_club_paris",
+          "rotulo": "Fuera del Club de París",
+          "rotulo_fuente": "No Club de París",
+          "tipo": "compuesta",
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla"
+          ]
+        },
+        {
+          "nombre": "china",
+          "rotulo": "China",
+          "rotulo_fuente": "China",
+          "tipo": "basica",
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla"
+          ]
+        },
+        {
+          "nombre": "taiwan",
+          "rotulo": "Taiwán",
+          "rotulo_fuente": "Taiwán",
+          "tipo": "basica",
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla"
+          ]
+        },
+        {
+          "nombre": "total",
+          "rotulo": "Total de alivio",
+          "rotulo_fuente": "Total HIPC I",
+          "tipo": "compuesta",
+          "valores_programa": [
+            "hipc1",
+            "hipc2",
+            "mas_alla",
+            "mdri",
+            "todos"
+          ]
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "Total = Capital + Interes",
+          "entre": "componente",
+          "comprobada_en": 2432,
+          "no_cumple": [
+            {
+              "anio": 2022,
+              "variable": "espana",
+              "programa": "mas_alla",
+              "publicado": 0.0,
+              "calculado": 1.9,
+              "diferencia": -1.9
+            },
+            {
+              "anio": 2024,
+              "variable": "bid",
+              "programa": "hipc1",
+              "publicado": 0.2,
+              "calculado": 0.0,
+              "diferencia": 0.2
+            },
+            {
+              "anio": 2025,
+              "variable": "bid",
+              "programa": "hipc1",
+              "publicado": 0.2,
+              "calculado": 0.0,
+              "diferencia": 0.2
+            }
+          ],
+          "texto": "Total = Capital + Interés"
+        },
+        {
+          "formula": "multilaterales = bid + ida + fmi + caf + multilaterales_otros",
+          "comprobada_en": 334,
+          "no_cumple": [],
+          "texto": "Acreedores multilaterales = BID + IDA + FMI + CAF + Otros acreedores multilaterales"
+        },
+        {
+          "formula": "bilaterales = club_paris + no_club_paris",
+          "comprobada_en": 252,
+          "no_cumple": [
+            {
+              "anio": 2012,
+              "programa": "mas_alla",
+              "componente": "Capital",
+              "publicado": 39.5,
+              "calculado": 44.8,
+              "diferencia": -5.3
+            },
+            {
+              "anio": 2012,
+              "programa": "mas_alla",
+              "componente": "Interes",
+              "publicado": 7.6,
+              "calculado": 8.9,
+              "diferencia": -1.3
+            },
+            {
+              "anio": 2012,
+              "programa": "mas_alla",
+              "componente": "Total",
+              "publicado": 47.1,
+              "calculado": 53.7,
+              "diferencia": -6.6
+            },
+            {
+              "anio": 2014,
+              "programa": "mas_alla",
+              "componente": "Capital",
+              "publicado": 44.5,
+              "calculado": 44.7,
+              "diferencia": -0.2
+            },
+            {
+              "anio": 2014,
+              "programa": "mas_alla",
+              "componente": "Total",
+              "publicado": 54.1,
+              "calculado": 54.3,
+              "diferencia": -0.2
+            },
+            {
+              "anio": 2024,
+              "programa": "mas_alla",
+              "componente": "Capital",
+              "publicado": 23.7,
+              "calculado": 0.0,
+              "diferencia": 23.7
+            },
+            {
+              "anio": 2024,
+              "programa": "mas_alla",
+              "componente": "Total",
+              "publicado": 23.7,
+              "calculado": 0.0,
+              "diferencia": 23.7
+            },
+            {
+              "anio": 2025,
+              "programa": "mas_alla",
+              "componente": "Capital",
+              "publicado": 20.7,
+              "calculado": 0.0,
+              "diferencia": 20.7
+            },
+            {
+              "anio": 2025,
+              "programa": "mas_alla",
+              "componente": "Total",
+              "publicado": 20.7,
+              "calculado": 0.0,
+              "diferencia": 20.7
+            }
+          ],
+          "texto": "Acreedores bilaterales = Club de París + Fuera del Club de París"
+        },
+        {
+          "formula": "club_paris = alemania + austria + belgica + brasil + canada + dinamarca + espana + estados_unidos + francia + holanda + inglaterra + italia + japon + suecia",
+          "comprobada_en": 252,
+          "no_cumple": [
+            {
+              "anio": 2012,
+              "programa": "hipc1",
+              "componente": "Capital",
+              "publicado": 21.1,
+              "calculado": 15.8,
+              "diferencia": 5.3
+            },
+            {
+              "anio": 2012,
+              "programa": "hipc1",
+              "componente": "Interes",
+              "publicado": 10.7,
+              "calculado": 9.5,
+              "diferencia": 1.2
+            },
+            {
+              "anio": 2012,
+              "programa": "hipc1",
+              "componente": "Total",
+              "publicado": 31.8,
+              "calculado": 25.2,
+              "diferencia": 6.6
+            },
+            {
+              "anio": 2022,
+              "programa": "mas_alla",
+              "componente": "Total",
+              "publicado": 31.2,
+              "calculado": 29.3,
+              "diferencia": 1.9
+            }
+          ],
+          "texto": "Club de París = Alemania + Austria + Bélgica + Brasil + Canadá + Dinamarca + España + Estados Unidos + Francia + Holanda + Inglaterra + Italia + Japón + Suecia"
+        },
+        {
+          "formula": "no_club_paris = china + taiwan",
+          "comprobada_en": 252,
+          "no_cumple": [],
+          "texto": "Fuera del Club de París = China + Taiwán"
+        },
+        {
+          "formula": "total = multilaterales + bilaterales",
+          "comprobada_en": 252,
+          "no_cumple": [],
+          "texto": "Total de alivio = Acreedores multilaterales + Acreedores bilaterales"
+        },
+        {
+          "formula": "todos = hipc1 + hipc2 + mas_alla + mdri",
+          "entre": "programa",
+          "donde": {
+            "variable": "total"
+          },
+          "comprobada_en": 84,
+          "no_cumple": [],
+          "texto": "Todos los programas = HIPC I + HIPC II + Más allá del HIPC + MDRI"
+        }
+      ]
+    }
+  ]
+}

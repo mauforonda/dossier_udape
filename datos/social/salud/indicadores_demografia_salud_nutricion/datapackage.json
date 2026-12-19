@@ -1,0 +1,302 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "indicadores_demografia_salud_nutricion",
+  "title": "Indicadores de demografía, salud y nutrición",
+  "description": "Datos de 1989 a 2023. Cuadro contable en una tabla, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "social",
+    "salud",
+    "servicios_en_salud"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03040206.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03040206",
+    "area": "social",
+    "subarea": "salud",
+    "actividad": "SERVICIOS EN SALUD",
+    "titulo_fuente": "INDICADORES DE DEMOGRAFÍA, SALUD Y NUTRICIÓN",
+    "detalle_fuente": "(1989 - 2023)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:54Z",
+    "sha256_htm": "62b4137e0bfa600a036debeefb6a73492840eabae0aadf09437193e61232bc95"
+  },
+  "x-territorio": "nacional",
+  "x-fuentes-citadas": [
+    "Fuente: Instituto Nacional de Estadística (INE) - Encuesta Nacional de Demografía y Salud 1989, 1994, 1998, 2003, 2008 y Encuesta de Demografía y Salud 2016, 2023 y Encuesta Postcensal de Mortalidad Materna 2015."
+  ],
+  "x-modelo": "codigo/modelos/c03040206.yaml",
+  "x-periodo": {
+    "inicio": 1989,
+    "fin": 2023,
+    "frecuencia": "anual"
+  },
+  "x-filas": 158,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-advertencias": [
+    "En «Indicadores de demografía, salud y nutrición»: Cada año es una encuesta: ENDSA en 1989, 1994, 1998, 2003 y 2008; EDSA en 2016 y 2023.",
+    "En «Indicadores de demografía, salud y nutrición»: La vacunación se mide en niños de 12 a 23 meses hasta 2016 y de 18 a 29 meses en 2023. La desnutrición se mide en menores de 3 años hasta 2016 y en menores de 5 años en 2023.",
+    "En «Indicadores de demografía, salud y nutrición»: En 1994 la fuente escribe dos cifras con punto decimal (29.9 y 18.0); el paquete las lee como 29,9 y 18,0."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Tasa global de fecundidad (hijos por mujer)» en la tabla «Indicadores de demografía, salud y nutrición»",
+      "sql": "select anio, area, valor, preliminar\nfrom 'datos/social/salud/indicadores_demografia_salud_nutricion/indicadores.parquet'\nwhere variable = 'tasa_global_fecundidad'\norder by all;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "indicadores",
+      "title": "Indicadores de demografía, salud y nutrición",
+      "description": "Indicadores de fecundidad, mortalidad, morbilidad, vacunación y desnutrición de las encuestas de demografía y salud (ENDSA 1989 a 2008, EDSA 2016 y 2023), algunos por área urbana y rural o por condición indígena.",
+      "path": "indicadores.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2539,
+      "hash": "sha256:9f75805309ec970fb0ceae4e3f27b8cf584bc27a2cbdffef37e17722b8bfd128",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "tasa_global_fecundidad",
+              "tasa_global_fecundidad_deseada",
+              "uso_anticonceptivo_moderno",
+              "mortalidad_infantil",
+              "mortalidad_ninez",
+              "mortalidad_materna",
+              "diarrea",
+              "ira",
+              "vacuna_bcg",
+              "vacuna_pentavalente",
+              "vacuna_antipolio",
+              "vacuna_antisarampionosa",
+              "todas_las_vacunas",
+              "desnutricion_cronica",
+              "desnutricion_global"
+            ]
+          },
+          {
+            "name": "area",
+            "type": "string",
+            "description": "Desglose de la partida por `area`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "total",
+                "label": "Total"
+              },
+              {
+                "value": "urbana",
+                "label": "Urbana"
+              },
+              {
+                "value": "rural",
+                "label": "Rural"
+              },
+              {
+                "value": "indigena",
+                "label": "Indígena"
+              },
+              {
+                "value": "no_indigena",
+                "label": "No indígena"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "area"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1989,
+        "fin": 2023,
+        "frecuencia": "anual"
+      },
+      "x-filas": 158,
+      "x-notas": [
+        "El indicador fue calculado sobre los últimos 5 años anteriores a la ENDSA 1989, para fines comparativos con el resto de la serie.",
+        "El indicador fue calculado sobre la población menor a 3 años.",
+        "El dato corresponde a la estimación para el año 2011 de la Razón de Mortalidad Materna con la Encuesta Postcensal de Mortalidad Materna."
+      ],
+      "x-variables": [
+        {
+          "nombre": "tasa_global_fecundidad",
+          "rotulo": "Tasa global de fecundidad (hijos por mujer)",
+          "rotulo_fuente": "Tasa Global de Fecundidad (número de hijos por mujer)",
+          "tipo": "indicador",
+          "valores_area": [
+            "total",
+            "urbana",
+            "rural"
+          ]
+        },
+        {
+          "nombre": "tasa_global_fecundidad_deseada",
+          "rotulo": "Tasa global de fecundidad deseada (hijos por mujer)",
+          "rotulo_fuente": "Tasa Global de Fecundidad Deseada (número de hijos por mujer)",
+          "tipo": "indicador",
+          "valores_area": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "uso_anticonceptivo_moderno",
+          "rotulo": "Porcentaje de mujeres unidas que usan un método anticonceptivo moderno",
+          "rotulo_fuente": "Porcentaje de mujeres actualmente unidas que usa algún método anticonceptivo moderno",
+          "tipo": "indicador",
+          "valores_area": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "mortalidad_infantil",
+          "rotulo": "Tasa de mortalidad infantil (defunciones de menores de 1 año por mil nacimientos)",
+          "rotulo_fuente": "Tasa de Mortalidad Infantil (Defunciones de menores de 1 año por cada mil nacimientos)",
+          "tipo": "indicador",
+          "valores_area": [
+            "total",
+            "urbana",
+            "rural",
+            "indigena",
+            "no_indigena"
+          ]
+        },
+        {
+          "nombre": "mortalidad_ninez",
+          "rotulo": "Tasa de mortalidad en la niñez (defunciones de menores de 5 años por mil nacimientos)",
+          "rotulo_fuente": "Tasa de Mortalidad en la Niñez (Defunciones de menores de 5 años por cada mil nacimientos)",
+          "tipo": "indicador",
+          "valores_area": [
+            "total",
+            "urbana",
+            "rural",
+            "indigena",
+            "no_indigena"
+          ]
+        },
+        {
+          "nombre": "mortalidad_materna",
+          "rotulo": "Razón de mortalidad materna (por cien mil nacidos vivos)",
+          "rotulo_fuente": "Razón de Mortalidad Materna (por cien mil nacidos vivos)",
+          "tipo": "indicador",
+          "valores_area": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "diarrea",
+          "rotulo": "Porcentaje de niños menores de 5 años con diarrea",
+          "rotulo_fuente": "Porcentaje de niños menores de 5 años con Diarrea",
+          "tipo": "indicador",
+          "valores_area": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "ira",
+          "rotulo": "Porcentaje de niños menores de 5 años con síntomas de infección respiratoria aguda (IRA)",
+          "rotulo_fuente": "Porcentaje de niños menores de 5 años con síntomas de IRA",
+          "tipo": "indicador",
+          "valores_area": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "vacuna_bcg",
+          "rotulo": "Porcentaje de niños vacunados con BCG",
+          "rotulo_fuente": "BCG",
+          "tipo": "indicador",
+          "valores_area": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "vacuna_pentavalente",
+          "rotulo": "Porcentaje de niños con la 3.ª dosis de la vacuna pentavalente o DPT",
+          "rotulo_fuente": "Porcentaje de niños de 12 a 23 meses que recibieron la 3ra dosis de vacuna Pentavalente/DPT",
+          "tipo": "indicador",
+          "valores_area": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "vacuna_antipolio",
+          "rotulo": "Porcentaje de niños con la 3.ª dosis de la vacuna antipolio",
+          "rotulo_fuente": "Porcentaje de niños de 12 a 23 meses que recibieron la 3ra dosis de vacuna Antipolio",
+          "tipo": "indicador",
+          "valores_area": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "vacuna_antisarampionosa",
+          "rotulo": "Porcentaje de niños con la vacuna antisarampionosa",
+          "rotulo_fuente": "Porcentaje de niños de 12 a 23 meses que recibieron vacuna Antisarampionosa",
+          "tipo": "indicador",
+          "valores_area": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "todas_las_vacunas",
+          "rotulo": "Porcentaje de niños con todas las vacunas",
+          "rotulo_fuente": "Porcentaje de niños que recibieron todas las vacunas",
+          "tipo": "indicador",
+          "valores_area": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "desnutricion_cronica",
+          "rotulo": "Prevalencia de desnutrición crónica (talla para la edad, −2 DE)",
+          "rotulo_fuente": "Prevalencia de desnutrición crónica (Talla para la edad) (-2 DS)",
+          "tipo": "indicador",
+          "valores_area": [
+            "total",
+            "urbana",
+            "rural"
+          ]
+        },
+        {
+          "nombre": "desnutricion_global",
+          "rotulo": "Prevalencia de desnutrición global (peso para la edad)",
+          "rotulo_fuente": "Prevalencia de desnutrición global (Peso para la edad)",
+          "tipo": "indicador",
+          "valores_area": [
+            "total"
+          ]
+        }
+      ]
+    }
+  ]
+}

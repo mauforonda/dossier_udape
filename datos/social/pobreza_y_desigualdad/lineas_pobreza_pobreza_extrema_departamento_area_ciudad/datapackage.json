@@ -1,0 +1,542 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "lineas_pobreza_pobreza_extrema_departamento_area_ciudad",
+  "title": "Líneas de pobreza y pobreza extrema según departamento y área y ciudad",
+  "description": "Datos de 1989 a 2025. Cuadro contable en dos tablas, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "social",
+    "pobreza_y_desigualdad",
+    "lineas_de_pobreza_y_pobreza_extrema"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03060401.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03060401",
+    "area": "social",
+    "subarea": "pobreza_y_desigualdad",
+    "actividad": "LÍNEAS DE POBREZA Y POBREZA EXTREMA",
+    "titulo_fuente": "LÍNEAS DE POBREZA Y POBREZA EXTREMA SEGÚN DEPARTAMENTO Y ÁREA Y CIUDAD",
+    "detalle_fuente": "(1989 - 2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:00Z",
+    "sha256_htm": "2ff642624eb4e72ef0085824634ac5d5cfa58123e6ab600124e09f6fb1caed7c"
+  },
+  "x-territorio": "nacional",
+  "x-fuentes-citadas": [
+    "Fuente: Elaborado con datos del Instituto Nacional de Estadística (INE), Encuesta de Presupuestos Familiares 1990, Encuesta de EVI-FIS 1997, Encuesta de Hogares Programa Medición de Condiciones de Vida Noviembre-Diciembre de 1999, 2000, 2001 y 2002 y Encuesta de Hogares 2003-2004, 2005, 2006, 2007, 2008, 2009, 2011, 2012, 2013, 2014, 2015.",
+    "Fuente: Elaborado con datos del Instituto Nacional de Estadística (INE), Encuesta de Presupuestos Familiares 1990, Encuesta de EVI-FIS 1997, Encuesta de Hogares Programa Medición de Condiciones de Vida Noviembre-Diciembrede 1999, 2000, 2001 y 2002 y Encuesta de Hogares 2003-2004, 2005, 2006, 2007, 2008, 2009, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018.",
+    "Fuente: Elaborado con datos del Instituto Nacional de Estadística (INE), Encuesta de Presupuestos Familiares 2015-2016"
+  ],
+  "x-notas-generales": [
+    "n.d. No disponible",
+    "Nota: Actualizado con precios promedio e índice de no alimentos del IPC para las 9 ciudades capitales, la ciudad de El Alto, Resto Urbano para los años 2016 al 2019 (2016=100) y con base a valores unitarios de la sección de gastos alimentarios de la Encuesta de Hogares para la canasta Rural."
+  ],
+  "x-modelo": "codigo/modelos/c03060401.yaml",
+  "x-periodo": {
+    "inicio": 1989,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-filas": 942,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-advertencias": [
+    "En «Líneas de pobreza por área y ciudad (desde 2016)»: Las dos tablas tienen 2016, 2017 y 2018 con estructuras distintas (departamentos o ciudades). No las combine."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Línea de pobreza (Bs por persona al mes)» en la tabla «Líneas de pobreza por departamento (1989–2018)»",
+      "sql": "select anio, lugar, periodo, valor, preliminar\nfrom 'datos/social/pobreza_y_desigualdad/lineas_pobreza_pobreza_extrema_departamento_area_ciudad/por_departamento.parquet'\nwhere variable = 'linea_pobreza'\norder by all;"
+    },
+    {
+      "titulo": "Serie de «Línea de pobreza (Bs por persona al mes)» en la tabla «Líneas de pobreza por área y ciudad (desde 2016)»",
+      "sql": "select anio, lugar, periodo, valor, preliminar\nfrom 'datos/social/pobreza_y_desigualdad/lineas_pobreza_pobreza_extrema_departamento_area_ciudad/por_ciudad.parquet'\nwhere variable = 'linea_pobreza'\norder by all;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "por_departamento",
+      "title": "Líneas de pobreza por departamento (1989–2018)",
+      "description": "Líneas de pobreza y de pobreza extrema en bolivianos por persona al mes, por área y departamento, para cada periodo de encuesta de 1989 a 2018.",
+      "path": "por_departamento.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4960,
+      "hash": "sha256:0fbd61774de79c0060d22ba5df36a7924b3035e90a87df5f2d4c035a57870b06",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "linea_pobreza",
+              "linea_pobreza_extrema"
+            ]
+          },
+          {
+            "name": "lugar",
+            "type": "string",
+            "description": "Desglose de la partida por `lugar`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "rural",
+                "label": "Área rural"
+              },
+              {
+                "value": "urbana",
+                "label": "Área urbana"
+              },
+              {
+                "value": "chuquisaca",
+                "label": "Chuquisaca"
+              },
+              {
+                "value": "la_paz",
+                "label": "La Paz"
+              },
+              {
+                "value": "cochabamba",
+                "label": "Cochabamba"
+              },
+              {
+                "value": "oruro",
+                "label": "Oruro"
+              },
+              {
+                "value": "potosi",
+                "label": "Potosí"
+              },
+              {
+                "value": "tarija",
+                "label": "Tarija"
+              },
+              {
+                "value": "santa_cruz",
+                "label": "Santa Cruz"
+              },
+              {
+                "value": "beni",
+                "label": "Beni"
+              },
+              {
+                "value": "pando",
+                "label": "Pando"
+              },
+              {
+                "value": "el_alto",
+                "label": "El Alto"
+              }
+            ]
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Desglose por `periodo`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "Dic. 2000",
+                "label": "Dic. 2000"
+              },
+              {
+                "value": "Ene.89",
+                "label": "Ene.89"
+              },
+              {
+                "value": "May-Oct.93",
+                "label": "May-Oct.93"
+              },
+              {
+                "value": "May-Oct.94",
+                "label": "May-Oct.94"
+              },
+              {
+                "value": "May. 96",
+                "label": "May. 96"
+              },
+              {
+                "value": "May.95",
+                "label": "May.95"
+              },
+              {
+                "value": "Mayo-04-Oct04",
+                "label": "Mayo-04-Oct04"
+              },
+              {
+                "value": "Nov-Dic 2005",
+                "label": "Nov-Dic 2005"
+              },
+              {
+                "value": "Nov-Dic 2006",
+                "label": "Nov-Dic 2006"
+              },
+              {
+                "value": "Nov-Dic 2007",
+                "label": "Nov-Dic 2007"
+              },
+              {
+                "value": "Nov-Dic 2008",
+                "label": "Nov-Dic 2008"
+              },
+              {
+                "value": "Nov-Dic 2009",
+                "label": "Nov-Dic 2009"
+              },
+              {
+                "value": "Nov-Dic 2011",
+                "label": "Nov-Dic 2011"
+              },
+              {
+                "value": "Nov-Dic 2016",
+                "label": "Nov-Dic 2016"
+              },
+              {
+                "value": "Nov-Dic 2017",
+                "label": "Nov-Dic 2017"
+              },
+              {
+                "value": "Nov-Dic 2018",
+                "label": "Nov-Dic 2018"
+              },
+              {
+                "value": "Nov-Dic. 2002",
+                "label": "Nov-Dic. 2002"
+              },
+              {
+                "value": "Nov03-Abr. 04",
+                "label": "Nov03-Abr. 04"
+              },
+              {
+                "value": "Oct-Nov 2012",
+                "label": "Oct-Nov 2012"
+              },
+              {
+                "value": "Oct-Nov 2013",
+                "label": "Oct-Nov 2013"
+              },
+              {
+                "value": "Oct-Nov 2014",
+                "label": "Oct-Nov 2014"
+              },
+              {
+                "value": "Oct-Nov 2015",
+                "label": "Oct-Nov 2015"
+              },
+              {
+                "value": "Oct-Nov. 2001",
+                "label": "Oct-Nov. 2001"
+              },
+              {
+                "value": "Oct. 96",
+                "label": "Oct. 96"
+              },
+              {
+                "value": "Oct. 97",
+                "label": "Oct. 97"
+              },
+              {
+                "value": "Oct. 99",
+                "label": "Oct. 99"
+              },
+              {
+                "value": "Oct.90",
+                "label": "Oct.90"
+              },
+              {
+                "value": "Oct.91",
+                "label": "Oct.91"
+              },
+              {
+                "value": "Oct.92",
+                "label": "Oct.92"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "lugar",
+          "periodo"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1989,
+        "fin": 2018,
+        "frecuencia": "anual"
+      },
+      "x-filas": 682,
+      "x-notas": [
+        "Serie construida en base a la Canasta Básica Alimentaria 1990 para el área Urbana y 1997 para el área Rural.",
+        "El dato para área Urbana corresponde al promedio ponderado del valor de las líneas.",
+        "Serie construida con la Canasta Básica Alimentaria 2015-2016 para las áreas urbana y rural. Contempla los factores de expansión basados en las Estimaciones y Proyecciones Revisión 2025."
+      ],
+      "x-variables": [
+        {
+          "nombre": "linea_pobreza",
+          "rotulo": "Línea de pobreza (Bs por persona al mes)",
+          "rotulo_fuente": "Rural",
+          "tipo": "indicador",
+          "valores_lugar": [
+            "rural",
+            "urbana",
+            "chuquisaca",
+            "la_paz",
+            "cochabamba",
+            "oruro",
+            "potosi",
+            "tarija",
+            "santa_cruz",
+            "beni",
+            "pando",
+            "el_alto"
+          ]
+        },
+        {
+          "nombre": "linea_pobreza_extrema",
+          "rotulo": "Línea de pobreza extrema (Bs por persona al mes)",
+          "rotulo_fuente": "Rural",
+          "tipo": "indicador",
+          "valores_lugar": [
+            "rural",
+            "urbana",
+            "chuquisaca",
+            "la_paz",
+            "cochabamba",
+            "oruro",
+            "potosi",
+            "tarija",
+            "santa_cruz",
+            "beni",
+            "pando",
+            "el_alto"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "por_ciudad",
+      "title": "Líneas de pobreza por área y ciudad (desde 2016)",
+      "description": "Líneas de pobreza y de pobreza extrema en bolivianos por persona al mes, por área y ciudad capital, desde 2016.",
+      "path": "por_ciudad.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3155,
+      "hash": "sha256:c741d31f15d6a2209f95d4690c8abe34c07bf88d135ecf65bfbe5001c743edcb",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "linea_pobreza",
+              "linea_pobreza_extrema"
+            ]
+          },
+          {
+            "name": "lugar",
+            "type": "string",
+            "description": "Desglose de la partida por `lugar`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "rural",
+                "label": "Área rural"
+              },
+              {
+                "value": "urbana",
+                "label": "Área urbana (promedio ponderado)"
+              },
+              {
+                "value": "sucre",
+                "label": "Sucre"
+              },
+              {
+                "value": "la_paz",
+                "label": "La Paz"
+              },
+              {
+                "value": "cochabamba",
+                "label": "Cochabamba"
+              },
+              {
+                "value": "oruro",
+                "label": "Oruro"
+              },
+              {
+                "value": "potosi",
+                "label": "Potosí"
+              },
+              {
+                "value": "tarija",
+                "label": "Tarija"
+              },
+              {
+                "value": "santa_cruz",
+                "label": "Santa Cruz de la Sierra"
+              },
+              {
+                "value": "trinidad",
+                "label": "Trinidad"
+              },
+              {
+                "value": "cobija",
+                "label": "Cobija"
+              },
+              {
+                "value": "el_alto",
+                "label": "El Alto"
+              },
+              {
+                "value": "resto_urbano",
+                "label": "Resto urbano"
+              }
+            ]
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Desglose por `periodo`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "2016",
+                "label": "2016"
+              },
+              {
+                "value": "2017",
+                "label": "2017"
+              },
+              {
+                "value": "2018",
+                "label": "2018"
+              },
+              {
+                "value": "2019",
+                "label": "2019"
+              },
+              {
+                "value": "2020",
+                "label": "2020"
+              },
+              {
+                "value": "2021",
+                "label": "2021"
+              },
+              {
+                "value": "2022",
+                "label": "2022"
+              },
+              {
+                "value": "2023",
+                "label": "2023"
+              },
+              {
+                "value": "2024",
+                "label": "2024"
+              },
+              {
+                "value": "2025",
+                "label": "2025"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "lugar",
+          "periodo"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2016,
+        "fin": 2025,
+        "frecuencia": "anual"
+      },
+      "x-filas": 260,
+      "x-variables": [
+        {
+          "nombre": "linea_pobreza",
+          "rotulo": "Línea de pobreza (Bs por persona al mes)",
+          "rotulo_fuente": "Rural",
+          "tipo": "indicador",
+          "valores_lugar": [
+            "rural",
+            "urbana",
+            "sucre",
+            "la_paz",
+            "cochabamba",
+            "oruro",
+            "potosi",
+            "tarija",
+            "santa_cruz",
+            "trinidad",
+            "cobija",
+            "el_alto",
+            "resto_urbano"
+          ]
+        },
+        {
+          "nombre": "linea_pobreza_extrema",
+          "rotulo": "Línea de pobreza extrema (Bs por persona al mes)",
+          "rotulo_fuente": "Rural",
+          "tipo": "indicador",
+          "valores_lugar": [
+            "rural",
+            "urbana",
+            "sucre",
+            "la_paz",
+            "cochabamba",
+            "oruro",
+            "potosi",
+            "tarija",
+            "santa_cruz",
+            "trinidad",
+            "cobija",
+            "el_alto",
+            "resto_urbano"
+          ]
+        }
+      ]
+    }
+  ]
+}

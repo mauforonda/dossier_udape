@@ -1,0 +1,146 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "montos_pagados_corresponsabilidades_cumplidas_bono_juana_azurduy",
+  "title": "Montos pagados por corresponsabilidades cumplidas del bono Juana Azurduy (*) y transferencias de recursos provenientes de los rendimientos de las reservas internacionales netas del banco central de Bolivia para el bono Juana Azurduy, según departamento",
+  "description": "Datos anuales de 2009 a 2025. Desagregado por `departamento`, `concepto`.",
+  "keywords": [
+    "social",
+    "proteccion_social",
+    "indicadores_de_proteccion_social"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03070105.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03070105",
+    "area": "social",
+    "subarea": "proteccion_social",
+    "actividad": "INDICADORES DE PROTECCIÓN SOCIAL",
+    "titulo_fuente": "MONTOS PAGADOS POR CORRESPONSABILIDADES CUMPLIDAS DEL BONO JUANA AZURDUY (*) Y TRANSFERENCIAS DE RECURSOS PROVENIENTES DE LOS RENDIMIENTOS DE LAS RESERVAS INTERNACIONALES NETAS DEL BANCO CENTRAL DE BOLIVIA PARA EL BONO JUANA AZURDUY, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(2009 - 2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:02Z",
+    "sha256_htm": "723d7936a65e8a8c127f84d044475c5889cbb3c90b7d977d8423cfbe022c37bb"
+  },
+  "x-periodo": {
+    "inicio": 2009,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "departamento",
+  "x-filas": 493,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`, `concepto_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "`departamento` nulo: con `es_agregado = true` es un total o promedio; con `es_agregado = false` es una partida sin departamento asignado, que forma parte de las sumas."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total»",
+      "sql": "select anio, valor\nfrom 'datos/social/proteccion_social/montos_pagados_corresponsabilidades_cumplidas_bono_juana_azurduy/datos.parquet'\nwhere departamento is null\n  and concepto_ruta = 'Total'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/social/proteccion_social/montos_pagados_corresponsabilidades_cumplidas_bono_juana_azurduy/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Salud y Deportes (MSD) y Banco Central de Bolivia (BCB)."
+  ],
+  "x-notas": [
+    {
+      "id": "*",
+      "texto": "Se refiere a las transferencias monetarias efectivamente cobradas.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "n.d.: No Disponible."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 5311,
+      "hash": "sha256:9f203dea41a13e421fa3024c7bdfac403950a05d770e82ab368f44c701c5c7b0",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Total",
+              "MONTOS PAGADOS POR CONTROLES PRENATALES (En millones de Bs)",
+              "MONTOS PAGADOS POR PARTOS INSTITUCIONALES CON CONTROL POSPARTO (En millones de Bs)",
+              "MONTOS PAGADOS POR CONTROLES INTEGRALES DE SALUD DE LOS NIÑOS Y NIÑAS (En millones de Bs)",
+              "Transferencias del BCB para el Bono Juana Azurduy"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Total",
+              "MONTOS PAGADOS POR CONTROLES PRENATALES (En millones de Bs)",
+              "MONTOS PAGADOS POR PARTOS INSTITUCIONALES CON CONTROL POSPARTO (En millones de Bs)",
+              "MONTOS PAGADOS POR CONTROLES INTEGRALES DE SALUD DE LOS NIÑOS Y NIÑAS (En millones de Bs)",
+              "TRANSFERENCIAS DE RECURSOS PROVENIENTES DE LOS RENDIMIENTOS DE LAS RESERVAS INTERNACIONALES NETAS DEL BCB PARA EL BONO JUANA AZURDUY (En millones de Bs) > Transferencias del BCB para el Bono Juana Azurduy"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

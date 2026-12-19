@@ -1,0 +1,129 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "movimiento_causas_judiciales_departamento",
+  "title": "Movimiento de causas judiciales, según departamento",
+  "description": "Datos anuales de 2012 a 2023. Desagregado por `departamento`, `concepto`.",
+  "keywords": [
+    "social",
+    "justicia_y_seguridad",
+    "justicia"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03080101.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03080101",
+    "area": "social",
+    "subarea": "justicia_y_seguridad",
+    "actividad": "JUSTICIA",
+    "titulo_fuente": "MOVIMIENTO DE CAUSAS JUDICIALES, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(2010 - 2023)",
+    "actualizado_en_fuente": "2025-08-28",
+    "descargado": "2026-11-29T18:49:02Z",
+    "sha256_htm": "66e51db306a8f80e0cf515a41ae029bdd36aa5ab32ed8a11c85274d6280345cc"
+  },
+  "x-periodo": {
+    "inicio": 2012,
+    "fin": 2023,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "departamento",
+  "x-filas": 360,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas con `departamento` nulo son del ámbito nacional (total o promedio publicado por la fuente); no las sume con las de los departamentos."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Causas atendidas en la gestión»",
+      "sql": "select anio, valor\nfrom 'datos/social/justicia_y_seguridad/movimiento_causas_judiciales_departamento/datos.parquet'\nwhere departamento is null\n  and concepto = 'Causas atendidas en la gestión'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2023",
+      "sql": "select departamento, valor\nfrom 'datos/social/justicia_y_seguridad/movimiento_causas_judiciales_departamento/datos.parquet'\nwhere concepto = 'Causas atendidas en la gestión'\n  and departamento is not null\n  and anio = 2023\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/justicia_y_seguridad/movimiento_causas_judiciales_departamento/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Consejo de la Magistratura (CM). Anuarios estadísticos judiciales de las gestiones 2012 a la 2023."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "Comprende las causas ingresadas en la gestión de referencia así como aquellas pendientes de la gestión anterior, tanto en ciudades capitales como en provincias.",
+      "marca_filas": true
+    },
+    {
+      "id": "2",
+      "texto": "Se consideran resueltas las causas con sentencia o auto definitivo, y las que finalizaron mediante otras formas como la conciliación, perención, desistimiento, acumulación, retiro de la demanda, y excusa o recusación, entre otras.",
+      "marca_filas": true
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3691,
+      "hash": "sha256:1ef588c61946134787568c8006def3e7e3643bcbc3f3ec5c7d055433af80f69a",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Causas atendidas en la gestión",
+              "Causas resueltas",
+              "Proporción de causas resueltas"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

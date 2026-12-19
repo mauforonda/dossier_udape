@@ -1,0 +1,1200 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "reservas_internacionales_banco_central_bolivia",
+  "title": "Reservas internacionales del banco central de Bolivia",
+  "description": "Datos de 1980 a 2025, en millones de dólares. Cuadro contable en tres tablas, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "externo",
+    "balanza_cambiaria_e_indicadores_bolsin_b_c_b"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01020302.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01020302",
+    "area": "macroeconomico",
+    "subarea": "externo",
+    "actividad": "BALANZA CAMBIARIA E INDICADORES BOLSÍN B.C.B.",
+    "titulo_fuente": "RESERVAS INTERNACIONALES DEL BANCO CENTRAL DE BOLIVIA",
+    "detalle_fuente": "(En millones de dólares) (1980 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:47:55Z",
+    "sha256_htm": "477402a87ef5626de9ce6dede414b4788a5dcf0cde7497e6cfe828b0f8f35d00"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En millones de dólares"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Banco Central de Bolivia (BCB)."
+  ],
+  "x-modelo": "codigo/modelos/c01020302.yaml",
+  "x-periodo": {
+    "inicio": 1980,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-filas": 1574,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-advertencias": [
+    "En «Reservas internacionales del BCB (1980–1999)», la relación Reservas brutas = Divisas + Oro + Derechos especiales de giro (DEG) + Bonos + Retención por exportación de gas + Pesos andinos + Convenio de crédito recíproco + Swaps con el Tesoro de EE.UU. + Fondo de Integración y Desarrollo (Bolivia-Argentina) + Ajustes en títulos y valores + Tramo de reservas en el FMI no se cumple en 1994 y de 1996 a 1998. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Reservas internacionales del BCB (2000–2019)», la relación Reservas brutas = Divisas + Tramo de reservas en el FMI + Oro + Derechos especiales de giro (DEG) + Bonos de agencias internacionales + Ajustes en títulos y valores + Swap con el Tesoro de EE.UU. + Retención por exportación de gas + Fondo de Integración y Desarrollo (Bolivia-Argentina) + Pesos andinos no se cumple en 2004. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Reservas internacionales del BCB (2000–2019)», la relación Moneda y depósitos = Billetes y monedas + Depósitos a la vista + Depósitos overnight + Depósitos a plazo no se cumple en 2018. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Reservas internacionales del BCB (2000–2019)», la relación Billetes y monedas = Billetes y monedas en custodia en bancos + Billetes y monedas en bóveda no se cumple en 2018. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Reservas internacionales del BCB (2000–2019)», la relación Obligaciones = Obligaciones con el FMI + Obligaciones con el FLAR + Crédito swap de 100 millones de USD con el Tesoro de EE.UU. + Otras obligaciones de corto plazo + Obligaciones por el convenio de crédito recíproco ALADI no se cumple en 2004. Es una diferencia de la fuente; el paquete conserva los valores publicados."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Reservas brutas» en la tabla «Reservas internacionales del BCB (1980–1999)»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/externo/reservas_internacionales_banco_central_bolivia/reservas_1980_1999.parquet'\nwhere variable = 'reservas_brutas'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Reservas brutas = Divisas + Oro + Derechos especiales de giro (DEG) + Bonos + Retención por exportación de gas + Pesos andinos + Convenio de crédito recíproco + Swaps con el Tesoro de EE.UU. + Fondo de Integración y Desarrollo (Bolivia-Argentina) + Ajustes en títulos y valores + Tramo de reservas en el FMI",
+      "sql": "with t as (\n  pivot (select anio, variable, valor\n         from 'datos/macroeconomico/externo/reservas_internacionales_banco_central_bolivia/reservas_1980_1999.parquet')\n  on variable using first(valor)\n)\nselect anio, reservas_brutas as publicado, divisas + oro + deg + bonos + retencion_gas + pesos_andinos + convenio_credito_reciproco + swap_tesoro_eeuu + fondo_integracion_desarrollo + ajustes_titulos_valores + tramo_reservas as calculado\nfrom t\norder by anio;"
+    },
+    {
+      "titulo": "Serie de «Reservas brutas» en la tabla «Reservas internacionales del BCB (2000–2019)»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/externo/reservas_internacionales_banco_central_bolivia/reservas_2000_2019.parquet'\nwhere variable = 'reservas_brutas'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Reservas brutas = Divisas + Tramo de reservas en el FMI + Oro + Derechos especiales de giro (DEG) + Bonos de agencias internacionales + Ajustes en títulos y valores + Swap con el Tesoro de EE.UU. + Retención por exportación de gas + Fondo de Integración y Desarrollo (Bolivia-Argentina) + Pesos andinos",
+      "sql": "with t as (\n  pivot (select anio, variable, valor\n         from 'datos/macroeconomico/externo/reservas_internacionales_banco_central_bolivia/reservas_2000_2019.parquet')\n  on variable using first(valor)\n)\nselect anio, reservas_brutas as publicado, divisas + tramo_reservas + oro + deg + bonos + ajustes_titulos_valores + swap_tesoro_eeuu + retencion_gas + fondo_integracion_desarrollo + pesos_andinos as calculado\nfrom t\norder by anio;"
+    },
+    {
+      "titulo": "Serie de «Reservas brutas» en la tabla «Reservas internacionales del BCB (2020–)»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/externo/reservas_internacionales_banco_central_bolivia/reservas_2020.parquet'\nwhere variable = 'reservas_brutas'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Reservas brutas = Divisas + Tramo de reservas en el FMI + Oro + Derechos especiales de giro (DEG) + Bonos de agencias internacionales + Retención por exportación de gas + Ajustes en títulos y valores + Pesos andinos (FAR) + Convenio de crédito recíproco + Fondo de Integración y Desarrollo (Bolivia-Argentina)",
+      "sql": "with t as (\n  pivot (select anio, variable, valor\n         from 'datos/macroeconomico/externo/reservas_internacionales_banco_central_bolivia/reservas_2020.parquet')\n  on variable using first(valor)\n)\nselect anio, reservas_brutas as publicado, divisas + tramo_reservas + oro + deg + bonos + retencion_gas + ajustes_titulos_valores + pesos_andinos + convenio_credito_reciproco + fondo_integracion_desarrollo as calculado\nfrom t\norder by anio;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "reservas_1980_1999",
+      "title": "Reservas internacionales del BCB (1980–1999)",
+      "description": "Activos de reserva brutos del BCB, sus obligaciones de corto plazo y las reservas internacionales netas (RIN = brutas - obligaciones). Las variaciones y los cocientes son indicadores, no partidas.",
+      "path": "reservas_1980_1999.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3590,
+      "hash": "sha256:c5b83e44ac89b31021930296960ba6e1e6d1413e20dc67b41206d3f68f218d7a",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "reservas_brutas",
+              "divisas",
+              "depositos_vista",
+              "depositos_overnight",
+              "depositos_plazo",
+              "treasury_note",
+              "treasury_bill",
+              "billetes_monedas",
+              "certificados_deposito",
+              "agencias",
+              "titulos_varios",
+              "oro",
+              "deg",
+              "bonos",
+              "retencion_gas",
+              "pesos_andinos",
+              "convenio_credito_reciproco",
+              "swap_tesoro_eeuu",
+              "fondo_integracion_desarrollo",
+              "ajustes_titulos_valores",
+              "tramo_reservas",
+              "obligaciones",
+              "obligaciones_fmi",
+              "obligaciones_otros_corto_plazo",
+              "obligaciones_flar",
+              "obligaciones_aladi",
+              "obligaciones_swap_tesoro_eeuu",
+              "obligaciones_encaje_legal_me",
+              "rin",
+              "variacion_anual",
+              "variacion_acumulada",
+              "rin_meses_importacion",
+              "rin_m4"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1980,
+        "fin": 1999,
+        "frecuencia": "anual"
+      },
+      "x-filas": 648,
+      "x-variables": [
+        {
+          "nombre": "reservas_brutas",
+          "rotulo": "Reservas brutas",
+          "rotulo_fuente": "RESERVAS BRUTAS",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "divisas",
+          "rotulo": "Divisas",
+          "rotulo_fuente": "Divisas",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "depositos_vista",
+          "rotulo": "Depósitos a la vista",
+          "rotulo_fuente": "- Depósitos Vista",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "depositos_overnight",
+          "rotulo": "Depósitos overnight",
+          "rotulo_fuente": "- Depósitos Overnight",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "depositos_plazo",
+          "rotulo": "Depósitos a plazo",
+          "rotulo_fuente": "- Depósitos Plazo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "treasury_note",
+          "rotulo": "Treasury notes",
+          "rotulo_fuente": "- Treasury Note",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "treasury_bill",
+          "rotulo": "Treasury bills",
+          "rotulo_fuente": "- Treasury Bill",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "billetes_monedas",
+          "rotulo": "Billetes y monedas",
+          "rotulo_fuente": "- Billetes y Monedas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "certificados_deposito",
+          "rotulo": "Certificados de depósito",
+          "rotulo_fuente": "- Certificados de Depósito",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "agencias",
+          "rotulo": "Títulos de agencias",
+          "rotulo_fuente": "- Agencias",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "titulos_varios",
+          "rotulo": "Títulos varios",
+          "rotulo_fuente": "- Títulos varios",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "oro",
+          "rotulo": "Oro",
+          "rotulo_fuente": "Oro",
+          "tipo": "basica",
+          "notas": [
+            "Excluye monedas y medallas."
+          ]
+        },
+        {
+          "nombre": "deg",
+          "rotulo": "Derechos especiales de giro (DEG)",
+          "rotulo_fuente": "DEG",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bonos",
+          "rotulo": "Bonos",
+          "rotulo_fuente": "Bonos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "retencion_gas",
+          "rotulo": "Retención por exportación de gas",
+          "rotulo_fuente": "Retenc.Gas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "pesos_andinos",
+          "rotulo": "Pesos andinos",
+          "rotulo_fuente": "Pesos Andinos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "convenio_credito_reciproco",
+          "rotulo": "Convenio de crédito recíproco",
+          "rotulo_fuente": "Convenio Crédito Recíproco",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "swap_tesoro_eeuu",
+          "rotulo": "Swaps con el Tesoro de EE.UU.",
+          "rotulo_fuente": "Swaps Tesoro EE.UU.",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "fondo_integracion_desarrollo",
+          "rotulo": "Fondo de Integración y Desarrollo (Bolivia-Argentina)",
+          "rotulo_fuente": "Fondo Integración y Desarrollo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ajustes_titulos_valores",
+          "rotulo": "Ajustes en títulos y valores",
+          "rotulo_fuente": "Ajustes en Títulos y Valores",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "tramo_reservas",
+          "rotulo": "Tramo de reservas en el FMI",
+          "rotulo_fuente": "Tramos de Reservas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "obligaciones",
+          "rotulo": "Obligaciones",
+          "rotulo_fuente": "OBLIGACIONES",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "obligaciones_fmi",
+          "rotulo": "Obligaciones con el FMI",
+          "rotulo_fuente": "FMI",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "obligaciones_otros_corto_plazo",
+          "rotulo": "Otras obligaciones de corto plazo",
+          "rotulo_fuente": "Otros Corto Plazo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "obligaciones_flar",
+          "rotulo": "Obligaciones con el FLAR",
+          "rotulo_fuente": "FLAR",
+          "tipo": "basica",
+          "notas": [
+            "En 1993 el Fondo Andino de Reservas (FAR) se convirtió en Fondo Latinoamericano de Reservas (FLAR)."
+          ]
+        },
+        {
+          "nombre": "obligaciones_aladi",
+          "rotulo": "Obligaciones por el convenio de crédito recíproco ALADI",
+          "rotulo_fuente": "Convenio Crédito Recíproco-ALADI",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "obligaciones_swap_tesoro_eeuu",
+          "rotulo": "Obligaciones por swaps con el Tesoro de EE.UU.",
+          "rotulo_fuente": "Swaps Tesoro EE.UU.",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "obligaciones_encaje_legal_me",
+          "rotulo": "Encaje legal en moneda extranjera (efectivo)",
+          "rotulo_fuente": "Encaje Legal M/E (Efectivo)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "rin",
+          "rotulo": "Reservas internacionales netas",
+          "rotulo_fuente": "RESERVAS NETAS",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "variacion_anual",
+          "rotulo": "Variación anual de las RIN",
+          "rotulo_fuente": "Anual",
+          "tipo": "basica",
+          "notas": [
+            "Indicador: no se suma con las demás variables."
+          ]
+        },
+        {
+          "nombre": "variacion_acumulada",
+          "rotulo": "Variación acumulada de las RIN",
+          "rotulo_fuente": "Acumulada",
+          "tipo": "basica",
+          "notas": [
+            "Indicador: no se suma con las demás variables."
+          ]
+        },
+        {
+          "nombre": "rin_meses_importacion",
+          "rotulo": "RIN en meses de importación",
+          "rotulo_fuente": "RIN/Meses de Importación",
+          "tipo": "basica",
+          "notas": [
+            "Reservas suficientes para cubrir meses de importación.",
+            "Indicador: no se suma con las demás variables."
+          ]
+        },
+        {
+          "nombre": "rin_m4",
+          "rotulo": "RIN como porcentaje de M4'",
+          "rotulo_fuente": "RIN/M4' (En porcentaje)",
+          "tipo": "basica",
+          "notas": [
+            "Se cuenta con el agregado monetario M4' a partir de 1990.",
+            "Indicador: no se suma con las demás variables."
+          ]
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "reservas_brutas = divisas + oro + deg + bonos + retencion_gas + pesos_andinos + convenio_credito_reciproco + swap_tesoro_eeuu + fondo_integracion_desarrollo + ajustes_titulos_valores + tramo_reservas",
+          "comprobada_en": 20,
+          "no_cumple": [
+            {
+              "anio": 1994,
+              "publicado": 659.0,
+              "calculado": 667.8,
+              "diferencia": -8.8
+            },
+            {
+              "anio": 1996,
+              "publicado": 1107.1,
+              "calculado": 1117.1,
+              "diferencia": -10.0
+            },
+            {
+              "anio": 1997,
+              "publicado": 1189.6,
+              "calculado": 1198.7,
+              "diferencia": -9.1
+            },
+            {
+              "anio": 1998,
+              "publicado": 1192.8,
+              "calculado": 1219.3,
+              "diferencia": -26.5
+            }
+          ],
+          "texto": "Reservas brutas = Divisas + Oro + Derechos especiales de giro (DEG) + Bonos + Retención por exportación de gas + Pesos andinos + Convenio de crédito recíproco + Swaps con el Tesoro de EE.UU. + Fondo de Integración y Desarrollo (Bolivia-Argentina) + Ajustes en títulos y valores + Tramo de reservas en el FMI"
+        },
+        {
+          "formula": "divisas = depositos_vista + depositos_overnight + depositos_plazo + treasury_note + treasury_bill + billetes_monedas + certificados_deposito + agencias + titulos_varios",
+          "comprobada_en": 20,
+          "no_cumple": [],
+          "texto": "Divisas = Depósitos a la vista + Depósitos overnight + Depósitos a plazo + Treasury notes + Treasury bills + Billetes y monedas + Certificados de depósito + Títulos de agencias + Títulos varios"
+        },
+        {
+          "formula": "obligaciones = obligaciones_fmi + obligaciones_otros_corto_plazo + obligaciones_flar + obligaciones_aladi + obligaciones_swap_tesoro_eeuu + obligaciones_encaje_legal_me",
+          "comprobada_en": 20,
+          "no_cumple": [],
+          "texto": "Obligaciones = Obligaciones con el FMI + Otras obligaciones de corto plazo + Obligaciones con el FLAR + Obligaciones por el convenio de crédito recíproco ALADI + Obligaciones por swaps con el Tesoro de EE.UU. + Encaje legal en moneda extranjera (efectivo)"
+        },
+        {
+          "formula": "rin = reservas_brutas - obligaciones",
+          "comprobada_en": 20,
+          "no_cumple": [],
+          "texto": "Reservas internacionales netas = Reservas brutas − Obligaciones"
+        }
+      ]
+    },
+    {
+      "name": "reservas_2000_2019",
+      "title": "Reservas internacionales del BCB (2000–2019)",
+      "description": "Activos de reserva brutos del BCB, sus obligaciones de corto plazo y las reservas internacionales netas (RIN = brutas - obligaciones). Las variaciones y los cocientes son indicadores, no partidas.",
+      "path": "reservas_2000_2019.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3788,
+      "hash": "sha256:87fde3d6c1243bc586b2cc6560bb8197564fe3efe448ffdadaa6bfaa11ccb163",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "reservas_brutas",
+              "divisas",
+              "moneda_depositos",
+              "billetes_monedas",
+              "billetes_custodia_bancos",
+              "billetes_boveda",
+              "depositos_vista",
+              "depositos_overnight",
+              "depositos_plazo",
+              "valores",
+              "treasury_note",
+              "treasury_bill",
+              "certificados_deposito",
+              "agencias",
+              "valores_otros",
+              "divisas_otros_activos",
+              "tramo_reservas",
+              "oro",
+              "deg",
+              "bonos",
+              "ajustes_titulos_valores",
+              "swap_tesoro_eeuu",
+              "retencion_gas",
+              "fondo_integracion_desarrollo",
+              "pesos_andinos",
+              "obligaciones",
+              "obligaciones_fmi",
+              "obligaciones_flar",
+              "obligaciones_swap_tesoro_eeuu",
+              "obligaciones_otros_corto_plazo",
+              "obligaciones_aladi",
+              "rin",
+              "variacion_anual",
+              "variacion_acumulada",
+              "rin_meses_importacion",
+              "rin_m4"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2000,
+        "fin": 2019,
+        "frecuencia": "anual"
+      },
+      "x-filas": 710,
+      "x-variables": [
+        {
+          "nombre": "reservas_brutas",
+          "rotulo": "Reservas brutas",
+          "rotulo_fuente": "RESERVAS BRUTAS",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "divisas",
+          "rotulo": "Divisas",
+          "rotulo_fuente": "DIVISAS",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "moneda_depositos",
+          "rotulo": "Moneda y depósitos",
+          "rotulo_fuente": "Moneda y Depósitos",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "billetes_monedas",
+          "rotulo": "Billetes y monedas",
+          "rotulo_fuente": "Billetes y Monedas",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "billetes_custodia_bancos",
+          "rotulo": "Billetes y monedas en custodia en bancos",
+          "rotulo_fuente": "Fondos en Custodia en Bancos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "billetes_boveda",
+          "rotulo": "Billetes y monedas en bóveda",
+          "rotulo_fuente": "Bóveda",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "depositos_vista",
+          "rotulo": "Depósitos a la vista",
+          "rotulo_fuente": "Fondos Vista",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "depositos_overnight",
+          "rotulo": "Depósitos overnight",
+          "rotulo_fuente": "Depósitos Overnight",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "depositos_plazo",
+          "rotulo": "Depósitos a plazo",
+          "rotulo_fuente": "Depósitos a Plazo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "valores",
+          "rotulo": "Valores",
+          "rotulo_fuente": "Valores",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "treasury_note",
+          "rotulo": "Treasury notes",
+          "rotulo_fuente": "Treasury Note",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "treasury_bill",
+          "rotulo": "Treasury bills",
+          "rotulo_fuente": "Treasury Bill",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "certificados_deposito",
+          "rotulo": "Certificados de depósito",
+          "rotulo_fuente": "Certificados de Depósito",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "agencias",
+          "rotulo": "Títulos de agencias",
+          "rotulo_fuente": "Agencias",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "valores_otros",
+          "rotulo": "Otros valores",
+          "rotulo_fuente": "Otros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "divisas_otros_activos",
+          "rotulo": "Otros activos en divisas",
+          "rotulo_fuente": "Otros Activos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "tramo_reservas",
+          "rotulo": "Tramo de reservas en el FMI",
+          "rotulo_fuente": "Tramo de Reservas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "oro",
+          "rotulo": "Oro",
+          "rotulo_fuente": "ORO",
+          "tipo": "basica",
+          "notas": [
+            "Excluye monedas y medallas."
+          ]
+        },
+        {
+          "nombre": "deg",
+          "rotulo": "Derechos especiales de giro (DEG)",
+          "rotulo_fuente": "DEG",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bonos",
+          "rotulo": "Bonos de agencias internacionales",
+          "rotulo_fuente": "Bonos Agencias Internacionales",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ajustes_titulos_valores",
+          "rotulo": "Ajustes en títulos y valores",
+          "rotulo_fuente": "Ajustes en Títulos y Valores",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "swap_tesoro_eeuu",
+          "rotulo": "Swap con el Tesoro de EE.UU.",
+          "rotulo_fuente": "Swap Tesoro EEUU",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "retencion_gas",
+          "rotulo": "Retención por exportación de gas",
+          "rotulo_fuente": "Retención Gas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "fondo_integracion_desarrollo",
+          "rotulo": "Fondo de Integración y Desarrollo (Bolivia-Argentina)",
+          "rotulo_fuente": "Fondo Integración y Desarrollo (BOL-ARG)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "pesos_andinos",
+          "rotulo": "Pesos andinos",
+          "rotulo_fuente": "Pesos Andinos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "obligaciones",
+          "rotulo": "Obligaciones",
+          "rotulo_fuente": "OBLIGACIONES",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "obligaciones_fmi",
+          "rotulo": "Obligaciones con el FMI",
+          "rotulo_fuente": "Con el FMI",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "obligaciones_flar",
+          "rotulo": "Obligaciones con el FLAR",
+          "rotulo_fuente": "FLAR",
+          "tipo": "basica",
+          "notas": [
+            "En 1993 el Fondo Andino de Reservas (FAR) se convirtió en Fondo Latinoamericano de Reservas (FLAR)."
+          ]
+        },
+        {
+          "nombre": "obligaciones_swap_tesoro_eeuu",
+          "rotulo": "Crédito swap de 100 millones de USD con el Tesoro de EE.UU.",
+          "rotulo_fuente": "Crédito Swap $US. 100 MM Tesoro EEUU",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "obligaciones_otros_corto_plazo",
+          "rotulo": "Otras obligaciones de corto plazo",
+          "rotulo_fuente": "Otros de Corto Plazo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "obligaciones_aladi",
+          "rotulo": "Obligaciones por el convenio de crédito recíproco ALADI",
+          "rotulo_fuente": "Convenio Crédito Recíproco - ALADI",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "rin",
+          "rotulo": "Reservas internacionales netas",
+          "rotulo_fuente": "RESERVAS INTERNACIONALES NETAS",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "variacion_anual",
+          "rotulo": "Variación anual de las RIN",
+          "rotulo_fuente": "Anual",
+          "tipo": "basica",
+          "notas": [
+            "Indicador: no se suma con las demás variables."
+          ]
+        },
+        {
+          "nombre": "variacion_acumulada",
+          "rotulo": "Variación acumulada de las RIN",
+          "rotulo_fuente": "Acumulada",
+          "tipo": "basica",
+          "notas": [
+            "Indicador: no se suma con las demás variables."
+          ]
+        },
+        {
+          "nombre": "rin_meses_importacion",
+          "rotulo": "RIN en meses de importación",
+          "rotulo_fuente": "RIN/Meses de Importación",
+          "tipo": "basica",
+          "notas": [
+            "Reservas suficientes para cubrir meses de importación.",
+            "Indicador: no se suma con las demás variables."
+          ]
+        },
+        {
+          "nombre": "rin_m4",
+          "rotulo": "RIN como porcentaje de M4'",
+          "rotulo_fuente": "RIN/M4' (En porcentaje)",
+          "tipo": "basica",
+          "notas": [
+            "Se cuenta con el agregado monetario M4' a partir de 1990.",
+            "Indicador: no se suma con las demás variables."
+          ]
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "reservas_brutas = divisas + tramo_reservas + oro + deg + bonos + ajustes_titulos_valores + swap_tesoro_eeuu + retencion_gas + fondo_integracion_desarrollo + pesos_andinos",
+          "comprobada_en": 20,
+          "no_cumple": [
+            {
+              "anio": 2004,
+              "publicado": 1271.7,
+              "calculado": 42525.7,
+              "diferencia": -41254.0
+            }
+          ],
+          "texto": "Reservas brutas = Divisas + Tramo de reservas en el FMI + Oro + Derechos especiales de giro (DEG) + Bonos de agencias internacionales + Ajustes en títulos y valores + Swap con el Tesoro de EE.UU. + Retención por exportación de gas + Fondo de Integración y Desarrollo (Bolivia-Argentina) + Pesos andinos"
+        },
+        {
+          "formula": "divisas = moneda_depositos + valores + divisas_otros_activos",
+          "comprobada_en": 20,
+          "no_cumple": [],
+          "texto": "Divisas = Moneda y depósitos + Valores + Otros activos en divisas"
+        },
+        {
+          "formula": "moneda_depositos = billetes_monedas + depositos_vista + depositos_overnight + depositos_plazo",
+          "comprobada_en": 20,
+          "no_cumple": [
+            {
+              "anio": 2018,
+              "publicado": 681.7,
+              "calculado": 393.5,
+              "diferencia": 288.2
+            }
+          ],
+          "texto": "Moneda y depósitos = Billetes y monedas + Depósitos a la vista + Depósitos overnight + Depósitos a plazo"
+        },
+        {
+          "formula": "billetes_monedas = billetes_custodia_bancos + billetes_boveda",
+          "comprobada_en": 15,
+          "no_cumple": [
+            {
+              "anio": 2018,
+              "publicado": 0.0,
+              "calculado": 288.2,
+              "diferencia": -288.2
+            }
+          ],
+          "texto": "Billetes y monedas = Billetes y monedas en custodia en bancos + Billetes y monedas en bóveda"
+        },
+        {
+          "formula": "valores = treasury_note + treasury_bill + certificados_deposito + agencias + valores_otros",
+          "comprobada_en": 20,
+          "no_cumple": [],
+          "texto": "Valores = Treasury notes + Treasury bills + Certificados de depósito + Títulos de agencias + Otros valores"
+        },
+        {
+          "formula": "obligaciones = obligaciones_fmi + obligaciones_flar + obligaciones_swap_tesoro_eeuu + obligaciones_otros_corto_plazo + obligaciones_aladi",
+          "comprobada_en": 20,
+          "no_cumple": [
+            {
+              "anio": 2004,
+              "publicado": 148.4,
+              "calculado": 149.9,
+              "diferencia": -1.5
+            }
+          ],
+          "texto": "Obligaciones = Obligaciones con el FMI + Obligaciones con el FLAR + Crédito swap de 100 millones de USD con el Tesoro de EE.UU. + Otras obligaciones de corto plazo + Obligaciones por el convenio de crédito recíproco ALADI"
+        },
+        {
+          "formula": "rin = reservas_brutas - obligaciones",
+          "comprobada_en": 20,
+          "no_cumple": [],
+          "texto": "Reservas internacionales netas = Reservas brutas − Obligaciones"
+        }
+      ],
+      "x-sin-desglose": [
+        {
+          "variables": [
+            "billetes_custodia_bancos",
+            "billetes_boveda"
+          ],
+          "anios": [
+            2000,
+            2004
+          ],
+          "motivo": "De 2000 a 2004 la fuente publica «billetes y monedas» con su detalle en 0."
+        }
+      ]
+    },
+    {
+      "name": "reservas_2020",
+      "title": "Reservas internacionales del BCB (2020–)",
+      "description": "Activos de reserva brutos del BCB, sus obligaciones de corto plazo y las reservas internacionales netas (RIN = brutas - obligaciones). Las variaciones y los cocientes son indicadores, no partidas.",
+      "path": "reservas_2020.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2238,
+      "hash": "sha256:f60e2aa4eecc85589a28344fc2c44aea205d66aa1ca469377bfdecc079ecf83d",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "reservas_brutas",
+              "divisas",
+              "moneda_depositos",
+              "billetes_monedas",
+              "billetes_custodia_bancos",
+              "billetes_boveda",
+              "depositos_vista",
+              "depositos_overnight",
+              "depositos_plazo",
+              "valores",
+              "treasury_note",
+              "treasury_bill",
+              "certificados_deposito",
+              "agencias",
+              "valores_otros",
+              "divisas_otros_activos",
+              "tramo_reservas",
+              "oro",
+              "deg",
+              "bonos",
+              "retencion_gas",
+              "ajustes_titulos_valores",
+              "pesos_andinos",
+              "convenio_credito_reciproco",
+              "fondo_integracion_desarrollo",
+              "obligaciones",
+              "obligaciones_fmi",
+              "obligaciones_flar",
+              "obligaciones_swap_tesoro_eeuu",
+              "obligaciones_otros_corto_plazo",
+              "obligaciones_aladi",
+              "rin",
+              "variacion_anual",
+              "variacion_acumulada",
+              "rin_meses_importacion",
+              "rin_m4"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2020,
+        "fin": 2025,
+        "frecuencia": "anual"
+      },
+      "x-filas": 216,
+      "x-variables": [
+        {
+          "nombre": "reservas_brutas",
+          "rotulo": "Reservas brutas",
+          "rotulo_fuente": "RESERVAS BRUTAS",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "divisas",
+          "rotulo": "Divisas",
+          "rotulo_fuente": "DIVISAS",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "moneda_depositos",
+          "rotulo": "Moneda y depósitos",
+          "rotulo_fuente": "Moneda y Depósitos",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "billetes_monedas",
+          "rotulo": "Billetes y monedas",
+          "rotulo_fuente": "Billetes y monedas",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "billetes_custodia_bancos",
+          "rotulo": "Billetes y monedas en custodia en bancos",
+          "rotulo_fuente": "Fondos en Custodia en Bancos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "billetes_boveda",
+          "rotulo": "Billetes y monedas en bóveda",
+          "rotulo_fuente": "Bóveda",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "depositos_vista",
+          "rotulo": "Depósitos a la vista",
+          "rotulo_fuente": "Fondos Vista",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "depositos_overnight",
+          "rotulo": "Depósitos overnight",
+          "rotulo_fuente": "Depósitos Overnight",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "depositos_plazo",
+          "rotulo": "Depósitos a plazo",
+          "rotulo_fuente": "Depósitos a plazo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "valores",
+          "rotulo": "Valores",
+          "rotulo_fuente": "Valores",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "treasury_note",
+          "rotulo": "Treasury notes",
+          "rotulo_fuente": "Treasury Note",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "treasury_bill",
+          "rotulo": "Treasury bills",
+          "rotulo_fuente": "Treasury Bill",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "certificados_deposito",
+          "rotulo": "Certificados de depósito",
+          "rotulo_fuente": "Certificados de Depósito",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "agencias",
+          "rotulo": "Títulos de agencias",
+          "rotulo_fuente": "Agencias",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "valores_otros",
+          "rotulo": "Otros valores",
+          "rotulo_fuente": "Otros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "divisas_otros_activos",
+          "rotulo": "Otros activos en divisas",
+          "rotulo_fuente": "Otros Activos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "tramo_reservas",
+          "rotulo": "Tramo de reservas en el FMI",
+          "rotulo_fuente": "Tramo de Reservas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "oro",
+          "rotulo": "Oro",
+          "rotulo_fuente": "ORO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "deg",
+          "rotulo": "Derechos especiales de giro (DEG)",
+          "rotulo_fuente": "DEG",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bonos",
+          "rotulo": "Bonos de agencias internacionales",
+          "rotulo_fuente": "Bonos Agencias Internacionales",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "retencion_gas",
+          "rotulo": "Retención por exportación de gas",
+          "rotulo_fuente": "Retención Gas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ajustes_titulos_valores",
+          "rotulo": "Ajustes en títulos y valores",
+          "rotulo_fuente": "Ajustes en Títulos Valores",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "pesos_andinos",
+          "rotulo": "Pesos andinos (FAR)",
+          "rotulo_fuente": "Pesos Andinos - FAR1",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "convenio_credito_reciproco",
+          "rotulo": "Convenio de crédito recíproco",
+          "rotulo_fuente": "Convenio de Crédito Recíproco",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "fondo_integracion_desarrollo",
+          "rotulo": "Fondo de Integración y Desarrollo (Bolivia-Argentina)",
+          "rotulo_fuente": "Fondo de Integración y Desarrollo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "obligaciones",
+          "rotulo": "Obligaciones",
+          "rotulo_fuente": "OBLIGACIONES",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "obligaciones_fmi",
+          "rotulo": "Obligaciones con el FMI",
+          "rotulo_fuente": "Con el FMI",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "obligaciones_flar",
+          "rotulo": "Obligaciones con el FLAR",
+          "rotulo_fuente": "FLAR",
+          "tipo": "basica",
+          "notas": [
+            "En 1993 el Fondo Andino de Reservas (FAR) se convirtió en Fondo Latinoamericano de Reservas (FLAR)."
+          ]
+        },
+        {
+          "nombre": "obligaciones_swap_tesoro_eeuu",
+          "rotulo": "Crédito swap de 100 millones de USD con el Tesoro de EE.UU.",
+          "rotulo_fuente": "Crédito Swap $US. 100 MM Tesoro EEUU",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "obligaciones_otros_corto_plazo",
+          "rotulo": "Otras obligaciones de corto plazo",
+          "rotulo_fuente": "Otros de Corto Plazo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "obligaciones_aladi",
+          "rotulo": "Obligaciones por el convenio de crédito recíproco ALADI",
+          "rotulo_fuente": "Convenio Crédito Recíproco - ALADI",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "rin",
+          "rotulo": "Reservas internacionales netas",
+          "rotulo_fuente": "RESERVAS INTERNACIONALES NETAS",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "variacion_anual",
+          "rotulo": "Variación anual de las RIN",
+          "rotulo_fuente": "Anual",
+          "tipo": "basica",
+          "notas": [
+            "Indicador: no se suma con las demás variables."
+          ]
+        },
+        {
+          "nombre": "variacion_acumulada",
+          "rotulo": "Variación acumulada de las RIN",
+          "rotulo_fuente": "Acumulada",
+          "tipo": "basica",
+          "notas": [
+            "Indicador: no se suma con las demás variables."
+          ]
+        },
+        {
+          "nombre": "rin_meses_importacion",
+          "rotulo": "RIN en meses de importación",
+          "rotulo_fuente": "RIN/Meses de Importación",
+          "tipo": "basica",
+          "notas": [
+            "Reservas suficientes para cubrir meses de importación.",
+            "Indicador: no se suma con las demás variables."
+          ]
+        },
+        {
+          "nombre": "rin_m4",
+          "rotulo": "RIN como porcentaje de M4'",
+          "rotulo_fuente": "RIN/M4' (En porcentaje)",
+          "tipo": "basica",
+          "notas": [
+            "Se cuenta con el agregado monetario M4' a partir de 1990.",
+            "Indicador: no se suma con las demás variables."
+          ]
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "reservas_brutas = divisas + tramo_reservas + oro + deg + bonos + retencion_gas + ajustes_titulos_valores + pesos_andinos + convenio_credito_reciproco + fondo_integracion_desarrollo",
+          "comprobada_en": 6,
+          "no_cumple": [],
+          "texto": "Reservas brutas = Divisas + Tramo de reservas en el FMI + Oro + Derechos especiales de giro (DEG) + Bonos de agencias internacionales + Retención por exportación de gas + Ajustes en títulos y valores + Pesos andinos (FAR) + Convenio de crédito recíproco + Fondo de Integración y Desarrollo (Bolivia-Argentina)"
+        },
+        {
+          "formula": "divisas = moneda_depositos + valores + divisas_otros_activos",
+          "comprobada_en": 6,
+          "no_cumple": [],
+          "texto": "Divisas = Moneda y depósitos + Valores + Otros activos en divisas"
+        },
+        {
+          "formula": "moneda_depositos = billetes_monedas + depositos_vista + depositos_overnight + depositos_plazo",
+          "comprobada_en": 6,
+          "no_cumple": [],
+          "texto": "Moneda y depósitos = Billetes y monedas + Depósitos a la vista + Depósitos overnight + Depósitos a plazo"
+        },
+        {
+          "formula": "billetes_monedas = billetes_custodia_bancos + billetes_boveda",
+          "comprobada_en": 6,
+          "no_cumple": [],
+          "texto": "Billetes y monedas = Billetes y monedas en custodia en bancos + Billetes y monedas en bóveda"
+        },
+        {
+          "formula": "valores = treasury_note + treasury_bill + certificados_deposito + agencias + valores_otros",
+          "comprobada_en": 6,
+          "no_cumple": [],
+          "texto": "Valores = Treasury notes + Treasury bills + Certificados de depósito + Títulos de agencias + Otros valores"
+        },
+        {
+          "formula": "obligaciones = obligaciones_fmi + obligaciones_flar + obligaciones_swap_tesoro_eeuu + obligaciones_otros_corto_plazo + obligaciones_aladi",
+          "comprobada_en": 6,
+          "no_cumple": [],
+          "texto": "Obligaciones = Obligaciones con el FMI + Obligaciones con el FLAR + Crédito swap de 100 millones de USD con el Tesoro de EE.UU. + Otras obligaciones de corto plazo + Obligaciones por el convenio de crédito recíproco ALADI"
+        },
+        {
+          "formula": "rin = reservas_brutas - obligaciones",
+          "comprobada_en": 6,
+          "no_cumple": [],
+          "texto": "Reservas internacionales netas = Reservas brutas − Obligaciones"
+        }
+      ]
+    }
+  ]
+}

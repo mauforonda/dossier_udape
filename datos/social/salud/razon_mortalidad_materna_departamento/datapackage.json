@@ -1,0 +1,113 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "razon_mortalidad_materna_departamento",
+  "title": "Razón de mortalidad materna, según departamento",
+  "description": "Datos anuales de 2000 a 2011. Desagregado por `departamento`.",
+  "keywords": [
+    "social",
+    "salud",
+    "servicios_en_salud"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03040212.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03040212",
+    "area": "social",
+    "subarea": "salud",
+    "actividad": "SERVICIOS EN SALUD",
+    "titulo_fuente": "RAZÓN DE MORTALIDAD MATERNA, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(2000 - 2011)",
+    "actualizado_en_fuente": "2024-10-30",
+    "descargado": "2026-11-29T18:48:54Z",
+    "sha256_htm": "7e8373f04b7c303610414792e65f49d70cf2e1e5f27d72ce2715e72c7fd5ffbc"
+  },
+  "x-periodo": {
+    "inicio": 2000,
+    "fin": 2011,
+    "frecuencia": "anual",
+    "anios_sin_datos": [
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010
+    ]
+  },
+  "x-territorio": "departamento",
+  "x-filas": 20,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas con `departamento` nulo son del ámbito nacional (total o promedio publicado por la fuente); no las sume con las de los departamentos."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie del total nacional",
+      "sql": "select anio, valor\nfrom 'datos/social/salud/razon_mortalidad_materna_departamento/datos.parquet'\nwhere departamento is null\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2011",
+      "sql": "select departamento, valor\nfrom 'datos/social/salud/razon_mortalidad_materna_departamento/datos.parquet'\nwhere departamento is not null\n  and anio = 2011\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Salud y Deportes (MSyD), Estudio Nacional de Mortalidad Materna 2011."
+  ],
+  "x-notas-generales": [
+    "Nota: Los datos fueron obtenidos de las Encuestas postcensales de mortalidad materna de (EPCMM) 2002 y 2015, estimándose la razón de mortalidad materna registrada en 2000 y 2011, respectivamente. No incluye las muertes maternas por causas externas y muertes tardías posteriores a los 42 días."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 1454,
+      "hash": "sha256:dce1f5269a53d11e702ac41a9be6d548f054c8286bbeb7690bea4e838b7f5abe",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

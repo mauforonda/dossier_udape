@@ -1,0 +1,48 @@
+# Base monetaria por origen y destino (c01040101). Cuadro traspuesto: periodos en las filas y partidas en las
+# columnas. Revisado contra descarga/htm/c01040101.htm.
+
+transpuesta:
+  encabezado: Saldos a
+tablas:
+- nombre: base_monetaria
+  titulo: Base monetaria por origen y destino
+  descripcion: Base monetaria del Banco Central de Bolivia según su origen (reservas internacionales netas, crédito neto al sector público, crédito a bancos y otras cuentas) y su destino (billetes y monedas
+    en poder del público y reservas bancarias), en miles de bolivianos. Hasta 1988 o 1989 hay un dato por año, a fin de año; después, uno por mes y el promedio del año.
+  anios:
+  - 1980
+  - 2100
+  notas:
+  - CLB (CD's + Letras del Tesoro + Bonos). SRD Servicio Restringido de Depósitos.
+  - A partir de mayo de 1998, parte del encaje requerido por depósitos en moneda extranjera y con mantenimiento de valor se constituye en títulos en el exterior. Éstos no forman parte de las reservas bancarias
+    en el BCB.
+  - Devolución de los activos y pasivos al TGN, de la línea 1925 BO.
+  avisos:
+  - 'En 2013 y 2014 las columnas del origen de la base monetaria no son coherentes: la del crédito neto al sector público repite casi el valor de las reservas internacionales. Es un error de la fuente; el paquete conserva los valores publicados.'
+  filas:
+  - - '1'
+    - rin
+    - Reservas internacionales netas
+  - - '2'
+    - credito_neto_sector_publico
+    - Crédito neto al sector público
+  - - '3'
+    - credito_bancos
+    - Crédito a bancos
+  - - '4'
+    - clb_srd
+    - CLB y SRD (pasivos del BCB que reducen la base monetaria)
+  - - '5'
+    - otras_cuentas_netas
+    - Otras cuentas netas
+  - - '6'
+    - base_monetaria
+    - Base monetaria
+  - - '7'
+    - billetes_monedas_publico
+    - Billetes y monedas en poder del público
+  - - '8'
+    - reservas_bancarias
+    - Reservas bancarias
+  identidades:
+  - base_monetaria = rin + credito_neto_sector_publico + credito_bancos - clb_srd + otras_cuentas_netas
+  - base_monetaria = billetes_monedas_publico + reservas_bancarias

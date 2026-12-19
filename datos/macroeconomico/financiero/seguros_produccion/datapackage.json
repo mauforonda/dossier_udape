@@ -1,0 +1,221 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "seguros_produccion",
+  "title": "Seguros - producción",
+  "description": "Datos anuales de 1997 a 2025, en miles de dólares. Desagregado por `ramo`.",
+  "keywords": [
+    "macroeconomico",
+    "financiero",
+    "seguros"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01061101.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01061101",
+    "area": "macroeconomico",
+    "subarea": "financiero",
+    "actividad": "SEGUROS",
+    "titulo_fuente": "SEGUROS - PRODUCCIÓN",
+    "detalle_fuente": "(En miles de dólares) (1997 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:31Z",
+    "sha256_htm": "5f94f632cfa5190809d232527533f4e7a38549fcb3aaabf3c2f036358b28d17b"
+  },
+  "x-periodo": {
+    "inicio": 1997,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En miles de dólares"
+  ],
+  "x-filas": 1072,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `ramo`, `ramo_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `ramo_ruta` para filtrar sin ambigüedad cuando `ramo` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total»",
+      "sql": "select anio, valor\nfrom 'datos/macroeconomico/financiero/seguros_produccion/datos.parquet'\nwhere ramo_ruta = 'Total'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `ramo_ruta` en 2025",
+      "sql": "select ramo_ruta, valor\nfrom 'datos/macroeconomico/financiero/seguros_produccion/datos.parquet'\nwhere not es_agregado\n  and ramo_ruta is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `ramo_ruta`",
+      "sql": "select distinct ramo_ruta, nivel\nfrom 'datos/macroeconomico/financiero/seguros_produccion/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Superintendencia de Pensiones, Valores y Seguros (SPVS).",
+    "Fuente: Datos 2001 a 2007 por la Superintendencia de Pensiones, Valores y Seguros (SPVS); datos 2008 y 2009 por la Autoridad de Supervisión del Sistema Financiero (ASFI) que mediante Decreto Supremo Nº 0071 de 9/04/2009 asumió el control y fiscalización del Mercado de Seguros. Los datos 2010 por la Autoridad de Pensiones y Seguros (APS)mediante Ley Nº 065 de Pensiones de 10/12/2010.",
+    "Fuente: Autoridad de Fiscalización y Control de Pensiones y Seguros (APS)."
+  ],
+  "x-notas": [
+    {
+      "id": "1.1",
+      "texto": "Las primas del Seguro Previsional Obligatorio de Riesgo Común y Profesional a partir de 1/11/2006 son administradas por las AFP (Decreto Supremo Nº 28926 de 15/11/2006).",
+      "marca_filas": true
+    },
+    {
+      "id": "1.2",
+      "texto": "Mediante Ley Nº 1155 de 12/03/2019, se establece el Seguro Obligatorio de Accidentes de la Trabajadora y el Trabajador en el Ámbito de la Construcción (SOATC). LA APS a través de Resolución Administrativa N° 380/2021 de 22/04/2021, habilita a Univida S.A. para su administración y comercialización.",
+      "marca_filas": true
+    },
+    {
+      "id": "2",
+      "texto": "La Ley Nº 065 de Pensiones elimina el Seguro Vitalicio (SV).",
+      "marca_filas": true
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 8225,
+      "hash": "sha256:f3f81ba6c91846558dfea71341ceaf6472b4cf02561ce30144afec2a0b501e87",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "ramo",
+            "type": "string",
+            "description": "Ramo de la fila.",
+            "categories": [
+              "Incendio y aliados",
+              "Robo",
+              "Transportes",
+              "Naves o embarcaciones",
+              "Automotores",
+              "Aeronavegación",
+              "Ramos técnicos",
+              "Responsabilidad civil",
+              "Riesgos varios misceláneos",
+              "Total Seguros Generales",
+              "Cauciones",
+              "Fidelidad de empleados",
+              "Total Seguros de Fianzas",
+              "Vida individual",
+              "Defunción",
+              "Vida en grupo",
+              "Salud o enfermedad",
+              "Desgravamen hipotecario",
+              "Accidentes personales",
+              "Riesgo común",
+              "Total Seguros de Personas",
+              "Total",
+              "Agropecuarios",
+              "Seriedad de propuesta",
+              "Cumplimiento de obra",
+              "Buena ejecución de obra",
+              "Cumplimiento de servicios",
+              "Cumplimiento de suministros",
+              "Inversión de anticipos",
+              "Créditos",
+              "Garantía de Cump. de Oblig. Aduaneras",
+              "Cump. Oblig. Legales y Contrac. de Tel.",
+              "Riesgo profesional",
+              "Vitalicios",
+              "Seguros Obligatorios SOAT",
+              "Total Seguros Obligatorios SOAT",
+              "Cump. Oblig. Legales y Contrac.",
+              "Garantía de Funcionamiento de Maquinaria y/o Equipo",
+              "Garantía para restitución de importes devueltos por el SIN",
+              "Caución a Primer Requ. para Pago Dif. de Tributos Adu. de Importación",
+              "Rentas",
+              "Seguro Obligatorio de Accidentes de la Trabajadora y el Trabajador en el Ámbito de la Construcción - SOATC",
+              "Total Seguros Obligatorios"
+            ]
+          },
+          {
+            "name": "ramo_ruta",
+            "type": "string",
+            "description": "Ruta completa de `ramo` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Total Seguros Generales > Incendio y aliados",
+              "Total Seguros Generales > Robo",
+              "Total Seguros Generales > Transportes",
+              "Total Seguros Generales > Naves o embarcaciones",
+              "Total Seguros Generales > Automotores",
+              "Total Seguros Generales > Aeronavegación",
+              "Total Seguros Generales > Ramos técnicos",
+              "Total Seguros Generales > Responsabilidad civil",
+              "Total Seguros Generales > Riesgos varios misceláneos",
+              "Total Seguros Generales",
+              "Total Seguros de Fianzas > Cauciones",
+              "Total Seguros de Fianzas > Fidelidad de empleados",
+              "Total Seguros de Fianzas",
+              "Total Seguros de Personas > Vida individual",
+              "Total Seguros de Personas > Defunción",
+              "Total Seguros de Personas > Vida en grupo",
+              "Total Seguros de Personas > Salud o enfermedad",
+              "Total Seguros de Personas > Desgravamen hipotecario",
+              "Total Seguros de Personas > Accidentes personales",
+              "Total Seguros de Personas > Riesgo común",
+              "Total Seguros de Personas",
+              "Total",
+              "Total Seguros Generales > Agropecuarios",
+              "Total Seguros Generales > Salud o enfermedad",
+              "Total Seguros Generales > Accidentes personales",
+              "Total Seguros de Fianzas > Seriedad de propuesta",
+              "Total Seguros de Fianzas > Cumplimiento de obra",
+              "Total Seguros de Fianzas > Buena ejecución de obra",
+              "Total Seguros de Fianzas > Cumplimiento de servicios",
+              "Total Seguros de Fianzas > Cumplimiento de suministros",
+              "Total Seguros de Fianzas > Inversión de anticipos",
+              "Total Seguros de Fianzas > Créditos",
+              "Total Seguros de Fianzas > Garantía de Cump. de Oblig. Aduaneras",
+              "Total Seguros de Fianzas > Cump. Oblig. Legales y Contrac. de Tel.",
+              "Total Seguros de Personas > Riesgo profesional",
+              "Total Seguros de Personas > Vitalicios",
+              "Seguros Obligatorios SOAT",
+              "Total Seguros Obligatorios SOAT",
+              "Total Seguros de Fianzas > Cump. Oblig. Legales y Contrac.",
+              "Total Seguros de Fianzas > Garantía de Funcionamiento de Maquinaria y/o Equipo",
+              "Total Seguros de Fianzas > Garantía para restitución de importes devueltos por el SIN",
+              "Total Seguros de Fianzas > Caución a Primer Requ. para Pago Dif. de Tributos Adu. de Importación",
+              "Total Seguros de Personas > Rentas",
+              "Total Seguros Obligatorios > Seguros Obligatorios SOAT",
+              "Total Seguros Obligatorios > Seguro Obligatorio de Accidentes de la Trabajadora y el Trabajador en el Ámbito de la Construcción - SOATC",
+              "Total Seguros Obligatorios"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en miles de dólares). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

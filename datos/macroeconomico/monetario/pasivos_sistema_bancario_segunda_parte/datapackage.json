@@ -1,0 +1,731 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "pasivos_sistema_bancario_segunda_parte",
+  "title": "PASIVOS DEL SISTEMA BANCARIO (Segunda Parte)",
+  "description": "Datos de 1980 a 2025, en miles de bolivianos. Cuadro contable en cuatro tablas, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "monetario",
+    "base_y_variables_monetarias"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01040109.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01040109",
+    "area": "macroeconomico",
+    "subarea": "monetario",
+    "actividad": "BASE Y VARIABLES MONETARIAS",
+    "titulo_fuente": "PASIVOS DEL SISTEMA BANCARIO (Segunda Parte)",
+    "detalle_fuente": "(En miles de bolivianos) (1980 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:09Z",
+    "sha256_htm": "fc3e6c538e1939cde4b83f59a68869eccadc6108a873bea3f7349bd81564f1d1"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En miles de bolivianos"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Banco Central de Bolivia (BCB)."
+  ],
+  "x-modelo": "codigo/modelos/c01040109.yaml",
+  "x-periodo": {
+    "inicio": 1980,
+    "fin": 2025,
+    "frecuencia": "mensual"
+  },
+  "x-filas": 4196,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-advertencias": [
+    "En «Pasivos del sistema bancario, segunda parte (desde 2004): cifras anuales», la relación Total = Moneda nacional (MN) + Unidad de Fomento a la Vivienda (UFV) + Moneda extranjera (ME) + MN con mantenimiento de valor (CMV) no se cumple en 2005. Es una diferencia de la fuente; el paquete conserva los valores publicados."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Depósitos del sector público» en la tabla «Pasivos del sistema bancario, segunda parte (1980–2003)»",
+      "sql": "select anio, moneda, mes, dato, valor, preliminar\nfrom 'datos/macroeconomico/monetario/pasivos_sistema_bancario_segunda_parte/pasivos_1980_2003.parquet'\nwhere variable = 'depositos_sector_publico'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Total = Moneda nacional (MN) + Moneda extranjera (ME) + MN con mantenimiento de valor (CMV)",
+      "sql": "with t as (\n  pivot (select anio, variable, mes, dato, moneda, valor\n         from 'datos/macroeconomico/monetario/pasivos_sistema_bancario_segunda_parte/pasivos_1980_2003.parquet')\n  on moneda using first(valor)\n)\nselect anio, variable, mes, dato, total as publicado, mn + me + cmv as calculado\nfrom t\norder by anio, variable, mes, dato;"
+    },
+    {
+      "titulo": "Serie de «Depósitos del sector público» en la tabla «Pasivos del sistema bancario, segunda parte (1980–2003): cifras anuales»",
+      "sql": "select anio, moneda, dato, valor, preliminar\nfrom 'datos/macroeconomico/monetario/pasivos_sistema_bancario_segunda_parte/pasivos_1980_2003_anual.parquet'\nwhere variable = 'depositos_sector_publico'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Total = Moneda nacional (MN) + Moneda extranjera (ME) + MN con mantenimiento de valor (CMV)",
+      "sql": "with t as (\n  pivot (select anio, variable, dato, moneda, valor\n         from 'datos/macroeconomico/monetario/pasivos_sistema_bancario_segunda_parte/pasivos_1980_2003_anual.parquet')\n  on moneda using first(valor)\n)\nselect anio, variable, dato, total as publicado, mn + me + cmv as calculado\nfrom t\norder by anio, variable, dato;"
+    },
+    {
+      "titulo": "Serie de «Depósitos del sector público» en la tabla «Pasivos del sistema bancario, segunda parte (desde 2004)»",
+      "sql": "select anio, moneda, mes, dato, valor, preliminar\nfrom 'datos/macroeconomico/monetario/pasivos_sistema_bancario_segunda_parte/pasivos_2004.parquet'\nwhere variable = 'depositos_sector_publico'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Total = Moneda nacional (MN) + Unidad de Fomento a la Vivienda (UFV) + Moneda extranjera (ME) + MN con mantenimiento de valor (CMV)",
+      "sql": "with t as (\n  pivot (select anio, variable, mes, dato, moneda, valor\n         from 'datos/macroeconomico/monetario/pasivos_sistema_bancario_segunda_parte/pasivos_2004.parquet')\n  on moneda using first(valor)\n)\nselect anio, variable, mes, dato, total as publicado, mn + ufv + me + cmv as calculado\nfrom t\norder by anio, variable, mes, dato;"
+    },
+    {
+      "titulo": "Serie de «Depósitos del sector público» en la tabla «Pasivos del sistema bancario, segunda parte (desde 2004): cifras anuales»",
+      "sql": "select anio, moneda, dato, valor, preliminar\nfrom 'datos/macroeconomico/monetario/pasivos_sistema_bancario_segunda_parte/pasivos_2004_anual.parquet'\nwhere variable = 'depositos_sector_publico'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Total = Moneda nacional (MN) + Unidad de Fomento a la Vivienda (UFV) + Moneda extranjera (ME) + MN con mantenimiento de valor (CMV)",
+      "sql": "with t as (\n  pivot (select anio, variable, dato, moneda, valor\n         from 'datos/macroeconomico/monetario/pasivos_sistema_bancario_segunda_parte/pasivos_2004_anual.parquet')\n  on moneda using first(valor)\n)\nselect anio, variable, dato, total as publicado, mn + ufv + me + cmv as calculado\nfrom t\norder by anio, variable, dato;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "pasivos_1980_2003",
+      "title": "Pasivos del sistema bancario, segunda parte (1980–2003)",
+      "description": "Pasivos del sistema bancario consolidado que no son obligaciones con el sector privado (vea la primera parte): depósitos del sector público por moneda, depósitos de organismos internacionales, obligaciones externas de mediano y largo plazo, otras cuentas y capital y reservas, en miles de bolivianos. Hasta 1988 o 1989 hay un dato por año, a fin de año; después, uno por mes y el promedio del año. Las cifras anuales están en la tabla `pasivos_1980_2003_anual`.",
+      "path": "pasivos_1980_2003.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 9469,
+      "hash": "sha256:10e465381e583a656da792f30a48645e34ee57c464c4569910ce84ad7f1d4ed5",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "depositos_sector_publico",
+              "depositos_organismos_internacionales",
+              "obligaciones_exterior_mlp",
+              "otras_cuentas_pasivo",
+              "capital_reservas"
+            ]
+          },
+          {
+            "name": "moneda",
+            "type": "string",
+            "description": "Desglose de la partida por `moneda`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "total",
+                "label": "Total"
+              },
+              {
+                "value": "mn",
+                "label": "Moneda nacional (MN)"
+              },
+              {
+                "value": "me",
+                "label": "Moneda extranjera (ME)"
+              },
+              {
+                "value": "cmv",
+                "label": "MN con mantenimiento de valor (CMV)"
+              }
+            ]
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre)."
+          },
+          {
+            "name": "dato",
+            "type": "string",
+            "description": "Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "saldo",
+                "label": "Saldo a fin de periodo"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "mes",
+          "variable",
+          "moneda",
+          "dato"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1989,
+        "fin": 2003,
+        "frecuencia": "mensual"
+      },
+      "x-filas": 1440,
+      "x-notas": [
+        "Monetario, Especializados, FONDESIF y NAFIBO.",
+        "Incluye depósitos restringidos.",
+        "Incluye Cuentas netas de resultados.",
+        "Hasta 1984 las cifras están expresadas en millones de Pesos Bolivianos."
+      ],
+      "x-variables": [
+        {
+          "nombre": "depositos_sector_publico",
+          "rotulo": "Depósitos del sector público",
+          "rotulo_fuente": "1",
+          "tipo": "basica",
+          "valores_moneda": [
+            "total",
+            "mn",
+            "me",
+            "cmv"
+          ]
+        },
+        {
+          "nombre": "depositos_organismos_internacionales",
+          "rotulo": "Depósitos de organismos internacionales",
+          "rotulo_fuente": "5",
+          "tipo": "basica",
+          "valores_moneda": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "obligaciones_exterior_mlp",
+          "rotulo": "Obligaciones con el exterior a mediano y largo plazo",
+          "rotulo_fuente": "6",
+          "tipo": "basica",
+          "valores_moneda": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "otras_cuentas_pasivo",
+          "rotulo": "Otras cuentas de pasivo",
+          "rotulo_fuente": "7",
+          "tipo": "basica",
+          "valores_moneda": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "capital_reservas",
+          "rotulo": "Capital y reservas",
+          "rotulo_fuente": "8",
+          "tipo": "basica",
+          "valores_moneda": [
+            "total"
+          ]
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "total = mn + me + cmv",
+          "entre": "moneda",
+          "comprobada_en": 180,
+          "no_cumple": [],
+          "texto": "Total = Moneda nacional (MN) + Moneda extranjera (ME) + MN con mantenimiento de valor (CMV)"
+        }
+      ]
+    },
+    {
+      "name": "pasivos_1980_2003_anual",
+      "title": "Pasivos del sistema bancario, segunda parte (1980–2003): cifras anuales",
+      "description": "Pasivos del sistema bancario consolidado que no son obligaciones con el sector privado (vea la primera parte): depósitos del sector público por moneda, depósitos de organismos internacionales, obligaciones externas de mediano y largo plazo, otras cuentas y capital y reservas, en miles de bolivianos. Hasta 1988 o 1989 hay un dato por año, a fin de año; después, uno por mes y el promedio del año. Una cifra por año: el saldo a fin de año o el promedio del año, según la columna `dato`.",
+      "path": "pasivos_1980_2003_anual.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3092,
+      "hash": "sha256:a9955d9fb5bc5f80f4d014a009668e6b490495153e31944cce9f871770e869a2",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "depositos_sector_publico",
+              "depositos_organismos_internacionales",
+              "obligaciones_exterior_mlp",
+              "otras_cuentas_pasivo",
+              "capital_reservas"
+            ]
+          },
+          {
+            "name": "moneda",
+            "type": "string",
+            "description": "Desglose de la partida por `moneda`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "total",
+                "label": "Total"
+              },
+              {
+                "value": "mn",
+                "label": "Moneda nacional (MN)"
+              },
+              {
+                "value": "me",
+                "label": "Moneda extranjera (ME)"
+              },
+              {
+                "value": "cmv",
+                "label": "MN con mantenimiento de valor (CMV)"
+              }
+            ]
+          },
+          {
+            "name": "dato",
+            "type": "string",
+            "description": "Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "promedio",
+                "label": "Promedio del año"
+              },
+              {
+                "value": "saldo",
+                "label": "Saldo a fin de periodo"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "moneda",
+          "dato"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1980,
+        "fin": 2003,
+        "frecuencia": "anual"
+      },
+      "x-filas": 200,
+      "x-notas": [
+        "Monetario, Especializados, FONDESIF y NAFIBO.",
+        "Incluye depósitos restringidos.",
+        "Incluye Cuentas netas de resultados.",
+        "Hasta 1984 las cifras están expresadas en millones de Pesos Bolivianos."
+      ],
+      "x-variables": [
+        {
+          "nombre": "depositos_sector_publico",
+          "rotulo": "Depósitos del sector público",
+          "rotulo_fuente": "1",
+          "tipo": "basica",
+          "valores_moneda": [
+            "total",
+            "mn",
+            "me",
+            "cmv"
+          ]
+        },
+        {
+          "nombre": "depositos_organismos_internacionales",
+          "rotulo": "Depósitos de organismos internacionales",
+          "rotulo_fuente": "5",
+          "tipo": "basica",
+          "valores_moneda": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "obligaciones_exterior_mlp",
+          "rotulo": "Obligaciones con el exterior a mediano y largo plazo",
+          "rotulo_fuente": "6",
+          "tipo": "basica",
+          "valores_moneda": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "otras_cuentas_pasivo",
+          "rotulo": "Otras cuentas de pasivo",
+          "rotulo_fuente": "7",
+          "tipo": "basica",
+          "valores_moneda": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "capital_reservas",
+          "rotulo": "Capital y reservas",
+          "rotulo_fuente": "8",
+          "tipo": "basica",
+          "valores_moneda": [
+            "total"
+          ]
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "total = mn + me + cmv",
+          "entre": "moneda",
+          "comprobada_en": 25,
+          "no_cumple": [],
+          "texto": "Total = Moneda nacional (MN) + Moneda extranjera (ME) + MN con mantenimiento de valor (CMV)"
+        }
+      ]
+    },
+    {
+      "name": "pasivos_2004",
+      "title": "Pasivos del sistema bancario, segunda parte (desde 2004)",
+      "description": "Pasivos del sistema bancario consolidado que no son obligaciones con el sector privado (vea la primera parte): depósitos del sector público por moneda, depósitos de organismos internacionales, obligaciones externas de mediano y largo plazo, otras cuentas y capital y reservas, en miles de bolivianos. Hasta 1988 o 1989 hay un dato por año, a fin de año; después, uno por mes y el promedio del año. Las cifras anuales están en la tabla `pasivos_2004_anual`.",
+      "path": "pasivos_2004.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 15224,
+      "hash": "sha256:fd48f5fc2dc500f0f32e99a308f1be2f956017681ecde63e235af2af0cc84dad",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "depositos_sector_publico",
+              "depositos_organismos_internacionales",
+              "obligaciones_exterior_mlp",
+              "otras_cuentas_pasivo",
+              "capital_reservas"
+            ]
+          },
+          {
+            "name": "moneda",
+            "type": "string",
+            "description": "Desglose de la partida por `moneda`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "total",
+                "label": "Total"
+              },
+              {
+                "value": "mn",
+                "label": "Moneda nacional (MN)"
+              },
+              {
+                "value": "me",
+                "label": "Moneda extranjera (ME)"
+              },
+              {
+                "value": "cmv",
+                "label": "MN con mantenimiento de valor (CMV)"
+              },
+              {
+                "value": "ufv",
+                "label": "Unidad de Fomento a la Vivienda (UFV)"
+              }
+            ]
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre)."
+          },
+          {
+            "name": "dato",
+            "type": "string",
+            "description": "Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "saldo",
+                "label": "Saldo a fin de periodo"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "mes",
+          "variable",
+          "moneda",
+          "dato"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2004,
+        "fin": 2025,
+        "frecuencia": "mensual"
+      },
+      "x-filas": 2359,
+      "x-notas": [
+        "Monetario, Especializados, FONDESIF y NAFIBO.",
+        "Incluye depósitos restringidos.",
+        "Incluye Cuentas netas de resultados.",
+        "Hasta 1984 las cifras están expresadas en millones de Pesos Bolivianos."
+      ],
+      "x-variables": [
+        {
+          "nombre": "depositos_sector_publico",
+          "rotulo": "Depósitos del sector público",
+          "rotulo_fuente": "1",
+          "tipo": "basica",
+          "valores_moneda": [
+            "total",
+            "mn",
+            "ufv",
+            "me",
+            "cmv"
+          ]
+        },
+        {
+          "nombre": "depositos_organismos_internacionales",
+          "rotulo": "Depósitos de organismos internacionales",
+          "rotulo_fuente": "6",
+          "tipo": "basica",
+          "valores_moneda": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "obligaciones_exterior_mlp",
+          "rotulo": "Obligaciones con el exterior a mediano y largo plazo",
+          "rotulo_fuente": "7",
+          "tipo": "basica",
+          "valores_moneda": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "otras_cuentas_pasivo",
+          "rotulo": "Otras cuentas de pasivo",
+          "rotulo_fuente": "8",
+          "tipo": "basica",
+          "valores_moneda": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "capital_reservas",
+          "rotulo": "Capital y reservas",
+          "rotulo_fuente": "9",
+          "tipo": "basica",
+          "valores_moneda": [
+            "total"
+          ]
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "total = mn + ufv + me + cmv",
+          "entre": "moneda",
+          "comprobada_en": 264,
+          "no_cumple": [],
+          "texto": "Total = Moneda nacional (MN) + Unidad de Fomento a la Vivienda (UFV) + Moneda extranjera (ME) + MN con mantenimiento de valor (CMV)"
+        }
+      ]
+    },
+    {
+      "name": "pasivos_2004_anual",
+      "title": "Pasivos del sistema bancario, segunda parte (desde 2004): cifras anuales",
+      "description": "Pasivos del sistema bancario consolidado que no son obligaciones con el sector privado (vea la primera parte): depósitos del sector público por moneda, depósitos de organismos internacionales, obligaciones externas de mediano y largo plazo, otras cuentas y capital y reservas, en miles de bolivianos. Hasta 1988 o 1989 hay un dato por año, a fin de año; después, uno por mes y el promedio del año. Una cifra por año: el saldo a fin de año o el promedio del año, según la columna `dato`.",
+      "path": "pasivos_2004_anual.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3262,
+      "hash": "sha256:fa4e2bc5974920ad03898ebde82cb4a43fb384fa9fd29b055a9befe57ad413b1",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "depositos_sector_publico",
+              "depositos_organismos_internacionales",
+              "obligaciones_exterior_mlp",
+              "otras_cuentas_pasivo",
+              "capital_reservas"
+            ]
+          },
+          {
+            "name": "moneda",
+            "type": "string",
+            "description": "Desglose de la partida por `moneda`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "total",
+                "label": "Total"
+              },
+              {
+                "value": "mn",
+                "label": "Moneda nacional (MN)"
+              },
+              {
+                "value": "me",
+                "label": "Moneda extranjera (ME)"
+              },
+              {
+                "value": "cmv",
+                "label": "MN con mantenimiento de valor (CMV)"
+              },
+              {
+                "value": "ufv",
+                "label": "Unidad de Fomento a la Vivienda (UFV)"
+              }
+            ]
+          },
+          {
+            "name": "dato",
+            "type": "string",
+            "description": "Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "promedio",
+                "label": "Promedio del año"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "moneda",
+          "dato"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2004,
+        "fin": 2025,
+        "frecuencia": "anual"
+      },
+      "x-filas": 197,
+      "x-notas": [
+        "Monetario, Especializados, FONDESIF y NAFIBO.",
+        "Incluye depósitos restringidos.",
+        "Incluye Cuentas netas de resultados.",
+        "Hasta 1984 las cifras están expresadas en millones de Pesos Bolivianos."
+      ],
+      "x-variables": [
+        {
+          "nombre": "depositos_sector_publico",
+          "rotulo": "Depósitos del sector público",
+          "rotulo_fuente": "1",
+          "tipo": "basica",
+          "valores_moneda": [
+            "total",
+            "mn",
+            "ufv",
+            "me",
+            "cmv"
+          ]
+        },
+        {
+          "nombre": "depositos_organismos_internacionales",
+          "rotulo": "Depósitos de organismos internacionales",
+          "rotulo_fuente": "6",
+          "tipo": "basica",
+          "valores_moneda": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "obligaciones_exterior_mlp",
+          "rotulo": "Obligaciones con el exterior a mediano y largo plazo",
+          "rotulo_fuente": "7",
+          "tipo": "basica",
+          "valores_moneda": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "otras_cuentas_pasivo",
+          "rotulo": "Otras cuentas de pasivo",
+          "rotulo_fuente": "8",
+          "tipo": "basica",
+          "valores_moneda": [
+            "total"
+          ]
+        },
+        {
+          "nombre": "capital_reservas",
+          "rotulo": "Capital y reservas",
+          "rotulo_fuente": "9",
+          "tipo": "basica",
+          "valores_moneda": [
+            "total"
+          ]
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "total = mn + ufv + me + cmv",
+          "entre": "moneda",
+          "comprobada_en": 22,
+          "no_cumple": [
+            {
+              "anio": 2005,
+              "variable": "depositos_sector_publico",
+              "dato": "promedio",
+              "publicado": 6813133.0,
+              "calculado": 6913405.0,
+              "diferencia": -100272.0
+            }
+          ],
+          "texto": "Total = Moneda nacional (MN) + Unidad de Fomento a la Vivienda (UFV) + Moneda extranjera (ME) + MN con mantenimiento de valor (CMV)"
+        }
+      ]
+    }
+  ]
+}

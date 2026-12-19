@@ -1,0 +1,119 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "adultos_mayores_que_residen_centros_acogida_sexo_tipo_administracion",
+  "title": "Adultos mayores que residen en centros de acogida, por sexo y tipo de administración del centro, según departamento",
+  "description": "Datos de 2024. Desagregado por `departamento`, `sexo`, `medida`.",
+  "keywords": [
+    "social",
+    "proteccion_social",
+    "indicadores_de_proteccion_social"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03070119.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03070119",
+    "area": "social",
+    "subarea": "proteccion_social",
+    "actividad": "INDICADORES DE PROTECCIÓN SOCIAL",
+    "titulo_fuente": "ADULTOS MAYORES QUE RESIDEN EN CENTROS DE ACOGIDA, POR SEXO Y TIPO DE ADMINISTRACIÓN DEL CENTRO, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(2024)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:02Z",
+    "sha256_htm": "0d41884f0ad794c9aa09c0f341f71ca73e9cea0670fe3ff5262738ee0ad7bcb2"
+  },
+  "x-periodo": {
+    "inicio": 2024,
+    "fin": 2024,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "departamento",
+  "x-filas": 120,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `sexo`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas con `departamento` nulo son del ámbito nacional (total o promedio publicado por la fuente); no las sume con las de los departamentos.",
+    "Una fila con `sexo` nulo no distingue esa dimensión: es el total o el promedio de sus categorías."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Mixto de Convenio»",
+      "sql": "select anio, valor\nfrom 'datos/social/proteccion_social/adultos_mayores_que_residen_centros_acogida_sexo_tipo_administracion/datos.parquet'\nwhere departamento is null\n  and sexo is null\n  and medida = 'Mixto de Convenio'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2024",
+      "sql": "select departamento, valor\nfrom 'datos/social/proteccion_social/adultos_mayores_que_residen_centros_acogida_sexo_tipo_administracion/datos.parquet'\nwhere sexo is null\n  and medida = 'Mixto de Convenio'\n  and departamento is not null\n  and anio = 2024\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de la Presidencia - Viceministerio de Igualdad de Oportunidades, Descolonización y Despatriarcalización."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2294,
+      "hash": "sha256:792baa3ca18316c6a7f5510ceb03b59202786a397821245f46845bfc08d5153c",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Sexo: Hombres o Mujeres.",
+            "categories": [
+              "Mujeres",
+              "Hombres"
+            ]
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "Mixto de Convenio",
+              "Público",
+              "Privado",
+              "Total"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

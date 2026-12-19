@@ -1,0 +1,392 @@
+# Origen del alivio de deuda HIPC I, HIPC II, Más allá y MDRI (c01020403). Columnas año × componente.
+# Revisado contra descarga/htm/c01020403.htm.
+
+columnas:
+  tipo: anio_y_dimension
+  nombre: componente
+  renombrar:
+    Interés: Interes
+  etiquetas:
+    Capital: Capital
+    Interes: Interés
+    Total: Total
+tablas:
+- nombre: alivio
+  titulo: Alivio de deuda ejecutado por programa y acreedor
+  descripcion: Alivio de deuda externa ejecutado en los programas HIPC I, HIPC II, Más allá del HIPC y MDRI, por acreedor, en miles de dólares. Cada valor se publica como capital, interés y total.
+  anios:
+  - 1998
+  - 2100
+  dimensiones:
+    programa:
+      hipc1: HIPC I
+      hipc2: HIPC II
+      mas_alla: Más allá del HIPC
+      mdri: MDRI
+      todos: Todos los programas
+  notas:
+  - El BCB no publicó la desagregación por país del Alivio Bilateral, por tanto se actualizó sólo el total Bilaterales.
+  - texto: 'La fuente publica esta fila en negrita bajo el Club de París, pero no entra en su suma: el total del Club de París es la suma de los países listados.'
+    variables:
+    - club_paris_otros
+  filas:
+  - - Multilaterales
+    - multilaterales
+    - Acreedores multilaterales
+    - hipc1
+  - - BID
+    - bid
+    - BID
+    - hipc1
+  - - IDA
+    - ida
+    - IDA
+    - hipc1
+  - - FMI
+    - fmi
+    - FMI
+    - hipc1
+  - - CAF
+    - caf
+    - CAF
+    - hipc1
+  - - Otros
+    - multilaterales_otros
+    - Otros acreedores multilaterales
+    - hipc1
+  - - Bilaterales
+    - bilaterales
+    - Acreedores bilaterales
+    - hipc1
+  - - Club de París
+    - club_paris
+    - Club de París
+    - hipc1
+  - - Alemania
+    - alemania
+    - Alemania
+    - hipc1
+  - - Austria
+    - austria
+    - Austria
+    - hipc1
+  - - Bélgica
+    - belgica
+    - Bélgica
+    - hipc1
+  - - Brasil
+    - brasil
+    - Brasil
+    - hipc1
+  - - Canadá
+    - canada
+    - Canadá
+    - hipc1
+  - - Dinamarca
+    - dinamarca
+    - Dinamarca
+    - hipc1
+  - - España
+    - espana
+    - España
+    - hipc1
+  - - Estados Unidos
+    - estados_unidos
+    - Estados Unidos
+    - hipc1
+  - - Francia
+    - francia
+    - Francia
+    - hipc1
+  - - Holanda
+    - holanda
+    - Holanda
+    - hipc1
+  - - Inglaterra
+    - inglaterra
+    - Inglaterra
+    - hipc1
+  - - Italia
+    - italia
+    - Italia
+    - hipc1
+  - - Japón
+    - japon
+    - Japón
+    - hipc1
+  - - Suecia
+    - suecia
+    - Suecia
+    - hipc1
+  - - Otros
+    - club_paris_otros
+    - Otros acreedores del Club de París
+    - hipc1
+  - - No Club de París
+    - no_club_paris
+    - Fuera del Club de París
+    - hipc1
+  - - China
+    - china
+    - China
+    - hipc1
+  - - Taiwán
+    - taiwan
+    - Taiwán
+    - hipc1
+  - - Total HIPC I
+    - total
+    - Total de alivio
+    - hipc1
+  - - Multilaterales
+    - multilaterales
+    - null
+    - hipc2
+  - - BID
+    - bid
+    - null
+    - hipc2
+  - - IDA
+    - ida
+    - null
+    - hipc2
+  - - FMI
+    - fmi
+    - null
+    - hipc2
+  - - CAF
+    - caf
+    - null
+    - hipc2
+  - - Otros
+    - multilaterales_otros
+    - null
+    - hipc2
+  - - Bilaterales
+    - bilaterales
+    - null
+    - hipc2
+  - - Club de París
+    - club_paris
+    - null
+    - hipc2
+  - - Alemania
+    - alemania
+    - null
+    - hipc2
+  - - Austria
+    - austria
+    - null
+    - hipc2
+  - - Bélgica
+    - belgica
+    - null
+    - hipc2
+  - - Brasil
+    - brasil
+    - null
+    - hipc2
+  - - Canadá
+    - canada
+    - null
+    - hipc2
+  - - Dinamarca
+    - dinamarca
+    - null
+    - hipc2
+  - - España
+    - espana
+    - null
+    - hipc2
+  - - Estados Unidos
+    - estados_unidos
+    - null
+    - hipc2
+  - - Francia
+    - francia
+    - null
+    - hipc2
+  - - Holanda
+    - holanda
+    - null
+    - hipc2
+  - - Inglaterra
+    - inglaterra
+    - null
+    - hipc2
+  - - Italia
+    - italia
+    - null
+    - hipc2
+  - - Japón
+    - japon
+    - null
+    - hipc2
+  - - Suecia
+    - suecia
+    - null
+    - hipc2
+  - - Otros
+    - club_paris_otros
+    - null
+    - hipc2
+  - - No Club de París
+    - no_club_paris
+    - null
+    - hipc2
+  - - China
+    - china
+    - null
+    - hipc2
+  - - Taiwán
+    - taiwan
+    - null
+    - hipc2
+  - - Total HIPC II
+    - total
+    - null
+    - hipc2
+  - - Multilaterales
+    - multilaterales
+    - null
+    - mas_alla
+  - - BID
+    - bid
+    - null
+    - mas_alla
+  - - IDA
+    - ida
+    - null
+    - mas_alla
+  - - FMI
+    - fmi
+    - null
+    - mas_alla
+  - - CAF
+    - caf
+    - null
+    - mas_alla
+  - - Otros
+    - multilaterales_otros
+    - null
+    - mas_alla
+  - - Bilaterales
+    - bilaterales
+    - null
+    - mas_alla
+  - - Club de París
+    - club_paris
+    - null
+    - mas_alla
+  - - Alemania
+    - alemania
+    - null
+    - mas_alla
+  - - Austria
+    - austria
+    - null
+    - mas_alla
+  - - Bélgica
+    - belgica
+    - null
+    - mas_alla
+  - - Brasil
+    - brasil
+    - null
+    - mas_alla
+  - - Canadá
+    - canada
+    - null
+    - mas_alla
+  - - Dinamarca
+    - dinamarca
+    - null
+    - mas_alla
+  - - España
+    - espana
+    - null
+    - mas_alla
+  - - Estados Unidos
+    - estados_unidos
+    - null
+    - mas_alla
+  - - Francia
+    - francia
+    - null
+    - mas_alla
+  - - Holanda
+    - holanda
+    - null
+    - mas_alla
+  - - Inglaterra
+    - inglaterra
+    - null
+    - mas_alla
+  - - Italia
+    - italia
+    - null
+    - mas_alla
+  - - Japón
+    - japon
+    - null
+    - mas_alla
+  - - Suecia
+    - suecia
+    - null
+    - mas_alla
+  - - Otros
+    - club_paris_otros
+    - null
+    - mas_alla
+  - - No Club de París
+    - no_club_paris
+    - null
+    - mas_alla
+  - - China
+    - china
+    - null
+    - mas_alla
+  - - Taiwán
+    - taiwan
+    - null
+    - mas_alla
+  - - Total Más Allá del HIPC
+    - total
+    - null
+    - mas_alla
+  - - Multilaterales
+    - multilaterales
+    - null
+    - mdri
+  - - BID
+    - bid
+    - null
+    - mdri
+  - - IDA
+    - ida
+    - null
+    - mdri
+  - - FMI
+    - fmi
+    - null
+    - mdri
+  - - Total
+    - total
+    - null
+    - mdri
+  - - Total General
+    - total
+    - null
+    - todos
+  identidades:
+  - formula: Total = Capital + Interes
+    entre: componente
+  - multilaterales = bid + ida + fmi + caf + multilaterales_otros
+  - bilaterales = club_paris + no_club_paris
+  - club_paris = alemania + austria + belgica + brasil + canada + dinamarca + espana + estados_unidos + francia + holanda + inglaterra + italia + japon + suecia
+  - no_club_paris = china + taiwan
+  - total = multilaterales + bilaterales
+  - formula: todos = hipc1 + hipc2 + mas_alla + mdri
+    entre: programa
+    donde:
+      variable: total

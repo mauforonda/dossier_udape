@@ -1,0 +1,181 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "numero_estudiantes_educacion_alternativa_sexo_departamento_area_nivel",
+  "title": "Número de estudiantes en educación alternativa por sexo, según departamento, área y nivel",
+  "description": "Datos anuales de 2018 a 2025, en número (según el título). Desagregado por `departamento`, `sexo`, `concepto`.",
+  "keywords": [
+    "social",
+    "educacion",
+    "educacion_alternativa"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03030301.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03030301",
+    "area": "social",
+    "subarea": "educacion",
+    "actividad": "EDUCACIÓN ALTERNATIVA",
+    "titulo_fuente": "NÚMERO DE ESTUDIANTES EN EDUCACIÓN ALTERNATIVA POR SEXO, SEGÚN DEPARTAMENTO, ÁREA Y NIVEL",
+    "detalle_fuente": "(2018 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:52Z",
+    "sha256_htm": "a3a20a88780cabafb9a9e8a5f5501334dd5585436a481cedbf40de0a3350e917"
+  },
+  "x-periodo": {
+    "inicio": 2018,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2025
+    ]
+  },
+  "x-territorio": "departamento",
+  "x-unidades": [
+    "Número (según el título)"
+  ],
+  "x-filas": 1728,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `sexo`, `concepto`, `concepto_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas de total de la fuente que coinciden con la suma de los departamentos se retiraron: obtenga el total sumando.",
+    "Una fila con `sexo` nulo no distingue esa dimensión: es el total o el promedio de sus categorías."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Primaria» (Beni)",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/social/educacion/numero_estudiantes_educacion_alternativa_sexo_departamento_area_nivel/datos.parquet'\nwhere departamento = 'Beni'\n  and sexo is null\n  and concepto_ruta = 'Primaria'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025",
+      "sql": "select departamento, valor\nfrom 'datos/social/educacion/numero_estudiantes_educacion_alternativa_sexo_departamento_area_nivel/datos.parquet'\nwhere sexo is null\n  and concepto_ruta = 'Primaria'\n  and departamento is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/social/educacion/numero_estudiantes_educacion_alternativa_sexo_departamento_area_nivel/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Educación (ME)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    },
+    {
+      "id": "1",
+      "texto": "Primaria abarca aprendizajes básicos y avanzados. Secundaria contempla aprendizajes aplicados, comunes y especializados.",
+      "marca_filas": true
+    },
+    {
+      "id": "2",
+      "texto": "El área técnica comprende al técnico básico, auxiliar y medio.",
+      "marca_filas": true
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 8820,
+      "hash": "sha256:b315fff25837f1329ddec0f1f57971b5016377af33a08b34d892929c78ca3875",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Sexo: Hombres o Mujeres.",
+            "categories": [
+              "Hombres",
+              "Mujeres"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Área Humanística",
+              "Primaria",
+              "Secundaria",
+              "Área Técnica",
+              "Técnico básico",
+              "Técnico auxiliar",
+              "Técnico medio",
+              "Total"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Área Humanística",
+              "Primaria",
+              "Secundaria",
+              "Área Técnica",
+              "Área Técnica > Técnico básico",
+              "Área Técnica > Técnico auxiliar",
+              "Área Técnica > Técnico medio",
+              "Total"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (número (según el título)). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "lineas_moviles_departamento",
+  "title": "Líneas móviles según departamento",
+  "description": "Datos anuales de 2006 a 2025, en número de líneas móviles. Desagregado por `departamento`.",
+  "keywords": [
+    "sectorial",
+    "telecomunicaciones",
+    "actividad_telecomunicaciones"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c02050104.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c02050104",
+    "area": "sectorial",
+    "subarea": "telecomunicaciones",
+    "actividad": "ACTIVIDAD TELECOMUNICACIONES",
+    "titulo_fuente": "LÍNEAS MÓVILES SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(En número de líneas móviles) (2006 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:35Z",
+    "sha256_htm": "b4a60e23105a1449655445d0405dbd047b3e6f590bd367089d0e535a553d828a"
+  },
+  "x-periodo": {
+    "inicio": 2006,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "x-territorio": "departamento",
+  "x-unidades": [
+    "En número de líneas móviles"
+  ],
+  "x-filas": 181,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas con `departamento` nulo son del ámbito nacional (total o promedio publicado por la fuente); no las sume con las de los departamentos."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Beni»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/sectorial/telecomunicaciones/lineas_moviles_departamento/datos.parquet'\nwhere departamento = 'Beni'\n  and es_agregado = false\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025",
+      "sql": "select departamento, valor\nfrom 'datos/sectorial/telecomunicaciones/lineas_moviles_departamento/datos.parquet'\nwhere departamento is not null\n  and anio = 2025\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Autoridad de Regulación y Fiscalización de Telecomunicaciones y Transportes (ATT)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "x-advertencias": [
+    "Algunos totales nacionales no coinciden con la suma de los departamentos; esos se conservan como filas con `departamento` nulo."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2497,
+      "hash": "sha256:aff2b0037d34f503092cf0a9ea094fd6091e0bdacac795b2a3f4ae9e32e504bc",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (en número de líneas móviles). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

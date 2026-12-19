@@ -1,0 +1,178 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "inflacion_doce_meses_general_capitulo_nivel_nacional",
+  "title": "Inflación a doce meses general y por capítulo, a nivel nacional",
+  "description": "Datos mensuales de 1992 a 2008, en porcentaje. Desagregado por `concepto`, `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "precios",
+    "indice_de_precios_al_consumidor_base_1991"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01050108.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01050108",
+    "area": "macroeconomico",
+    "subarea": "precios",
+    "actividad": "ÍNDICE DE PRECIOS AL CONSUMIDOR BASE 1991",
+    "titulo_fuente": "INFLACIÓN A DOCE MESES GENERAL Y POR CAPÍTULO, A NIVEL NACIONAL",
+    "detalle_fuente": "(En porcentaje) (1991 - 2008)",
+    "actualizado_en_fuente": "2024-10-30",
+    "descargado": "2026-11-29T18:48:14Z",
+    "sha256_htm": "653b3fefa79db9ae5813c2b5d3f291b4219850aabdde76bb4ace6066f3d1e138"
+  },
+  "x-periodo": {
+    "inicio": 1992,
+    "fin": 2008,
+    "frecuencia": "mensual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En porcentaje"
+  ],
+  "x-filas": 2250,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `serie`, `anio`, `mes`, `concepto`, `concepto_ruta`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "La unidad es relativa (porcentaje, índice, tasa, precio o promedio): no sume los valores entre filas.",
+    "Una fila con `mes` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «ÍNDICE GENERAL NACIONAL»",
+      "sql": "select anio, mes, valor\nfrom 'datos/macroeconomico/precios/inflacion_doce_meses_general_capitulo_nivel_nacional/datos.parquet'\nwhere serie = '1'\n  and concepto_ruta = 'ÍNDICE GENERAL NACIONAL'\n  and medida is null\n  and es_agregado = true\n  and mes is not null\norder by anio, mes;"
+    },
+    {
+      "titulo": "Comparar por `concepto_ruta` en 2008, mes 3",
+      "sql": "select concepto_ruta, valor\nfrom 'datos/macroeconomico/precios/inflacion_doce_meses_general_capitulo_nivel_nacional/datos.parquet'\nwhere serie = '1'\n  and medida is null\n  and not es_agregado\n  and concepto_ruta is not null\n  and anio = 2008\n  and mes = 3\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/macroeconomico/precios/inflacion_doce_meses_general_capitulo_nivel_nacional/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Instituto Nacional de Estadística (INE)."
+  ],
+  "x-notas": [
+    {
+      "id": "1.1",
+      "texto": "Las ponderaciones de los capítulos para los años 1988 a 1991 son con base en 1966, a partir de 1992 rige la base 1991.",
+      "marca_filas": true
+    },
+    {
+      "id": "1.2",
+      "texto": "Datos hasta marzo 2008 debido a cambio de año base del IPC.",
+      "marca_filas": true
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 10471,
+      "hash": "sha256:cbfbcbe759969a44d705b59315dae520cc5f2e4b215b154a663be69e416af497",
+      "schema": {
+        "fields": [
+          {
+            "name": "serie",
+            "type": "string",
+            "description": "Serie con cifras distintas para los mismos periodos (cambio de base o metodología). Elija una sola serie. serie 1: bloques de 1991-2008; serie 2: bloques de 2003-2005.",
+            "categories": [
+              "1",
+              "2"
+            ]
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "ÍNDICE GENERAL NACIONAL",
+              "ALIMENTOS Y BEBIDAS",
+              "VESTIDOS Y CALZADOS",
+              "VIVIENDA",
+              "EQUIPAMIENTO Y FUNCNTO. DEL HOGAR",
+              "SALUD",
+              "TRANSPORTE Y COMUNICACIÓN",
+              "EDUCACIÓN",
+              "ESPARCIMIENTO Y CULTURA",
+              "BIENES Y SERVICIOS DIVERSOS"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "ÍNDICE GENERAL NACIONAL",
+              "jun.-05 > ÍNDICE GENERAL NACIONAL",
+              "ÍNDICE GENERAL NACIONAL > ALIMENTOS Y BEBIDAS",
+              "jun.-05 > ÍNDICE GENERAL NACIONAL > ALIMENTOS Y BEBIDAS",
+              "ÍNDICE GENERAL NACIONAL > VESTIDOS Y CALZADOS",
+              "jun.-05 > ÍNDICE GENERAL NACIONAL > VESTIDOS Y CALZADOS",
+              "ÍNDICE GENERAL NACIONAL > VIVIENDA",
+              "jun.-05 > ÍNDICE GENERAL NACIONAL > VIVIENDA",
+              "ÍNDICE GENERAL NACIONAL > EQUIPAMIENTO Y FUNCNTO. DEL HOGAR",
+              "jun.-05 > ÍNDICE GENERAL NACIONAL > EQUIPAMIENTO Y FUNCNTO. DEL HOGAR",
+              "ÍNDICE GENERAL NACIONAL > SALUD",
+              "jun.-05 > ÍNDICE GENERAL NACIONAL > SALUD",
+              "ÍNDICE GENERAL NACIONAL > TRANSPORTE Y COMUNICACIÓN",
+              "jun.-05 > ÍNDICE GENERAL NACIONAL > TRANSPORTE Y COMUNICACIÓN",
+              "ÍNDICE GENERAL NACIONAL > EDUCACIÓN",
+              "jun.-05 > ÍNDICE GENERAL NACIONAL > EDUCACIÓN",
+              "ÍNDICE GENERAL NACIONAL > ESPARCIMIENTO Y CULTURA",
+              "jun.-05 > ÍNDICE GENERAL NACIONAL > ESPARCIMIENTO Y CULTURA",
+              "ÍNDICE GENERAL NACIONAL > BIENES Y SERVICIOS DIVERSOS",
+              "jun.-05 > ÍNDICE GENERAL NACIONAL > BIENES Y SERVICIOS DIVERSOS"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "POND."
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en porcentaje). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

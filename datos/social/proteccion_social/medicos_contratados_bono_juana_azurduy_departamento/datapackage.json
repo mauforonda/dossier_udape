@@ -1,0 +1,95 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "medicos_contratados_bono_juana_azurduy_departamento",
+  "title": "Médicos contratados por el bono Juana Azurduy, según departamento",
+  "description": "Datos anuales de 2010 a 2025. Desagregado por `departamento`.",
+  "keywords": [
+    "social",
+    "proteccion_social",
+    "indicadores_de_proteccion_social"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03070104.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03070104",
+    "area": "social",
+    "subarea": "proteccion_social",
+    "actividad": "INDICADORES DE PROTECCIÓN SOCIAL",
+    "titulo_fuente": "MÉDICOS CONTRATADOS POR EL BONO JUANA AZURDUY, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(2010 - 2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:02Z",
+    "sha256_htm": "749f298517b175db7bafdf8089ff04d284bf0985180755229b3eecf508ed984d"
+  },
+  "x-periodo": {
+    "inicio": 2010,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "departamento",
+  "x-filas": 144,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Las filas de total de la fuente que coinciden con la suma de los departamentos se retiraron: obtenga el total sumando."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Beni»",
+      "sql": "select anio, valor\nfrom 'datos/social/proteccion_social/medicos_contratados_bono_juana_azurduy_departamento/datos.parquet'\nwhere departamento = 'Beni'\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025",
+      "sql": "select departamento, valor\nfrom 'datos/social/proteccion_social/medicos_contratados_bono_juana_azurduy_departamento/datos.parquet'\nwhere departamento is not null\n  and anio = 2025\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Salud y Deportes (MSD)."
+  ],
+  "x-notas-generales": [
+    "Nota: Gestión 2010 al 2012 - Consultores en Línea; Gestión 2013 a 2025 - Personal Permanente (Item)."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 1425,
+      "hash": "sha256:67c1941b9aadc3344251b45a63f2a3a6194b0cc613b12ac85eca2ca51a2baf2f",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          }
+        ]
+      }
+    }
+  ]
+}

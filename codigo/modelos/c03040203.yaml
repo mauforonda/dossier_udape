@@ -1,0 +1,60 @@
+# Programa SAFCI-Mi Salud: número de atenciones por lugar de atención y departamento (c03040203).
+# Revisado contra descarga/htm/c03040203.htm. Los títulos de sección (lugar de atención) están en la columna 5.
+
+tablas:
+- nombre: atenciones
+  titulo: Programa SAFCI-Mi Salud, atenciones por lugar de atención y departamento
+  descripcion: 'Número de atenciones del programa SAFCI-Mi Salud por departamento, en consultorio y en domicilio (visita familiar).'
+  anios: [2013, 2100]
+  dimensiones:
+    lugar:
+      consultorio: Atención en consultorio
+      domicilio: Atención en domicilio (visita familiar)
+      total: Total
+    departamento:
+      chuquisaca: Chuquisaca
+      la_paz: La Paz
+      cochabamba: Cochabamba
+      oruro: Oruro
+      potosi: Potosí
+      tarija: Tarija
+      santa_cruz: Santa Cruz
+      beni: Beni
+      pando: Pando
+      total: Total
+  filas:
+  - ['Chuquisaca', atenciones, 'Número de atenciones', consultorio, chuquisaca]
+  - ['La Paz', atenciones, null, consultorio, la_paz]
+  - ['Cochabamba', atenciones, null, consultorio, cochabamba]
+  - ['Oruro', atenciones, null, consultorio, oruro]
+  - ['Potosí', atenciones, null, consultorio, potosi]
+  - ['Tarija', atenciones, null, consultorio, tarija]
+  - ['Santa Cruz', atenciones, null, consultorio, santa_cruz]
+  - ['Beni', atenciones, null, consultorio, beni]
+  - ['Pando', atenciones, null, consultorio, pando]
+  - ['Total', atenciones, null, consultorio, total]
+  - ['Chuquisaca', atenciones, null, domicilio, chuquisaca]
+  - ['La Paz', atenciones, null, domicilio, la_paz]
+  - ['Cochabamba', atenciones, null, domicilio, cochabamba]
+  - ['Oruro', atenciones, null, domicilio, oruro]
+  - ['Potosí', atenciones, null, domicilio, potosi]
+  - ['Tarija', atenciones, null, domicilio, tarija]
+  - ['Santa Cruz', atenciones, null, domicilio, santa_cruz]
+  - ['Beni', atenciones, null, domicilio, beni]
+  - ['Pando', atenciones, null, domicilio, pando]
+  - ['Total', atenciones, null, domicilio, total]
+  - ['Chuquisaca', atenciones, null, total, chuquisaca]
+  - ['La Paz', atenciones, null, total, la_paz]
+  - ['Cochabamba', atenciones, null, total, cochabamba]
+  - ['Oruro', atenciones, null, total, oruro]
+  - ['Potosí', atenciones, null, total, potosi]
+  - ['Tarija', atenciones, null, total, tarija]
+  - ['Santa Cruz', atenciones, null, total, santa_cruz]
+  - ['Beni', atenciones, null, total, beni]
+  - ['Pando', atenciones, null, total, pando]
+  - ['Total', atenciones, null, total, total]
+  identidades:
+  - formula: total = consultorio + domicilio
+    entre: lugar
+  - formula: total = chuquisaca + la_paz + cochabamba + oruro + potosi + tarija + santa_cruz + beni + pando
+    entre: departamento

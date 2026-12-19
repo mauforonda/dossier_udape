@@ -1,0 +1,114 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "agregados_monetarios__miles_bs",
+  "title": "Agregados monetarios",
+  "description": "Datos mensuales de 1990 a 2025, en miles de bolivianos. Desagregado por `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "monetario",
+    "base_y_variables_monetarias"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01040103.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01040103",
+    "area": "macroeconomico",
+    "subarea": "monetario",
+    "actividad": "BASE Y VARIABLES MONETARIAS",
+    "titulo_fuente": "AGREGADOS MONETARIOS",
+    "detalle_fuente": "(En miles de bolivianos) (1990 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:05Z",
+    "sha256_htm": "3bfd6d09b10342b307367a0c413570069d0c17c5a335a35a453922135821a3c4"
+  },
+  "x-periodo": {
+    "inicio": 1990,
+    "fin": 2025,
+    "frecuencia": "mensual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En miles de bolivianos"
+  ],
+  "x-filas": 3743,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `mes`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Una fila con `mes` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «M1»",
+      "sql": "select anio, mes, valor\nfrom 'datos/macroeconomico/monetario/agregados_monetarios__miles_bs/datos.parquet'\nwhere medida = 'M1'\n  and es_agregado = false\n  and mes is not null\norder by anio, mes;"
+    },
+    {
+      "titulo": "Comparar por `medida` en 2025, mes 12",
+      "sql": "select medida, valor\nfrom 'datos/macroeconomico/monetario/agregados_monetarios__miles_bs/datos.parquet'\nwhere es_agregado = false\n  and medida is not null\n  and anio = 2025\n  and mes = 12\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Banco Central de Bolivia (BCB)."
+  ],
+  "x-notas-generales": [
+    "M1 = C + Dmn + Dufv",
+    "M'1 = C + Dmn + Dme + Dmv + Dufv",
+    "M2 = C + Dmn + Amn + Aufv",
+    "M'2 = C + Dmn + Dme + Dmv + Dufv + Amn + Ame + Amv + Aufv",
+    "M3 = C + Dmn + Dufv + Amn + Aufv +Pmn + Pufv + Omn + Oufv",
+    "M'3 = C + Dmn + Dme + Dmv + Dufv + Amn + Ame + Amv + Aufv + Pmn + Pufv + Pme + Pmv + Omn + Ome + Omv + Oufv",
+    "M'4 = C + Dmn + Dme + Dmv + Dufv + Amn + Ame + Amv + Aufv + Pmn + Pufv + Pme + Pmv + Omn + Ome + Omv + Oufv + TPmn + TPme + TPmv +TPufv"
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 19921,
+      "hash": "sha256:34edeb2d7dd93da86edac4dbe44afb5163ade26bb209a2815212b9630888ad56",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "M1",
+              "M´1",
+              "M2",
+              "M´2",
+              "M3",
+              "M´3",
+              "M4",
+              "M´4"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (en miles de bolivianos). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

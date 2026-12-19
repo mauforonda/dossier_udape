@@ -1,0 +1,109 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "matricula_total_universidades_indigenas_bolivianas_comunitarias",
+  "title": "Matricula total en universidades indígenas bolivianas comunitarias interculturales productivas (UNIBOL), según universidad y sexo",
+  "description": "Datos anuales de 2009 a 2025. Desagregado por `sexo`, `concepto`.",
+  "keywords": [
+    "social",
+    "educacion",
+    "educacion_superior"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03030511.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03030511",
+    "area": "social",
+    "subarea": "educacion",
+    "actividad": "EDUCACIÓN SUPERIOR",
+    "titulo_fuente": "MATRICULA TOTAL EN UNIVERSIDADES INDÍGENAS BOLIVIANAS COMUNITARIAS INTERCULTURALES PRODUCTIVAS (UNIBOL), SEGÚN UNIVERSIDAD Y SEXO",
+    "detalle_fuente": "(2009 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:53Z",
+    "sha256_htm": "f5cc7ce307704d9818aa652e6e6ed0e37840d115ada913a985a3bfe20551f8ed"
+  },
+  "x-periodo": {
+    "inicio": 2009,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-filas": 204,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `sexo`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Una fila con `sexo` nulo no distingue esa dimensión: es el total o el promedio de sus categorías."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Aymara \"Tupak Katari\"»",
+      "sql": "select anio, valor\nfrom 'datos/social/educacion/matricula_total_universidades_indigenas_bolivianas_comunitarias/datos.parquet'\nwhere sexo is null\n  and concepto = 'Aymara \"Tupak Katari\"'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/educacion/matricula_total_universidades_indigenas_bolivianas_comunitarias/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Educación (ME)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "La serie incluye información preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2400,
+      "hash": "sha256:62d107a25bdbcbe570034beea3028937789771fb571dd2417e8ab404678d377c",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Sexo: Hombres o Mujeres.",
+            "categories": [
+              "Hombres",
+              "Mujeres"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Quechua \"Casimiro Huanca\"",
+              "Guaraní y pueblos de tierras bajas \"Apiaguaiki Tüpa\"",
+              "Aymara \"Tupak Katari\"",
+              "Total"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,722 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "instituciones_financieras_desarrollo_estados_financieros",
+  "title": "Instituciones financieras de desarrollo - estados financieros",
+  "description": "Datos de 2014 a 2025, en miles de bolivianos. Cuadro contable en dos tablas, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "financiero",
+    "instituciones_financieras_de_desarrollo_ifds"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01060405.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01060405",
+    "area": "macroeconomico",
+    "subarea": "financiero",
+    "actividad": "INSTITUCIONES FINANCIERAS DE DESARROLLO (IFD’S)",
+    "titulo_fuente": "INSTITUCIONES FINANCIERAS DE DESARROLLO - ESTADOS FINANCIEROS",
+    "detalle_fuente": "(En miles de bolivianos) (2014 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:24Z",
+    "sha256_htm": "6441cc4cae690889a22d8adbdbe99b87de533976505d78202040b93760b43c54"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En miles de bolivianos"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Asociación de Instituciones Financieras de Desarrollo (FINRURAL)."
+  ],
+  "x-notas-generales": [
+    "En 06.2023 la Fundación Pro Mujer IFD concretó la compra de cartera con Sembrar Sartawi IFD por un valor total de Bs 30.8 millones. Para efectos contables, con relación al precio pactado y de acuerdo al esquema del manual de cuentas de ASFI, se tiene registrada una 'ganancia pendiente de realización' que al cierre de septiembre representa Bs 2 millones. Estas ganancias pendientes de realización irán disminuyendo mensualmente conforme vayan ocurriendo los pagos de los créditos de este stock de cartera que fue adquirida de Sembrar Sartawi.",
+    "Nota: La información corresponde al 31 de diciembre de cada año."
+  ],
+  "x-modelo": "codigo/modelos/c01060405.yaml",
+  "x-periodo": {
+    "inicio": 2014,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-filas": 624,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-advertencias": [
+    "En «Estado de situación patrimonial», la relación Pasivo = Obligaciones con el público + Obligaciones con instituciones fiscales + Obligaciones con bancos y entidades de financiamiento + Obligaciones con empresas con participación estatal + Otras cuentas por pagar + Previsiones + Títulos de deuda en circulación + Obligaciones subordinadas no se cumple en 2018, 2022 y 2023. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Estado de situación patrimonial», la relación Activo = Pasivo + patrimonio no se cumple en 2014 y 2015. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Estado de resultados», la relación Resultado neto antes de ajustes de gestiones anteriores = Resultado después de ajuste por diferencia de cambio + Ingresos (gastos) extraordinarios no se cumple en 2018. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Estado de resultados», la relación Resultado antes de impuestos y ajuste por inflación = Resultado neto antes de ajustes de gestiones anteriores + Ingresos (gastos) de gestiones anteriores no se cumple en 2018. Es una diferencia de la fuente; el paquete conserva los valores publicados."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Activo» en la tabla «Estado de situación patrimonial»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/financiero/instituciones_financieras_desarrollo_estados_financieros/situacion_patrimonial.parquet'\nwhere variable = 'activo'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Activo = Disponibilidades + Inversiones temporarias + Cartera + Otras cuentas por cobrar + Bienes realizables + Inversiones permanentes + Bienes de uso + Otros activos",
+      "sql": "with t as (\n  pivot (select anio, variable, valor\n         from 'datos/macroeconomico/financiero/instituciones_financieras_desarrollo_estados_financieros/situacion_patrimonial.parquet')\n  on variable using first(valor)\n)\nselect anio, activo as publicado, disponibilidades + inversiones_temporarias + cartera + otras_cuentas_cobrar + bienes_realizables + inversiones_permanentes + bienes_uso + otros_activos as calculado\nfrom t\norder by anio;"
+    },
+    {
+      "titulo": "Serie de «Ingresos financieros» en la tabla «Estado de resultados»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/financiero/instituciones_financieras_desarrollo_estados_financieros/estado_resultados.parquet'\nwhere variable = 'ingresos_financieros'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Resultado financiero bruto = Ingresos financieros + Gastos financieros (negativo)",
+      "sql": "with t as (\n  pivot (select anio, variable, valor\n         from 'datos/macroeconomico/financiero/instituciones_financieras_desarrollo_estados_financieros/estado_resultados.parquet')\n  on variable using first(valor)\n)\nselect anio, resultado_financiero_bruto as publicado, ingresos_financieros + gastos_financieros as calculado\nfrom t\norder by anio;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "situacion_patrimonial",
+      "title": "Estado de situación patrimonial",
+      "description": "Activo, pasivo y patrimonio al cierre de cada año. La previsión para incobrabilidad se publica con signo negativo y se suma.",
+      "path": "situacion_patrimonial.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3514,
+      "hash": "sha256:5056d7e3c02b5af4a7bf9930db0606dd1375f329d2e44928e52ee01aac9d92d7",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "activo",
+              "disponibilidades",
+              "inversiones_temporarias",
+              "cartera",
+              "cartera_vigente",
+              "cartera_vencida",
+              "cartera_ejecucion",
+              "productos_devengados_cartera",
+              "prevision_incobrabilidad",
+              "otras_cuentas_cobrar",
+              "bienes_realizables",
+              "inversiones_permanentes",
+              "bienes_uso",
+              "otros_activos",
+              "pasivo",
+              "obligaciones_publico",
+              "obligaciones_instituciones_fiscales",
+              "obligaciones_bancos",
+              "obligaciones_empresas_estatales",
+              "otras_cuentas_pagar",
+              "previsiones",
+              "titulos_deuda_circulacion",
+              "obligaciones_subordinadas",
+              "patrimonio",
+              "capital_social",
+              "aportes_no_capitalizados",
+              "ajustes_patrimonio",
+              "reservas",
+              "resultados_acumulados",
+              "pasivo_patrimonio"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2014,
+        "fin": 2025,
+        "frecuencia": "anual"
+      },
+      "x-filas": 360,
+      "x-variables": [
+        {
+          "nombre": "activo",
+          "rotulo": "Activo",
+          "rotulo_fuente": "ACTIVO",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "disponibilidades",
+          "rotulo": "Disponibilidades",
+          "rotulo_fuente": "DISPONIBILIDADES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "inversiones_temporarias",
+          "rotulo": "Inversiones temporarias",
+          "rotulo_fuente": "INVERSIONES TEMPORARIAS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cartera",
+          "rotulo": "Cartera",
+          "rotulo_fuente": "CARTERA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cartera_vigente",
+          "rotulo": "Cartera vigente",
+          "rotulo_fuente": "CARTERA VIGENTE",
+          "tipo": "parcial",
+          "parte_de": "cartera"
+        },
+        {
+          "nombre": "cartera_vencida",
+          "rotulo": "Cartera vencida",
+          "rotulo_fuente": "CARTERA VENCIDA",
+          "tipo": "parcial",
+          "parte_de": "cartera"
+        },
+        {
+          "nombre": "cartera_ejecucion",
+          "rotulo": "Cartera en ejecución",
+          "rotulo_fuente": "CARTERA EN EJECUCIÓN",
+          "tipo": "parcial",
+          "parte_de": "cartera"
+        },
+        {
+          "nombre": "productos_devengados_cartera",
+          "rotulo": "Productos devengados por cobrar de la cartera",
+          "rotulo_fuente": "PRODUCTOS DEVENGADOS POR COBRAR CARTERA",
+          "tipo": "parcial",
+          "parte_de": "cartera"
+        },
+        {
+          "nombre": "prevision_incobrabilidad",
+          "rotulo": "Previsión para incobrabilidad de cartera (negativo)",
+          "rotulo_fuente": "(PREVISIÓN PARA INCOBRABILIDAD DE CARTERA)",
+          "tipo": "parcial",
+          "parte_de": "cartera"
+        },
+        {
+          "nombre": "otras_cuentas_cobrar",
+          "rotulo": "Otras cuentas por cobrar",
+          "rotulo_fuente": "OTRAS CUENTAS POR COBRAR",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bienes_realizables",
+          "rotulo": "Bienes realizables",
+          "rotulo_fuente": "BIENES REALIZABLES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "inversiones_permanentes",
+          "rotulo": "Inversiones permanentes",
+          "rotulo_fuente": "INVERSIONES PERMANENTES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bienes_uso",
+          "rotulo": "Bienes de uso",
+          "rotulo_fuente": "BIENES DE USO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otros_activos",
+          "rotulo": "Otros activos",
+          "rotulo_fuente": "OTROS ACTIVOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "pasivo",
+          "rotulo": "Pasivo",
+          "rotulo_fuente": "PASIVO",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "obligaciones_publico",
+          "rotulo": "Obligaciones con el público",
+          "rotulo_fuente": "OBLIGACIONES CON EL PÚBLICO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "obligaciones_instituciones_fiscales",
+          "rotulo": "Obligaciones con instituciones fiscales",
+          "rotulo_fuente": "OBLIGACIONES CON INSTITUCIONES FISCALES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "obligaciones_bancos",
+          "rotulo": "Obligaciones con bancos y entidades de financiamiento",
+          "rotulo_fuente": "OBLIGACIONES CON BANCOS Y ENTIDADES DE FINANCIAMIENTO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "obligaciones_empresas_estatales",
+          "rotulo": "Obligaciones con empresas con participación estatal",
+          "rotulo_fuente": "OBLIGACIONES CON EMPRESAS CON PARTICIPACIÓN ESTATAL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otras_cuentas_pagar",
+          "rotulo": "Otras cuentas por pagar",
+          "rotulo_fuente": "OTRAS CUENTAS POR PAGAR",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "previsiones",
+          "rotulo": "Previsiones",
+          "rotulo_fuente": "PREVISIONES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "titulos_deuda_circulacion",
+          "rotulo": "Títulos de deuda en circulación",
+          "rotulo_fuente": "TÍTULOS DE DEUDA EN CIRCULACIÓN",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "obligaciones_subordinadas",
+          "rotulo": "Obligaciones subordinadas",
+          "rotulo_fuente": "OBLIGACIONES SUBORDINADAS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "patrimonio",
+          "rotulo": "Patrimonio",
+          "rotulo_fuente": "PATRIMONIO",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "capital_social",
+          "rotulo": "Capital social",
+          "rotulo_fuente": "CAPITAL SOCIAL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "aportes_no_capitalizados",
+          "rotulo": "Aportes no capitalizados",
+          "rotulo_fuente": "APORTES NO CAPITALIZADOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ajustes_patrimonio",
+          "rotulo": "Ajustes al patrimonio",
+          "rotulo_fuente": "AJUSTES AL PATRIMONIO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "reservas",
+          "rotulo": "Reservas",
+          "rotulo_fuente": "RESERVAS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "resultados_acumulados",
+          "rotulo": "Resultados acumulados",
+          "rotulo_fuente": "RESULTADOS ACUMULADOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "pasivo_patrimonio",
+          "rotulo": "Pasivo + patrimonio",
+          "rotulo_fuente": "PASIVO + PATRIMONIO",
+          "tipo": "compuesta"
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "activo = disponibilidades + inversiones_temporarias + cartera + otras_cuentas_cobrar + bienes_realizables + inversiones_permanentes + bienes_uso + otros_activos",
+          "comprobada_en": 12,
+          "no_cumple": [],
+          "texto": "Activo = Disponibilidades + Inversiones temporarias + Cartera + Otras cuentas por cobrar + Bienes realizables + Inversiones permanentes + Bienes de uso + Otros activos"
+        },
+        {
+          "formula": "pasivo = obligaciones_publico + obligaciones_instituciones_fiscales + obligaciones_bancos + obligaciones_empresas_estatales + otras_cuentas_pagar + previsiones + titulos_deuda_circulacion + obligaciones_subordinadas",
+          "comprobada_en": 12,
+          "no_cumple": [
+            {
+              "anio": 2018,
+              "publicado": 4303495.0,
+              "calculado": 4269685.0,
+              "diferencia": 33810.0
+            },
+            {
+              "anio": 2022,
+              "publicado": 9016444.0,
+              "calculado": 9014147.0,
+              "diferencia": 2297.0
+            },
+            {
+              "anio": 2023,
+              "publicado": 9039528.0,
+              "calculado": 8729377.0,
+              "diferencia": 310151.0
+            }
+          ],
+          "texto": "Pasivo = Obligaciones con el público + Obligaciones con instituciones fiscales + Obligaciones con bancos y entidades de financiamiento + Obligaciones con empresas con participación estatal + Otras cuentas por pagar + Previsiones + Títulos de deuda en circulación + Obligaciones subordinadas"
+        },
+        {
+          "formula": "patrimonio = capital_social + aportes_no_capitalizados + ajustes_patrimonio + reservas + resultados_acumulados",
+          "comprobada_en": 12,
+          "no_cumple": [],
+          "texto": "Patrimonio = Capital social + Aportes no capitalizados + Ajustes al patrimonio + Reservas + Resultados acumulados"
+        },
+        {
+          "formula": "pasivo_patrimonio = pasivo + patrimonio",
+          "comprobada_en": 12,
+          "no_cumple": [],
+          "texto": "Pasivo + patrimonio = Pasivo + Patrimonio"
+        },
+        {
+          "formula": "activo = pasivo_patrimonio",
+          "comprobada_en": 12,
+          "no_cumple": [
+            {
+              "anio": 2014,
+              "publicado": 4480431.0,
+              "calculado": 4514166.0,
+              "diferencia": -33735.0
+            },
+            {
+              "anio": 2015,
+              "publicado": 4666463.0,
+              "calculado": 4706532.0,
+              "diferencia": -40069.0
+            }
+          ],
+          "texto": "Activo = Pasivo + patrimonio"
+        }
+      ],
+      "x-partes": [
+        {
+          "parte": "cartera_vigente",
+          "de": "cartera",
+          "texto": "«Cartera vigente» es parte de «Cartera»"
+        },
+        {
+          "parte": "cartera_vencida",
+          "de": "cartera",
+          "texto": "«Cartera vencida» es parte de «Cartera»"
+        },
+        {
+          "parte": "cartera_ejecucion",
+          "de": "cartera",
+          "texto": "«Cartera en ejecución» es parte de «Cartera»"
+        },
+        {
+          "parte": "productos_devengados_cartera",
+          "de": "cartera",
+          "texto": "«Productos devengados por cobrar de la cartera» es parte de «Cartera»"
+        },
+        {
+          "parte": "prevision_incobrabilidad",
+          "de": "cartera",
+          "texto": "«Previsión para incobrabilidad de cartera (negativo)» es parte de «Cartera»"
+        }
+      ]
+    },
+    {
+      "name": "estado_resultados",
+      "title": "Estado de resultados",
+      "description": "Resultados de la gestión en cadena: cada resultado es el anterior más los ingresos y menos los gastos. Los gastos se publican con signo negativo, así que las fórmulas suman.",
+      "path": "estado_resultados.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2973,
+      "hash": "sha256:773d829357031cf21f19eac69b692d531e5ca71ee2f0602b58ec2e1431a4450a",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "ingresos_financieros",
+              "gastos_financieros",
+              "resultado_financiero_bruto",
+              "otros_ingresos_operativos",
+              "otros_gastos_operativos",
+              "resultado_operacion_bruto",
+              "recuperacion_activos_financieros",
+              "cargos_incobrabilidad",
+              "resultado_despues_incobrables",
+              "gastos_administracion",
+              "resultado_operacion_neto",
+              "abonos_diferencia_cambio",
+              "cargos_diferencia_cambio",
+              "resultado_despues_diferencia_cambio",
+              "extraordinarios",
+              "resultado_antes_gestiones_anteriores",
+              "gestiones_anteriores",
+              "resultado_antes_impuestos_inflacion",
+              "ajuste_inflacion",
+              "resultado_antes_impuestos",
+              "impuesto_utilidades",
+              "resultado_neto_gestion"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2014,
+        "fin": 2025,
+        "frecuencia": "anual"
+      },
+      "x-filas": 264,
+      "x-variables": [
+        {
+          "nombre": "ingresos_financieros",
+          "rotulo": "Ingresos financieros",
+          "rotulo_fuente": "(+) INGRESOS FINANCIEROS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_financieros",
+          "rotulo": "Gastos financieros (negativo)",
+          "rotulo_fuente": "(-) GASTOS FINANCIEROS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "resultado_financiero_bruto",
+          "rotulo": "Resultado financiero bruto",
+          "rotulo_fuente": "(=)RESULTADO FINANCIERO BRUTO",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "otros_ingresos_operativos",
+          "rotulo": "Otros ingresos operativos",
+          "rotulo_fuente": "(+) OTROS INGRESOS OPERATIVOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otros_gastos_operativos",
+          "rotulo": "Otros gastos operativos (negativo)",
+          "rotulo_fuente": "(-) OTROS GASTOS OPERATIVOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "resultado_operacion_bruto",
+          "rotulo": "Resultado de operación bruto",
+          "rotulo_fuente": "(=)RESULTADO DE OPERACIÓN BRUTO",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "recuperacion_activos_financieros",
+          "rotulo": "Recuperación de activos financieros",
+          "rotulo_fuente": "(+) RECUPERACIÓN DE ACTIVOS FINANCIEROS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cargos_incobrabilidad",
+          "rotulo": "Cargos por incobrabilidad y desvalorización de activos financieros (negativo)",
+          "rotulo_fuente": "(-) CARGOS POR INCOBRABILIDAD Y DESVALORIZACIÓN DE ACTIVOS FINANCIEROS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "resultado_despues_incobrables",
+          "rotulo": "Resultado de operación después de incobrables",
+          "rotulo_fuente": "(=)RESULTADO DE OPERACIÓN DESPUÉS DE INCOBRABLES",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "gastos_administracion",
+          "rotulo": "Gastos de administración (negativo)",
+          "rotulo_fuente": "(-) GASTOS DE ADMINISTRACIÓN",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "resultado_operacion_neto",
+          "rotulo": "Resultado de operación neto",
+          "rotulo_fuente": "(=)RESULTADO DE OPERACIÓN NETO",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "abonos_diferencia_cambio",
+          "rotulo": "Abonos por diferencia de cambio y mantenimiento de valor",
+          "rotulo_fuente": "(+) ABONOS POR DIFERENCIA DE CAMBIO Y MANTENIMIENTO DE VALOR",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cargos_diferencia_cambio",
+          "rotulo": "Cargos por diferencia de cambio y mantenimiento de valor",
+          "rotulo_fuente": "(-) CARGOS POR DIFERENCIA DE CAMBIO Y MANTENIMIENTO DE VALOR",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "resultado_despues_diferencia_cambio",
+          "rotulo": "Resultado después de ajuste por diferencia de cambio",
+          "rotulo_fuente": "(=)RESULTADO DESPUÉS DE AJUSTE POR DIF. DE CAMBIO Y MANTENIM. DE VALOR",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "extraordinarios",
+          "rotulo": "Ingresos (gastos) extraordinarios",
+          "rotulo_fuente": "(+/-) Ingresos (gastos) extraordinarios",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "resultado_antes_gestiones_anteriores",
+          "rotulo": "Resultado neto antes de ajustes de gestiones anteriores",
+          "rotulo_fuente": "(=)RESULTADO NETO DEL EJERCICIO ANTES DE AJUSTES DE GESTIONES ANTERIORES",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "gestiones_anteriores",
+          "rotulo": "Ingresos (gastos) de gestiones anteriores",
+          "rotulo_fuente": "(+/-) Ingresos (gastos) de gestiones anteriores",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "resultado_antes_impuestos_inflacion",
+          "rotulo": "Resultado antes de impuestos y ajuste por inflación",
+          "rotulo_fuente": "(=)RESULTADO ANTES DE IMPTOS. Y AJUSTE CONTABLE POR EFECTO DE INFLACIÓN",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "ajuste_inflacion",
+          "rotulo": "Ajuste contable por efecto de la inflación",
+          "rotulo_fuente": "(+/-) Ajuste contable por efecto de la inflación",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "resultado_antes_impuestos",
+          "rotulo": "Resultado antes de impuestos",
+          "rotulo_fuente": "(=)RESULTADO ANTES DE IMPUESTOS",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "impuesto_utilidades",
+          "rotulo": "Impuesto sobre las utilidades (negativo)",
+          "rotulo_fuente": "(-) IMPUESTO SOBRE LAS UTILIDADES DE LAS EMPRESAS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "resultado_neto_gestion",
+          "rotulo": "Resultado neto de la gestión",
+          "rotulo_fuente": "(=)RESULTADO NETO DE LA GESTIÓN",
+          "tipo": "compuesta"
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "resultado_financiero_bruto = ingresos_financieros + gastos_financieros",
+          "comprobada_en": 12,
+          "no_cumple": [],
+          "texto": "Resultado financiero bruto = Ingresos financieros + Gastos financieros (negativo)"
+        },
+        {
+          "formula": "resultado_operacion_bruto = resultado_financiero_bruto + otros_ingresos_operativos + otros_gastos_operativos",
+          "comprobada_en": 12,
+          "no_cumple": [],
+          "texto": "Resultado de operación bruto = Resultado financiero bruto + Otros ingresos operativos + Otros gastos operativos (negativo)"
+        },
+        {
+          "formula": "resultado_despues_incobrables = resultado_operacion_bruto + recuperacion_activos_financieros + cargos_incobrabilidad",
+          "comprobada_en": 12,
+          "no_cumple": [],
+          "texto": "Resultado de operación después de incobrables = Resultado de operación bruto + Recuperación de activos financieros + Cargos por incobrabilidad y desvalorización de activos financieros (negativo)"
+        },
+        {
+          "formula": "resultado_operacion_neto = resultado_despues_incobrables + gastos_administracion",
+          "comprobada_en": 12,
+          "no_cumple": [],
+          "texto": "Resultado de operación neto = Resultado de operación después de incobrables + Gastos de administración (negativo)"
+        },
+        {
+          "formula": "resultado_despues_diferencia_cambio = resultado_operacion_neto + abonos_diferencia_cambio + cargos_diferencia_cambio",
+          "comprobada_en": 12,
+          "no_cumple": [],
+          "texto": "Resultado después de ajuste por diferencia de cambio = Resultado de operación neto + Abonos por diferencia de cambio y mantenimiento de valor + Cargos por diferencia de cambio y mantenimiento de valor"
+        },
+        {
+          "formula": "resultado_antes_gestiones_anteriores = resultado_despues_diferencia_cambio + extraordinarios",
+          "comprobada_en": 12,
+          "no_cumple": [
+            {
+              "anio": 2018,
+              "publicado": 144151.0,
+              "calculado": 149013.0,
+              "diferencia": -4862.0
+            }
+          ],
+          "texto": "Resultado neto antes de ajustes de gestiones anteriores = Resultado después de ajuste por diferencia de cambio + Ingresos (gastos) extraordinarios"
+        },
+        {
+          "formula": "resultado_antes_impuestos_inflacion = resultado_antes_gestiones_anteriores + gestiones_anteriores",
+          "comprobada_en": 12,
+          "no_cumple": [
+            {
+              "anio": 2018,
+              "publicado": 145403.0,
+              "calculado": 146867.0,
+              "diferencia": -1464.0
+            }
+          ],
+          "texto": "Resultado antes de impuestos y ajuste por inflación = Resultado neto antes de ajustes de gestiones anteriores + Ingresos (gastos) de gestiones anteriores"
+        },
+        {
+          "formula": "resultado_antes_impuestos = resultado_antes_impuestos_inflacion + ajuste_inflacion",
+          "comprobada_en": 12,
+          "no_cumple": [],
+          "texto": "Resultado antes de impuestos = Resultado antes de impuestos y ajuste por inflación + Ajuste contable por efecto de la inflación"
+        },
+        {
+          "formula": "resultado_neto_gestion = resultado_antes_impuestos + impuesto_utilidades",
+          "comprobada_en": 12,
+          "no_cumple": [],
+          "texto": "Resultado neto de la gestión = Resultado antes de impuestos + Impuesto sobre las utilidades (negativo)"
+        }
+      ],
+      "x-cambio-signo": [
+        {
+          "variables": [
+            "cargos_diferencia_cambio",
+            "cargos_incobrabilidad",
+            "gastos_administracion",
+            "gastos_financieros",
+            "impuesto_utilidades",
+            "otros_gastos_operativos"
+          ],
+          "anios": [
+            2018,
+            2018
+          ],
+          "motivo": "En 2018 la fuente publica en positivo las partidas que se restan (-); en los demás años, en negativo. Con el signo invertido, todos los años cumplen las mismas fórmulas."
+        }
+      ]
+    }
+  ]
+}

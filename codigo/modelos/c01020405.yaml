@@ -1,0 +1,109 @@
+# Deuda pública externa de mediano y largo plazo por acreedor (versión desde 2021) (c01020405). Un bloque por año; las columnas son los movimientos del año.
+# Revisado contra descarga/htm/c01020405.htm.
+
+columnas:
+  tipo: posiciones
+  nombre: concepto
+  encabezado: ADEUDADO AL
+  posiciones:
+    1: saldo_inicial
+    2: desembolsos
+    3: amortizaciones
+    4: intereses_comisiones
+    5: variaciones_cambiarias
+    6: saldo_final
+  etiquetas:
+    saldo_inicial: Saldo adeudado al inicio del año
+    desembolsos: Desembolsos
+    amortizaciones: Amortizaciones
+    intereses_comisiones: Intereses y comisiones pagados
+    variaciones_cambiarias: Variaciones cambiarias
+    saldo_final: Saldo adeudado al final del año
+tablas:
+- nombre: deuda
+  titulo: Deuda pública externa de mediano y largo plazo por acreedor (versión desde 2021)
+  descripcion: Saldo de la deuda pública externa de mediano y largo plazo y sus movimientos en el año, en millones de dólares. La lista de filas cambia de un año a otro. Los intereses y comisiones se pagan
+    pero no cambian el saldo. Por acreedor.
+  anios:
+  - 1990
+  - 2100
+  notas:
+  - El registro de la deuda pública externa de mediano y largo plazo, corresponde a préstamos, emisión de títulos u otros instrumentos de financiamiento, que por su naturaleza fueron aprobados por la Asamblea
+    Legislativa Plurinacional conforme a la Constitución Política del Estado.
+  - Los desembolsos y servicio corresponden al manejo de pasivos por la emisión de bonos soberanos de marzo de 2022.
+  filas:
+  - - 1. PRÉSTAMOS
+    - prestamos
+    - Préstamos
+  - - MULTILATERAL
+    - multilateral
+    - Multilateral
+  - - BID
+    - multilateral_bid
+    - Bid
+  - - CAF
+    - multilateral_caf
+    - Caf
+  - - BANCO MUNDIAL
+    - multilateral_banco_mundial
+    - Banco mundial
+  - - FONPLATA
+    - multilateral_fonplata
+    - Fonplata
+  - - OPEP
+    - multilateral_opep
+    - Opep
+  - - BEI
+    - multilateral_bei
+    - Bei
+  - - FIDA
+    - multilateral_fida
+    - Fida
+  - - FND
+    - multilateral_fnd
+    - Fnd
+  - - BILATERAL
+    - bilateral
+    - Bilateral
+  - - Alemania
+    - bilateral_alemania
+    - Alemania
+  - - Brasil
+    - bilateral_brasil
+    - Brasil
+  - - Rep. Popular de China
+    - bilateral_rep_popular_china
+    - Rep. Popular de China
+  - - Rep. Corea del Sur
+    - bilateral_rep_corea_sur
+    - Rep. Corea del Sur
+  - - España
+    - bilateral_espana
+    - España
+  - - Francia
+    - bilateral_francia
+    - Francia
+  - - Italia
+    - bilateral_italia
+    - Italia
+  - - Japón
+    - bilateral_japon
+    - Japón
+  - - Venezuela
+    - bilateral_venezuela
+    - Venezuela
+  - - PRIVADOS
+    - privados
+    - Privados
+  - - 2. TÍTULOS DE DEUDA (2)
+    - titulos_deuda
+    - Títulos de deuda
+  - - 2. TÍTULOS DE DEUDA
+    - titulos_deuda
+    - null
+  - - TOTAL
+    - total
+    - Total
+  identidades:
+  - formula: saldo_final = saldo_inicial + desembolsos - amortizaciones + variaciones_cambiarias
+    entre: concepto

@@ -1,0 +1,194 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "consumo_agua_potable_departamento_tipo_servicio__variacion_pct",
+  "title": "Consumo de agua potable, según departamento y tipo de servicio",
+  "description": "Datos anuales de 1991 a 2024, en variación porcentual con relación al período anterior. Desagregado por `departamento`, `concepto`.",
+  "keywords": [
+    "social",
+    "vivienda",
+    "vivienda_y_servicios_basicos"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03050105.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03050105",
+    "area": "social",
+    "subarea": "vivienda",
+    "actividad": "VIVIENDA Y SERVICIOS BÁSICOS",
+    "titulo_fuente": "CONSUMO DE AGUA POTABLE, SEGÚN DEPARTAMENTO Y TIPO DE SERVICIO",
+    "detalle_fuente": "(Variación porcentual con relación al periodo anterior) (1991 - 2024)",
+    "actualizado_en_fuente": "2026-10-19",
+    "descargado": "2026-11-29T18:48:58Z",
+    "sha256_htm": "9dd4deacc7035844293c7d8bca6db91a75c56a466df8e5aafb70ef21160d9582"
+  },
+  "x-periodo": {
+    "inicio": 1991,
+    "fin": 2024,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2022,
+      2023,
+      2024
+    ]
+  },
+  "x-territorio": "departamento",
+  "x-unidades": [
+    "Variación porcentual con relación al período anterior"
+  ],
+  "x-filas": 1394,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`, `concepto_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "La unidad es relativa (porcentaje, índice, tasa, precio o promedio): no sume los valores entre filas.",
+    "`departamento` nulo: con `es_agregado = true` es un total o promedio; con `es_agregado = false` es una partida sin departamento asignado, que forma parte de las sumas."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Cochabamba»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/social/vivienda/consumo_agua_potable_departamento_tipo_servicio__variacion_pct/datos.parquet'\nwhere departamento = 'Cochabamba'\n  and concepto_ruta is null\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2024",
+      "sql": "select departamento, valor\nfrom 'datos/social/vivienda/consumo_agua_potable_departamento_tipo_servicio__variacion_pct/datos.parquet'\nwhere concepto_ruta is null\n  and departamento is not null\n  and anio = 2024\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/social/vivienda/consumo_agua_potable_departamento_tipo_servicio__variacion_pct/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Instituto Nacional de Estadística (INE)."
+  ],
+  "x-notas": [
+    {
+      "id": "*",
+      "texto": "Añade la categoria pileta pública.",
+      "marca_filas": true
+    },
+    {
+      "id": "p",
+      "texto": "Preliminar .",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "n.d.: No disponible.",
+    "Nota: A partir del 2014 se consideran a 21 Entidades Prestadoras de Servicios de Agua Potable y Alcantarillado Sanitario (EPSA) de seguimiento regulatorio, de las cuales 18 EPSA reportan para los años 2020 y 2021."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 9209,
+      "hash": "sha256:0ec735bc5ef6231ea3e5e7e8d463501dd58b452ccd91029527cba474a9f862e2",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Total",
+              "SUCRE",
+              "Doméstico",
+              "Comercial",
+              "Industrial",
+              "Estatal",
+              "SANTA CRUZ DE LA SIERRA",
+              "TRINIDAD",
+              "COBIJA"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Total",
+              "SUCRE",
+              "SUCRE > Doméstico",
+              "SUCRE > Comercial",
+              "SUCRE > Industrial",
+              "SUCRE > Estatal",
+              "Doméstico",
+              "Comercial",
+              "Industrial",
+              "Estatal",
+              "SANTA CRUZ DE LA SIERRA",
+              "SANTA CRUZ DE LA SIERRA > Doméstico",
+              "SANTA CRUZ DE LA SIERRA > Comercial",
+              "SANTA CRUZ DE LA SIERRA > Industrial",
+              "SANTA CRUZ DE LA SIERRA > Estatal",
+              "TRINIDAD",
+              "TRINIDAD > Doméstico",
+              "TRINIDAD > Comercial",
+              "TRINIDAD > Industrial",
+              "TRINIDAD > Estatal",
+              "COBIJA",
+              "COBIJA > Doméstico",
+              "COBIJA > Comercial",
+              "COBIJA > Industrial",
+              "COBIJA > Estatal"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (variación porcentual con relación al período anterior). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

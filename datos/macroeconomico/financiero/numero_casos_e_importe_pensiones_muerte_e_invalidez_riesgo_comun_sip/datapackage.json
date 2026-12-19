@@ -1,0 +1,190 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "numero_casos_e_importe_pensiones_muerte_e_invalidez_riesgo_comun_sip",
+  "title": "Número de casos e importe de pensiones por muerte e invalidez, de riesgo común, del SIP",
+  "description": "Datos mensuales de 2002 a 2025, en número (según el título). Desagregado por `concepto`, `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "financiero",
+    "pensiones_sistema_integral_de_pensiones"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01060911.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01060911",
+    "area": "macroeconomico",
+    "subarea": "financiero",
+    "actividad": "PENSIONES - SISTEMA INTEGRAL DE PENSIONES",
+    "titulo_fuente": "NÚMERO DE CASOS E IMPORTE DE PENSIONES POR MUERTE E INVALIDEZ, DE RIESGO COMÚN, DEL SIP",
+    "detalle_fuente": "(En número de personas y bolivianos) (2002 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:29Z",
+    "sha256_htm": "b8d59f17ff3e5428fbacb6de8fd2be5d347774e7b921559b6b4febd0e72e4b0b"
+  },
+  "x-periodo": {
+    "inicio": 2002,
+    "fin": 2025,
+    "frecuencia": "mensual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "Número (según el título)"
+  ],
+  "x-filas": 8316,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `seccion`, `anio`, `mes`, `concepto`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Una fila con `mes` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total» (Casos (Personas))",
+      "sql": "select anio, mes, valor\nfrom 'datos/macroeconomico/financiero/numero_casos_e_importe_pensiones_muerte_e_invalidez_riesgo_comun_sip/datos.parquet'\nwhere seccion = 'NÚMERO DE CASOS E IMPORTE DE PENSIONES DE INVALIDEZ, POR RIESGO COMÚN, DEL SISTEMA INTEGRAL DE PENSIONES - SIP'\n  and concepto = 'Total'\n  and medida = 'Casos (Personas)'\n  and es_agregado = true\n  and mes is not null\norder by anio, mes;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/macroeconomico/financiero/numero_casos_e_importe_pensiones_muerte_e_invalidez_riesgo_comun_sip/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Autoridad de Fiscalización y Control de Pensiones y Seguros (APS)."
+  ],
+  "x-notas": [
+    {
+      "id": "1.1",
+      "texto": "En el marco de la Ley N°065 de Pensiones de 10/12/2010, se establece el Sistema Integral de Pensiones.",
+      "marca_filas": false
+    },
+    {
+      "id": "1.2",
+      "texto": "En el marco del Decreto Supremo N° 4585, de 15/09/2021, a partir de mayo 2023, las Administradoras de Fondos de Pensiones dejan de administrar el Sistema Integral de Pensiones. La administración del Sistema Integral de Pensiones está a cargo de la Gestora Pública de la Seguridad Social de Largo Plazo.",
+      "marca_filas": true
+    },
+    {
+      "id": "2",
+      "texto": "En el marco del Decreto Supremo N° 4585, de 15/09/2021, a partir de mayo 2023, las Administradoras de Fondos de Pensiones dejan de administrar el Sistema Integral de Pensiones.",
+      "marca_filas": true
+    }
+  ],
+  "x-notas-generales": [
+    "(n.d.) No disponible.",
+    "n.d.: No disponible."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 34745,
+      "hash": "sha256:655720d6e130c47e40f0d1cdeca7897c35ffae31dbc38ac7b6aa0749cff6680b",
+      "schema": {
+        "fields": [
+          {
+            "name": "seccion",
+            "type": "string",
+            "description": "Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.",
+            "categories": [
+              "NÚMERO DE CASOS E IMPORTE DE PENSIONES POR MUERTE POR RIESGO COMÚN DEL SEGURO SOCIAL OBLIGATORIO - SSO",
+              "NÚMERO DE CASOS E IMPORTE DE PENSIONES POR MUERTE POR RIESGO COMÚN DEL SISTEMA INTEGRAL DE PENSIONES - SIP",
+              "NÚMERO DE CASOS E IMPORTE DE PENSIONES DE INVALIDEZ POR RIESGO COMÚN DEL SEGURO SOCIAL OBLIGATORIO - SSO",
+              "NÚMERO DE CASOS E IMPORTE DE PENSIONES DE INVALIDEZ, POR RIESGO COMÚN, DEL SISTEMA INTEGRAL DE PENSIONES - SIP",
+              "NÚMERO DE CASOS E IMPORTE DE PENSIONES POR MUERTE E INVALIDEZ, POR RIESGO COMÚN, DEL SISTEMA INTEGRAL DE PENSIONES - SIP"
+            ]
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Total",
+              "Aguinaldo"
+            ]
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "RIESGO COMÚN MUERTE > LA VITALICIA DE SEGUROS Y REASEGUROS DE VIDA S.A. > Casos (Personas)",
+              "RIESGO COMÚN MUERTE > LA VITALICIA DE SEGUROS Y REASEGUROS DE VIDA S.A. > Importe (Bs)",
+              "RIESGO COMÚN MUERTE > LA VITALICIA DE SEGUROS Y REASEGUROS DE VIDA S.A. > Promedio (Bs/Persona) (b)/",
+              "RIESGO COMÚN MUERTE > SEGUROS PROVIDA S.A. > Casos (Personas)",
+              "RIESGO COMÚN MUERTE > SEGUROS PROVIDA S.A. > Importe (Bs)",
+              "RIESGO COMÚN MUERTE > SEGUROS PROVIDA S.A. > Promedio (Bs/Persona) (b)/",
+              "RIESGO COMÚN MUERTE > AFP FUTURO DE BOLIVIA S.A. > Casos (Personas)",
+              "RIESGO COMÚN MUERTE > AFP FUTURO DE BOLIVIA S.A. > Importe (Bs)",
+              "RIESGO COMÚN MUERTE > AFP FUTURO DE BOLIVIA S.A. > Promedio (Bs/Persona) (b)/",
+              "RIESGO COMÚN MUERTE > AFP PREVISIÓN S.A. > Casos (Personas)",
+              "RIESGO COMÚN MUERTE > AFP PREVISIÓN S.A. > Importe (Bs)",
+              "RIESGO COMÚN MUERTE > AFP PREVISIÓN S.A. > Promedio (Bs/Persona) (b)/",
+              "Casos (Personas)",
+              "Importe (Bs)",
+              "Promedio (Bs/Persona) (b)/",
+              "RIESGO COMÚN INVALIDEZ > LA VITALICIA DE SEGUROS Y REASEGUROS DE VIDA S.A. > Casos (Personas)",
+              "RIESGO COMÚN INVALIDEZ > LA VITALICIA DE SEGUROS Y REASEGUROS DE VIDA S.A. > Importe (Bs)",
+              "RIESGO COMÚN INVALIDEZ > LA VITALICIA DE SEGUROS Y REASEGUROS DE VIDA S.A. > Promedio (Bs/Persona) (b)/",
+              "RIESGO COMÚN INVALIDEZ > SEGUROS PROVIDA S.A. > Casos (Personas)",
+              "RIESGO COMÚN INVALIDEZ > SEGUROS PROVIDA S.A. > Importe (Bs)",
+              "RIESGO COMÚN INVALIDEZ > SEGUROS PROVIDA S.A. > Promedio (Bs/Persona) (b)/",
+              "RIESGO COMÚN INVALIDEZ > AFP FUTURO DE BOLIVIA S.A. > Casos (Personas)",
+              "RIESGO COMÚN INVALIDEZ > AFP FUTURO DE BOLIVIA S.A. > Importe (Bs)",
+              "RIESGO COMÚN INVALIDEZ > AFP FUTURO DE BOLIVIA S.A. > Promedio (Bs/Persona) (b)/",
+              "RIESGO COMÚN INVALIDEZ > AFP PREVISIÓN S.A. > Casos (Personas)",
+              "RIESGO COMÚN INVALIDEZ > AFP PREVISIÓN S.A. > Importe (Bs)",
+              "RIESGO COMÚN INVALIDEZ > AFP PREVISIÓN S.A. > Promedio (Bs/Persona) (b)/",
+              "RIESGO COMÚN INVALIDEZ > LA VITALICIA DE SEGUROS Y REASEGUROS DE VIDA S.A. > Promedio (Bs/Persona)",
+              "RIESGO COMÚN INVALIDEZ > SEGUROS PROVIDA S.A. > Promedio (Bs/Persona)",
+              "RIESGO COMÚN INVALIDEZ > AFP FUTURO DE BOLIVIA S.A. > Promedio (Bs/Persona)",
+              "RIESGO COMÚN INVALIDEZ > AFP PREVISIÓN S.A. > Promedio (Bs/Persona)",
+              "Promedio (Bs/Persona)",
+              "RIESGO COMÚN MUERTE > GESTORA PÚBLICA DE LA SEGURIDAD SOCIAL DE LARGO PLAZO > Casos (Personas)",
+              "RIESGO COMÚN MUERTE > GESTORA PÚBLICA DE LA SEGURIDAD SOCIAL DE LARGO PLAZO > Importe (Bs)",
+              "RIESGO COMÚN MUERTE > GESTORA PÚBLICA DE LA SEGURIDAD SOCIAL DE LARGO PLAZO > Promedio (Bs/Persona) (b)/",
+              "RIESGO COMÚN INVALIDEZ > GESTORA PÚBLICA DE LA SEGURIDAD SOCIAL DE LARGO PLAZO > Casos (Personas)",
+              "RIESGO COMÚN INVALIDEZ > GESTORA PÚBLICA DE LA SEGURIDAD SOCIAL DE LARGO PLAZO > Importe (Bs)",
+              "RIESGO COMÚN INVALIDEZ > GESTORA PÚBLICA DE LA SEGURIDAD SOCIAL DE LARGO PLAZO > Promedio (Bs/Persona)"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (número (según el título)). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

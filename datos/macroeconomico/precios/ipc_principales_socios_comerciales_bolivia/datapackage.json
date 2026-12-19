@@ -1,0 +1,113 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "ipc_principales_socios_comerciales_bolivia",
+  "title": "Índices de precios al consumidor de los principales socios comerciales de Bolivia",
+  "description": "Datos mensuales de 1990 a 2025, en base 2010. Desagregado por `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "precios",
+    "indice_de_precios_al_consumidor_de_los_principales_socios_comerciales_de_bolivia"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01050401.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01050401",
+    "area": "macroeconomico",
+    "subarea": "precios",
+    "actividad": "ÍNDICE DE PRECIOS AL CONSUMIDOR DE LOS PRINCIPALES SOCIOS COMERCIALES DE BOLIVIA",
+    "titulo_fuente": "ÍNDICES DE PRECIOS AL CONSUMIDOR DE LOS PRINCIPALES SOCIOS COMERCIALES DE BOLIVIA",
+    "detalle_fuente": "(Base 2010) (1990 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:19Z",
+    "sha256_htm": "14545c983746b99bca23338f0c79c7f9d4b463ef46804f3267dff1f4be299e2f"
+  },
+  "x-periodo": {
+    "inicio": 1990,
+    "fin": 2025,
+    "frecuencia": "mensual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "Base 2010"
+  ],
+  "x-filas": 5616,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `mes`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "La unidad es relativa (porcentaje, índice, tasa, precio o promedio): no sume los valores entre filas.",
+    "Una fila con `mes` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «ALEMANIA»",
+      "sql": "select anio, mes, valor\nfrom 'datos/macroeconomico/precios/ipc_principales_socios_comerciales_bolivia/datos.parquet'\nwhere medida = 'ALEMANIA'\n  and es_agregado = false\n  and mes is not null\norder by anio, mes;"
+    },
+    {
+      "titulo": "Comparar por `medida` en 2025, mes 12",
+      "sql": "select medida, valor\nfrom 'datos/macroeconomico/precios/ipc_principales_socios_comerciales_bolivia/datos.parquet'\nwhere es_agregado = false\n  and medida is not null\n  and anio = 2025\n  and mes = 12\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Fondo Monetario Internacional (FMI).",
+    "Fuente: Fondo Monetario Internacional (FMI) e Institutos de Estadística de cada país."
+  ],
+  "x-notas-generales": [
+    "n.d.: No disponible."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 23785,
+      "hash": "sha256:b39b25785c64cdef69bddb11360585e12656303c3c45e20420c052d6a05cc410",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "ALEMANIA",
+              "ARGENTINA",
+              "BÉLGICA",
+              "BRASIL",
+              "COLOMBIA",
+              "CHILE",
+              "EE.UU.",
+              "SUIZA",
+              "JAPÓN",
+              "MÉXICO",
+              "PERÚ",
+              "REINO UNIDO"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (base 2010). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

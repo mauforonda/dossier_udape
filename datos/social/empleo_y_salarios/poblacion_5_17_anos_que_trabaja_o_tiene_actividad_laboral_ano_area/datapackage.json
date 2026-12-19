@@ -1,0 +1,149 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "poblacion_5_17_anos_que_trabaja_o_tiene_actividad_laboral_ano_area",
+  "title": "Población de 5 a 17 años que trabaja o tiene actividad laboral, por año y área según sexo",
+  "description": "Datos anuales de 2016 a 2019, en miles de personas. Desagregado por `area_geografica`, `sexo`, `concepto`.",
+  "keywords": [
+    "social",
+    "empleo_y_salarios",
+    "encuesta_de_ninas_ninos_y_adolescentes"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03020503.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03020503",
+    "area": "social",
+    "subarea": "empleo_y_salarios",
+    "actividad": "ENCUESTA DE NIÑAS, NIÑOS Y ADOLESCENTES",
+    "titulo_fuente": "POBLACIÓN DE 5 A 17 AÑOS QUE TRABAJA O TIENE ACTIVIDAD LABORAL, POR AÑO Y ÁREA SEGÚN SEXO",
+    "detalle_fuente": "(En miles de personas) (2016 y 2019)",
+    "actualizado_en_fuente": "2024-10-30",
+    "descargado": "2026-11-29T18:48:47Z",
+    "sha256_htm": "eaa3b0c561b2190bde7adaedd201ea6de70b6454e522161f67e49beaad0a3af9"
+  },
+  "x-periodo": {
+    "inicio": 2016,
+    "fin": 2019,
+    "frecuencia": "anual",
+    "anios_sin_datos": [
+      2017,
+      2018
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En miles de personas"
+  ],
+  "x-filas": 144,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `area_geografica`, `sexo`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "`area_geografica` nulo: la fila no se desglosa por esa dimensión; es total solo si `es_agregado = true`.",
+    "Una fila con `sexo` nulo no distingue esa dimensión: es el total o el promedio de sus categorías."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Actividades de alojamiento y servicio de comidas»",
+      "sql": "select anio, valor\nfrom 'datos/social/empleo_y_salarios/poblacion_5_17_anos_que_trabaja_o_tiene_actividad_laboral_ano_area/datos.parquet'\nwhere area_geografica is null\n  and sexo is null\n  and concepto = 'Actividades de alojamiento y servicio de comidas'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/empleo_y_salarios/poblacion_5_17_anos_que_trabaja_o_tiene_actividad_laboral_ano_area/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Elaborado con datos del Instituto Nacional de Estadística (INE), Encuesta de Niñas, Niños y Adolescentes que realizan alguna actividad laboral (ENNA)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "Las categorías de actividad laboral o trabajo están descritas en la Ley N° 548, de 17 de julio de 2014, Código Niña, Niño y Adolescente (CNNA), la Sentencia Constitucional Plurinacional N° 025/2017, de 21 de julio de 2017 y la Ley N° 1139, de 19 de diciembre de 2018.",
+      "marca_filas": false
+    },
+    {
+      "id": "2",
+      "texto": "Incluye las actividades económicas: Explotación de Minas y Canteras; Suministro de agua, evac. de aguas res.; Transporte y Almacenamiento; Información y Comunicaciones; Servicios Profesionales y Técnicos; Actividades de Servicios Administrativos; Servicios de Educación; Servicios de Salud y Asistencia Social; Actividades Artísticas, entretenimiento; Otras Actividades de servicios; Actividades de Hogares Privados;",
+      "marca_filas": true
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3140,
+      "hash": "sha256:ccbab533c2a6fafac69f1e9af2b6766bf563bb2dc1a973e52c9405ab1949cfd8",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "area_geografica",
+            "type": "string",
+            "description": "Área geográfica: Urbana o Rural.",
+            "categories": [
+              "Urbana",
+              "Rural"
+            ]
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Sexo: Hombres o Mujeres.",
+            "categories": [
+              "Sin especificar",
+              "Hombres",
+              "Mujeres"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Total",
+              "Agricultura, Ganadería, Caza, Pesca y Silvicultura",
+              "Industria Manufacturera",
+              "Construcción",
+              "Venta por mayor y menor, reparación de automotores",
+              "Actividades de alojamiento y servicio de comidas",
+              "Otros servicios",
+              "Sin especificar"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (en miles de personas). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "guion"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

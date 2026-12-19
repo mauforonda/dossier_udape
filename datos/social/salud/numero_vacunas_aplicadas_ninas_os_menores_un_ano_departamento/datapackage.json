@@ -1,0 +1,154 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "numero_vacunas_aplicadas_ninas_os_menores_un_ano_departamento",
+  "title": "Número de vacunas aplicadas a niñas(os) menores de un año, según departamento",
+  "description": "Datos anuales de 1996 a 2025, en número (según el título). Desagregado por `departamento`, `concepto`.",
+  "keywords": [
+    "social",
+    "salud",
+    "servicios_en_salud"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03040215.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03040215",
+    "area": "social",
+    "subarea": "salud",
+    "actividad": "SERVICIOS EN SALUD",
+    "titulo_fuente": "NÚMERO DE VACUNAS APLICADAS A NIÑAS(OS) MENORES DE UN AÑO, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(1996 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:54Z",
+    "sha256_htm": "1337d67265c9ea4dcfb24effe6d020037783ed5e4571f0c0ed1664419549a210"
+  },
+  "x-periodo": {
+    "inicio": 1996,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2025
+    ]
+  },
+  "x-territorio": "departamento",
+  "x-unidades": [
+    "Número (según el título)"
+  ],
+  "x-filas": 1378,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas con `departamento` nulo son del ámbito nacional (total o promedio publicado por la fuente); no las sume con las de los departamentos."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Número de vacunas Antipoliomielitis 3ra. Dosis» (Beni)",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/social/salud/numero_vacunas_aplicadas_ninas_os_menores_un_ano_departamento/datos.parquet'\nwhere departamento = 'Beni'\n  and concepto = 'Número de vacunas Antipoliomielitis 3ra. Dosis'\n  and es_agregado = false\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025",
+      "sql": "select departamento, valor\nfrom 'datos/social/salud/numero_vacunas_aplicadas_ninas_os_menores_un_ano_departamento/datos.parquet'\nwhere concepto = 'Número de vacunas Antipoliomielitis 3ra. Dosis'\n  and departamento is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/salud/numero_vacunas_aplicadas_ninas_os_menores_un_ano_departamento/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Salud y Deportes (MSyD)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "A partir del 2001 la vacuna DPT es reemplazada por la vacuna Pentavalente.",
+      "marca_filas": true
+    },
+    {
+      "id": "2",
+      "texto": "La vacuna Antineumocócica fue administrada a partir del 2014.",
+      "marca_filas": true
+    }
+  ],
+  "x-notas-generales": [
+    "n.d.: No disponible",
+    "Nota: La 3ra. dosis de la vacuna Antipoliomielitis correspondiente al año 2008 hace referencia a la dosis de la vacuna O.P.V. (Poliovirus Oral). La implementación de la vacuna antirotavirus comenzó en la gestión 2008."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6822,
+      "hash": "sha256:d48a543aa69fc12b855b07ed4cf34f394d348db4d91010e80e8ac2749fbdc18b",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Número de vacunas BCG",
+              "Número de vacunas Antipoliomielitis 3ra. Dosis",
+              "Número de vacunas DPT 3ra. Dosis (1996-2000) - Pentavalente 3ra. Dosis (A partir del año 2001)",
+              "Número de vacunas Antirotavirus 2da. Dosis",
+              "Número de vacunas Antineumocócica 3ra. Dosis"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (número (según el título)). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

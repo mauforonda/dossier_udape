@@ -1,0 +1,638 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "poblacion_estimada_10_anos_o_mas_area_geografica_condicion_actividad",
+  "title": "Población estimada de 10 años o más por área geográfica según condición de actividad y sexo",
+  "description": "Datos de 1996 a 2025, en miles de personas. Cuadro contable en dos tablas, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "social",
+    "empleo_y_salarios",
+    "encuesta_de_hogares"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03020101.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03020101",
+    "area": "social",
+    "subarea": "empleo_y_salarios",
+    "actividad": "ENCUESTA DE HOGARES",
+    "titulo_fuente": "POBLACIÓN ESTIMADA DE 10 AÑOS O MÁS POR ÁREA GEOGRÁFICA SEGÚN CONDICIÓN DE ACTIVIDAD Y SEXO",
+    "detalle_fuente": "(En miles de personas) (1996 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:43Z",
+    "sha256_htm": "ec0ab4e2695a0a0cec7b2544be5a44ce0398970cbe01ce9101dac43b7050240c"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En miles de personas"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Elaborado con datos del Instituto Nacional de Estadística (INE), Encuesta Nacional de Empleo, Junio-1996 y Noviembre-1997; Encuesta de Hogares - Programa Medición de Condiciones de Vida, Noviembre-Diciembre de 1999,2000,2001 y 2002, Encuesta de Hogares 2003-2004, 2005, 2006, 2007, 2008, 2009, 2011, 2012, 2013, 2014 y 2015.",
+    "Fuente: Elaborado con datos del Instituto Nacional de Estadística (INE), Encuesta Continua de Empleo (ECE)."
+  ],
+  "x-notas-generales": [
+    "Nota: Los datos provenientes de la Encuesta de Hogares que corresponden al año 2004, no son estadísticamente significativos por lo tanto no se incluyen en la serie.",
+    "n.d.: No disponible."
+  ],
+  "x-modelo": "codigo/modelos/c03020101.yaml",
+  "x-periodo": {
+    "inicio": 1996,
+    "fin": 2025,
+    "frecuencia": "anual y trimestral"
+  },
+  "x-filas": 5445,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Población total» en la tabla «Población por condición de actividad, área y sexo (1996–2015)»",
+      "sql": "select anio, sexo, area, valor, preliminar\nfrom 'datos/social/empleo_y_salarios/poblacion_estimada_10_anos_o_mas_area_geografica_condicion_actividad/anual.parquet'\nwhere variable = 'pt'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Población total = Población en edad de trabajar + Población en edad de no trabajar",
+      "sql": "with t as (\n  pivot (select anio, sexo, area, variable, valor\n         from 'datos/social/empleo_y_salarios/poblacion_estimada_10_anos_o_mas_area_geografica_condicion_actividad/anual.parquet')\n  on variable using first(valor)\n)\nselect anio, sexo, area, pt as publicado, pet + pent as calculado\nfrom t\norder by anio, sexo, area;"
+    },
+    {
+      "titulo": "Serie de «Población total» en la tabla «Población por condición de actividad, área y sexo, por trimestre (desde 2016)»",
+      "sql": "select anio, sexo, trimestre, area, valor, preliminar\nfrom 'datos/social/empleo_y_salarios/poblacion_estimada_10_anos_o_mas_area_geografica_condicion_actividad/trimestral.parquet'\nwhere variable = 'pt'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Población total = Población en edad de trabajar + Población en edad de no trabajar",
+      "sql": "with t as (\n  pivot (select anio, sexo, trimestre, area, variable, valor\n         from 'datos/social/empleo_y_salarios/poblacion_estimada_10_anos_o_mas_area_geografica_condicion_actividad/trimestral.parquet')\n  on variable using first(valor)\n)\nselect anio, sexo, trimestre, area, pt as publicado, pet + pent as calculado\nfrom t\norder by anio, sexo, trimestre, area;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "anual",
+      "title": "Población por condición de actividad, área y sexo (1996–2015)",
+      "description": "Población estimada por condición de actividad en miles de personas, por área geográfica y sexo, según las encuestas de hogares. La población en edad de trabajar tiene 10 años o más.",
+      "path": "anual.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6613,
+      "hash": "sha256:e8d49bed6067ca6d027efab8ba1c8f97f183635efaae065b0ce66ac7388f21af",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "pt",
+              "pet",
+              "pea",
+              "po",
+              "pd",
+              "dc",
+              "da",
+              "pei",
+              "it",
+              "ip",
+              "pent"
+            ]
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Desglose de la partida por `sexo`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "total",
+                "label": "Total"
+              },
+              {
+                "value": "hombres",
+                "label": "Hombres"
+              },
+              {
+                "value": "mujeres",
+                "label": "Mujeres"
+              }
+            ]
+          },
+          {
+            "name": "area",
+            "type": "string",
+            "description": "Desglose por `area`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "nacional",
+                "label": "Nacional"
+              },
+              {
+                "value": "rural",
+                "label": "Rural"
+              },
+              {
+                "value": "urbana",
+                "label": "Urbana"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "sexo",
+          "area"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1996,
+        "fin": 2015,
+        "frecuencia": "anual"
+      },
+      "x-filas": 1683,
+      "x-notas": [
+        "Los datos de la Encuesta de Hogares de 2004 no son estadísticamente significativos y no se incluyen en la serie.",
+        "Las series no son estrictamente comparables en términos absolutos de un año a otro, porque usan marcos muestrales distintos."
+      ],
+      "x-variables": [
+        {
+          "nombre": "pt",
+          "rotulo": "Población total",
+          "rotulo_fuente": "Población total (PT)",
+          "tipo": "compuesta",
+          "valores_sexo": [
+            "total",
+            "hombres",
+            "mujeres"
+          ]
+        },
+        {
+          "nombre": "pet",
+          "rotulo": "Población en edad de trabajar",
+          "rotulo_fuente": "Población en edad de trabajar (PET)",
+          "tipo": "compuesta",
+          "valores_sexo": [
+            "total",
+            "hombres",
+            "mujeres"
+          ]
+        },
+        {
+          "nombre": "pea",
+          "rotulo": "Población económicamente activa",
+          "rotulo_fuente": "Población Económicamente Activa (PEA)",
+          "tipo": "compuesta",
+          "valores_sexo": [
+            "total",
+            "hombres",
+            "mujeres"
+          ]
+        },
+        {
+          "nombre": "po",
+          "rotulo": "Población ocupada",
+          "rotulo_fuente": "Población Ocupada (PO)",
+          "tipo": "basica",
+          "valores_sexo": [
+            "total",
+            "hombres",
+            "mujeres"
+          ]
+        },
+        {
+          "nombre": "pd",
+          "rotulo": "Población desocupada",
+          "rotulo_fuente": "Población Desocupada (PD)",
+          "tipo": "compuesta",
+          "notas": [
+            "La fuente marca con * algunos valores de esta partida porque su coeficiente de variación supera el 20%; úselos solo como referencia. El paquete no conserva esa marca: compruebe en el HTML si un valor la tiene."
+          ],
+          "valores_sexo": [
+            "total",
+            "hombres",
+            "mujeres"
+          ]
+        },
+        {
+          "nombre": "dc",
+          "rotulo": "Población desocupada cesante",
+          "rotulo_fuente": "Desocupada Cesante (DC)",
+          "tipo": "basica",
+          "notas": [
+            "La fuente marca con * algunos valores de esta partida porque su coeficiente de variación supera el 20%; úselos solo como referencia. El paquete no conserva esa marca: compruebe en el HTML si un valor la tiene."
+          ],
+          "valores_sexo": [
+            "total",
+            "hombres",
+            "mujeres"
+          ]
+        },
+        {
+          "nombre": "da",
+          "rotulo": "Población desocupada aspirante",
+          "rotulo_fuente": "Desocupada Aspirante (DA)",
+          "tipo": "basica",
+          "notas": [
+            "La fuente marca con * algunos valores de esta partida porque su coeficiente de variación supera el 20%; úselos solo como referencia. El paquete no conserva esa marca: compruebe en el HTML si un valor la tiene."
+          ],
+          "valores_sexo": [
+            "total",
+            "hombres",
+            "mujeres"
+          ]
+        },
+        {
+          "nombre": "pei",
+          "rotulo": "Población económicamente inactiva",
+          "rotulo_fuente": "Población Económicamente Inactiva (PEI)",
+          "tipo": "compuesta",
+          "valores_sexo": [
+            "total",
+            "hombres",
+            "mujeres"
+          ]
+        },
+        {
+          "nombre": "it",
+          "rotulo": "Población inactiva temporal",
+          "rotulo_fuente": "Inactiva Temporal (IT)",
+          "tipo": "basica",
+          "valores_sexo": [
+            "total",
+            "hombres",
+            "mujeres"
+          ]
+        },
+        {
+          "nombre": "ip",
+          "rotulo": "Población inactiva permanente",
+          "rotulo_fuente": "Inactiva Permanente (IP)",
+          "tipo": "basica",
+          "valores_sexo": [
+            "total",
+            "hombres",
+            "mujeres"
+          ]
+        },
+        {
+          "nombre": "pent",
+          "rotulo": "Población en edad de no trabajar",
+          "rotulo_fuente": "Población en Edad de No Trabajar (PENT)",
+          "tipo": "basica",
+          "valores_sexo": [
+            "total",
+            "hombres",
+            "mujeres"
+          ]
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "pt = pet + pent",
+          "comprobada_en": 153,
+          "no_cumple": [],
+          "texto": "Población total = Población en edad de trabajar + Población en edad de no trabajar"
+        },
+        {
+          "formula": "pet = pea + pei",
+          "comprobada_en": 153,
+          "no_cumple": [],
+          "texto": "Población en edad de trabajar = Población económicamente activa + Población económicamente inactiva"
+        },
+        {
+          "formula": "pea = po + pd",
+          "comprobada_en": 153,
+          "no_cumple": [],
+          "texto": "Población económicamente activa = Población ocupada + Población desocupada"
+        },
+        {
+          "formula": "pd = dc + da",
+          "comprobada_en": 153,
+          "no_cumple": [],
+          "texto": "Población desocupada = Población desocupada cesante + Población desocupada aspirante"
+        },
+        {
+          "formula": "pei = it + ip",
+          "comprobada_en": 153,
+          "no_cumple": [],
+          "texto": "Población económicamente inactiva = Población inactiva temporal + Población inactiva permanente"
+        },
+        {
+          "formula": "total = hombres + mujeres",
+          "entre": "sexo",
+          "comprobada_en": 561,
+          "no_cumple": [],
+          "texto": "Total = Hombres + Mujeres"
+        },
+        {
+          "formula": "nacional = urbana + rural",
+          "entre": "area",
+          "comprobada_en": 561,
+          "no_cumple": [],
+          "texto": "Nacional = Urbana + Rural"
+        }
+      ]
+    },
+    {
+      "name": "trimestral",
+      "title": "Población por condición de actividad, área y sexo, por trimestre (desde 2016)",
+      "description": "Población estimada por condición de actividad en miles de personas, por área geográfica y sexo, según las encuestas de hogares. La población en edad de trabajar tiene 10 años o más. Desde 2016 la fuente es la Encuesta Continua de Empleo, trimestral.",
+      "path": "trimestral.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 12172,
+      "hash": "sha256:851aa30e4d4edd4046caac4e4118cad0023e713fada016f2beebcc9d6de6e5fa",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "pt",
+              "pet",
+              "pea",
+              "po",
+              "pd",
+              "dc",
+              "da",
+              "pei",
+              "it",
+              "ip",
+              "pent"
+            ]
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Desglose de la partida por `sexo`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "total",
+                "label": "Total"
+              },
+              {
+                "value": "hombres",
+                "label": "Hombres"
+              },
+              {
+                "value": "mujeres",
+                "label": "Mujeres"
+              }
+            ]
+          },
+          {
+            "name": "trimestre",
+            "type": "integer",
+            "description": "Trimestre del año (1 a 4)."
+          },
+          {
+            "name": "area",
+            "type": "string",
+            "description": "Desglose por `area`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "nacional",
+                "label": "Nacional"
+              },
+              {
+                "value": "rural",
+                "label": "Rural"
+              },
+              {
+                "value": "urbana",
+                "label": "Urbana"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "trimestre",
+          "variable",
+          "sexo",
+          "area"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2016,
+        "fin": 2025,
+        "frecuencia": "trimestral"
+      },
+      "x-filas": 3762,
+      "x-notas": [
+        "De abril a diciembre de 2020 no hay datos de empleo del área rural, ni por tanto del total nacional, por la cuarentena del COVID-19. La captura en el área rural continuó desde enero de 2021.",
+        "Considera factores de expansión basados en las Estimaciones y Proyecciones de Población, revisión 2025."
+      ],
+      "x-variables": [
+        {
+          "nombre": "pt",
+          "rotulo": "Población total",
+          "rotulo_fuente": "Población total (PT)",
+          "tipo": "compuesta",
+          "valores_sexo": [
+            "total",
+            "hombres",
+            "mujeres"
+          ]
+        },
+        {
+          "nombre": "pet",
+          "rotulo": "Población en edad de trabajar",
+          "rotulo_fuente": "Población en edad de trabajar (PET)",
+          "tipo": "compuesta",
+          "valores_sexo": [
+            "total",
+            "hombres",
+            "mujeres"
+          ]
+        },
+        {
+          "nombre": "pea",
+          "rotulo": "Población económicamente activa",
+          "rotulo_fuente": "Población Económicamente Activa (PEA)",
+          "tipo": "compuesta",
+          "valores_sexo": [
+            "total",
+            "hombres",
+            "mujeres"
+          ]
+        },
+        {
+          "nombre": "po",
+          "rotulo": "Población ocupada",
+          "rotulo_fuente": "Población Ocupada (PO)",
+          "tipo": "basica",
+          "valores_sexo": [
+            "total",
+            "hombres",
+            "mujeres"
+          ]
+        },
+        {
+          "nombre": "pd",
+          "rotulo": "Población desocupada",
+          "rotulo_fuente": "Población Desocupada (PD)",
+          "tipo": "compuesta",
+          "notas": [
+            "La fuente marca con * algunos valores de esta partida porque su coeficiente de variación supera el 20%; úselos solo como referencia. El paquete no conserva esa marca: compruebe en el HTML si un valor la tiene."
+          ],
+          "valores_sexo": [
+            "total",
+            "hombres",
+            "mujeres"
+          ]
+        },
+        {
+          "nombre": "dc",
+          "rotulo": "Población desocupada cesante",
+          "rotulo_fuente": "Desocupada Cesante (DC)",
+          "tipo": "basica",
+          "notas": [
+            "La fuente marca con * algunos valores de esta partida porque su coeficiente de variación supera el 20%; úselos solo como referencia. El paquete no conserva esa marca: compruebe en el HTML si un valor la tiene."
+          ],
+          "valores_sexo": [
+            "total",
+            "hombres",
+            "mujeres"
+          ]
+        },
+        {
+          "nombre": "da",
+          "rotulo": "Población desocupada aspirante",
+          "rotulo_fuente": "Desocupada Aspirante (DA)",
+          "tipo": "basica",
+          "notas": [
+            "La fuente marca con * algunos valores de esta partida porque su coeficiente de variación supera el 20%; úselos solo como referencia. El paquete no conserva esa marca: compruebe en el HTML si un valor la tiene."
+          ],
+          "valores_sexo": [
+            "total",
+            "hombres",
+            "mujeres"
+          ]
+        },
+        {
+          "nombre": "pei",
+          "rotulo": "Población económicamente inactiva",
+          "rotulo_fuente": "Población Económicamente Inactiva (PEI)",
+          "tipo": "compuesta",
+          "valores_sexo": [
+            "total",
+            "hombres",
+            "mujeres"
+          ]
+        },
+        {
+          "nombre": "it",
+          "rotulo": "Población inactiva temporal",
+          "rotulo_fuente": "Inactiva Temporal (IT)",
+          "tipo": "basica",
+          "valores_sexo": [
+            "total",
+            "hombres",
+            "mujeres"
+          ]
+        },
+        {
+          "nombre": "ip",
+          "rotulo": "Población inactiva permanente",
+          "rotulo_fuente": "Inactiva Permanente (IP)",
+          "tipo": "basica",
+          "valores_sexo": [
+            "total",
+            "hombres",
+            "mujeres"
+          ]
+        },
+        {
+          "nombre": "pent",
+          "rotulo": "Población en edad de no trabajar",
+          "rotulo_fuente": "Población en Edad de No Trabajar (PENT)",
+          "tipo": "basica",
+          "valores_sexo": [
+            "total",
+            "hombres",
+            "mujeres"
+          ]
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "pt = pet + pent",
+          "comprobada_en": 342,
+          "no_cumple": [],
+          "texto": "Población total = Población en edad de trabajar + Población en edad de no trabajar"
+        },
+        {
+          "formula": "pet = pea + pei",
+          "comprobada_en": 342,
+          "no_cumple": [],
+          "texto": "Población en edad de trabajar = Población económicamente activa + Población económicamente inactiva"
+        },
+        {
+          "formula": "pea = po + pd",
+          "comprobada_en": 342,
+          "no_cumple": [],
+          "texto": "Población económicamente activa = Población ocupada + Población desocupada"
+        },
+        {
+          "formula": "pd = dc + da",
+          "comprobada_en": 342,
+          "no_cumple": [],
+          "texto": "Población desocupada = Población desocupada cesante + Población desocupada aspirante"
+        },
+        {
+          "formula": "pei = it + ip",
+          "comprobada_en": 342,
+          "no_cumple": [],
+          "texto": "Población económicamente inactiva = Población inactiva temporal + Población inactiva permanente"
+        },
+        {
+          "formula": "total = hombres + mujeres",
+          "entre": "sexo",
+          "comprobada_en": 1254,
+          "no_cumple": [],
+          "texto": "Total = Hombres + Mujeres"
+        },
+        {
+          "formula": "nacional = urbana + rural",
+          "entre": "area",
+          "comprobada_en": 1221,
+          "no_cumple": [],
+          "texto": "Nacional = Urbana + Rural"
+        }
+      ]
+    }
+  ]
+}

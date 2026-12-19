@@ -1,0 +1,117 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "poblacion_penitenciaria_delito_predominante_departamento",
+  "title": "Población penitenciaria por delito predominante, según departamento",
+  "description": "Datos anuales de 2015 a 2025. Desagregado por `concepto`.",
+  "keywords": [
+    "social",
+    "justicia_y_seguridad",
+    "seguridad_ciudadana"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03080219.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03080219",
+    "area": "social",
+    "subarea": "justicia_y_seguridad",
+    "actividad": "SEGURIDAD CIUDADANA",
+    "titulo_fuente": "POBLACIÓN PENITENCIARIA POR DELITO PREDOMINANTE, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(2015 - 2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:03Z",
+    "sha256_htm": "155c61c4c5574f1cae441399dca1dcb9ccfcf3732628fa4533f4993b9f9fa999"
+  },
+  "x-periodo": {
+    "inicio": 2015,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-filas": 142,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total»",
+      "sql": "select anio, valor\nfrom 'datos/social/justicia_y_seguridad/poblacion_penitenciaria_delito_predominante_departamento/datos.parquet'\nwhere concepto = 'Total'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto` en 2025",
+      "sql": "select concepto, valor\nfrom 'datos/social/justicia_y_seguridad/poblacion_penitenciaria_delito_predominante_departamento/datos.parquet'\nwhere not es_agregado\n  and concepto is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/justicia_y_seguridad/poblacion_penitenciaria_delito_predominante_departamento/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Gobierno (MG), Dirección General de Régimen Penitenciario (DGRP)."
+  ],
+  "x-notas": [
+    {
+      "id": "*",
+      "texto": "Incluye falsedad material, secuestro, terrorismo, organización criminal, tenencia, porte o portación y uso de armas no convencionales, y otros delitos con menor frecuencia.",
+      "marca_filas": true
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2484,
+      "hash": "sha256:b0cc146153f5c478beb614466c35a40ec48e48e68836281adcd704e14d20b640",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Violación",
+              "Robo y hurto",
+              "Asesinato y homicidio",
+              "Trafico ilícito de sustancias controladas y delitos conexos",
+              "Abuso sexual, abuso deshonesto, estupro, proxenetismo y corrupción de menores",
+              "Violencia familiar",
+              "Feminicidio",
+              "Incumplimiento de asistencia familiar",
+              "Estafa",
+              "Trata y tráfico de personas",
+              "Lesiones graves y leves",
+              "Otros delitos",
+              "Total"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

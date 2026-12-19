@@ -1,0 +1,130 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "trafico_internacional_pasajeros_origen_destino_empresa_aerea",
+  "title": "Tráfico internacional de pasajeros origen/destino por empresa aérea",
+  "description": "Datos anuales de 2002 a 2025, en número de personas. Desagregado por `concepto`.",
+  "keywords": [
+    "sectorial",
+    "transporte",
+    "actividad_transporte"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c02070104.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c02070104",
+    "area": "sectorial",
+    "subarea": "transporte",
+    "actividad": "ACTIVIDAD TRANSPORTE",
+    "titulo_fuente": "TRÁFICO INTERNACIONAL DE PASAJEROS ORIGEN/DESTINO POR EMPRESA AÉREA",
+    "detalle_fuente": "(En número de personas) (2002 - 2025)",
+    "actualizado_en_fuente": "2026-10-19",
+    "descargado": "2026-11-29T18:48:37Z",
+    "sha256_htm": "929f32c5168fca72e08570f8c91dfed8362a0300c11025ca22cb1986677e3876"
+  },
+  "x-periodo": {
+    "inicio": 2002,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En número de personas"
+  ],
+  "x-filas": 648,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total»",
+      "sql": "select anio, valor\nfrom 'datos/sectorial/transporte/trafico_internacional_pasajeros_origen_destino_empresa_aerea/datos.parquet'\nwhere concepto = 'Total'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto` en 2025",
+      "sql": "select concepto, valor\nfrom 'datos/sectorial/transporte/trafico_internacional_pasajeros_origen_destino_empresa_aerea/datos.parquet'\nwhere not es_agregado\n  and concepto is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/sectorial/transporte/trafico_internacional_pasajeros_origen_destino_empresa_aerea/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Dirección General de Aeronáutica Civil (DGAC)."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3596,
+      "hash": "sha256:56d62f034568dad8f94b64dd2410f92d5849afaf7449e47ec6a271cfd686eb8a",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Total",
+              "AVIANCA ECUADOR",
+              "AEROSUR",
+              "ECOJET",
+              "AIR COMET",
+              "AMERICAN AIRLINES",
+              "AEROLINEAS ARGENTINAS",
+              "AUSTRAL",
+              "AVIANCA",
+              "COPA AIRLINES",
+              "VRG LINHAS AEREAS",
+              "SKY AIRLINES",
+              "LAN AIRLINES",
+              "LLOYD AEREO BOLIVIANO",
+              "LAN PERU",
+              "AERO CONTINENTE",
+              "BOLIVIANA DE AVIACION",
+              "PERUVIAN",
+              "TAM MERCOSUR",
+              "VARIG",
+              "TACA PERU",
+              "AIR EUROPA",
+              "AMASZONAS",
+              "AMASZONAS URUGUAY",
+              "TAM BRASIL",
+              "CONVIASA",
+              "PARANAIR"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (en número de personas). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "guion"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

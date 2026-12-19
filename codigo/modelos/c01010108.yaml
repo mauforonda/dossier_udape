@@ -1,0 +1,34 @@
+# Estructura porcentual del PIB por tipo de gasto a precios constantes (c01010108). Base 1990. Revisado contra descarga/htm/c01010108.htm.
+
+tablas:
+- nombre: pib_gasto
+  titulo: Estructura porcentual del PIB por tipo de gasto a precios constantes
+  descripcion: Producto interno bruto por tipo de gasto, con base 1990. Las importaciones se publican en positivo y se restan. Cada valor es el porcentaje del PIB; las mismas relaciones valen entre porcentajes.
+  anios:
+  - 1980
+  - 2100
+  filas:
+  - - GASTO DE CONSUMO FINAL DE LA
+    - consumo_gobierno
+    - Gasto de consumo final de la administración pública
+  - - GASTO DE CONSUMO FINAL DE LOS
+    - consumo_hogares
+    - Gasto de consumo final de los hogares
+  - - VARIACIÓN DE EXISTENCIAS | VARIACION DE EXISTENCIAS
+    - variacion_existencias
+    - Variación de existencias
+  - - FORMACIÓN BRUTA DE CAPITAL FIJO | FORMACION BRUTA DE CAPITAL FIJO
+    - formacion_bruta_capital_fijo
+    - Formación bruta de capital fijo
+  - - EXPORTACIONES DE BIENES Y SERVICIOS
+    - exportaciones
+    - Exportaciones de bienes y servicios
+  - - 'Menos : IMPORTACIONES DE BIENES Y SERVICIOS'
+    - importaciones
+    - Importaciones de bienes y servicios (se restan)
+  - - PIB a Precios de Mercado
+    - pib
+    - PIB a precios de mercado
+  identidades:
+  - pib = consumo_gobierno + consumo_hogares + variacion_existencias + formacion_bruta_capital_fijo + exportaciones - importaciones
+  notas: []

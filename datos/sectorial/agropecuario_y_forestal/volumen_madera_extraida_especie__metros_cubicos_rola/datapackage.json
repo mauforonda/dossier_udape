@@ -1,0 +1,168 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "volumen_madera_extraida_especie__metros_cubicos_rola",
+  "title": "Volumen de madera extraída, según especie",
+  "description": "Datos anuales de 1998 a 2025, en metros cúbicos en rola. Desagregado por `concepto`.",
+  "keywords": [
+    "sectorial",
+    "agropecuario_y_forestal",
+    "actividad_agropecuario_y_forestal"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c02040114.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c02040114",
+    "area": "sectorial",
+    "subarea": "agropecuario_y_forestal",
+    "actividad": "ACTIVIDAD AGROPECUARIO Y FORESTAL",
+    "titulo_fuente": "VOLUMEN DE MADERA EXTRAÍDA, SEGÚN ESPECIE",
+    "detalle_fuente": "(En metros cúbicos en rola) (1998 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:35Z",
+    "sha256_htm": "012e8d84d971f90d9226d17fe24c0494ce6b222844220a73346a89d89cd582fe"
+  },
+  "x-periodo": {
+    "inicio": 1998,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En metros cúbicos en rola"
+  ],
+  "x-filas": 1288,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/sectorial/agropecuario_y_forestal/volumen_madera_extraida_especie__metros_cubicos_rola/datos.parquet'\nwhere concepto = 'Total'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto` en 2025",
+      "sql": "select concepto, valor\nfrom 'datos/sectorial/agropecuario_y_forestal/volumen_madera_extraida_especie__metros_cubicos_rola/datos.parquet'\nwhere not es_agregado\n  and concepto is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/sectorial/agropecuario_y_forestal/volumen_madera_extraida_especie__metros_cubicos_rola/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Autoridad de Fiscalización y Control Social de Bosques y Tierras (ABT).",
+    "Fuente: Instituto Nacional de Estadística (INE) - Autoridad de Fiscalización y Control Social de Bosques y Tierras (ABT)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 7154,
+      "hash": "sha256:8c8854f4a604aa0c0c3f89f4227792dd8fcbf0671cfc1239459abdf7fde3db8b",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Total",
+              "Ajipa",
+              "Aliso",
+              "Almendrillo",
+              "Almendrillo Amarillo",
+              "Almendrillo Negro",
+              "Bibosi",
+              "Bitumbo",
+              "Cachichira",
+              "Cambara",
+              "Cedro",
+              "Coloradillo",
+              "Copaibo",
+              "Coquino",
+              "Curupaú",
+              "Cuta",
+              "Enchoque",
+              "Eucalipto",
+              "Guayabochi",
+              "Hoja de Yuca",
+              "Isigo",
+              "Jorori",
+              "Mani",
+              "Mapajo",
+              "Mara",
+              "Mara macho",
+              "Masaranduba",
+              "Morado",
+              "Murure",
+              "Ochoo",
+              "Palo maria",
+              "Paquió",
+              "Quecho",
+              "Quina quina",
+              "Roble",
+              "Serebó",
+              "Sirari",
+              "Soto",
+              "Sujo",
+              "Tajibo",
+              "Tarara",
+              "Verdolago",
+              "Yesquero",
+              "Yesquero blanco",
+              "Yesquero Negro",
+              "Las demás especies"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (en metros cúbicos en rola). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "guion"
+            ]
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

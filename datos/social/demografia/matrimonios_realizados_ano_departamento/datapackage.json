@@ -1,0 +1,92 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "matrimonios_realizados_ano_departamento",
+  "title": "Matrimonios realizados por año, según departamento",
+  "description": "Datos anuales de 2000 a 2025. Desagregado por `departamento`.",
+  "keywords": [
+    "social",
+    "demografia",
+    "estadisticas_vitales"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03010205.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03010205",
+    "area": "social",
+    "subarea": "demografia",
+    "actividad": "ESTADÍSTICAS VITALES",
+    "titulo_fuente": "MATRIMONIOS REALIZADOS POR AÑO, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(2000 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:42Z",
+    "sha256_htm": "1b454708d34b5257740180a33c1bd1cab05c4c7dc0db012eb28fbf0cf8933fd0"
+  },
+  "x-periodo": {
+    "inicio": 2000,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "departamento",
+  "x-filas": 234,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Las filas de total de la fuente que coinciden con la suma de los departamentos se retiraron: obtenga el total sumando."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Beni»",
+      "sql": "select anio, valor\nfrom 'datos/social/demografia/matrimonios_realizados_ano_departamento/datos.parquet'\nwhere departamento = 'Beni'\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025",
+      "sql": "select departamento, valor\nfrom 'datos/social/demografia/matrimonios_realizados_ano_departamento/datos.parquet'\nwhere departamento is not null\n  and anio = 2025\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Órgano Electoral Plurinacional (OEP) - Servicio de Registro Cívico (SERECI)."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2042,
+      "hash": "sha256:b531f66f78f60645c0c4f5ca6e92cf387a1c1232d083c7dd73f8fb050aceabbc",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          }
+        ]
+      }
+    }
+  ]
+}

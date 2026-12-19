@@ -1,0 +1,692 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "operaciones_administradora_boliviana_carreteras",
+  "title": "Operaciones de la administradora boliviana de carreteras",
+  "description": "Datos de 1990 a 2025, en millones de bolivianos. Cuadro contable en una tabla, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "fiscal",
+    "operaciones_consolidadas_s_p_n_f_y_gobierno"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01030104.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01030104",
+    "area": "macroeconomico",
+    "subarea": "fiscal",
+    "actividad": "OPERACIONES CONSOLIDADAS S.P.N.F. Y GOBIERNO",
+    "titulo_fuente": "OPERACIONES DE LA ADMINISTRADORA BOLIVIANA DE CARRETERAS",
+    "detalle_fuente": "(En millones de bolivianos) (1990 - 2025)",
+    "actualizado_en_fuente": "2026-10-23",
+    "descargado": "2026-11-29T18:47:58Z",
+    "sha256_htm": "552a994a465e2daa7fc1df2b0290b34ecf47aae22e98364d2f63658413a945ba"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En millones de bolivianos"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Economía y Finanzas Públicas (MEFP)."
+  ],
+  "x-modelo": "codigo/modelos/c01030104.yaml",
+  "x-periodo": {
+    "inicio": 1990,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-filas": 1565,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-advertencias": [
+    "En «Operaciones de la administradora boliviana de carreteras», la relación Ingresos y Donaciones = Ingresos Corrientes + Transferencias de capital recibidas + Ingresos de Capital + Donaciones del Exterior no se cumple en 2014. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Operaciones de la administradora boliviana de carreteras», la relación Transferencias de capital otorgadas = Transferencias de capital a el TGN + Transferencias de capital a el resto del gobierno central + Transferencias de capital a el resto del gobierno general + Transferencias de capital a empresas públicas no se cumple en 1999, 2012 y 2013. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Operaciones de la administradora boliviana de carreteras», la relación Superávit (déficit) corriente = Ingresos Corrientes − Egresos corrientes no se cumple en 1999. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Operaciones de la administradora boliviana de carreteras», la relación Superávit (déficit) global = Ingresos y Donaciones − Egresos Totales no se cumple en 1999. Es una diferencia de la fuente; el paquete conserva los valores publicados."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Ingresos y Donaciones» en la tabla «Operaciones de la administradora boliviana de carreteras»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/fiscal/operaciones_administradora_boliviana_carreteras/operaciones.parquet'\nwhere variable = 'ingresos_donaciones'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Ingresos y Donaciones = Ingresos Corrientes + Transferencias de capital recibidas + Ingresos de Capital + Donaciones del Exterior",
+      "sql": "with t as (\n  pivot (select anio, variable, valor\n         from 'datos/macroeconomico/fiscal/operaciones_administradora_boliviana_carreteras/operaciones.parquet')\n  on variable using first(valor)\n)\nselect anio, ingresos_donaciones as publicado, ingresos_corrientes + ingresos_tk + ingresos_capital + donaciones_exterior as calculado\nfrom t\norder by anio;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "operaciones",
+      "title": "Operaciones de la administradora boliviana de carreteras",
+      "description": "Ingresos, egresos y resultado fiscal. Ingresos y egresos se publican en positivo; los resultados restan los egresos de los ingresos.",
+      "path": "operaciones.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 5595,
+      "hash": "sha256:0574a5acc5ffd006d721e23c5a0fbfc06a05dd8be838741979deee85195bce95",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "ingresos_donaciones",
+              "ingresos_corrientes",
+              "recaudacion_impuestos",
+              "impuestos_nacionales",
+              "renta_interna",
+              "impuestos_hidrocarburos",
+              "renta_aduanera",
+              "ingresos_no_tributarios",
+              "ingresos_operacion",
+              "ventas_mercado_interno",
+              "ventas_mercado_externo",
+              "ingresos_tc",
+              "ingresos_tc_sector_privado",
+              "ingresos_tc_tgn",
+              "ingresos_tc_resto_gobierno_central",
+              "ingresos_tc_resto_gobierno_general",
+              "ingresos_tc_empresas_publicas",
+              "ingresos_tk",
+              "ingresos_tk_tgn",
+              "ingresos_tk_resto_gobierno_central",
+              "ingresos_tk_resto_gobierno_general",
+              "ingresos_tk_empresas_publicas",
+              "ingresos_capital",
+              "donaciones_exterior",
+              "egresos_totales",
+              "egresos_corrientes",
+              "sueldos_salarios",
+              "bienes_servicios",
+              "intereses",
+              "pago_impuestos_regalias",
+              "otros_egresos_corrientes",
+              "egresos_tc",
+              "egresos_tc_sector_privado",
+              "egresos_tc_tgn",
+              "egresos_tc_resto_gobierno_central",
+              "egresos_tc_resto_gobierno_central_coparticipacion",
+              "egresos_tc_resto_gobierno_general",
+              "egresos_tc_resto_gobierno_general_coparticipacion",
+              "egresos_tc_empresas_publicas",
+              "egresos_capital",
+              "formacion_bruta_capital",
+              "otros_egresos_capital",
+              "egresos_tk",
+              "egresos_tk_tgn",
+              "egresos_tk_resto_gobierno_central",
+              "egresos_tk_resto_gobierno_general",
+              "egresos_tk_empresas_publicas",
+              "sup_def_corriente",
+              "sup_def_global"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1990,
+        "fin": 2025,
+        "frecuencia": "anual",
+        "anios_preliminares": [
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ]
+      },
+      "x-filas": 1565,
+      "x-notas": [
+        "Hasta octubre de 2006, las operaciones correspondieron al Servicio Nacional de Caminos.",
+        "Para la gestión 2006 se adicionan las operaciones realizadas por el Servicio Nacional de Caminos con las de la Administradora Boliviana de Carreteras (ABC)."
+      ],
+      "x-variables": [
+        {
+          "nombre": "ingresos_donaciones",
+          "rotulo": "Ingresos y Donaciones",
+          "rotulo_fuente": "Ingresos y Donaciones",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "ingresos_corrientes",
+          "rotulo": "Ingresos Corrientes",
+          "rotulo_fuente": "Ingresos Corrientes",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "recaudacion_impuestos",
+          "rotulo": "Recaudación de Impuestos",
+          "rotulo_fuente": "Recaudación de Impuestos",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "impuestos_nacionales",
+          "rotulo": "Impuestos Nacionales",
+          "rotulo_fuente": "Impuestos Nacionales",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "renta_interna",
+          "rotulo": "Renta Interna",
+          "rotulo_fuente": "Renta Interna",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "impuestos_hidrocarburos",
+          "rotulo": "Impuestos sobre Hidrocarburos",
+          "rotulo_fuente": "Impuestos sobre Hidrocarburos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "renta_aduanera",
+          "rotulo": "Renta Aduanera",
+          "rotulo_fuente": "Renta Aduanera",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_no_tributarios",
+          "rotulo": "Ingresos no-Tributarios",
+          "rotulo_fuente": "Ingresos no-Tributarios",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_operacion",
+          "rotulo": "Ingresos de Operación",
+          "rotulo_fuente": "Ingresos de Operación",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "ventas_mercado_interno",
+          "rotulo": "Ventas Mercado Interno",
+          "rotulo_fuente": "Ventas Mercado Interno",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ventas_mercado_externo",
+          "rotulo": "Ventas Mercado Externo",
+          "rotulo_fuente": "Ventas Mercado Externo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_tc",
+          "rotulo": "Transferencias corrientes recibidas",
+          "rotulo_fuente": "Transferencias Corrientes",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "ingresos_tc_sector_privado",
+          "rotulo": "Transferencias corrientes recibidas de el sector privado",
+          "rotulo_fuente": "Sector Privado",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_tc_tgn",
+          "rotulo": "Transferencias corrientes recibidas de el TGN",
+          "rotulo_fuente": "T.G.N.",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_tc_resto_gobierno_central",
+          "rotulo": "Transferencias corrientes recibidas de el resto del gobierno central",
+          "rotulo_fuente": "Resto del Gobierno Central",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_tc_resto_gobierno_general",
+          "rotulo": "Transferencias corrientes recibidas de el resto del gobierno general",
+          "rotulo_fuente": "Resto del Gobierno General",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_tc_empresas_publicas",
+          "rotulo": "Transferencias corrientes recibidas de empresas públicas",
+          "rotulo_fuente": "Empresas Públicas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_tk",
+          "rotulo": "Transferencias de capital recibidas",
+          "rotulo_fuente": "Transferencias de Capital",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "ingresos_tk_tgn",
+          "rotulo": "Transferencias de capital recibidas de el TGN",
+          "rotulo_fuente": "T.G.N.",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_tk_resto_gobierno_central",
+          "rotulo": "Transferencias de capital recibidas de el resto del gobierno central",
+          "rotulo_fuente": "Resto del Gobierno Central",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_tk_resto_gobierno_general",
+          "rotulo": "Transferencias de capital recibidas de el resto del gobierno general",
+          "rotulo_fuente": "Resto del Gobierno General",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_tk_empresas_publicas",
+          "rotulo": "Transferencias de capital recibidas de empresas públicas",
+          "rotulo_fuente": "Empresas Públicas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_capital",
+          "rotulo": "Ingresos de Capital",
+          "rotulo_fuente": "Ingresos de Capital",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "donaciones_exterior",
+          "rotulo": "Donaciones del Exterior",
+          "rotulo_fuente": "Donaciones del Exterior",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_totales",
+          "rotulo": "Egresos Totales",
+          "rotulo_fuente": "Egresos Totales",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "egresos_corrientes",
+          "rotulo": "Egresos corrientes",
+          "rotulo_fuente": "Egresos corrientes",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "sueldos_salarios",
+          "rotulo": "Sueldos y Salarios",
+          "rotulo_fuente": "Sueldos y Salarios",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bienes_servicios",
+          "rotulo": "Bienes y Servicios",
+          "rotulo_fuente": "Bienes y Servicios",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "intereses",
+          "rotulo": "Intereses",
+          "rotulo_fuente": "Intereses",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "pago_impuestos_regalias",
+          "rotulo": "Pago de Impuestos y Reg.Hidroc.",
+          "rotulo_fuente": "Pago de Impuestos y Reg.Hidroc.",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otros_egresos_corrientes",
+          "rotulo": "Otros Egresos Corrientes",
+          "rotulo_fuente": "Otros Egresos Corrientes",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_tc",
+          "rotulo": "Transferencias corrientes otorgadas",
+          "rotulo_fuente": "Transferencias Corrientes",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "egresos_tc_sector_privado",
+          "rotulo": "Transferencias corrientes a el sector privado",
+          "rotulo_fuente": "Sector Privado",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_tc_tgn",
+          "rotulo": "Transferencias corrientes a el TGN",
+          "rotulo_fuente": "T.G.N.",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_tc_resto_gobierno_central",
+          "rotulo": "Transferencias corrientes a el resto del gobierno central",
+          "rotulo_fuente": "Resto del Gobierno Central",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_tc_resto_gobierno_central_coparticipacion",
+          "rotulo": "Coparticipación transferida a el resto del gobierno central",
+          "rotulo_fuente": "Coparticipación",
+          "tipo": "parcial",
+          "parte_de": "egresos_tc_resto_gobierno_central"
+        },
+        {
+          "nombre": "egresos_tc_resto_gobierno_general",
+          "rotulo": "Transferencias corrientes a el resto del gobierno general",
+          "rotulo_fuente": "Resto del Gobierno General",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_tc_resto_gobierno_general_coparticipacion",
+          "rotulo": "Coparticipación transferida a el resto del gobierno general",
+          "rotulo_fuente": "Coparticipación",
+          "tipo": "parcial",
+          "parte_de": "egresos_tc_resto_gobierno_general"
+        },
+        {
+          "nombre": "egresos_tc_empresas_publicas",
+          "rotulo": "Transferencias corrientes a empresas públicas",
+          "rotulo_fuente": "Empresas Públicas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_capital",
+          "rotulo": "Egresos de Capital",
+          "rotulo_fuente": "Egresos de Capital",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "formacion_bruta_capital",
+          "rotulo": "Formación Bruta de Capital",
+          "rotulo_fuente": "Formación Bruta de Capital",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otros_egresos_capital",
+          "rotulo": "Otros Egresos de Capital",
+          "rotulo_fuente": "Otros Egresos de Capital",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_tk",
+          "rotulo": "Transferencias de capital otorgadas",
+          "rotulo_fuente": "Transferencias de Capital",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "egresos_tk_tgn",
+          "rotulo": "Transferencias de capital a el TGN",
+          "rotulo_fuente": "T.G.N.",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_tk_resto_gobierno_central",
+          "rotulo": "Transferencias de capital a el resto del gobierno central",
+          "rotulo_fuente": "Resto del Gobierno Central",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_tk_resto_gobierno_general",
+          "rotulo": "Transferencias de capital a el resto del gobierno general",
+          "rotulo_fuente": "Resto del Gobierno General",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_tk_empresas_publicas",
+          "rotulo": "Transferencias de capital a empresas públicas",
+          "rotulo_fuente": "Empresas Públicas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sup_def_corriente",
+          "rotulo": "Superávit (déficit) corriente",
+          "rotulo_fuente": "Sup (Déf) Corriente",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "sup_def_global",
+          "rotulo": "Superávit (déficit) global",
+          "rotulo_fuente": "Sup (Déf) Global",
+          "tipo": "compuesta"
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "ingresos_donaciones = ingresos_corrientes + ingresos_tk + ingresos_capital + donaciones_exterior",
+          "comprobada_en": 33,
+          "no_cumple": [
+            {
+              "anio": 2014,
+              "publicado": 2722.7,
+              "calculado": 2721.2,
+              "diferencia": 1.5
+            }
+          ],
+          "texto": "Ingresos y Donaciones = Ingresos Corrientes + Transferencias de capital recibidas + Ingresos de Capital + Donaciones del Exterior"
+        },
+        {
+          "formula": "ingresos_corrientes = recaudacion_impuestos + ingresos_no_tributarios + ingresos_operacion + ingresos_tc",
+          "comprobada_en": 36,
+          "no_cumple": [],
+          "texto": "Ingresos Corrientes = Recaudación de Impuestos + Ingresos no-Tributarios + Ingresos de Operación + Transferencias corrientes recibidas"
+        },
+        {
+          "formula": "recaudacion_impuestos = impuestos_nacionales + renta_aduanera",
+          "comprobada_en": 33,
+          "no_cumple": [],
+          "texto": "Recaudación de Impuestos = Impuestos Nacionales + Renta Aduanera"
+        },
+        {
+          "formula": "impuestos_nacionales = renta_interna + impuestos_hidrocarburos",
+          "comprobada_en": 33,
+          "no_cumple": [],
+          "texto": "Impuestos Nacionales = Renta Interna + Impuestos sobre Hidrocarburos"
+        },
+        {
+          "formula": "ingresos_operacion = ventas_mercado_interno + ventas_mercado_externo",
+          "comprobada_en": 36,
+          "no_cumple": [],
+          "texto": "Ingresos de Operación = Ventas Mercado Interno + Ventas Mercado Externo"
+        },
+        {
+          "formula": "ingresos_tc = ingresos_tc_sector_privado + ingresos_tc_tgn + ingresos_tc_resto_gobierno_central + ingresos_tc_resto_gobierno_general + ingresos_tc_empresas_publicas",
+          "comprobada_en": 30,
+          "no_cumple": [],
+          "texto": "Transferencias corrientes recibidas = Transferencias corrientes recibidas de el sector privado + Transferencias corrientes recibidas de el TGN + Transferencias corrientes recibidas de el resto del gobierno central + Transferencias corrientes recibidas de el resto del gobierno general + Transferencias corrientes recibidas de empresas públicas"
+        },
+        {
+          "formula": "ingresos_tk = ingresos_tk_tgn + ingresos_tk_resto_gobierno_central + ingresos_tk_resto_gobierno_general + ingresos_tk_empresas_publicas",
+          "comprobada_en": 28,
+          "no_cumple": [],
+          "texto": "Transferencias de capital recibidas = Transferencias de capital recibidas de el TGN + Transferencias de capital recibidas de el resto del gobierno central + Transferencias de capital recibidas de el resto del gobierno general + Transferencias de capital recibidas de empresas públicas"
+        },
+        {
+          "formula": "egresos_totales = egresos_corrientes + egresos_capital",
+          "comprobada_en": 36,
+          "no_cumple": [],
+          "texto": "Egresos Totales = Egresos corrientes + Egresos de Capital"
+        },
+        {
+          "formula": "egresos_corrientes = sueldos_salarios + bienes_servicios + intereses + pago_impuestos_regalias + otros_egresos_corrientes + egresos_tc",
+          "comprobada_en": 36,
+          "no_cumple": [],
+          "texto": "Egresos corrientes = Sueldos y Salarios + Bienes y Servicios + Intereses + Pago de Impuestos y Reg.Hidroc. + Otros Egresos Corrientes + Transferencias corrientes otorgadas"
+        },
+        {
+          "formula": "egresos_tc = egresos_tc_sector_privado + egresos_tc_tgn + egresos_tc_resto_gobierno_central + egresos_tc_resto_gobierno_general + egresos_tc_empresas_publicas",
+          "comprobada_en": 17,
+          "no_cumple": [],
+          "texto": "Transferencias corrientes otorgadas = Transferencias corrientes a el sector privado + Transferencias corrientes a el TGN + Transferencias corrientes a el resto del gobierno central + Transferencias corrientes a el resto del gobierno general + Transferencias corrientes a empresas públicas"
+        },
+        {
+          "formula": "egresos_capital = formacion_bruta_capital + otros_egresos_capital + egresos_tk",
+          "comprobada_en": 36,
+          "no_cumple": [],
+          "texto": "Egresos de Capital = Formación Bruta de Capital + Otros Egresos de Capital + Transferencias de capital otorgadas"
+        },
+        {
+          "formula": "egresos_tk = egresos_tk_tgn + egresos_tk_resto_gobierno_central + egresos_tk_resto_gobierno_general + egresos_tk_empresas_publicas",
+          "comprobada_en": 21,
+          "no_cumple": [
+            {
+              "anio": 1999,
+              "publicado": 40.9,
+              "calculado": 80.7,
+              "diferencia": -39.8
+            },
+            {
+              "anio": 2012,
+              "publicado": 515.7,
+              "calculado": 71.6,
+              "diferencia": 444.1
+            },
+            {
+              "anio": 2013,
+              "publicado": 104.6,
+              "calculado": 71.6,
+              "diferencia": 33.0
+            }
+          ],
+          "texto": "Transferencias de capital otorgadas = Transferencias de capital a el TGN + Transferencias de capital a el resto del gobierno central + Transferencias de capital a el resto del gobierno general + Transferencias de capital a empresas públicas"
+        },
+        {
+          "formula": "sup_def_corriente = ingresos_corrientes - egresos_corrientes",
+          "comprobada_en": 36,
+          "no_cumple": [
+            {
+              "anio": 1999,
+              "publicado": 39.8,
+              "calculado": 39.0,
+              "diferencia": 0.8
+            }
+          ],
+          "texto": "Superávit (déficit) corriente = Ingresos Corrientes − Egresos corrientes"
+        },
+        {
+          "formula": "sup_def_global = ingresos_donaciones - egresos_totales",
+          "comprobada_en": 36,
+          "no_cumple": [
+            {
+              "anio": 1999,
+              "publicado": 39.8,
+              "calculado": -384.4,
+              "diferencia": 424.2
+            }
+          ],
+          "texto": "Superávit (déficit) global = Ingresos y Donaciones − Egresos Totales"
+        }
+      ],
+      "x-partes": [
+        {
+          "parte": "egresos_tc_resto_gobierno_central_coparticipacion",
+          "de": "egresos_tc_resto_gobierno_central",
+          "texto": "«Coparticipación transferida a el resto del gobierno central» es parte de «Transferencias corrientes a el resto del gobierno central»"
+        },
+        {
+          "parte": "egresos_tc_resto_gobierno_general_coparticipacion",
+          "de": "egresos_tc_resto_gobierno_general",
+          "texto": "«Coparticipación transferida a el resto del gobierno general» es parte de «Transferencias corrientes a el resto del gobierno general»"
+        }
+      ],
+      "x-sin-desglose": [
+        {
+          "variables": [
+            "ingresos_tc_sector_privado",
+            "ingresos_tc_tgn",
+            "ingresos_tc_resto_gobierno_central",
+            "ingresos_tc_resto_gobierno_general",
+            "ingresos_tc_empresas_publicas"
+          ],
+          "anios": [
+            2009,
+            2011
+          ],
+          "motivo": "De 2009 a 2011 la fuente publica «transferencias corrientes recibidas» con su detalle en 0."
+        },
+        {
+          "variables": [
+            "ingresos_tk_tgn",
+            "ingresos_tk_resto_gobierno_central",
+            "ingresos_tk_resto_gobierno_general",
+            "ingresos_tk_empresas_publicas"
+          ],
+          "anios": [
+            2007,
+            2011
+          ],
+          "motivo": "De 2007 a 2011 la fuente publica «transferencias de capital recibidas» con su detalle en 0."
+        },
+        {
+          "variables": [
+            "egresos_tc_sector_privado",
+            "egresos_tc_tgn",
+            "egresos_tc_resto_gobierno_central",
+            "egresos_tc_resto_gobierno_general",
+            "egresos_tc_empresas_publicas"
+          ],
+          "anios": [
+            2007,
+            2100
+          ],
+          "motivo": "Desde 2007 la fuente publica «transferencias corrientes otorgadas» con su detalle en 0."
+        },
+        {
+          "variables": [
+            "egresos_tk_tgn",
+            "egresos_tk_resto_gobierno_central",
+            "egresos_tk_resto_gobierno_general",
+            "egresos_tk_empresas_publicas"
+          ],
+          "anios": [
+            2009,
+            2011
+          ],
+          "motivo": "De 2009 a 2011 la fuente publica «transferencias de capital otorgadas» con su detalle en 0."
+        },
+        {
+          "variables": [
+            "egresos_tk_tgn",
+            "egresos_tk_resto_gobierno_central",
+            "egresos_tk_resto_gobierno_general",
+            "egresos_tk_empresas_publicas"
+          ],
+          "anios": [
+            2014,
+            2022
+          ],
+          "motivo": "De 2014 a 2022 la fuente publica «transferencias de capital otorgadas» con su detalle en 0."
+        },
+        {
+          "variables": [
+            "egresos_tk_tgn",
+            "egresos_tk_resto_gobierno_central",
+            "egresos_tk_resto_gobierno_general",
+            "egresos_tk_empresas_publicas"
+          ],
+          "anios": [
+            2025,
+            2100
+          ],
+          "motivo": "En 2025 la fuente publica «transferencias de capital otorgadas» con su detalle en 0."
+        }
+      ]
+    }
+  ]
+}

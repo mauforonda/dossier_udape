@@ -1,0 +1,167 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "enfermedades_no_transmisibles_departamento",
+  "title": "Enfermedades no transmisibles, según departamento",
+  "description": "Datos anuales de 2010 a 2025. Desagregado por `departamento`, `concepto`, `medida`.",
+  "keywords": [
+    "social",
+    "salud",
+    "enfermedades_no_transmisibles"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03040402.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03040402",
+    "area": "social",
+    "subarea": "salud",
+    "actividad": "ENFERMEDADES NO TRANSMISIBLES",
+    "titulo_fuente": "ENFERMEDADES NO TRANSMISIBLES, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(2010 - 2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:48:57Z",
+    "sha256_htm": "85ac56705f7b2fc33bd02b99923c44fe611ea392d73be5f81780218706da7e34"
+  },
+  "x-periodo": {
+    "inicio": 2010,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "departamento",
+  "x-filas": 1050,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "`departamento` nulo: con `es_agregado = true` es un total o promedio; con `es_agregado = false` es una partida sin departamento asignado, que forma parte de las sumas."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie del total nacional",
+      "sql": "select anio, valor\nfrom 'datos/social/salud/enfermedades_no_transmisibles_departamento/datos.parquet'\nwhere departamento is null\n  and concepto is null\n  and medida is null\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025",
+      "sql": "select departamento, valor\nfrom 'datos/social/salud/enfermedades_no_transmisibles_departamento/datos.parquet'\nwhere concepto is null\n  and medida is null\n  and departamento is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/salud/enfermedades_no_transmisibles_departamento/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Salud y Deportes (MSyD)."
+  ],
+  "x-notas": [
+    {
+      "id": "1.1",
+      "texto": "Corresponde a la Prevalencia de la Diabetes Mellitus 1 y 2 en todas sus formas.",
+      "marca_filas": true
+    },
+    {
+      "id": "1.2",
+      "texto": "En la gestión 2019 no se presenta información completa para las Enfermedades No transmisibles, toda vez que, el Ministerio de Salud y Deportes dio de baja el formulario que generaba dicha información, sin embargo, a partir del año 2020 nuevamente se retoma el uso del formulario.",
+      "marca_filas": false
+    },
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "n.d.: No disponible.",
+    "Nota: La prevalencia mide cuántas personas (nuevos y antiguos) tienen una enfermedad no transmisible en un periodo o momento específico, en relación con la población total."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6707,
+      "hash": "sha256:260ec77c4c86e0d5d16362346b1bb339f3719683a9995b7b983da1dae2b5610a",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Total",
+              "Hipertensión",
+              "Diabetes",
+              "Cardiovascular",
+              "Reumática"
+            ]
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "Abuso de Alcohol",
+              "Hábito de Fumar",
+              "Episodios Depresivos / Ansiedad",
+              "Trastornos de Comportamiento y Consumo de Sustancias Psicoactivas",
+              "Epilepsias o Convulsiones",
+              "Número de casos > Sobrepeso",
+              "Número de casos > Hipertensión",
+              "Número de casos > Diabetes",
+              "Número de casos > Cardiovascular",
+              "Número de casos > Reumática",
+              "Sobrepeso"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "guion",
+              "no disponible"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

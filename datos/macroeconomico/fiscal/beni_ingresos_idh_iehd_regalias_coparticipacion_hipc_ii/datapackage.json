@@ -1,0 +1,286 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "beni_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii",
+  "title": "Beni: ingresos por IDH, IEHD, regalías, coparticipación y HIPC ii",
+  "description": "Datos anuales de 2001 a 2025, en millones de bolivianos. Desagregado por `concepto`.",
+  "keywords": [
+    "macroeconomico",
+    "fiscal",
+    "coparticipacion_tributaria"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01030816.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01030816",
+    "area": "macroeconomico",
+    "subarea": "fiscal",
+    "actividad": "COPARTICIPACIÓN TRIBUTARIA",
+    "titulo_fuente": "BENI: INGRESOS POR IDH, IEHD, REGALÍAS, COPARTICIPACIÓN Y HIPC II",
+    "detalle_fuente": "(En millones de bolivianos) (2001 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:04Z",
+    "sha256_htm": "af4505497862f0dff55c13b755109a7c38329c5ae1ab38e5403fb0587e9ca36f"
+  },
+  "x-periodo": {
+    "inicio": 2001,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En millones de bolivianos"
+  ],
+  "x-filas": 2625,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`, `concepto_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «GAIOC TERRITORIO INDÍGENA MULTIÉTNICO»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/fiscal/beni_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet'\nwhere concepto_ruta = 'GAIOC TERRITORIO INDÍGENA MULTIÉTNICO'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto_ruta` en 2025",
+      "sql": "select concepto_ruta, valor\nfrom 'datos/macroeconomico/fiscal/beni_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet'\nwhere not es_agregado\n  and concepto_ruta is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/macroeconomico/fiscal/beni_ingresos_idh_iehd_regalias_coparticipacion_hipc_ii/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Economía y Finanzas Públicas (MEFP)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    },
+    {
+      "id": "1",
+      "texto": "Impuesto Directo a los Hicdrocarburos (IDH) se incorpora por Ley a partir de 2005.",
+      "marca_filas": true
+    },
+    {
+      "id": "2",
+      "texto": "El GAIOC consolida su creación en 2024.",
+      "marca_filas": true
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 9820,
+      "hash": "sha256:56a762114ba4d58a30185a8d0e00e7030b86b5e88fea586962ecb4b40187e06d",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "TOTAL PROVINCIAS",
+              "Coparticipación tributaria",
+              "IDH",
+              "Ley Diálogo (HIPC II)",
+              "TOTAL PROVINCIA: CERCADO",
+              "MUNICIPIO: Sección Capital-Trinidad",
+              "MUNICIPIO: Primera Sección-San Javier",
+              "TOTAL PROVINCIA: VACA DÍEZ",
+              "MUNICIPIO: Primera Sección-Riberalta",
+              "MUNICIPIO: Segunda Sección-Guayamerín",
+              "TOTAL PROVINCIA: JOSÉ BALLIVIAN",
+              "MUNICIPIO: Primera Sección-Reyes",
+              "MUNICIPIO: Segunda Sección-San Borja",
+              "MUNICIPIO: Tercera Sección-Santa Rosa",
+              "MUNICIPIO: Cuarta Sección-Rurrenabaque",
+              "TOTAL PROVINCIA: YACUMA",
+              "MUNICIPIO: Primera Sección-Santa Ana del Yacuma",
+              "MUNICIPIO: Segunda Sección-Exaltación",
+              "TOTAL PROVINCIA: MOXOS",
+              "MUNICIPIO: Primera Sección-San Ignacio",
+              "TOTAL PROVINCIA: MARBÁN",
+              "MUNICIPIO: Primera Sección-Loreto",
+              "MUNICIPIO: Segunda Sección-San Andrés",
+              "TOTAL PROVINCIA: MAMORÉ",
+              "MUNICIPIO: Primera Sección-San Joaquín",
+              "MUNICIPIO: Segunda Sección-San Ramón",
+              "MUNICIPIO: Tercera Sección-Puerto Siles",
+              "TOTAL PROVINCIA: ITÉNEZ",
+              "MUNICIPIO: Primera Sección-Magdalena",
+              "MUNICIPIO: Segunda Sección-Baures",
+              "MUNICIPIO: Tercera Sección-Huacaraje",
+              "TOTAL GOB. DEPARTAMENTAL",
+              "Regalías por Hidrocarburos",
+              "IEHD",
+              "UNIVERSIDADES BENI",
+              "GAIOC TERRITORIO INDÍGENA MULTIÉTNICO",
+              "TOTAL DEPARTAMENTO"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "TOTAL PROVINCIAS",
+              "TOTAL PROVINCIAS > Coparticipación tributaria",
+              "TOTAL PROVINCIAS > IDH",
+              "TOTAL PROVINCIAS > Ley Diálogo (HIPC II)",
+              "TOTAL PROVINCIA: CERCADO",
+              "TOTAL PROVINCIA: CERCADO > MUNICIPIO: Sección Capital-Trinidad",
+              "TOTAL PROVINCIA: CERCADO > MUNICIPIO: Sección Capital-Trinidad > Coparticipación tributaria",
+              "TOTAL PROVINCIA: CERCADO > MUNICIPIO: Sección Capital-Trinidad > IDH",
+              "TOTAL PROVINCIA: CERCADO > MUNICIPIO: Sección Capital-Trinidad > Ley Diálogo (HIPC II)",
+              "TOTAL PROVINCIA: CERCADO > MUNICIPIO: Primera Sección-San Javier",
+              "TOTAL PROVINCIA: CERCADO > MUNICIPIO: Primera Sección-San Javier > Coparticipación tributaria",
+              "TOTAL PROVINCIA: CERCADO > MUNICIPIO: Primera Sección-San Javier > IDH",
+              "TOTAL PROVINCIA: CERCADO > MUNICIPIO: Primera Sección-San Javier > Ley Diálogo (HIPC II)",
+              "TOTAL PROVINCIA: VACA DÍEZ",
+              "TOTAL PROVINCIA: VACA DÍEZ > MUNICIPIO: Primera Sección-Riberalta",
+              "TOTAL PROVINCIA: VACA DÍEZ > MUNICIPIO: Primera Sección-Riberalta > Coparticipación tributaria",
+              "TOTAL PROVINCIA: VACA DÍEZ > MUNICIPIO: Primera Sección-Riberalta > IDH",
+              "TOTAL PROVINCIA: VACA DÍEZ > MUNICIPIO: Primera Sección-Riberalta > Ley Diálogo (HIPC II)",
+              "TOTAL PROVINCIA: VACA DÍEZ > MUNICIPIO: Segunda Sección-Guayamerín",
+              "TOTAL PROVINCIA: VACA DÍEZ > MUNICIPIO: Segunda Sección-Guayamerín > Coparticipación tributaria",
+              "TOTAL PROVINCIA: VACA DÍEZ > MUNICIPIO: Segunda Sección-Guayamerín > IDH",
+              "TOTAL PROVINCIA: VACA DÍEZ > MUNICIPIO: Segunda Sección-Guayamerín > Ley Diálogo (HIPC II)",
+              "TOTAL PROVINCIA: JOSÉ BALLIVIAN",
+              "TOTAL PROVINCIA: JOSÉ BALLIVIAN > MUNICIPIO: Primera Sección-Reyes",
+              "TOTAL PROVINCIA: JOSÉ BALLIVIAN > MUNICIPIO: Primera Sección-Reyes > Coparticipación tributaria",
+              "TOTAL PROVINCIA: JOSÉ BALLIVIAN > MUNICIPIO: Primera Sección-Reyes > IDH",
+              "TOTAL PROVINCIA: JOSÉ BALLIVIAN > MUNICIPIO: Primera Sección-Reyes > Ley Diálogo (HIPC II)",
+              "TOTAL PROVINCIA: JOSÉ BALLIVIAN > MUNICIPIO: Segunda Sección-San Borja",
+              "TOTAL PROVINCIA: JOSÉ BALLIVIAN > MUNICIPIO: Segunda Sección-San Borja > Coparticipación tributaria",
+              "TOTAL PROVINCIA: JOSÉ BALLIVIAN > MUNICIPIO: Segunda Sección-San Borja > IDH",
+              "TOTAL PROVINCIA: JOSÉ BALLIVIAN > MUNICIPIO: Segunda Sección-San Borja > Ley Diálogo (HIPC II)",
+              "TOTAL PROVINCIA: JOSÉ BALLIVIAN > MUNICIPIO: Tercera Sección-Santa Rosa",
+              "TOTAL PROVINCIA: JOSÉ BALLIVIAN > MUNICIPIO: Tercera Sección-Santa Rosa > Coparticipación tributaria",
+              "TOTAL PROVINCIA: JOSÉ BALLIVIAN > MUNICIPIO: Tercera Sección-Santa Rosa > IDH",
+              "TOTAL PROVINCIA: JOSÉ BALLIVIAN > MUNICIPIO: Tercera Sección-Santa Rosa > Ley Diálogo (HIPC II)",
+              "TOTAL PROVINCIA: JOSÉ BALLIVIAN > MUNICIPIO: Cuarta Sección-Rurrenabaque",
+              "TOTAL PROVINCIA: JOSÉ BALLIVIAN > MUNICIPIO: Cuarta Sección-Rurrenabaque > Coparticipación tributaria",
+              "TOTAL PROVINCIA: JOSÉ BALLIVIAN > MUNICIPIO: Cuarta Sección-Rurrenabaque > IDH",
+              "TOTAL PROVINCIA: JOSÉ BALLIVIAN > MUNICIPIO: Cuarta Sección-Rurrenabaque > Ley Diálogo (HIPC II)",
+              "TOTAL PROVINCIA: YACUMA",
+              "TOTAL PROVINCIA: YACUMA > MUNICIPIO: Primera Sección-Santa Ana del Yacuma",
+              "TOTAL PROVINCIA: YACUMA > MUNICIPIO: Primera Sección-Santa Ana del Yacuma > Coparticipación tributaria",
+              "TOTAL PROVINCIA: YACUMA > MUNICIPIO: Primera Sección-Santa Ana del Yacuma > IDH",
+              "TOTAL PROVINCIA: YACUMA > MUNICIPIO: Primera Sección-Santa Ana del Yacuma > Ley Diálogo (HIPC II)",
+              "TOTAL PROVINCIA: YACUMA > MUNICIPIO: Segunda Sección-Exaltación",
+              "TOTAL PROVINCIA: YACUMA > MUNICIPIO: Segunda Sección-Exaltación > Coparticipación tributaria",
+              "TOTAL PROVINCIA: YACUMA > MUNICIPIO: Segunda Sección-Exaltación > IDH",
+              "TOTAL PROVINCIA: YACUMA > MUNICIPIO: Segunda Sección-Exaltación > Ley Diálogo (HIPC II)",
+              "TOTAL PROVINCIA: MOXOS",
+              "TOTAL PROVINCIA: MOXOS > MUNICIPIO: Primera Sección-San Ignacio",
+              "TOTAL PROVINCIA: MOXOS > MUNICIPIO: Primera Sección-San Ignacio > Coparticipación tributaria",
+              "TOTAL PROVINCIA: MOXOS > MUNICIPIO: Primera Sección-San Ignacio > IDH",
+              "TOTAL PROVINCIA: MOXOS > MUNICIPIO: Primera Sección-San Ignacio > Ley Diálogo (HIPC II)",
+              "TOTAL PROVINCIA: MARBÁN",
+              "TOTAL PROVINCIA: MARBÁN > MUNICIPIO: Primera Sección-Loreto",
+              "TOTAL PROVINCIA: MARBÁN > MUNICIPIO: Primera Sección-Loreto > Coparticipación tributaria",
+              "TOTAL PROVINCIA: MARBÁN > MUNICIPIO: Primera Sección-Loreto > IDH",
+              "TOTAL PROVINCIA: MARBÁN > MUNICIPIO: Primera Sección-Loreto > Ley Diálogo (HIPC II)",
+              "TOTAL PROVINCIA: MARBÁN > MUNICIPIO: Segunda Sección-San Andrés",
+              "TOTAL PROVINCIA: MARBÁN > MUNICIPIO: Segunda Sección-San Andrés > Coparticipación tributaria",
+              "TOTAL PROVINCIA: MARBÁN > MUNICIPIO: Segunda Sección-San Andrés > IDH",
+              "TOTAL PROVINCIA: MARBÁN > MUNICIPIO: Segunda Sección-San Andrés > Ley Diálogo (HIPC II)",
+              "TOTAL PROVINCIA: MAMORÉ",
+              "TOTAL PROVINCIA: MAMORÉ > MUNICIPIO: Primera Sección-San Joaquín",
+              "TOTAL PROVINCIA: MAMORÉ > MUNICIPIO: Primera Sección-San Joaquín > Coparticipación tributaria",
+              "TOTAL PROVINCIA: MAMORÉ > MUNICIPIO: Primera Sección-San Joaquín > IDH",
+              "TOTAL PROVINCIA: MAMORÉ > MUNICIPIO: Primera Sección-San Joaquín > Ley Diálogo (HIPC II)",
+              "TOTAL PROVINCIA: MAMORÉ > MUNICIPIO: Segunda Sección-San Ramón",
+              "TOTAL PROVINCIA: MAMORÉ > MUNICIPIO: Segunda Sección-San Ramón > Coparticipación tributaria",
+              "TOTAL PROVINCIA: MAMORÉ > MUNICIPIO: Segunda Sección-San Ramón > IDH",
+              "TOTAL PROVINCIA: MAMORÉ > MUNICIPIO: Segunda Sección-San Ramón > Ley Diálogo (HIPC II)",
+              "TOTAL PROVINCIA: MAMORÉ > MUNICIPIO: Tercera Sección-Puerto Siles",
+              "TOTAL PROVINCIA: MAMORÉ > MUNICIPIO: Tercera Sección-Puerto Siles > Coparticipación tributaria",
+              "TOTAL PROVINCIA: MAMORÉ > MUNICIPIO: Tercera Sección-Puerto Siles > IDH",
+              "TOTAL PROVINCIA: MAMORÉ > MUNICIPIO: Tercera Sección-Puerto Siles > Ley Diálogo (HIPC II)",
+              "TOTAL PROVINCIA: ITÉNEZ",
+              "TOTAL PROVINCIA: ITÉNEZ > MUNICIPIO: Primera Sección-Magdalena",
+              "TOTAL PROVINCIA: ITÉNEZ > MUNICIPIO: Primera Sección-Magdalena > Coparticipación tributaria",
+              "TOTAL PROVINCIA: ITÉNEZ > MUNICIPIO: Primera Sección-Magdalena > IDH",
+              "TOTAL PROVINCIA: ITÉNEZ > MUNICIPIO: Primera Sección-Magdalena > Ley Diálogo (HIPC II)",
+              "TOTAL PROVINCIA: ITÉNEZ > MUNICIPIO: Segunda Sección-Baures",
+              "TOTAL PROVINCIA: ITÉNEZ > MUNICIPIO: Segunda Sección-Baures > Coparticipación tributaria",
+              "TOTAL PROVINCIA: ITÉNEZ > MUNICIPIO: Segunda Sección-Baures > IDH",
+              "TOTAL PROVINCIA: ITÉNEZ > MUNICIPIO: Segunda Sección-Baures > Ley Diálogo (HIPC II)",
+              "TOTAL PROVINCIA: ITÉNEZ > MUNICIPIO: Tercera Sección-Huacaraje",
+              "TOTAL PROVINCIA: ITÉNEZ > MUNICIPIO: Tercera Sección-Huacaraje > Coparticipación tributaria",
+              "TOTAL PROVINCIA: ITÉNEZ > MUNICIPIO: Tercera Sección-Huacaraje > IDH",
+              "TOTAL PROVINCIA: ITÉNEZ > MUNICIPIO: Tercera Sección-Huacaraje > Ley Diálogo (HIPC II)",
+              "TOTAL GOB. DEPARTAMENTAL",
+              "TOTAL GOB. DEPARTAMENTAL > Regalías por Hidrocarburos",
+              "TOTAL GOB. DEPARTAMENTAL > IDH",
+              "TOTAL GOB. DEPARTAMENTAL > IEHD",
+              "UNIVERSIDADES BENI",
+              "UNIVERSIDADES BENI > Coparticipación tributaria",
+              "UNIVERSIDADES BENI > IDH",
+              "UNIVERSIDADES BENI > IEHD",
+              "GAIOC TERRITORIO INDÍGENA MULTIÉTNICO",
+              "GAIOC TERRITORIO INDÍGENA MULTIÉTNICO > Coparticipación tributaria",
+              "GAIOC TERRITORIO INDÍGENA MULTIÉTNICO > IDH",
+              "TOTAL DEPARTAMENTO",
+              "TOTAL DEPARTAMENTO > Coparticipación tributaria",
+              "TOTAL DEPARTAMENTO > IDH",
+              "TOTAL DEPARTAMENTO > Ley Diálogo (HIPC II)",
+              "TOTAL DEPARTAMENTO > IEHD",
+              "TOTAL DEPARTAMENTO > Regalías por Hidrocarburos"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

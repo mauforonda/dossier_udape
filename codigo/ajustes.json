@@ -1,0 +1,454 @@
+{
+  "c010101*": {
+    "motivo": "Los agregados del PIB aparecen sangrados bajo la última actividad, pero no forman parte de ella; los servicios bancarios imputados son un ítem más de las industrias.",
+    "rotulos_raiz": [
+      "^PIB\\b",
+      "^P\\.I\\.B",
+      "^Der(\\.|echos)",
+      "^L[ií]nea Fiscal"
+    ],
+    "sangrias": {
+      "^SERVICIOS BANCARIOS IMPUTADOS": 4
+    }
+  },
+  "c01030704": {
+    "motivo": "En el bloque de Tarija el encabezado de 2025 está escrito «2025p)»; sin corregirlo el modelo no lee esa columna.",
+    "corregir_celdas": [
+      {"tabla": 0, "fila": 194, "col": 36, "de": "2025p)", "a": "2025(p)"}
+    ]
+  },
+  "c01010104": {
+    "motivo": "El encabezado del año 1984 está escrito «1984,000»; sin corregirlo el modelo no lee el bloque de 1980 a 1989.",
+    "corregir_celdas": [
+      {"tabla": 0, "fila": 8, "col": 5, "de": "1984,000", "a": "1984"}
+    ]
+  },
+  "c030609*": {
+    "motivo": "Los grupos de 18 años o más están sangrados unos puntos, pero son hermanos de «Entre 0 y 17 años».",
+    "sangrias": {
+      "^(Entre 18|Entre 29|Mayor a 60)": 0
+    }
+  },
+  "c01030802": {
+    "motivo": "La fila 7 trae números sueltos sobre el encabezado.",
+    "omitir_filas": [
+      7
+    ]
+  },
+  "c01030803": {
+    "motivo": "La fila 7 trae números sueltos sobre el encabezado.",
+    "omitir_filas": [
+      7
+    ],
+    "revisado": "Revisado contra el HTML: la extracción lee bien las cifras; la diferencia es de la fuente.",
+    "advertencias": [
+      "En 2012 y 2013 la fuente publica el total de algunas universidades (Mayor de San Andrés, Pública de El Alto, Mayor de San Simón, San Francisco Xavier) con todo su detalle en 0,0. Use el total de la universidad para esos años."
+    ]
+  },
+  "c01030804": {
+    "motivo": "La fila 6 trae números sueltos sobre el encabezado.",
+    "omitir_filas": [
+      6
+    ]
+  },
+  "c01020207": {
+    "motivo": "La primera columna es el código CIIU, no un valor.",
+    "primera_columna_valores": 2
+  },
+  "c01030105": {
+    "motivo": "La API lo titula «Operaciones del Fondo de Inversión Social», pero la hoja es la del Tesoro General.",
+    "titulo": "OPERACIONES DEL TESORO GENERAL DE LA NACIÓN",
+    "paquete": "operaciones_tgn__copia_de_c01030103",
+    "advertencias": [
+      "La fuente publica aquí las mismas cifras que en el cuadro c01030103 (Tesoro General); su catálogo lo titula «Operaciones del Fondo de Inversión Social». Use uno solo de los dos paquetes."
+    ]
+  },
+  "c03060501": {
+    "motivo": "Las ciudades están más sangradas que Urbana y Rural, pero no forman parte de Rural.",
+    "sangrias": {
+      "^(Sucre|La Paz|El Alto|Cochabamba|Oruro|Potosí|Potosi|Tarija|Santa Cruz de la Sierra|Santa Cruz|Trinidad|Cobija)$": 4
+    },
+    "advertencias": [
+      "Bajo cada departamento hay dos desgloses del mismo total: por área (`area_geografica`) y por ciudad (`municipio`). No los sume juntos."
+    ]
+  },
+  "c03040311": {
+    "motivo": "La hoja no rotula sus dos grupos de columnas.",
+    "advertencias": [
+      "La hoja repite los años en dos grupos de columnas sin rotularlos (probablemente dos dosis, como en c03040310; la fuente no lo dice)."
+    ]
+  },
+  "c01060806": {
+    "motivo": "El bloque de 2020 está rotulado «2000» (va entre 2019 y 2021).",
+    "corregir_celdas": [
+      {
+        "tabla": 0,
+        "fila": 258,
+        "col": 0,
+        "de": "2000",
+        "a": "2020"
+      }
+    ],
+    "advertencias": [
+      "La fuente rotula «2000» el bloque de 2020; el paquete lo corrige."
+    ]
+  },
+  "c03020405": {
+    "motivo": "Bajo Oruro, una fila sin rótulo repite una suma parcial de 2021 (4, 460, 4, 468); no es un trimestre.",
+    "corregir_celdas": [
+      {
+        "tabla": 0,
+        "fila": 157,
+        "col": 18,
+        "de": "4",
+        "a": ""
+      },
+      {
+        "tabla": 0,
+        "fila": 157,
+        "col": 19,
+        "de": "460",
+        "a": ""
+      },
+      {
+        "tabla": 0,
+        "fila": 157,
+        "col": 20,
+        "de": "4",
+        "a": ""
+      },
+      {
+        "tabla": 0,
+        "fila": 157,
+        "col": 21,
+        "de": "468",
+        "a": ""
+      }
+    ]
+  },
+  "c03030216": {
+    "motivo": "El encabezado repite «2022» en las columnas de 2023 y 2024 (el título dice 2012-2025 y sigue 2025).",
+    "corregir_celdas": [
+      {
+        "tabla": 0,
+        "fila": 4,
+        "col": 11,
+        "de": "2022",
+        "a": "2023"
+      },
+      {
+        "tabla": 0,
+        "fila": 4,
+        "col": 12,
+        "de": "2022",
+        "a": "2024"
+      }
+    ],
+    "advertencias": [
+      "La fuente rotula «2022» las columnas de 2023 y 2024. El paquete las asigna a 2023 y 2024 por su posición, entre 2022 y 2025."
+    ]
+  },
+  "c01060204": {
+    "motivo": "De 2002 a 2004 las dos últimas categorías de calificación de riesgo repiten los rótulos «4» y «5»; son la 6 y la 7 (las siete suman 100).",
+    "corregir_celdas": [
+      {
+        "tabla": 0,
+        "fila": 490,
+        "col": 0,
+        "de": "Calificación de Riesgo de Cartera 4",
+        "a": "Calificación de Riesgo de Cartera 6"
+      },
+      {
+        "tabla": 0,
+        "fila": 491,
+        "col": 0,
+        "de": "Calificación de Riesgo de Cartera 5",
+        "a": "Calificación de Riesgo de Cartera 7"
+      },
+      {
+        "tabla": 0,
+        "fila": 607,
+        "col": 0,
+        "de": "Calificación de Riesgo de Cartera 4",
+        "a": "Calificación de Riesgo de Cartera 6"
+      },
+      {
+        "tabla": 0,
+        "fila": 608,
+        "col": 0,
+        "de": "Calificación de Riesgo de Cartera 5",
+        "a": "Calificación de Riesgo de Cartera 7"
+      },
+      {
+        "tabla": 0,
+        "fila": 722,
+        "col": 0,
+        "de": "Calificación de Riesgo de Cartera 4",
+        "a": "Calificación de Riesgo de Cartera 6"
+      },
+      {
+        "tabla": 0,
+        "fila": 723,
+        "col": 0,
+        "de": "Calificación de Riesgo de Cartera 5",
+        "a": "Calificación de Riesgo de Cartera 7"
+      }
+    ],
+    "advertencias": [
+      "De 2002 a 2004 la fuente rotula «Calificación de Riesgo de Cartera 4» y «5» también a las dos últimas categorías. El paquete las llama 6 y 7: con ellas, las categorías suman 100."
+    ]
+  },
+  "c01060802": {
+    "motivo": "El primer bloque (1992-1999) tiene dos columnas «1999» con cifras distintas; no se puede saber cuál es la correcta.",
+    "corregir_celdas": [
+      {
+        "tabla": 0,
+        "fila": 6,
+        "col": 10,
+        "de": "1999",
+        "a": ""
+      }
+    ],
+    "advertencias": [
+      "El primer bloque de la fuente tiene dos columnas rotuladas «1999» con cifras distintas (el total consolidado de la segunda empieza por 6, el de la primera es 503.302.904). El paquete guarda la primera, que es la que corresponde al rango 1992-1999 del título, y descarta la segunda. En ese bloque, 1994 y 1995 tienen cifras idénticas en la fuente."
+    ],
+    "revisado": "Revisado contra el HTML: las cifras sin leer son la segunda columna «1999» del primer bloque, que se descarta a propósito (vea `motivo`)."
+  },
+  "c01060914": {
+    "motivo": "En 2007 la fila «Bonos del TGN obligatorios (MVDOL)» se repite con todos los valores «n.d.».",
+    "corregir_celdas": [
+      {
+        "tabla": 0,
+        "fila": 200,
+        "col": 0,
+        "de": "Bonos del TGN obligatorios (MVDOL)",
+        "a": ""
+      }
+    ]
+  },
+  "c03040206": {
+    "motivo": "Las columnas son encuestas («ENDSA 1989»); el año de cada encuesta es el periodo. Dos celdas de 1994 usan punto decimal.",
+    "corregir_celdas": [
+      {
+        "tabla": 0,
+        "fila": 4,
+        "col": 1,
+        "de": "ENDSA 1989",
+        "a": "1989"
+      },
+      {
+        "tabla": 0,
+        "fila": 4,
+        "col": 2,
+        "de": "ENDSA 1994",
+        "a": "1994"
+      },
+      {
+        "tabla": 0,
+        "fila": 4,
+        "col": 3,
+        "de": "ENDSA 1998",
+        "a": "1998"
+      },
+      {
+        "tabla": 0,
+        "fila": 4,
+        "col": 4,
+        "de": "ENDSA 2003",
+        "a": "2003"
+      },
+      {
+        "tabla": 0,
+        "fila": 4,
+        "col": 5,
+        "de": "ENDSA 2008",
+        "a": "2008"
+      },
+      {
+        "tabla": 0,
+        "fila": 4,
+        "col": 6,
+        "de": "EDSA 2016",
+        "a": "2016"
+      },
+      {
+        "tabla": 0,
+        "fila": 4,
+        "col": 7,
+        "de": "EDSA 2023",
+        "a": "2023"
+      },
+      {
+        "tabla": 0,
+        "fila": 25,
+        "col": 2,
+        "de": "29.9 (2)",
+        "a": "29,9 (2)"
+      },
+      {
+        "tabla": 0,
+        "fila": 26,
+        "col": 2,
+        "de": "18.0 (2)",
+        "a": "18,0 (2)"
+      }
+    ],
+    "advertencias": [
+      "Cada año es una encuesta: Encuesta Nacional de Demografía y Salud (ENDSA) en 1989, 1994, 1998, 2003 y 2008; Encuesta de Demografía y Salud (EDSA) en 2016 y 2023."
+    ]
+  },
+  "c03020204": {
+    "motivo": "Los valores son salarios y remuneraciones medias; «General» es el promedio de todas las actividades.",
+    "no_sumable": "Los valores son salarios y remuneraciones medias (nominales). «General» es el promedio de todas las actividades, no su suma: no sume actividades."
+  },
+  "c03020206": {
+    "motivo": "Los valores son salarios y remuneraciones medias; «General» es el promedio de todas las actividades.",
+    "no_sumable": "Los valores son salarios y remuneraciones medias (reales). «General» es el promedio de todas las actividades, no su suma: no sume actividades."
+  },
+  "c03060901": {
+    "motivo": "Grupo con medidas mixtas: solo el número de personas suma.",
+    "jerarquia_revisada": {
+      "Entre 0 y 17 años": "En «Entre 0 y 17 años», solo el número de personas es la suma de sus tres grupos de edad (con diferencias de redondeo). Los porcentajes, el ingreso per cápita y las incidencias de pobreza no se suman."
+    }
+  },
+  "c03020502": {
+    "motivo": "La fuente publica detalles que no suman su total en el área urbana y rural.",
+    "jerarquia_revisada": {
+      "Actividad laboral o trabajo": "«Actividad laboral o trabajo» es la suma de «Actividad laboral» y «Trabajo» en el total nacional, pero no en el área urbana ni en la rural: ahí la fuente publica cifras que no cuadran (por ejemplo, en 2016 el trabajo urbano, 219, supera al total urbano, 215)."
+    }
+  },
+  "c01020601": {
+    "motivo": "Grupo XIX: el detalle de la remesa de utilidades e intereses no suma el total en 2023-2025.",
+    "jerarquia_revisada": {
+      "CAPACIDAD TOTAL DE PAGOS SOBRE EL > XIX. > REMESA DE UTILIDADES E INTERESES > (En millones de $us.)": "La remesa de utilidades e intereses (XIX) es la suma de utilidades e intereses pagados hasta 2022. De 2023 a 2025 la fuente publica un detalle que no suma el total (en 2025 las utilidades solas superan el total)."
+    }
+  },
+  "c03030101": {
+    "motivo": "Grupos cuyo detalle son porcentajes, no partes del total.",
+    "jerarquia_revisada": {
+      "Indicadores educativos poblacionales > Nivel de instrucción alcanzado de la población de 19 años o más de edad (población en miles)": "La fila «Nivel de instrucción alcanzado» es la población de 19 años o más, en miles; su detalle (ninguno, primaria, secundaria, superior, otros) son porcentajes de esa población que suman 100. No sume el detalle con el total.",
+      "Recursos humanos > Docentes pertinentes (%)": "«Docentes pertinentes» y su detalle por nivel son porcentajes: el total no es la suma de los niveles."
+    }
+  },
+  "c01030502": {
+    "motivo": "Las regionales de la Aduana agrupan administraciones de varios departamentos.",
+    "jerarquia_revisada": {
+      "Sub-total > Regional Oruro": "Cada «Sub-total» de una regional de la Aduana es la suma de las administraciones listadas antes de él, que pueden ser de otro departamento (por ejemplo, la Regional Oruro incluye Uyuni y Apacheta, en Potosí). Por eso la columna del departamento no sirve para obtener el subtotal de una regional.",
+      "Sub-total > Regional Potosí": "Cada «Sub-total» de una regional de la Aduana es la suma de las administraciones listadas antes de él, que pueden ser de otro departamento (por ejemplo, la Regional Oruro incluye Uyuni y Apacheta, en Potosí). Por eso la columna del departamento no sirve para obtener el subtotal de una regional."
+    }
+  },
+  "c01060913": {
+    "motivo": "Totales después de su detalle; candidato a modelo.",
+    "jerarquia_revisada": {
+      "Al 31 de diciembre de 2013 > Total Cartera Fondos del SIP Mercado Local": "En cada año, los totales de la cartera («Total Cartera ... Mercado Local», «... Mercado Extranjero», «Total Cartera» y «Valor de los Fondos») van después de su detalle, y el paquete no los relaciona con él. Use la fila publicada del total; para recalcularlo, sume las filas de instrumentos de ese año en la columna de valor.",
+      "Al 31 de diciembre de 2014 > Total Cartera Fondos del SIP Mercado Local": "En cada año, los totales de la cartera («Total Cartera ... Mercado Local», «... Mercado Extranjero», «Total Cartera» y «Valor de los Fondos») van después de su detalle, y el paquete no los relaciona con él. Use la fila publicada del total; para recalcularlo, sume las filas de instrumentos de ese año en la columna de valor.",
+      "Al 31 de diciembre de 2015 > Total Cartera Fondos del SIP Mercado Local": "En cada año, los totales de la cartera («Total Cartera ... Mercado Local», «... Mercado Extranjero», «Total Cartera» y «Valor de los Fondos») van después de su detalle, y el paquete no los relaciona con él. Use la fila publicada del total; para recalcularlo, sume las filas de instrumentos de ese año en la columna de valor.",
+      "Al 31 de diciembre de 2016 > Total Cartera Fondos del SIP Mercado Local": "En cada año, los totales de la cartera («Total Cartera ... Mercado Local», «... Mercado Extranjero», «Total Cartera» y «Valor de los Fondos») van después de su detalle, y el paquete no los relaciona con él. Use la fila publicada del total; para recalcularlo, sume las filas de instrumentos de ese año en la columna de valor.",
+      "Al 31 de diciembre de 2017 > Total Cartera Fondos del SIP Mercado Local": "En cada año, los totales de la cartera («Total Cartera ... Mercado Local», «... Mercado Extranjero», «Total Cartera» y «Valor de los Fondos») van después de su detalle, y el paquete no los relaciona con él. Use la fila publicada del total; para recalcularlo, sume las filas de instrumentos de ese año en la columna de valor.",
+      "Al 31 de diciembre de 2018 > Total Cartera Fondos del SIP Mercado Local": "En cada año, los totales de la cartera («Total Cartera ... Mercado Local», «... Mercado Extranjero», «Total Cartera» y «Valor de los Fondos») van después de su detalle, y el paquete no los relaciona con él. Use la fila publicada del total; para recalcularlo, sume las filas de instrumentos de ese año en la columna de valor.",
+      "Al 31 de diciembre de 2019 > Total Cartera Fondos del SIP Mercado Local": "En cada año, los totales de la cartera («Total Cartera ... Mercado Local», «... Mercado Extranjero», «Total Cartera» y «Valor de los Fondos») van después de su detalle, y el paquete no los relaciona con él. Use la fila publicada del total; para recalcularlo, sume las filas de instrumentos de ese año en la columna de valor.",
+      "Al 31 de diciembre de 2020 > Total Cartera de los Fondos del SIP": "En cada año, los totales de la cartera («Total Cartera ... Mercado Local», «... Mercado Extranjero», «Total Cartera» y «Valor de los Fondos») van después de su detalle, y el paquete no los relaciona con él. Use la fila publicada del total; para recalcularlo, sume las filas de instrumentos de ese año en la columna de valor.",
+      "Al 31 de diciembre de 2021 > Total Cartera de los Fondos del SIP": "En cada año, los totales de la cartera («Total Cartera ... Mercado Local», «... Mercado Extranjero», «Total Cartera» y «Valor de los Fondos») van después de su detalle, y el paquete no los relaciona con él. Use la fila publicada del total; para recalcularlo, sume las filas de instrumentos de ese año en la columna de valor.",
+      "Al 31 de diciembre de 2022 > Total Cartera de los Fondos del SIP": "En cada año, los totales de la cartera («Total Cartera ... Mercado Local», «... Mercado Extranjero», «Total Cartera» y «Valor de los Fondos») van después de su detalle, y el paquete no los relaciona con él. Use la fila publicada del total; para recalcularlo, sume las filas de instrumentos de ese año en la columna de valor."
+    }
+  },
+  "c01030805": {
+    "motivo": "Columnas «TOTAL-05»: total del año.",
+    "advertencias": [
+      "Cada año tiene una fila por mes y el total del año, que tiene `mes` vacío. Para sumar meses, filtre `mes is not null`."
+    ]
+  },
+  "c01030403": {
+    "motivo": "Las filas TOTAL son acumulados de todo el periodo.",
+    "advertencias": [
+      "Las filas «TOTAL UPSTREAM», «TOTAL DOWNSTREAM» y «TOTAL RECAUDACIÓN» son la suma de todos los años publicados (2000 a 2025) y por eso no tienen año. Para el total de un año, sume las actividades de ese año."
+    ],
+    "revisado": "Revisado contra el HTML: las filas sin año son totales acumulados del periodo publicado; la advertencia lo explica."
+  },
+  "c01060912": {
+    "motivo": "El año 2007 del último bloque está dentro de la fila de encabezado (con Hombres y Mujeres).",
+    "corregir_celdas": [
+      {
+        "tabla": 0,
+        "fila": 479,
+        "col": 0,
+        "de": "2007",
+        "a": ""
+      },
+      {
+        "tabla": 0,
+        "insertar_antes": 480,
+        "texto": "2007"
+      }
+    ]
+  },
+  "c03010103": {
+    "motivo": "La superficie no cambia con los años.",
+    "advertencias": [
+      "La superficie (km²) es un dato fijo de cada departamento y no tiene año."
+    ],
+    "revisado": "Revisado contra el HTML: las filas sin año son la superficie, que no cambia entre censos; la advertencia lo explica."
+  },
+  "c01020213": {
+    "motivo": "Total de plomo de 1991 que no cuadra en la fuente.",
+    "revisado": "Revisado contra el HTML: la extracción lee bien las cifras; la diferencia es de la fuente.",
+    "advertencias": [
+      "En 1991 la fuente publica para «Plomo» un valor de 10.909,0, pero su detalle (concentrado 8.611,8 y metálico 74,0) suma 8.685,8. El volumen sí cuadra."
+    ]
+  },
+  "c01030808": {
+    "motivo": "Total departamental de 2024 que no cuadra en la fuente.",
+    "revisado": "Revisado contra el HTML: la extracción lee bien las cifras; la diferencia es de la fuente.",
+    "advertencias": [
+      "En 2024 la fuente publica para los gobiernos autónomos departamentales un total de 2.175,0, pero regalías, IDH e IEHD suman 2.135,4."
+    ]
+  },
+  "c01030817": {
+    "motivo": "Bolpebra 2025 no cuadra en la fuente.",
+    "revisado": "Revisado contra el HTML: la extracción lee bien las cifras; la diferencia es de la fuente.",
+    "advertencias": [
+      "En 2025 la fuente publica para Bolpebra un total de 10,7, pero coparticipación e IDH suman 4,25; por eso el total de provincias (237,4) tampoco es la suma de su detalle (230,9)."
+    ]
+  },
+  "c01060102": {
+    "motivo": "Subtotal de cooperativas abiertas de 2020 que no cuadra en la fuente.",
+    "revisado": "Revisado contra el HTML: la extracción lee bien las cifras; la diferencia es de la fuente."
+  },
+  "c01060206": {
+    "motivo": "Dos subtotales que no cuadran en la fuente (2003 y 2008).",
+    "revisado": "Revisado contra el HTML: la extracción lee bien las cifras; la diferencia es de la fuente."
+  },
+  "c01061102": {
+    "motivo": "Total de seguros de fianzas con diferencias de redondeo.",
+    "revisado": "Revisado contra el HTML: la extracción lee bien las cifras; la diferencia es de la fuente."
+  },
+  "c02020107": {
+    "motivo": "Totales de 1997 con diferencias de redondeo.",
+    "revisado": "Revisado contra el HTML: la extracción lee bien las cifras; la diferencia es de la fuente."
+  },
+  "c02040104": {
+    "motivo": "Incidencia de cultivos industriales de 1984 que no cuadra en la fuente.",
+    "revisado": "Revisado contra el HTML: la extracción lee bien las cifras; la diferencia es de la fuente. En 1984 faltan las incidencias de girasol, maní y sésamo."
+  },
+  "c03020118": {
+    "motivo": "PEA con diferencias de redondeo (miles de personas).",
+    "revisado": "Revisado contra el HTML: la extracción lee bien las cifras; la diferencia es de la fuente."
+  },
+  "c03090103": {
+    "motivo": "Las filas «Total nuevas», «Total renovadas» y «Total repuestas» son el total por sexo de cada sección; al nombrarlas «Total» el detalle queda bajo «Cédulas nuevas/renovadas/repuestas» con es_agregado = false. La primera fila «Total» toma el nombre de su sección, para que el total y su desglose por sexo tengan el mismo `concepto`.",
+    "corregir_celdas": [
+      {"tabla": 0, "fila": 6, "col": 0, "de": "Total", "a": "Total de cédulas de identidad emitidas"},
+      {"tabla": 0, "fila": 10, "col": 0, "de": "Total nuevas", "a": "Total"},
+      {"tabla": 0, "fila": 14, "col": 0, "de": "Total renovadas", "a": "Total"},
+      {"tabla": 0, "fila": 18, "col": 0, "de": "Total repuestas", "a": "Total"}
+    ]
+  },
+  "c03090104": {
+    "motivo": "Las filas «Total nuevas», «Total renovadas» y «Total repuestas» son el total nacional de cada sección; al nombrarlas «Total» los departamentos quedan bajo «Cédulas nuevas/renovadas/repuestas» con es_agregado = false.",
+    "corregir_celdas": [
+      {"tabla": 0, "fila": 17, "col": 0, "de": "Total nuevas", "a": "Total"},
+      {"tabla": 0, "fila": 28, "col": 0, "de": "Total renovadas", "a": "Total"},
+      {"tabla": 0, "fila": 39, "col": 0, "de": "Total repuestas", "a": "Total"}
+    ]
+  }
+}

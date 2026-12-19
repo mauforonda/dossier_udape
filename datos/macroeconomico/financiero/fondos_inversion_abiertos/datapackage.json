@@ -1,0 +1,145 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "fondos_inversion_abiertos",
+  "title": "Fondos de inversión abiertos",
+  "description": "Datos mensuales de 2000 a 2025, en número de SAFI, de participantes y monto de cartera. Desagregado por `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "financiero",
+    "valores"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01060804.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01060804",
+    "area": "macroeconomico",
+    "subarea": "financiero",
+    "actividad": "VALORES",
+    "titulo_fuente": "FONDOS DE INVERSIÓN ABIERTOS",
+    "detalle_fuente": "(En número de SAFI's, de participantes y monto de cartera) (2000 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:24Z",
+    "sha256_htm": "6c8c2ac9751c68b4ff6f9286a137475e0bb9adff1f827337bf34052c217e6a61"
+  },
+  "x-periodo": {
+    "inicio": 2000,
+    "fin": 2025,
+    "frecuencia": "mensual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En número de SAFI, de participantes y monto de cartera"
+  ],
+  "x-filas": 2795,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `seccion`, `anio`, `mes`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Monto Cartera En $us» (FONDOS DE INVERSIÓN ABIERTOS)",
+      "sql": "select anio, mes, valor\nfrom 'datos/macroeconomico/financiero/fondos_inversion_abiertos/datos.parquet'\nwhere seccion = 'FONDOS DE INVERSIÓN ABIERTOS'\n  and medida = 'FONDOS DE INVERSIÓN ABIERTOS > Monto Cartera En $us'\n  and es_agregado = true\n  and mes is not null\norder by anio, mes;"
+    },
+    {
+      "titulo": "Comparar por `medida` en 2020, mes 12",
+      "sql": "select medida, valor\nfrom 'datos/macroeconomico/financiero/fondos_inversion_abiertos/datos.parquet'\nwhere seccion = 'FONDOS DE INVERSIÓN ABIERTOS'\n  and es_agregado = true\n  and medida is not null\n  and anio = 2020\n  and mes = 12\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Bolsa Boliviana de Valores (BBV)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "El monto ha sido expresado en dólares, utilizando el tipo de cambio de compra (Bs 6.86) del último día del mes (para las SAFI en bolivianos) o en su caso el valor de la UFV para las SAFI en UFV.",
+      "marca_filas": false
+    },
+    {
+      "id": "2",
+      "texto": "Los montos de cartera difieren de los boletines de la BBV, debido a que se utiliza tipo de cambio de compra en lugar de venta. De manera, similar al criterio utilizado para el Sistema Bancario y No Bancario.",
+      "marca_filas": true
+    }
+  ],
+  "x-notas-generales": [
+    "SAFI: Sociedades Administradoras de Fondos de Inversión"
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 14447,
+      "hash": "sha256:8464e0deccf881eccb758c7d13a0ef3c3e37a774fb256893678207aa6ad73c20",
+      "schema": {
+        "fields": [
+          {
+            "name": "seccion",
+            "type": "string",
+            "description": "Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.",
+            "categories": [
+              "FONDOS DE INVERSIÓN ABIERTOS",
+              "FONDOS DE INVERSIÓN ABIERTOS FONDOS DE INVERSIÓN ABIERTOS"
+            ]
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "FONDOS DE INVERSIÓN ABIERTOS > En dólares > No de Fondos",
+              "FONDOS DE INVERSIÓN ABIERTOS > En dólares > Monto Cartera En $us",
+              "FONDOS DE INVERSIÓN ABIERTOS > En dólares > Participantes",
+              "FONDOS DE INVERSIÓN ABIERTOS > Monto Cartera En $us",
+              "FONDOS DE INVERSIÓN ABIERTOS > Participantes",
+              "FONDOS DE INVERSIÓN ABIERTOS > En bolivianos > No de Fondos",
+              "FONDOS DE INVERSIÓN ABIERTOS > En bolivianos > Monto Cartera En $us",
+              "FONDOS DE INVERSIÓN ABIERTOS > En bolivianos > Participantes",
+              "FONDOS DE INVERSIÓN ABIERTOS > En UFV > No de Fondos",
+              "FONDOS DE INVERSIÓN ABIERTOS > En UFV > Monto Cartera En $us",
+              "FONDOS DE INVERSIÓN ABIERTOS > En UFV > Participantes",
+              "En dólares > No de Fondos",
+              "En dólares > Monto Cartera",
+              "En dólares > Participantes",
+              "En bolivianos > No de Fondos",
+              "En bolivianos > Monto Cartera",
+              "En bolivianos > Participantes",
+              "En UFV > No de Fondos",
+              "En UFV > Monto Cartera",
+              "En UFV > Participantes"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en número de SAFI, de participantes y monto de cartera). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

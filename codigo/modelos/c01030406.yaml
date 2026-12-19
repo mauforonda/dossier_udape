@@ -1,0 +1,98 @@
+# Recaudaciones tributarias por actividad económica y tipo de impuesto (c01030406). Un bloque por año;
+# las columnas son impuestos y cambian entre bloques. Revisado contra descarga/htm/c01030406.htm.
+
+columnas:
+  tipo: entidad
+  nombre: impuesto
+  encabezado: 'actividad econ'
+  patrones:
+    '^IVA': iva
+    '^ICE': ice
+    '^IT$': it
+    '^RC-IVA': rc_iva
+    '^IUE': iue
+    '^ITF': itf
+    '^IVME': ivme
+    '^IEHD': iehd
+    '^IDH': idh
+    '^IJ/IPJ': ij_ipj
+    '^Otros': otros
+    '^Tributos': tributos_aduaneros
+    '^Programa': programa_transitorio
+    '^Total': total
+  etiquetas:
+    iva: Impuesto al Valor Agregado (IVA)
+    ice: Impuesto a los Consumos Específicos (ICE)
+    it: Impuesto a las Transacciones (IT)
+    rc_iva: Régimen Complementario al IVA (RC-IVA)
+    iue: Impuesto sobre las Utilidades de las Empresas (IUE)
+    itf: Impuesto a las Transacciones Financieras (ITF)
+    ivme: Impuesto a la Venta de Moneda Extranjera (IVME)
+    iehd: Impuesto Especial a los Hidrocarburos y sus Derivados (IEHD)
+    idh: Impuesto Directo a los Hidrocarburos (IDH)
+    ij_ipj: Impuesto a los Juegos y a la Participación en Juegos (IJ/IPJ)
+    otros: Otros impuestos
+    tributos_aduaneros: Tributos de importación o aduaneros
+    programa_transitorio: Programa transitorio
+    total: Total
+tablas:
+- nombre: recaudaciones
+  titulo: Recaudaciones tributarias por actividad económica y tipo de impuesto
+  descripcion: 'Recaudación tributaria en miles de bolivianos, por actividad económica del contribuyente y por impuesto. La recaudación total suma la recaudación en efectivo del mercado interno (el detalle por actividad), los tributos aduaneros en efectivo, la recaudación en valores y el programa transitorio.'
+  anios: [2006, 2100]
+  notas:
+    - Otros incluyen los Conceptos Varios, ISAE, TGB, Otros Ingresos en Efectivo y Regímenes Especiales.
+    - Otros incluye los Conceptos Varios, ISAE, TGB, Otros Ingresos en Efectivo y Regímenes Especiales.
+    - Otros incluye los Conceptos Varios, ISAE, TGB, IJ/IPJ yOtros Ingresos en Efectivo y Regímenes Especiales.
+    - Otros incluyen los Conceptos Varios, ISAE, TGB, IJ/IPJ yOtros Ingresos en Efectivo y Regímenes Especiales.
+    - Incluye IVA, ICE e IEHD importaciones en efectivo.
+    - El cobro por concepto de IDH se inicia en la gestión 2005.
+    - Incluye IUE, IUE RE, IUM.
+    - En la gestión 2009 se efectúa una acción de repetición en el pago por concepto de IUE de YPFB, por la cual, el SIN emitió valores CENOCREF-I (Pago Indebido) por Bs1.041,3 millones a la empresa. Posteriormente YPFB realiza el pago concepto de IEHD por Bs436,6 millones de octubre a diciembre de 2009 y Bs605,0 millones de enero a mayo de 2010 con los mismos valores. Esta corrección estadística no se contempla en la Memoria de la Economía Boliviana 2012.
+    - El cobro por concepto de IJ/IPJ se inicia en la gestión 2011 mediante Ley Nº060.
+  avisos:
+  - 'Hasta 2020 las columnas de IVA, ICE e IEHD son del mercado interno y los tributos de importación van en su propia columna. Desde 2021 no hay esa columna: los tributos aduaneros son una fila, repartida entre los impuestos.'
+  - 'En 2011 la fuente no publica la columna del total.'
+  filas:
+  - ["Productos agrícolas no industriales", agricolas_no_industriales, "Productos agrícolas no industriales"]
+  - ["Productos agrícolas industriales", agricolas_industriales, "Productos agrícolas industriales"]
+  - ["Productos pecuarios", pecuarios, "Productos pecuarios"]
+  - ["Silvicultura caza y pesca | Silvicultura, caza y pesca", silvicultura_caza_pesca, "Silvicultura caza y pesca"]
+  - ["Petróleo crudo y gas natural", petroleo_gas, "Petróleo crudo y gas natural"]
+  - ["Minerales metálicos y no metálicos", minerales, "Minerales metálicos y no metálicos"]
+  - ["Carnes frescas elaboradas | Carnes frescas y elaboradas", carnes, "Carnes frescas elaboradas"]
+  - ["Productos lácteos", lacteos, "Productos lácteos"]
+  - ["Productos de molinería y panadería", molineria_panaderia, "Productos de molinería y panadería"]
+  - ["Azúcar y confitería", azucar_confiteria, "Azúcar y confitería"]
+  - ["Productos alimenticios diversos", alimenticios_diversos, "Productos alimenticios diversos"]
+  - ["Bebidas", bebidas, "Bebidas"]
+  - ["Tabaco elaborado", tabaco, "Tabaco elaborado"]
+  - ["Textiles, prendas de vestir y productos del cuero | Textiles, prendas de vestir y productos de cuero | Textiles, prendas de vestir y prod del cuero", textiles_cuero, "Textiles, prendas de vestir y productos del cuero"]
+  - ["Madera y productos de madera", madera, "Madera y productos de madera"]
+  - ["Papel y productos de papel", papel, "Papel y productos de papel"]
+  - ["Substancias y productos químicos | Sustancias y productos químicos", quimicos, "Substancias y productos químicos"]
+  - ["Productos de refinación del petróleo", refinacion_petroleo, "Productos de refinación del petróleo"]
+  - ["Productos de minerales no metálicos", minerales_no_metalicos, "Productos de minerales no metálicos"]
+  - ["Productos básicos de metales", metales_basicos, "Productos básicos de metales"]
+  - ["Productos metálicos, maquinaria y equipo", metalicos_maquinaria, "Productos metálicos, maquinaria y equipo"]
+  - ["Productos manufacturados diversos", manufacturados_diversos, "Productos manufacturados diversos"]
+  - ["Electricidad, gas y agua", electricidad_gas_agua, "Electricidad, gas y agua"]
+  - ["Construcción y obras públicas", construccion, "Construcción y obras públicas"]
+  - ["Comercio", comercio, "Comercio"]
+  - ["Transporte y almacenamiento", transporte, "Transporte y almacenamiento"]
+  - ["Comunicaciones", comunicaciones, "Comunicaciones"]
+  - ["Servicios financieros", servicios_financieros, "Servicios financieros"]
+  - ["Servicios a las empresas", servicios_empresas, "Servicios a las empresas"]
+  - ["Servicios comunales, sociales y personales", servicios_comunales, "Servicios comunales, sociales y personales"]
+  - ["Restaurantes y hoteles", restaurantes_hoteles, "Restaurantes y hoteles"]
+  - ["Servicios de la administración pública", administracion_publica, "Servicios de la administración pública"]
+  - ["Recaudación en Efectivo de mercado interno | Recaudación Tributaria en efectivo", efectivo_mercado_interno, "Recaudación en efectivo del mercado interno"]
+  - ["Tributos de Importación en efectivo | Tributos Aduaneros en efectivo", tributos_aduaneros_efectivo, "Tributos aduaneros en efectivo"]
+  - ["Recaudación en valores", valores, "Recaudación en valores"]
+  - ["Programa Transitorio", programa_transitorio, "Programa transitorio"]
+  - ["Recaudación Total", recaudacion_total, "Recaudación total"]
+  identidades:
+  - efectivo_mercado_interno = agricolas_no_industriales + agricolas_industriales + pecuarios + silvicultura_caza_pesca + petroleo_gas + minerales + carnes + lacteos + molineria_panaderia + azucar_confiteria + alimenticios_diversos + bebidas + tabaco + textiles_cuero + madera + papel + quimicos + refinacion_petroleo + minerales_no_metalicos + metales_basicos + metalicos_maquinaria + manufacturados_diversos + electricidad_gas_agua + construccion + comercio + transporte + comunicaciones + servicios_financieros + servicios_empresas + servicios_comunales + restaurantes_hoteles + administracion_publica
+  - recaudacion_total = efectivo_mercado_interno + tributos_aduaneros_efectivo + valores + programa_transitorio
+  - formula: total = iva + ice + it + rc_iva + iue + itf + ivme + iehd + idh + ij_ipj + otros + tributos_aduaneros + programa_transitorio
+    entre: impuesto

@@ -1,0 +1,221 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "numero_casos_pension_promedio_jubilacion_sip",
+  "title": "Número de casos y pensión promedio de jubilación del SIP",
+  "description": "Datos anuales de 2003 a 2025, en número (según el título). Desagregado por `departamento`, `sexo`, `concepto`, `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "financiero",
+    "pensiones_sistema_integral_de_pensiones"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01060912.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01060912",
+    "area": "macroeconomico",
+    "subarea": "financiero",
+    "actividad": "PENSIONES - SISTEMA INTEGRAL DE PENSIONES",
+    "titulo_fuente": "NÚMERO DE CASOS Y PENSIÓN PROMEDIO DE JUBILACIÓN DEL SIP",
+    "detalle_fuente": "(En número de personas y bolivianos) (2003 - 2007) (2010 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:28Z",
+    "sha256_htm": "bb6ad2de6f676476e1cec60a83b7422878059ed1b3a1c697d41b9e81fecc915a"
+  },
+  "x-periodo": {
+    "inicio": 2003,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_sin_datos": [
+      2008,
+      2009
+    ]
+  },
+  "x-territorio": "departamento",
+  "x-unidades": [
+    "Número (según el título)"
+  ],
+  "x-filas": 3125,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `seccion`, `anio`, `departamento`, `sexo`, `concepto`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "`departamento` nulo: con `es_agregado = true` es un total o promedio; con `es_agregado = false` es una partida sin departamento asignado, que forma parte de las sumas.",
+    "`sexo` nulo: la fila no se desglosa por esa dimensión; es total solo si `es_agregado = true`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «CCM» (Total Casos)",
+      "sql": "select anio, valor\nfrom 'datos/macroeconomico/financiero/numero_casos_pension_promedio_jubilacion_sip/datos.parquet'\nwhere seccion = 'NÚMERO DE CASOS Y PENSIÓN PROMEDIO DE JUBILACIÓN DEL SISTEMA INTEGRAL DE PENSIONES - SIP'\n  and departamento is null\n  and sexo is null\n  and concepto = 'CCM'\n  and medida = 'Total Casos'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/macroeconomico/financiero/numero_casos_pension_promedio_jubilacion_sip/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Intendencia de Pensiones.",
+    "Fuente: Autoridad de Fiscalización y Control Social de Pensiones (AP), ex-Intendencia de Pensiones.",
+    "Fuente: Autoridad de Fiscalización y Control de Pensiones y Seguros (APS)."
+  ],
+  "x-notas": [
+    {
+      "id": "1.1",
+      "texto": "No se cuenta con información para las gestiones 2008 y 2009.",
+      "marca_filas": false
+    },
+    {
+      "id": "1.2",
+      "texto": "No se cuenta con información para las gestiones 2008, 2009 y 2010.",
+      "marca_filas": false
+    },
+    {
+      "id": "1.3",
+      "texto": "En el marco de la Ley N°065 de Pensiones de 10/12/2010, se establece el Sistema Integral de Pensiones.",
+      "marca_filas": false
+    },
+    {
+      "id": "2",
+      "texto": "Se recibió un nuevo formato con la información correspondiente desde el año 2010.",
+      "marca_filas": true
+    }
+  ],
+  "x-notas-generales": [
+    "n.d.: No disponible.",
+    "Nota: La APS no procesa el monto promedio de jubilación a partir de la gestión 2016.",
+    "A partir de la gestión 2017 se utiliza como monto promedio al monto total de la planilla del mes de diciembre respecto al número de casos del mismo periodo.",
+    "CCM = Compensación de Cotizaciones Mensual",
+    "JUBCC = Jubilación con Compensación de Cotizaciones Mensual",
+    "MVV = Mensualidad Vitalicia Variable",
+    "PM = Pensión Mínima",
+    "PSV = Pensión Solidaria de Vejez",
+    "PV = Pensión de Vejez",
+    "SV = Seguro Vitalicio n.d.: No disponible.",
+    "SV = Seguro Vitalicio"
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 10942,
+      "hash": "sha256:0d8b6de9461c659a14332e264eead4f78ba7421badc485741c826707d6204efc",
+      "schema": {
+        "fields": [
+          {
+            "name": "seccion",
+            "type": "string",
+            "description": "Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.",
+            "categories": [
+              "NÚMERO DE CASOS Y PENSIÓN PROMEDIO DE JUBILACIÓN DEL SEGURO SOCIAL OBLIGATORIO - SSO POR DEPARTAMENTO",
+              "NÚMERO DE CASOS Y PENSIÓN PROMEDIO DE JUBILACIÓN DEL SEGURO SOCIAL OBLIGATORIO - SSO",
+              "NÚMERO DE CASOS Y PENSIÓN PROMEDIO DE JUBILACIÓN DEL SISTEMA INTEGRAL DE PENSIONES - SIP"
+            ]
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "La Paz",
+              "Cochabamba",
+              "Santa Cruz",
+              "Oruro",
+              "Beni",
+              "Pando",
+              "Chuquisaca",
+              "Potosí",
+              "Tarija"
+            ]
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Sexo: Hombres o Mujeres.",
+            "categories": [
+              "Hombres",
+              "Mujeres"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Número de casos",
+              "Promedio Mensual(Bs)",
+              "Número de Pensiones",
+              "CC Promedio Mensual(Bs)",
+              "MVV Promedio Mensual(Bs)",
+              "SV Promedio Mensual(Bs)",
+              "CCM",
+              "JUBCC",
+              "MVV",
+              "PM",
+              "SV",
+              "Total",
+              "PSV",
+              "PV"
+            ]
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "AFP Futuro de Bolivia",
+              "AFP Previsión BBVA",
+              "Total AFP",
+              "Total AFPs",
+              "La Vitalicia de Seguros y Reaseguros",
+              "Total",
+              "Seguros PROVIDA S.A.",
+              "Futuro de Bolivia S.A. AFP > Casos",
+              "Futuro de Bolivia S.A. AFP > Monto Promedio",
+              "BBVA Previsión AFP S.A. > Casos",
+              "BBVA Previsión AFP S.A. > Monto Promedio",
+              "La Vitalicia Seguros y Reaseguros de Vida S.A. > Casos",
+              "La Vitalicia Seguros y Reaseguros de Vida S.A. > Monto Promedio",
+              "Seguros PROVIDA S.A. > Casos",
+              "Seguros PROVIDA S.A. > Monto Promedio",
+              "Total Casos",
+              "Gestora Pública de la Seguridad Social de Largo Plazo > Casos",
+              "Gestora Pública de la Seguridad Social de Largo Plazo > Monto Promedio"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (número (según el título)). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

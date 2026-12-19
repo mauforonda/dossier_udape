@@ -1,0 +1,182 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "porcentaje_necesidades_basicas_insatisfechas_censo_departamento_area",
+  "title": "Porcentaje de necesidades básicas insatisfechas por censo, según departamento, área y municipio principal",
+  "description": "Datos anuales de 1976 a 2024. Desagregado por `departamento`, `municipio`, `area_geografica`.",
+  "keywords": [
+    "social",
+    "pobreza_y_desigualdad",
+    "necesidades_basicas_insatisfechas_y_desarrollo_humano"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03060501.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03060501",
+    "area": "social",
+    "subarea": "pobreza_y_desigualdad",
+    "actividad": "NECESIDADES BÁSICAS INSATISFECHAS Y DESARROLLO HUMANO",
+    "titulo_fuente": "PORCENTAJE DE NECESIDADES BÁSICAS INSATISFECHAS POR CENSO, SEGÚN DEPARTAMENTO, ÁREA Y MUNICIPIO PRINCIPAL",
+    "detalle_fuente": "(Censos 1976 - 2024)",
+    "actualizado_en_fuente": "2025-09-19",
+    "descargado": "2026-11-29T18:49:00Z",
+    "sha256_htm": "0eac8e5759dbe73781e3225d910670c602c1a66b8bb3b6bdcc1f2efcb2c711df"
+  },
+  "x-periodo": {
+    "inicio": 1976,
+    "fin": 2024,
+    "frecuencia": "anual",
+    "anios_sin_datos": [
+      1977,
+      1978,
+      1979,
+      1980,
+      1981,
+      1982,
+      1983,
+      1984,
+      1985,
+      1986,
+      1987,
+      1988,
+      1989,
+      1990,
+      1991,
+      1993,
+      1994,
+      1995,
+      1996,
+      1997,
+      1998,
+      1999,
+      2000,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ]
+  },
+  "x-territorio": "municipio",
+  "x-filas": 200,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `municipio`, `area_geografica`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas con `departamento` nulo son del ámbito nacional (total o promedio publicado por la fuente); no las sume con las de los departamentos.",
+    "`area_geografica` nulo: la fila no se desglosa por esa dimensión; es total solo si `es_agregado = true`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie del total nacional",
+      "sql": "select anio, valor\nfrom 'datos/social/pobreza_y_desigualdad/porcentaje_necesidades_basicas_insatisfechas_censo_departamento_area/datos.parquet'\nwhere departamento is null\n  and municipio is null\n  and area_geografica is null\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2024",
+      "sql": "select departamento, valor\nfrom 'datos/social/pobreza_y_desigualdad/porcentaje_necesidades_basicas_insatisfechas_censo_departamento_area/datos.parquet'\nwhere area_geografica is null\n  and municipio is null\n  and departamento is not null\n  and anio = 2024\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Instituto Nacional de Estadística (INE) - Unidad de Análisis de Políticas Sociales y Económicas (UDAPE)."
+  ],
+  "x-notas-generales": [
+    "Fechas Censos de Población y Vivienda:",
+    "- 1976: 29 de septiembre de 1976",
+    "- 1992: 5 de junio de 1992",
+    "- 2001: 5 de septiembre de 2001",
+    "- 2012: 21 de noviembre de 2012",
+    "- 2024: 23 de marzo de 2024"
+  ],
+  "x-advertencias": [
+    "Bajo cada departamento hay dos desgloses del mismo total: por área (`area_geografica`) y por ciudad (`municipio`). No los sume juntos."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2960,
+      "hash": "sha256:cfd3dcb8712ac5cccf87ae78c5b3a3041b09fdb06ae287d55281c883b37e621e",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "municipio",
+            "type": "string",
+            "description": "Municipio o autonomía indígena, con el nombre que usa la fuente.",
+            "categories": [
+              "Sucre",
+              "La Paz",
+              "El Alto",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz de la Sierra",
+              "Trinidad",
+              "Cobija"
+            ]
+          },
+          {
+            "name": "area_geografica",
+            "type": "string",
+            "description": "Área geográfica: Urbana o Rural.",
+            "categories": [
+              "Urbana",
+              "Rural"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

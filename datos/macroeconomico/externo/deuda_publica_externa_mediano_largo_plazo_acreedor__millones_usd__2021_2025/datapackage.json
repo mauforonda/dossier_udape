@@ -1,0 +1,347 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "deuda_publica_externa_mediano_largo_plazo_acreedor__millones_usd__2021_2025",
+  "title": "Deuda pública externa de mediano y largo plazo según acreedor",
+  "description": "Datos de 2021 a 2025, en millones de dólares. Cuadro contable en una tabla, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "externo",
+    "deuda_externa"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01020405.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01020405",
+    "area": "macroeconomico",
+    "subarea": "externo",
+    "actividad": "DEUDA EXTERNA",
+    "titulo_fuente": "DEUDA PÚBLICA EXTERNA DE MEDIANO Y LARGO PLAZO SEGÚN ACREEDOR",
+    "detalle_fuente": "(En millones de dólares) (2021 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:47:57Z",
+    "sha256_htm": "36b4633869f9c17d872b6d658fefc9843ccc14fa818fe591916f286592a26488"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En millones de dólares"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Banco Central de Bolivia (BCB)."
+  ],
+  "x-modelo": "codigo/modelos/c01020405.yaml",
+  "x-periodo": {
+    "inicio": 2021,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-filas": 690,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-advertencias": [
+    "En «Deuda pública externa de mediano y largo plazo por acreedor (versión desde 2021)», la relación Saldo adeudado al final del año = Saldo adeudado al inicio del año + Desembolsos − Amortizaciones + Variaciones cambiarias no se cumple en 2021, 2023 y 2024. Es una diferencia de la fuente; el paquete conserva los valores publicados."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Préstamos» en la tabla «Deuda pública externa de mediano y largo plazo por acreedor (versión desde 2021)»",
+      "sql": "select anio, concepto, valor, preliminar\nfrom 'datos/macroeconomico/externo/deuda_publica_externa_mediano_largo_plazo_acreedor__millones_usd__2021_2025/deuda.parquet'\nwhere variable = 'prestamos'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Saldo adeudado al final del año = Saldo adeudado al inicio del año + Desembolsos − Amortizaciones + Variaciones cambiarias",
+      "sql": "with t as (\n  pivot (select anio, variable, concepto, valor\n         from 'datos/macroeconomico/externo/deuda_publica_externa_mediano_largo_plazo_acreedor__millones_usd__2021_2025/deuda.parquet')\n  on concepto using first(valor)\n)\nselect anio, variable, saldo_final as publicado, saldo_inicial + desembolsos - amortizaciones + variaciones_cambiarias as calculado\nfrom t\norder by anio, variable;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "deuda",
+      "title": "Deuda pública externa de mediano y largo plazo por acreedor (versión desde 2021)",
+      "description": "Saldo de la deuda pública externa de mediano y largo plazo y sus movimientos en el año, en millones de dólares. La lista de filas cambia de un año a otro. Los intereses y comisiones se pagan pero no cambian el saldo. Por acreedor.",
+      "path": "deuda.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4250,
+      "hash": "sha256:290562fd5ef186c2ccc5f01b68a03a8a0c78931e985ffedafb42a5700c0490de",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "prestamos",
+              "multilateral",
+              "multilateral_bid",
+              "multilateral_caf",
+              "multilateral_banco_mundial",
+              "multilateral_fonplata",
+              "multilateral_opep",
+              "multilateral_bei",
+              "multilateral_fida",
+              "multilateral_fnd",
+              "bilateral",
+              "bilateral_alemania",
+              "bilateral_brasil",
+              "bilateral_rep_popular_china",
+              "bilateral_rep_corea_sur",
+              "bilateral_espana",
+              "bilateral_francia",
+              "bilateral_italia",
+              "bilateral_japon",
+              "bilateral_venezuela",
+              "privados",
+              "titulos_deuda",
+              "total"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Desglose por `concepto`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "amortizaciones",
+                "label": "Amortizaciones"
+              },
+              {
+                "value": "desembolsos",
+                "label": "Desembolsos"
+              },
+              {
+                "value": "intereses_comisiones",
+                "label": "Intereses y comisiones pagados"
+              },
+              {
+                "value": "saldo_final",
+                "label": "Saldo adeudado al final del año"
+              },
+              {
+                "value": "saldo_inicial",
+                "label": "Saldo adeudado al inicio del año"
+              },
+              {
+                "value": "variaciones_cambiarias",
+                "label": "Variaciones cambiarias"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "concepto"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2021,
+        "fin": 2025,
+        "frecuencia": "anual",
+        "anios_preliminares": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ]
+      },
+      "x-filas": 690,
+      "x-notas": [
+        "El registro de la deuda pública externa de mediano y largo plazo, corresponde a préstamos, emisión de títulos u otros instrumentos de financiamiento, que por su naturaleza fueron aprobados por la Asamblea Legislativa Plurinacional conforme a la Constitución Política del Estado.",
+        "Los desembolsos y servicio corresponden al manejo de pasivos por la emisión de bonos soberanos de marzo de 2022."
+      ],
+      "x-variables": [
+        {
+          "nombre": "prestamos",
+          "rotulo": "Préstamos",
+          "rotulo_fuente": "1. PRÉSTAMOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "multilateral",
+          "rotulo": "Multilateral",
+          "rotulo_fuente": "MULTILATERAL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "multilateral_bid",
+          "rotulo": "Bid",
+          "rotulo_fuente": "BID",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "multilateral_caf",
+          "rotulo": "Caf",
+          "rotulo_fuente": "CAF",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "multilateral_banco_mundial",
+          "rotulo": "Banco mundial",
+          "rotulo_fuente": "BANCO MUNDIAL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "multilateral_fonplata",
+          "rotulo": "Fonplata",
+          "rotulo_fuente": "FONPLATA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "multilateral_opep",
+          "rotulo": "Opep",
+          "rotulo_fuente": "OPEP",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "multilateral_bei",
+          "rotulo": "Bei",
+          "rotulo_fuente": "BEI",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "multilateral_fida",
+          "rotulo": "Fida",
+          "rotulo_fuente": "FIDA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "multilateral_fnd",
+          "rotulo": "Fnd",
+          "rotulo_fuente": "FND",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bilateral",
+          "rotulo": "Bilateral",
+          "rotulo_fuente": "BILATERAL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bilateral_alemania",
+          "rotulo": "Alemania",
+          "rotulo_fuente": "Alemania",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bilateral_brasil",
+          "rotulo": "Brasil",
+          "rotulo_fuente": "Brasil",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bilateral_rep_popular_china",
+          "rotulo": "Rep. Popular de China",
+          "rotulo_fuente": "Rep. Popular de China",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bilateral_rep_corea_sur",
+          "rotulo": "Rep. Corea del Sur",
+          "rotulo_fuente": "Rep. Corea del Sur",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bilateral_espana",
+          "rotulo": "España",
+          "rotulo_fuente": "España",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bilateral_francia",
+          "rotulo": "Francia",
+          "rotulo_fuente": "Francia",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bilateral_italia",
+          "rotulo": "Italia",
+          "rotulo_fuente": "Italia",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bilateral_japon",
+          "rotulo": "Japón",
+          "rotulo_fuente": "Japón",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bilateral_venezuela",
+          "rotulo": "Venezuela",
+          "rotulo_fuente": "Venezuela",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "privados",
+          "rotulo": "Privados",
+          "rotulo_fuente": "PRIVADOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "titulos_deuda",
+          "rotulo": "Títulos de deuda",
+          "rotulo_fuente": "2. TÍTULOS DE DEUDA (2)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total",
+          "rotulo": "Total",
+          "rotulo_fuente": "TOTAL",
+          "tipo": "basica"
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "saldo_final = saldo_inicial + desembolsos - amortizaciones + variaciones_cambiarias",
+          "entre": "concepto",
+          "comprobada_en": 115,
+          "no_cumple": [
+            {
+              "anio": 2021,
+              "variable": "prestamos",
+              "publicado": 9901.0,
+              "calculado": 10794.5,
+              "diferencia": -893.5
+            },
+            {
+              "anio": 2023,
+              "variable": "multilateral_fnd",
+              "publicado": 21.7,
+              "calculado": 23.3,
+              "diferencia": -1.6
+            },
+            {
+              "anio": 2024,
+              "variable": "privados",
+              "publicado": 60.5,
+              "calculado": 120.9,
+              "diferencia": -60.4
+            }
+          ],
+          "texto": "Saldo adeudado al final del año = Saldo adeudado al inicio del año + Desembolsos − Amortizaciones + Variaciones cambiarias"
+        }
+      ]
+    }
+  ]
+}

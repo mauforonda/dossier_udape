@@ -1,0 +1,112 @@
+# Padrón de contribuyentes por régimen y departamento (c01030405). Revisado contra descarga/htm/c01030405.htm.
+# La hoja publica dos totales nacionales: «TOTAL GENERAL» (suma de departamentos) y «TOTAL (1)»
+# (suma de regímenes nacionales). Difieren en algunos años; se guardan los dos.
+
+tablas:
+- nombre: padron
+  titulo: Padrón de contribuyentes por régimen y departamento
+  descripcion: 'Contribuyentes registrados en el Servicio de Impuestos Nacionales por departamento y régimen tributario (Graco, general, simplificado, integrado, agropecuario), con la tasa de crecimiento anual de cada departamento.'
+  anios: [1990, 2100]
+  dimensiones:
+    departamento:
+      la_paz: La Paz
+      cochabamba: Cochabamba
+      santa_cruz: Santa Cruz
+      chuquisaca: Chuquisaca
+      oruro: Oruro
+      tarija: Tarija
+      potosi: Potosí
+      beni: Beni
+      pando: Pando
+      nacional: Total nacional
+    regimen:
+      total: Todos los regímenes
+      graco: Grandes contribuyentes (Graco)
+      general: Régimen general (en el total nacional, «Resto»)
+      simplificado: Régimen simplificado
+      integrado: Sistema tributario integrado
+      agropecuario: Régimen agropecuario unificado
+      sectorial_hidrocarburos: Sectorial hidrocarburos
+  indicadores: [tasa_crecimiento]
+  notas:
+    - En las gestiones 2006-2011 se incluye la Sectorial Hidrocarburos
+  filas:
+  - ['La Paz', contribuyentes, 'Número de contribuyentes', la_paz, total]
+  - ['Graco', contribuyentes, null, la_paz, graco]
+  - ['General', contribuyentes, null, la_paz, general]
+  - ['Simplificado', contribuyentes, null, la_paz, simplificado]
+  - ['Integrado', contribuyentes, null, la_paz, integrado]
+  - ['Agropecuario', contribuyentes, null, la_paz, agropecuario]
+  - ['Tasa de Crecimiento', tasa_crecimiento, 'Tasa de crecimiento anual (%)', la_paz, total]
+  - ['Cochabamba', contribuyentes, null, cochabamba, total]
+  - ['Graco', contribuyentes, null, cochabamba, graco]
+  - ['General', contribuyentes, null, cochabamba, general]
+  - ['Simplificado', contribuyentes, null, cochabamba, simplificado]
+  - ['Integrado', contribuyentes, null, cochabamba, integrado]
+  - ['Agropecuario', contribuyentes, null, cochabamba, agropecuario]
+  - ['Tasa de Crecimiento', tasa_crecimiento, null, cochabamba, total]
+  - ['Santa Cruz', contribuyentes, null, santa_cruz, total]
+  - ['Sectorial Hidrocarburos', contribuyentes, null, santa_cruz, sectorial_hidrocarburos]
+  - ['Graco', contribuyentes, null, santa_cruz, graco]
+  - ['General', contribuyentes, null, santa_cruz, general]
+  - ['Simplificado', contribuyentes, null, santa_cruz, simplificado]
+  - ['Integrado', contribuyentes, null, santa_cruz, integrado]
+  - ['Agropecuario', contribuyentes, null, santa_cruz, agropecuario]
+  - ['Tasa de Crecimiento', tasa_crecimiento, null, santa_cruz, total]
+  - ['Chuquisaca', contribuyentes, null, chuquisaca, total]
+  - ['Graco', contribuyentes, null, chuquisaca, graco]
+  - ['General', contribuyentes, null, chuquisaca, general]
+  - ['Simplificado', contribuyentes, null, chuquisaca, simplificado]
+  - ['Integrado', contribuyentes, null, chuquisaca, integrado]
+  - ['Agropecuario', contribuyentes, null, chuquisaca, agropecuario]
+  - ['Tasa de Crecimiento', tasa_crecimiento, null, chuquisaca, total]
+  - ['Oruro', contribuyentes, null, oruro, total]
+  - ['Graco', contribuyentes, null, oruro, graco]
+  - ['General', contribuyentes, null, oruro, general]
+  - ['Simplificado', contribuyentes, null, oruro, simplificado]
+  - ['Integrado', contribuyentes, null, oruro, integrado]
+  - ['Agropecuario', contribuyentes, null, oruro, agropecuario]
+  - ['Tasa de Crecimiento', tasa_crecimiento, null, oruro, total]
+  - ['Tarija', contribuyentes, null, tarija, total]
+  - ['Graco', contribuyentes, null, tarija, graco]
+  - ['General', contribuyentes, null, tarija, general]
+  - ['Simplificado', contribuyentes, null, tarija, simplificado]
+  - ['Integrado', contribuyentes, null, tarija, integrado]
+  - ['Agropecuario', contribuyentes, null, tarija, agropecuario]
+  - ['Tasa de Crecimiento', tasa_crecimiento, null, tarija, total]
+  - ['Potosí', contribuyentes, null, potosi, total]
+  - ['Graco', contribuyentes, null, potosi, graco]
+  - ['General', contribuyentes, null, potosi, general]
+  - ['Simplificado', contribuyentes, null, potosi, simplificado]
+  - ['Integrado', contribuyentes, null, potosi, integrado]
+  - ['Agropecuario', contribuyentes, null, potosi, agropecuario]
+  - ['Tasa de Crecimiento', tasa_crecimiento, null, potosi, total]
+  - ['Beni', contribuyentes, null, beni, total]
+  - ['Graco', contribuyentes, null, beni, graco]
+  - ['General', contribuyentes, null, beni, general]
+  - ['Simplificado', contribuyentes, null, beni, simplificado]
+  - ['Integrado', contribuyentes, null, beni, integrado]
+  - ['Agropecuario', contribuyentes, null, beni, agropecuario]
+  - ['Tasa de Crecimiento', tasa_crecimiento, null, beni, total]
+  - ['Pando', contribuyentes, null, pando, total]
+  - ['Graco', contribuyentes, null, pando, graco]
+  - ['General', contribuyentes, null, pando, general]
+  - ['Simplificado', contribuyentes, null, pando, simplificado]
+  - ['Integrado', contribuyentes, null, pando, integrado]
+  - ['Agropecuario', contribuyentes, null, pando, agropecuario]
+  - ['Tasa de Crecimiento', tasa_crecimiento, null, pando, total]
+  - ['TOTAL GENERAL', contribuyentes, null, nacional, total]
+  - ['% Crecim.', tasa_crecimiento, null, nacional, total]
+  - ['GRACO', contribuyentes, null, nacional, graco]
+  - ['RESTO', contribuyentes, null, nacional, general]
+  - ['SIMPLIFICADO', contribuyentes, null, nacional, simplificado]
+  - ['INTEGRADO', contribuyentes, null, nacional, integrado]
+  - ['AGROPECUARIO', contribuyentes, null, nacional, agropecuario]
+  - ['TOTAL', contribuyentes_por_regimen, 'Total de contribuyentes según la suma por régimen', nacional, total]
+  identidades:
+  - formula: total = graco + general + simplificado + integrado + agropecuario + sectorial_hidrocarburos
+    entre: regimen
+    donde: {variable: contribuyentes}
+  - formula: nacional = la_paz + cochabamba + santa_cruz + chuquisaca + oruro + tarija + potosi + beni + pando
+    entre: departamento
+    donde: {variable: contribuyentes}

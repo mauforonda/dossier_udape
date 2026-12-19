@@ -1,0 +1,116 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "flujo_viajeros_provenientes_exterior_ano_motivo_viaje",
+  "title": "Flujo de viajeros provenientes del exterior por año, según motivo de viaje",
+  "description": "Datos anuales de 2024 a 2025. Desagregado por `concepto`, `medida`.",
+  "keywords": [
+    "social",
+    "ciudadania",
+    "indicadores_de_ciudadania"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03090110.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03090110",
+    "area": "social",
+    "subarea": "ciudadania",
+    "actividad": "INDICADORES DE CIUDADANÍA",
+    "titulo_fuente": "FLUJO DE VIAJEROS PROVENIENTES DEL EXTERIOR POR AÑO, SEGÚN MOTIVO DE VIAJE",
+    "detalle_fuente": "(2022 - 2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:04Z",
+    "sha256_htm": "c9b1fd6d96a1b03862b6a62caabdc9c315e2c76744f7692e715fc1c762b6efad"
+  },
+  "x-periodo": {
+    "inicio": 2024,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-filas": 60,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total» (Distribución porcentual)",
+      "sql": "select anio, valor\nfrom 'datos/social/ciudadania/flujo_viajeros_provenientes_exterior_ano_motivo_viaje/datos.parquet'\nwhere concepto = 'Total'\n  and medida = 'Distribución porcentual'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto` en 2025",
+      "sql": "select concepto, valor\nfrom 'datos/social/ciudadania/flujo_viajeros_provenientes_exterior_ano_motivo_viaje/datos.parquet'\nwhere medida = 'Distribución porcentual'\n  and not es_agregado\n  and concepto is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/ciudadania/flujo_viajeros_provenientes_exterior_ano_motivo_viaje/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Gobierno (MG), Dirección General de Migración (DIGEMIG)."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2237,
+      "hash": "sha256:83094a903373cf6d183097435d18046c1135ad7efcd51dbb3d4e367427ab85f9",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Total",
+              "Diplomático o Cancillería",
+              "Estudio, curso o capacitación",
+              "Familia",
+              "Razón humanitaria",
+              "Negocios",
+              "Refugio",
+              "Repatriado",
+              "Retorno",
+              "Salud",
+              "Trabajo",
+              "Tránsito",
+              "Turismo o visita",
+              "Voluntariado",
+              "Otros"
+            ]
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "Viajeros provenientes del exterior",
+              "Distribución porcentual"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

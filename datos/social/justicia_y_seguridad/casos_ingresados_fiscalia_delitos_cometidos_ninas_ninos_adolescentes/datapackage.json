@@ -1,0 +1,119 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "casos_ingresados_fiscalia_delitos_cometidos_ninas_ninos_adolescentes",
+  "title": "Casos ingresados a la fiscalía por delitos cometidos por niñas, niños y adolescentes, según tipo de delito",
+  "description": "Datos anuales de 2020 a 2025. Desagregado por `delito`.",
+  "keywords": [
+    "social",
+    "justicia_y_seguridad",
+    "seguridad_ciudadana"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03080213.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03080213",
+    "area": "social",
+    "subarea": "justicia_y_seguridad",
+    "actividad": "SEGURIDAD CIUDADANA",
+    "titulo_fuente": "CASOS INGRESADOS A LA FISCALÍA POR DELITOS COMETIDOS POR NIÑAS, NIÑOS Y ADOLESCENTES, SEGÚN TIPO DE DELITO",
+    "detalle_fuente": "(2020 - 2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:03Z",
+    "sha256_htm": "18369e3136a14aef961f318f19ff0b1c7d377fb6d1eddd6410b64ba425e15224"
+  },
+  "x-periodo": {
+    "inicio": 2020,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-filas": 96,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `delito`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total»",
+      "sql": "select anio, valor\nfrom 'datos/social/justicia_y_seguridad/casos_ingresados_fiscalia_delitos_cometidos_ninas_ninos_adolescentes/datos.parquet'\nwhere delito = 'Total'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `delito` en 2023",
+      "sql": "select delito, valor\nfrom 'datos/social/justicia_y_seguridad/casos_ingresados_fiscalia_delitos_cometidos_ninas_ninos_adolescentes/datos.parquet'\nwhere not es_agregado\n  and delito is not null\n  and anio = 2023\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `delito`",
+      "sql": "select distinct delito\nfrom 'datos/social/justicia_y_seguridad/casos_ingresados_fiscalia_delitos_cometidos_ninas_ninos_adolescentes/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Fiscalía General del Estado (FGE)."
+  ],
+  "x-notas-generales": [
+    "nd: No disponible."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2339,
+      "hash": "sha256:74b6089876548cb5fe380a9fa7d07a8af471d7314b0029bec2fac0e21ff08758",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "delito",
+            "type": "string",
+            "description": "Delito de la fila.",
+            "categories": [
+              "Total",
+              "Abuso sexual (Art. 312)",
+              "Allanamiento de domicilio o sus dependencias (Art. 298)",
+              "Amenazas (Art. 293)",
+              "Asesinato (Art. 252)",
+              "Evasión (Art. 180)",
+              "Homicidio (Art. 251)",
+              "Homicidio en Accidente de Tránsito (Art. 261)",
+              "Hurto (Art. 326)",
+              "Lesiones graves y leves (Art. 271)",
+              "Robo (Art.331)",
+              "Robo agravado (Art. 332)",
+              "Violación (Art.308)",
+              "Violación de infante, niña, niño o adolescente (Art. 308 bis)",
+              "Violencia familiar o doméstica (Art. 272 bis)",
+              "Resto Delitos"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

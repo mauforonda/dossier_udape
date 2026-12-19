@@ -1,0 +1,121 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "tipo_cambio_dolar_d_e_g_e_c_u_euro",
+  "title": "Tipo de cambio del dólar por d.e.g. y e.c.u./euro",
+  "description": "Datos mensuales de 1990 a 2025, en dólares por unidad monetaria. Desagregado por `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "externo",
+    "tipo_de_cambio"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01020106.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01020106",
+    "area": "macroeconomico",
+    "subarea": "externo",
+    "actividad": "TIPO DE CAMBIO",
+    "titulo_fuente": "TIPO DE CAMBIO DEL DÓLAR POR D.E.G. Y E.C.U./EURO",
+    "detalle_fuente": "(Dólares por unidad monetaria) (1990 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:47:50Z",
+    "sha256_htm": "a01035b21e78db8bbbc8e1b55a589db3a70a5874a5957632670a17afa5fa6654"
+  },
+  "x-periodo": {
+    "inicio": 1990,
+    "fin": 2025,
+    "frecuencia": "mensual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "Dólares por unidad monetaria"
+  ],
+  "x-filas": 1872,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `seccion`, `anio`, `mes`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Una fila con `mes` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «FIN DE PERIODO» (TIPO DE CAMBIO DEL DÓLAR POR D.E.G. y E.C.U./EURO)",
+      "sql": "select anio, mes, valor\nfrom 'datos/macroeconomico/externo/tipo_cambio_dolar_d_e_g_e_c_u_euro/datos.parquet'\nwhere seccion = 'TIPO DE CAMBIO DEL DÓLAR POR D.E.G. y E.C.U./EURO'\n  and medida = 'D. E. G. > FIN DE PERIODO'\n  and es_agregado = false\n  and mes is not null\norder by anio, mes;"
+    },
+    {
+      "titulo": "Comparar por `medida` en 2013, mes 12",
+      "sql": "select medida, valor\nfrom 'datos/macroeconomico/externo/tipo_cambio_dolar_d_e_g_e_c_u_euro/datos.parquet'\nwhere seccion = 'TIPO DE CAMBIO DEL DÓLAR POR D.E.G. y E.C.U./EURO'\n  and es_agregado = false\n  and medida is not null\n  and anio = 2013\n  and mes = 12\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Fondo Monetario Internacional (FMI)."
+  ],
+  "x-notas-generales": [
+    "D.E.G: Derecho Especial de Giro.",
+    "E.C.U: European Currency Unit, que a partir de 1999 se convierte en Euro; es la moneda de uso legal y obligatorio en los países de la Unión Monetaria Europea.",
+    "Nota: Los datos en negrilla para cada año representan el promedio de las cotizaciones a fin de mes y de las cotizaciones promedio de cada mes, según sea la columna.",
+    "D.E.G.: Derecho Especial de Giro.",
+    "E.C.U.: European Currency Unit, que a partir de 1999 se convierte en Euro; es la moneda de uso legal y obligatorio en los países de la Unión Monetaria Europea."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 11527,
+      "hash": "sha256:9229cefe140917a50ce89d91294128bb7131ad24f0da557cf277f6ef19d1335e",
+      "schema": {
+        "fields": [
+          {
+            "name": "seccion",
+            "type": "string",
+            "description": "Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.",
+            "categories": [
+              "TIPO DE CAMBIO DEL DÓLAR POR D.E.G. y E.C.U./EURO",
+              "TIPO DE CAMBIO DEL DÓLAR POR D.E.G. y EURO"
+            ]
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "D. E. G. > FIN DE PERIODO",
+              "D. E. G. > PROM. DEL PERIODO",
+              "E. C. U. > FIN DE PERIODO",
+              "E. C. U. > PROM. DEL PERIODO",
+              "E. C. U./EURO > FIN DE PERIODO",
+              "E. C. U./EURO > PROM. DEL PERIODO",
+              "EURO > FIN DE PERIODO",
+              "EURO > PROM. DEL PERIODO"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (dólares por unidad monetaria). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

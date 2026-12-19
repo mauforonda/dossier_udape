@@ -1,0 +1,203 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "rentas_pagadas_afp_riesgo_profesional_sistema_reparto",
+  "title": "Rentas pagadas por las administradoras de fondos de pensiones por riesgo profesional del sistema de reparto",
+  "description": "Datos mensuales de 1997 a 2015. Desagregado por `concepto`, `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "financiero",
+    "pensiones_sistema_integral_de_pensiones"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01060909.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01060909",
+    "area": "macroeconomico",
+    "subarea": "financiero",
+    "actividad": "PENSIONES - SISTEMA INTEGRAL DE PENSIONES",
+    "titulo_fuente": "RENTAS PAGADAS POR LAS ADMINISTRADORAS DE FONDOS DE PENSIONES POR RIESGO PROFESIONAL DEL SISTEMA DE REPARTO",
+    "detalle_fuente": "(En bolivianos) (1997 - 2015)",
+    "actualizado_en_fuente": "2025-03-05",
+    "descargado": "2026-11-29T18:48:27Z",
+    "sha256_htm": "9068b54316f2ad76d87c56bc0a2ab5aa3b19535046954168d1dd8faed0c21e66"
+  },
+  "x-periodo": {
+    "inicio": 1997,
+    "fin": 2015,
+    "frecuencia": "mensual",
+    "anios_preliminares": [
+      2009,
+      2010
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-filas": 2448,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `seccion`, `anio`, `mes`, `concepto`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Una fila con `mes` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total» (Casos (Personas))",
+      "sql": "select anio, mes, valor, preliminar\nfrom 'datos/macroeconomico/financiero/rentas_pagadas_afp_riesgo_profesional_sistema_reparto/datos.parquet'\nwhere seccion = 'RENTAS PAGADAS POR LAS ENTIDADES ASEGURADORAS POR RIESGO PROFESIONAL'\n  and concepto = 'Total'\n  and medida = 'Casos (Personas)'\n  and es_agregado = true\n  and mes is not null\norder by anio, mes;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/macroeconomico/financiero/rentas_pagadas_afp_riesgo_profesional_sistema_reparto/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Intendencia de Pensiones.",
+    "Fuente: Autoridad de Fiscalización y Control Social de Pensiones (AP), ex-Intendencia de Pensiones.",
+    "Fuente: Autoridad de Fiscalización y Control de Pensiones y Seguros (APS)."
+  ],
+  "x-notas": [
+    {
+      "id": "a",
+      "texto": "Casos Personas",
+      "marca_filas": false
+    },
+    {
+      "id": "b",
+      "texto": "Pagos Bs.",
+      "marca_filas": false
+    },
+    {
+      "id": "1.1",
+      "texto": "A partir de noviembre de 2001, el pago de rentas por riesgo profesional es realizado por las aseguradoras La Vitalicia y Provida.",
+      "marca_filas": true
+    },
+    {
+      "id": "1.2",
+      "texto": "Las entidades aseguradoras pagaron este beneficio hasta Octubre de 2006, a partir de esa fecha la responsabilidad del pago fue transferida a las AFP.",
+      "marca_filas": true
+    },
+    {
+      "id": "p",
+      "texto": "Información Preliminar para la Gestión 2009 y 2010, estimada a partir del gasto de RP de SENASIR. No se cuenta con información por cada AFP.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "Por tal motivo, a partir de esta fecha se hizo una modificación en este cuadro.",
+    "(n.d.) No disponible.",
+    "Nota: Los Montos Pagados solo corresponden a la alícuota parte de las Rentas de RP del Sistema de Reparto pagadas con recursos del SSO, no incluye los recursos que el TGN destina para este fin desde 2001 por aplicación del Inversamente Proporcional.",
+    "NOTA: Estos registros no incluyen transferencias por retenciones por pagar a Entes Gestores de Salud, Cuotas Sindicales y Retenciones Judiciales.",
+    "La APS no procesa esta información a partir de la gestión 2016."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 13290,
+      "hash": "sha256:d31a70762c6a0c1c44bcbcc921236bf66cc75032d365f634f841ee78d2197fc6",
+      "schema": {
+        "fields": [
+          {
+            "name": "seccion",
+            "type": "string",
+            "description": "Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.",
+            "categories": [
+              "RENTAS PAGADAS POR LAS ADMINISTRADORAS DE FONDOS DE PENSIONES POR RIESGO PROFESIONAL",
+              "RENTAS PAGADAS POR LAS ENTIDADES ASEGURADORAS POR RIESGO PROFESIONAL",
+              "RENTAS PAGADAS POR LAS ENTIDADES ASEGURADORAS Y ADMINISTRADORAS DE FONDOS DE PENSIONES POR RIESGOS PROFESIONALES DEL SISTEMA DE REPARTO",
+              "RENTAS PAGADAS POR LAS ADMINISTRADORAS DE FONDOS DE PENSIONES POR RIESGO PROFESIONAL DEL SISTEMA DE REPARTO"
+            ]
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Total",
+              "Aguinaldo",
+              "TOTAL 2011 - 2015"
+            ]
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "AFP FUTURO DE BOLIVIA > Casos (Personas)",
+              "AFP FUTURO DE BOLIVIA > Pagos (Bs)",
+              "AFP FUTURO DE BOLIVIA > Promedio (Bs/Persona) (b)/",
+              "AFP PREVISIÓN BBVA > Casos (Personas)",
+              "AFP PREVISIÓN BBVA > Pagos (Bs)",
+              "AFP PREVISIÓN BBVA > Promedio (Bs/Persona) (b)/",
+              "Casos (Personas)",
+              "Pagos (Bs)",
+              "Promedio (Bs/Persona) (b)/",
+              "LA VITALICIA DE SEGUROS Y REASEGUROS DE VIDA S.A. > Casos (Personas)",
+              "LA VITALICIA DE SEGUROS Y REASEGUROS DE VIDA S.A. > Pagos (Bs)",
+              "LA VITALICIA DE SEGUROS Y REASEGUROS DE VIDA S.A. > Promedio (Bs/Persona) (b)/",
+              "SEGUROS PROVIDA S.A. > Casos (Personas)",
+              "SEGUROS PROVIDA S.A. > Pagos (Bs)",
+              "SEGUROS PROVIDA S.A. > Promedio (Bs/Persona) (b)/",
+              "Futuro de Bolivia S.A. AFP > Casos (Personas)",
+              "Futuro de Bolivia S.A. AFP > Pagos (Bs)",
+              "Futuro de Bolivia S.A. AFP > Promedio (Bs/Persona) (b)/",
+              "BBVA Previsión AFP S.A. > Casos (Personas)",
+              "BBVA Previsión AFP S.A. > Pagos (Bs)",
+              "BBVA Previsión AFP S.A. > Promedio (Bs/Persona) (b)/",
+              "Futuro de Bolivia S.A. AFP > INVALIDEZ > IMPORTE (Bs)",
+              "Futuro de Bolivia S.A. AFP > INVALIDEZ > No. DE CASOS (Personas)",
+              "Futuro de Bolivia S.A. AFP > MUERTE > IMPORTE (Bs)",
+              "Futuro de Bolivia S.A. AFP > MUERTE > No. CASOS POR CAUSANTES",
+              "Futuro de Bolivia S.A. AFP > MUERTE > No. DE CASOS POR DERECHO HABIENTES",
+              "BBVA Previsión AFP S.A. > INVALIDEZ > IMPORTE (Bs)",
+              "BBVA Previsión AFP S.A. > INVALIDEZ > No. DE CASOS (Personas)",
+              "BBVA Previsión AFP S.A. > MUERTE > IMPORTE (Bs)",
+              "BBVA Previsión AFP S.A. > MUERTE > No. DE CASOS (Personas)"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

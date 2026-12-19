@@ -1,0 +1,127 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "numero_mujeres_embarazadas_que_hicieron_cuarto_control_prenatal_numero",
+  "title": "Número de mujeres embarazadas que hicieron el cuarto control prenatal, número de partos atendidos institucionalmente, número de niñas(os) nacidos vivos y nacidos muertos atendidos por personal de servicio de salud, según departamento",
+  "description": "Datos anuales de 1996 a 2025, en número (según el título). Desagregado por `departamento`, `concepto`.",
+  "keywords": [
+    "social",
+    "salud",
+    "servicios_en_salud"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03040214.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03040214",
+    "area": "social",
+    "subarea": "salud",
+    "actividad": "SERVICIOS EN SALUD",
+    "titulo_fuente": "NÚMERO DE MUJERES EMBARAZADAS QUE HICIERON EL CUARTO CONTROL PRENATAL, NÚMERO DE PARTOS ATENDIDOS INSTITUCIONALMENTE, NÚMERO DE NIÑAS(OS) NACIDOS VIVOS Y NACIDOS MUERTOS ATENDIDOS POR PERSONAL DE SERVICIO DE SALUD, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(1996 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:54Z",
+    "sha256_htm": "3f185ac00fe9f0de95fb3dfb866e777e10f5cda0646a38cf0e66462b5d06c83a"
+  },
+  "x-periodo": {
+    "inicio": 1996,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2025
+    ]
+  },
+  "x-territorio": "departamento",
+  "x-unidades": [
+    "Número (según el título)"
+  ],
+  "x-filas": 1085,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas con `departamento` nulo son del ámbito nacional (total o promedio publicado por la fuente); no las sume con las de los departamentos."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Mujeres embarazadas que hicieron el cuarto control prenatal» (Beni)",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/social/salud/numero_mujeres_embarazadas_que_hicieron_cuarto_control_prenatal_numero/datos.parquet'\nwhere departamento = 'Beni'\n  and concepto = 'Mujeres embarazadas que hicieron el cuarto control prenatal'\n  and es_agregado = false\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025",
+      "sql": "select departamento, valor\nfrom 'datos/social/salud/numero_mujeres_embarazadas_que_hicieron_cuarto_control_prenatal_numero/datos.parquet'\nwhere concepto = 'Mujeres embarazadas que hicieron el cuarto control prenatal'\n  and departamento is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/salud/numero_mujeres_embarazadas_que_hicieron_cuarto_control_prenatal_numero/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Salud y Deportes (MSyD)."
+  ],
+  "x-advertencias": [
+    "Algunos totales nacionales no coinciden con la suma de los departamentos; esos se conservan como filas con `departamento` nulo."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 5899,
+      "hash": "sha256:a649d44f307b0b042f2fae13722bca2e7bfc6436e65fd3792dee0288e542e425",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Mujeres embarazadas que hicieron el cuarto control prenatal",
+              "Partos atendidos institucionalmente",
+              "Número de niñas(os) nacidos vivos atendidos en servicio de salud",
+              "Número de niñas(os) nacidos muertos atendidos en servicio de salud"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (número (según el título)). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+# Población ocupada de 10 años o más, según sexo y sectores del mercado de trabajo en ciudades capitales
+
+## Qué es
+
+Datos trimestrales de 1989 a 2025, en porcentaje, por sexo. Las categorías del cuadro están en `concepto`.
+
+|  |  |
+| --- | --- |
+| Periodo | 1989–2025, trimestral (sin datos: 1998, 2004, 2010) |
+| Unidad | En porcentaje |
+| Territorio más detallado | ciudad |
+| Filas | 1848 |
+| Tema | social / empleo y salarios / encuesta de hogares |
+
+## Cómo usarlo
+
+Los datos están en [`datos.parquet`](datos.parquet). Una fila por valor.
+
+| Columna | Tipo | Descripción |
+| --- | --- | --- |
+| `seccion` | string | Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta. |
+| `anio` | integer | Año (gestión). |
+| `trimestre` | integer | Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular. |
+| `sexo` | string | Sexo: Hombres o Mujeres. |
+| `concepto` | string | Categoría o concepto de la fila. |
+| `concepto_ruta` | string | Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite. |
+| `nivel` | integer | Nivel de profundidad en la jerarquía (1 = más general). |
+| `valor` | number | Valor publicado (en porcentaje). Nulo si la fuente no da un número. |
+| `es_agregado` | boolean | Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»). |
+
+- Cada fila es un valor del cuadro, identificado por: `seccion`, `anio`, `trimestre`, `sexo`, `concepto`, `concepto_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.
+- Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.
+- La unidad es relativa (porcentaje, índice, tasa, precio o promedio): no sume los valores entre filas.
+- Una fila con `sexo` nulo no distingue esa dimensión: es el total o el promedio de sus categorías.
+- Una fila con `trimestre` nulo es el valor del año (total, promedio o cierre, según el cuadro).
+
+### Notas al pie
+
+Valen para todo el cuadro o para sus columnas.
+
+- Incluye las Ciudades Capitales de Departamento y El Alto. En la Ciudad de Cochabamba se excluye los ejes de Sacaba y Quillacollo. De 1989 a 1995 no incluye Cobija.
+- Incluye las Ciudades Capitales de Departamento y El Alto.
+- Considera factores de expansión basados en las Estimaciones y Proyecciones de Población Revisión 2025.
+
+### Definiciones y notas generales
+
+- Nota: La definición de sector informal considera tanto la categoría en la ocupación como el número de personas en el establecimiento.
+- Nota: La definición de sector informal refleja la proporción de personas que trabajan en unidades económicas dedicadas a la producción de bienes y servicios principalmente orientados al mercado, con el fin de generar ingresos y beneficios, pero que no cuentan con reconocimiento formal por parte de las autoridades gubernamentales, carecen de sistemas contables formales y operan con una escala de producción reducida. La tasa se calcula en relación con el total de la población ocupada.
+
+### Consultas
+
+Con `duckdb`, desde la raíz del repositorio.
+
+Serie de «Hombres» (POBLACIÓN OCUPADA DE 14 AÑOS O MÁS, SEGÚN SEXO Y SECTORES DEL…):
+
+```sql
+select anio, trimestre, valor
+from 'datos/social/empleo_y_salarios/poblacion_ocupada_10_anos_o_mas_sexo_sectores_mercado_trabajo_ciudades/datos.parquet'
+where seccion = 'POBLACIÓN OCUPADA DE 14 AÑOS O MÁS, SEGÚN SEXO Y SECTORES DEL MERCADO DE TRABAJO EN CIUDADES CAPITALES'
+  and sexo = 'Hombres'
+  and concepto_ruta is null
+  and es_agregado = true
+  and trimestre is not null
+order by anio, trimestre;
+```
+
+Comparar por `concepto_ruta` en 2025, trimestre 4:
+
+```sql
+select concepto_ruta, valor
+from 'datos/social/empleo_y_salarios/poblacion_ocupada_10_anos_o_mas_sexo_sectores_mercado_trabajo_ciudades/datos.parquet'
+where seccion = 'POBLACIÓN OCUPADA DE 14 AÑOS O MÁS, SEGÚN SEXO Y SECTORES DEL MERCADO DE TRABAJO EN CIUDADES CAPITALES'
+  and sexo = 'Hombres'
+  and not es_agregado
+  and concepto_ruta is not null
+  and anio = 2025
+  and trimestre = 4
+order by valor desc;
+```
+
+Listar valores de `concepto_ruta`:
+
+```sql
+select distinct concepto_ruta, nivel
+from 'datos/social/empleo_y_salarios/poblacion_ocupada_10_anos_o_mas_sexo_sectores_mercado_trabajo_ciudades/datos.parquet'
+order by 1;
+```
+
+## Categorías
+
+### `seccion`
+
+- POBLACIÓN OCUPADA DE 10 AÑOS O MÁS, SEGÚN SEXO Y SECTORES DEL MERCADO DE TRABAJO EN CIUDADES CAPITALES
+- POBLACIÓN OCUPADA DE 14 AÑOS O MÁS, SEGÚN SEXO Y SECTORES DEL MERCADO DE TRABAJO EN CIUDADES CAPITALES
+
+### `concepto` y su jerarquía (`concepto_ruta`)
+
+10 categorías.
+
+- Total
+- Estatal
+- Empresarial
+- Semiempresarial
+- Familiar
+- Servicio Doméstico
+- Sector Formal/Informal
+  - Empleo Formal
+  - Empleo Informal
+  - Empleo Hogares
+
+## De dónde viene
+
+Cuadro `c03020111` del [UDAPE, Dossier de Estadísticas Sociales y Económicas](https://dossier.udape.gob.bo/assets/htms/c03020111.htm). Actualizado en la fuente el 2026-09-30; descargado el 2026-11-29.
+
+El cuadro cita:
+
+- Fuente: Elaborado con datos del Instituto Nacional de Estadística (INE), Encuesta Integrada de Hogares, Marzo 1989, Septiembre 1990, Noviembre 1991, Noviembre 1992, Junio-Diciembre 1993, Junio-Diciembre 1994, Junio 1995; Encuesta Nacional de Empleo, Noviembre 1996, Noviembre 1997, Encuesta Continua de Hogares, 1er Trimestre 1999; Encuesta de Hogares - Programa Medición de Condiciones de Vida Noviembre-Diciembre de 2000, 2001 y 2002; Encuesta de Hogares 2003-2004, 2005, 2006, 2007, 2008, 2009, 2011, 2012, 2013, 2014 y 2015.
+- Fuente: Elaborado con datos del Instituto Nacional de Estadística (INE), Encuesta Continua de Empleo (ECE).
+
+Generado con `codigo/extraccion/paquete.py` desde `descarga/htm/`. Este archivo se genera desde [`datapackage.json`](datapackage.json); no lo edite a mano.

@@ -1,0 +1,250 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "volumen_exportacion_gas_natural_contrato__millones_metros_cubicos_diarios",
+  "title": "Volumen de exportación de gas natural por contrato",
+  "description": "Datos anuales de 1992 a 2025, en millones de metros cúbicos diarios. Desagregado por `concepto`.",
+  "keywords": [
+    "macroeconomico",
+    "externo",
+    "balanza_comercial"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01020212.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01020212",
+    "area": "macroeconomico",
+    "subarea": "externo",
+    "actividad": "BALANZA COMERCIAL",
+    "titulo_fuente": "VOLUMEN DE EXPORTACIÓN DE GAS NATURAL POR CONTRATO",
+    "detalle_fuente": "(En millones de metros cúbicos diarios) (1992 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:47:54Z",
+    "sha256_htm": "1157b6c58636b306a0a4f5b67d7565fac574529fab8ca4a43a16f8bd2aedbdff"
+  },
+  "x-periodo": {
+    "inicio": 1992,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En millones de metros cúbicos diarios"
+  ],
+  "x-filas": 359,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`, `concepto_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total»",
+      "sql": "select anio, valor\nfrom 'datos/macroeconomico/externo/volumen_exportacion_gas_natural_contrato__millones_metros_cubicos_diarios/datos.parquet'\nwhere concepto_ruta = 'Total'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto_ruta` en 2025",
+      "sql": "select concepto_ruta, valor\nfrom 'datos/macroeconomico/externo/volumen_exportacion_gas_natural_contrato__millones_metros_cubicos_diarios/datos.parquet'\nwhere not es_agregado\n  and concepto_ruta is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/macroeconomico/externo/volumen_exportacion_gas_natural_contrato__millones_metros_cubicos_diarios/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Yacimientos Petrolíferos Fiscales Bolivianos (YPFB)."
+  ],
+  "x-notas": [
+    {
+      "id": "1.1",
+      "texto": "ENARSA: Empresa Energía Argentina Sociedad Anónima.",
+      "marca_filas": false
+    },
+    {
+      "id": "1.2",
+      "texto": "ENARSA: Empresa Energía Argentina Sociedad Anónima.Volumen a 60°F",
+      "marca_filas": false
+    },
+    {
+      "id": "2.1",
+      "texto": "Incluye el combustible utilizado en el sistema GSA.",
+      "marca_filas": false
+    },
+    {
+      "id": "2.2",
+      "texto": "Incluye el combustible utilizado en el sistema GSA.Volumen a 68°F",
+      "marca_filas": false
+    },
+    {
+      "id": "3",
+      "texto": "GSA: Contrato suscrito con Petrobras (Gas Supply Agreement, por sus siglas en inglés).",
+      "marca_filas": true
+    },
+    {
+      "id": "4.1",
+      "texto": "BG-COMGAS: Empresa creada por la fusión de British Group y la Compañía de Gas Sao Pablo.",
+      "marca_filas": true
+    },
+    {
+      "id": "4.2",
+      "texto": "MTGAS: Empresa Mato-grossense de Gas.",
+      "marca_filas": true
+    },
+    {
+      "id": "5.1",
+      "texto": "MTGAS: Empresa Mato-grossense de Gas.",
+      "marca_filas": true
+    },
+    {
+      "id": "5.2",
+      "texto": "Ambar energía Brasil.",
+      "marca_filas": true
+    },
+    {
+      "id": "6",
+      "texto": "Empresa Tradener Energía.",
+      "marca_filas": true
+    },
+    {
+      "id": "7",
+      "texto": "Empresa Delta Energía Brasil.",
+      "marca_filas": true
+    },
+    {
+      "id": "8",
+      "texto": "Empresa Mercurio cuenta con contrato en firme e interrumpible.",
+      "marca_filas": true
+    }
+  ],
+  "x-notas-generales": [
+    "n.d.: No disponible."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4638,
+      "hash": "sha256:30f96939f4bdfd5b7df7c56d5056a818eaac728cbacb3638e025f60081bd15f0",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Contrato Compra y Venta YPFB-YPF",
+              "Punto de Entrega Bermejo",
+              "Contrato YPFB-ENARSA(1). Entrega Yacuiba",
+              "Contrato YPFB-ENARSA(1). Entrega Madrejones",
+              "Contrato YPFB-ENARSA(1). Entrega GIJA",
+              "Contrato Compra y Venta GSA",
+              "Contrato Compra y Venta BG-COMGAS",
+              "Contrato Compra y Venta Entrega CUIABA",
+              "Contrato Compra y Venta MTGAS",
+              "Total",
+              "Contrato PETROBRAS",
+              "Contrato AMBAR",
+              "Contrato TRADENER",
+              "Contrato DELTA",
+              "MGAS COMERCIALIZADORA DE GAS NATURAL LTDA",
+              "TRAFIGURA PTE LIMITED",
+              "GAS MERIDIONAL S.A.",
+              "GSA",
+              "MTGAS",
+              "PETROBRAS",
+              "AMBAR",
+              "TRADENER",
+              "DELTA",
+              "Mercurio",
+              "BRIDGE",
+              "MTX",
+              "TRAFIGURA",
+              "J&F S.A",
+              "YPFB ENERGIA DO BRASIL LTDA.",
+              "ENEVA S.A.",
+              "EDGE COMERCIALIZAÇÃO S.A."
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Exportación a la Argentina: > Contrato Compra y Venta YPFB-YPF",
+              "Exportación a la Argentina: > Punto de Entrega Bermejo",
+              "Exportación a la Argentina: > Contrato YPFB-ENARSA(1). Entrega Yacuiba",
+              "Exportación a la Argentina: > Contrato YPFB-ENARSA(1). Entrega Madrejones",
+              "Exportación a la Argentina: > Contrato YPFB-ENARSA(1). Entrega GIJA",
+              "Exportación al Brasil (2): > Contrato Compra y Venta GSA",
+              "Exportación al Brasil (2): > Contrato Compra y Venta BG-COMGAS",
+              "Exportación al Brasil (2): > Contrato Compra y Venta Entrega CUIABA",
+              "Exportación al Brasil (2): > Contrato Compra y Venta MTGAS",
+              "Total",
+              "Exportación al Brasil (2): > Contrato PETROBRAS",
+              "Exportación al Brasil (2): > Contrato AMBAR",
+              "Exportación al Brasil (2): > Contrato TRADENER",
+              "Exportación al Brasil (2): > Contrato DELTA",
+              "Exportación a la Argentina: > MGAS COMERCIALIZADORA DE GAS NATURAL LTDA",
+              "Exportación a la Argentina: > TRAFIGURA PTE LIMITED",
+              "Exportación a la Argentina: > GAS MERIDIONAL S.A.",
+              "Exportación al Brasil (2): > GSA",
+              "Exportación al Brasil (2): > MTGAS",
+              "Exportación al Brasil (2): > PETROBRAS",
+              "Exportación al Brasil (2): > AMBAR",
+              "Exportación al Brasil (2): > TRADENER",
+              "Exportación al Brasil (2): > DELTA",
+              "Exportación al Brasil (2): > Mercurio",
+              "Exportación al Brasil (2): > BRIDGE",
+              "Exportación al Brasil (2): > MTX",
+              "Exportación al Brasil (2): > TRAFIGURA",
+              "Exportación al Brasil (2): > J&F S.A",
+              "Exportación al Brasil (2): > MGAS COMERCIALIZADORA DE GAS NATURAL LTDA",
+              "Exportación al Brasil (2): > YPFB ENERGIA DO BRASIL LTDA.",
+              "Exportación al Brasil (2): > ENEVA S.A.",
+              "Exportación al Brasil (2): > EDGE COMERCIALIZAÇÃO S.A."
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en millones de metros cúbicos diarios). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "guion",
+              "no disponible"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

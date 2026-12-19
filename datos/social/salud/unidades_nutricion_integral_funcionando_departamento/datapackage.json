@@ -1,0 +1,103 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "unidades_nutricion_integral_funcionando_departamento",
+  "title": "Unidades de nutrición integral funcionando, según departamento",
+  "description": "Datos anuales de 2008 a 2025. Desagregado por `departamento`.",
+  "keywords": [
+    "social",
+    "salud",
+    "grupos_especiales_en_salud_alimentacion_y_nutricion"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03040501.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03040501",
+    "area": "social",
+    "subarea": "salud",
+    "actividad": "GRUPOS ESPECIALES EN SALUD, ALIMENTACIÓN Y NUTRICIÓN",
+    "titulo_fuente": "UNIDADES DE NUTRICIÓN INTEGRAL FUNCIONANDO, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(2008 - 2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:48:57Z",
+    "sha256_htm": "d0af769b91987a19a22ea2d76775a2e97ab6448d860f4c2b6b39ba1d51a9ff3e"
+  },
+  "x-periodo": {
+    "inicio": 2008,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "departamento",
+  "x-filas": 162,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Las filas de total de la fuente que coinciden con la suma de los departamentos se retiraron: obtenga el total sumando."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Beni»",
+      "sql": "select anio, valor\nfrom 'datos/social/salud/unidades_nutricion_integral_funcionando_departamento/datos.parquet'\nwhere departamento = 'Beni'\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025",
+      "sql": "select departamento, valor\nfrom 'datos/social/salud/unidades_nutricion_integral_funcionando_departamento/datos.parquet'\nwhere departamento is not null\n  and anio = 2025\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Salud y Deportes (MSyD)."
+  ],
+  "x-notas-generales": [
+    "Nota: La información fue actualizada desde la gestión 2012 por el Ministerio de Salud y Deportes."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 1759,
+      "hash": "sha256:119b857b8f7a1037597de2a4b35fd04f47e7b033bad98375a2a3fa16db75bb1f",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "guion"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

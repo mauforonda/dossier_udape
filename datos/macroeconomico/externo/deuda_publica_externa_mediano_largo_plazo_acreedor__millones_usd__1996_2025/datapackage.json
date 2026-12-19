@@ -1,0 +1,563 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "deuda_publica_externa_mediano_largo_plazo_acreedor__millones_usd__1996_2025",
+  "title": "Deuda pública externa de mediano y largo plazo según acreedor",
+  "description": "Datos de 1996 a 2025, en millones de dólares. Cuadro contable en una tabla, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "externo",
+    "deuda_externa"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01020401.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01020401",
+    "area": "macroeconomico",
+    "subarea": "externo",
+    "actividad": "DEUDA EXTERNA",
+    "titulo_fuente": "DEUDA PÚBLICA EXTERNA DE MEDIANO Y LARGO PLAZO SEGÚN ACREEDOR",
+    "detalle_fuente": "(En millones de dólares) (1996 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:47:57Z",
+    "sha256_htm": "abc58cf0892fafa23b15bcca8b04be73a5b4887825de53e42031403e8a2179da"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En millones de dólares"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Banco Central de Bolivia (BCB)."
+  ],
+  "x-modelo": "codigo/modelos/c01020401.yaml",
+  "x-periodo": {
+    "inicio": 1996,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-filas": 7310,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-advertencias": [
+    "En «Deuda pública externa de mediano y largo plazo por acreedor», la relación Saldo adeudado al final del año = Saldo adeudado al inicio del año + Desembolsos efectivos + Desembolsos por reprogramación − Amortizaciones pagadas − Amortizaciones reprogramadas o condonadas + Variaciones cambiarias no se cumple en 2008, 2009, 2021 y 2024. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Deuda pública externa de mediano y largo plazo por acreedor», la relación Acreedores multilaterales = Banco Interamericano de Desarrollo (BID) + Banco Internacional de Reconstrucción y Fomento (BIRF) + Corporación Andina de Fomento (CAF) + Fondo Internacional de Desarrollo Agrícola (FIDA) + Fondo Nórdico de Desarrollo (FND) + FONPLATA + Asociación Internacional de Fomento (IDA) + Fondo OPEP + BIAPE + Banco Europeo de Inversiones (BEI) + Banco Mundial no se cumple en 2021. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Deuda pública externa de mediano y largo plazo por acreedor», la relación Préstamos = Acreedores multilaterales + Acreedores bilaterales + Acreedores privados no se cumple en 2024. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Deuda pública externa de mediano y largo plazo por acreedor», la relación Deuda pública externa de mediano y largo plazo = Fondo Monetario Internacional (FMI) + Acreedores multilaterales + Acreedores bilaterales + Acreedores privados + Títulos de deuda + Asignaciones del FMI + Moneda y depósitos no se cumple en 2024. Es una diferencia de la fuente; el paquete conserva los valores publicados."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Préstamos» en la tabla «Deuda pública externa de mediano y largo plazo por acreedor»",
+      "sql": "select anio, concepto, valor, preliminar\nfrom 'datos/macroeconomico/externo/deuda_publica_externa_mediano_largo_plazo_acreedor__millones_usd__1996_2025/deuda.parquet'\nwhere variable = 'prestamos'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Acreedores multilaterales = Banco Interamericano de Desarrollo (BID) + Banco Internacional de Reconstrucción y Fomento (BIRF) + Corporación Andina de Fomento (CAF) + Fondo Internacional de Desarrollo Agrícola (FIDA) + Fondo Nórdico de Desarrollo (FND) + FONPLATA + Asociación Internacional de Fomento (IDA) + Fondo OPEP + BIAPE + Banco Europeo de Inversiones (BEI) + Banco Mundial",
+      "sql": "with t as (\n  pivot (select anio, concepto, variable, valor\n         from 'datos/macroeconomico/externo/deuda_publica_externa_mediano_largo_plazo_acreedor__millones_usd__1996_2025/deuda.parquet')\n  on variable using first(valor)\n)\nselect anio, concepto, multilateral as publicado, bid + birf + caf + fida + fnd + fonplata + ida + opep + biape + bei + banco_mundial as calculado\nfrom t\norder by anio, concepto;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "deuda",
+      "title": "Deuda pública externa de mediano y largo plazo por acreedor",
+      "description": "Saldo de la deuda pública externa por acreedor y sus movimientos en el año, en millones de dólares: desembolsos, amortizaciones, intereses y variaciones cambiarias. La lista de acreedores cambia de un año a otro. Desde 2009 los préstamos se agrupan bajo «Préstamos» y aparecen los títulos de deuda.",
+      "path": "deuda.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 14008,
+      "hash": "sha256:b7fca4b2a3ac8d47356fcec370d2219b8e9ea901d561e2ae275bb5147b33a430",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "prestamos",
+              "fmi",
+              "multilateral",
+              "bid",
+              "birf",
+              "caf",
+              "fida",
+              "fnd",
+              "fonplata",
+              "ida",
+              "opep",
+              "biape",
+              "bei",
+              "banco_mundial",
+              "bilateral",
+              "alemania",
+              "austria",
+              "belgica",
+              "brasil",
+              "canada",
+              "dinamarca",
+              "espana",
+              "estados_unidos",
+              "francia",
+              "gran_bretana",
+              "holanda",
+              "italia",
+              "japon",
+              "suecia",
+              "venezuela",
+              "argentina",
+              "corea_sur",
+              "china",
+              "taiwan",
+              "bilateral_otros",
+              "privados",
+              "titulos_deuda",
+              "fmi_asignaciones",
+              "moneda_depositos",
+              "total"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Desglose por `concepto`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "amortizaciones_pagadas",
+                "label": "Amortizaciones pagadas"
+              },
+              {
+                "value": "amortizaciones_reprogramadas",
+                "label": "Amortizaciones reprogramadas o condonadas"
+              },
+              {
+                "value": "desembolsos_efectivos",
+                "label": "Desembolsos efectivos"
+              },
+              {
+                "value": "desembolsos_reprogramacion",
+                "label": "Desembolsos por reprogramación"
+              },
+              {
+                "value": "intereses_comisiones",
+                "label": "Intereses y comisiones pagados"
+              },
+              {
+                "value": "saldo_final",
+                "label": "Saldo adeudado al final del año"
+              },
+              {
+                "value": "saldo_inicial",
+                "label": "Saldo adeudado al inicio del año"
+              },
+              {
+                "value": "variaciones_cambiarias",
+                "label": "Variaciones cambiarias"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "concepto"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1996,
+        "fin": 2025,
+        "frecuencia": "anual",
+        "anios_preliminares": [
+          2022,
+          2023,
+          2024,
+          2025
+        ]
+      },
+      "x-filas": 7310,
+      "x-notas": [
+        "De acuerdo al Quinto Manual de Balanza de Pagos no incluye: i) Asignaciones DEG otorgadas por el FMI, ii) Asignaciones de Pesos Andinos (FLAR), iii) Depósitos de organismos internacionales que mantienen en el BCB.",
+        "De acuerdo al Quinto Manual de Balanza de Pagos no incluye: i) Asignaciones DEG otorgadas por el FMI, ii) Asignaciones de Sucres o Pesos Andinos (FLAR), iii) Depósitos de organismos internacionales que mantienen en el BCB.",
+        "El registro de la Deuda Pública Externa de Mediano y Largo Plazo se realiza en el marco de la implementación del Sexto Manual de Balanza de Pagos (MBP6)",
+        "Los desembolsos y servicio corresponden al manejo de pasivos por la emisión de bonos soberanos de marzo de 2022.",
+        "La información de amortización para moneda y depósitos no corresponde a pagos en efectivo sino a un ajuste por diferencia de saldo.",
+        "Corresponde a préstamos, emisión de títulos u otros instrumentos de financiamiento, que por su naturaleza fueron aprobados por la Asamblea Legislativa Plurinacional conforme a la Constitución Política del Estado."
+      ],
+      "x-variables": [
+        {
+          "nombre": "prestamos",
+          "rotulo": "Préstamos",
+          "rotulo_fuente": "1. PRÉSTAMOS",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "fmi",
+          "rotulo": "Fondo Monetario Internacional (FMI)",
+          "rotulo_fuente": "FMI",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "multilateral",
+          "rotulo": "Acreedores multilaterales",
+          "rotulo_fuente": "MULTILATERAL",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "bid",
+          "rotulo": "Banco Interamericano de Desarrollo (BID)",
+          "rotulo_fuente": "BID",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "birf",
+          "rotulo": "Banco Internacional de Reconstrucción y Fomento (BIRF)",
+          "rotulo_fuente": "BIRF",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "caf",
+          "rotulo": "Corporación Andina de Fomento (CAF)",
+          "rotulo_fuente": "CAF",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "fida",
+          "rotulo": "Fondo Internacional de Desarrollo Agrícola (FIDA)",
+          "rotulo_fuente": "FIDA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "fnd",
+          "rotulo": "Fondo Nórdico de Desarrollo (FND)",
+          "rotulo_fuente": "FND",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "fonplata",
+          "rotulo": "FONPLATA",
+          "rotulo_fuente": "FONPLATA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ida",
+          "rotulo": "Asociación Internacional de Fomento (IDA)",
+          "rotulo_fuente": "IDA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "opep",
+          "rotulo": "Fondo OPEP",
+          "rotulo_fuente": "OPEP",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "biape",
+          "rotulo": "BIAPE",
+          "rotulo_fuente": "BIAPE",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bei",
+          "rotulo": "Banco Europeo de Inversiones (BEI)",
+          "rotulo_fuente": "BEI",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "banco_mundial",
+          "rotulo": "Banco Mundial",
+          "rotulo_fuente": "BANCO MUNDIAL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bilateral",
+          "rotulo": "Acreedores bilaterales",
+          "rotulo_fuente": "BILATERAL",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "alemania",
+          "rotulo": "Alemania",
+          "rotulo_fuente": "Alemania",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "austria",
+          "rotulo": "Austria",
+          "rotulo_fuente": "Austria",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "belgica",
+          "rotulo": "Bélgica",
+          "rotulo_fuente": "Bélgica",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "brasil",
+          "rotulo": "Brasil",
+          "rotulo_fuente": "Brasil",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "canada",
+          "rotulo": "Canadá",
+          "rotulo_fuente": "Canadá",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "dinamarca",
+          "rotulo": "Dinamarca",
+          "rotulo_fuente": "Dinamarca",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "espana",
+          "rotulo": "España",
+          "rotulo_fuente": "España",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "estados_unidos",
+          "rotulo": "Estados Unidos",
+          "rotulo_fuente": "Estados Unidos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "francia",
+          "rotulo": "Francia",
+          "rotulo_fuente": "Francia",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gran_bretana",
+          "rotulo": "Gran Bretaña",
+          "rotulo_fuente": "Gran Bretaña",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "holanda",
+          "rotulo": "Holanda",
+          "rotulo_fuente": "Holanda",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "italia",
+          "rotulo": "Italia",
+          "rotulo_fuente": "Italia",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "japon",
+          "rotulo": "Japón",
+          "rotulo_fuente": "Japón",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "suecia",
+          "rotulo": "Suecia",
+          "rotulo_fuente": "Suecia",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "venezuela",
+          "rotulo": "Venezuela",
+          "rotulo_fuente": "Venezuela",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "argentina",
+          "rotulo": "Argentina",
+          "rotulo_fuente": "Argentina",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "corea_sur",
+          "rotulo": "Corea del Sur",
+          "rotulo_fuente": "Rep. Corea | Corea del Sur",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "china",
+          "rotulo": "China",
+          "rotulo_fuente": "Rep. Popular de China",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "taiwan",
+          "rotulo": "Taiwán",
+          "rotulo_fuente": "Rep. de China (Taiwan)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bilateral_otros",
+          "rotulo": "Otros acreedores bilaterales",
+          "rotulo_fuente": "Otros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "privados",
+          "rotulo": "Acreedores privados",
+          "rotulo_fuente": "PRIVADOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "titulos_deuda",
+          "rotulo": "Títulos de deuda",
+          "rotulo_fuente": "2. TÍTULOS DE DEUDA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "fmi_asignaciones",
+          "rotulo": "Asignaciones del FMI",
+          "rotulo_fuente": "3. FMI (Asignaciones)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "moneda_depositos",
+          "rotulo": "Moneda y depósitos",
+          "rotulo_fuente": "4. MONEDA Y DEPÓSITOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total",
+          "rotulo": "Deuda pública externa de mediano y largo plazo",
+          "rotulo_fuente": "TOTAL",
+          "tipo": "compuesta"
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "saldo_final = saldo_inicial + desembolsos_efectivos + desembolsos_reprogramacion - amortizaciones_pagadas - amortizaciones_reprogramadas + variaciones_cambiarias",
+          "entre": "concepto",
+          "comprobada_en": 913,
+          "no_cumple": [
+            {
+              "anio": 2008,
+              "variable": "caf",
+              "publicado": 947.0,
+              "calculado": 945.1,
+              "diferencia": 1.9
+            },
+            {
+              "anio": 2008,
+              "variable": "multilateral",
+              "publicado": 1819.9,
+              "calculado": 1818.1,
+              "diferencia": 1.8
+            },
+            {
+              "anio": 2008,
+              "variable": "total",
+              "publicado": 2442.8,
+              "calculado": 2440.9,
+              "diferencia": 1.9
+            },
+            {
+              "anio": 2009,
+              "variable": "fmi_asignaciones",
+              "publicado": 256.4,
+              "calculado": 0.0,
+              "diferencia": 256.4
+            },
+            {
+              "anio": 2009,
+              "variable": "moneda_depositos",
+              "publicado": 61.4,
+              "calculado": 0.0,
+              "diferencia": 61.4
+            },
+            {
+              "anio": 2009,
+              "variable": "total",
+              "publicado": 2918.4,
+              "calculado": 2600.7,
+              "diferencia": 317.8
+            },
+            {
+              "anio": 2021,
+              "variable": "opep",
+              "publicado": 103.4,
+              "calculado": 107.2,
+              "diferencia": -3.8
+            },
+            {
+              "anio": 2024,
+              "variable": "privados",
+              "publicado": 60.5,
+              "calculado": 120.9,
+              "diferencia": -60.4
+            }
+          ],
+          "texto": "Saldo adeudado al final del año = Saldo adeudado al inicio del año + Desembolsos efectivos + Desembolsos por reprogramación − Amortizaciones pagadas − Amortizaciones reprogramadas o condonadas + Variaciones cambiarias"
+        },
+        {
+          "formula": "multilateral = bid + birf + caf + fida + fnd + fonplata + ida + opep + biape + bei + banco_mundial",
+          "comprobada_en": 238,
+          "no_cumple": [
+            {
+              "anio": 2021,
+              "concepto": "variaciones_cambiarias",
+              "publicado": -24.2,
+              "calculado": -20.4,
+              "diferencia": -3.8
+            }
+          ],
+          "texto": "Acreedores multilaterales = Banco Interamericano de Desarrollo (BID) + Banco Internacional de Reconstrucción y Fomento (BIRF) + Corporación Andina de Fomento (CAF) + Fondo Internacional de Desarrollo Agrícola (FIDA) + Fondo Nórdico de Desarrollo (FND) + FONPLATA + Asociación Internacional de Fomento (IDA) + Fondo OPEP + BIAPE + Banco Europeo de Inversiones (BEI) + Banco Mundial"
+        },
+        {
+          "formula": "bilateral = alemania + austria + belgica + brasil + canada + dinamarca + espana + estados_unidos + francia + gran_bretana + holanda + italia + japon + suecia + venezuela + argentina + corea_sur + china + taiwan + bilateral_otros",
+          "comprobada_en": 240,
+          "no_cumple": [],
+          "texto": "Acreedores bilaterales = Alemania + Austria + Bélgica + Brasil + Canadá + Dinamarca + España + Estados Unidos + Francia + Gran Bretaña + Holanda + Italia + Japón + Suecia + Venezuela + Argentina + Corea del Sur + China + Taiwán + Otros acreedores bilaterales"
+        },
+        {
+          "formula": "prestamos = multilateral + bilateral + privados",
+          "comprobada_en": 136,
+          "no_cumple": [
+            {
+              "anio": 2024,
+              "concepto": "desembolsos_efectivos",
+              "publicado": 673.9,
+              "calculado": 734.4,
+              "diferencia": -60.5
+            }
+          ],
+          "texto": "Préstamos = Acreedores multilaterales + Acreedores bilaterales + Acreedores privados"
+        },
+        {
+          "formula": "total = fmi + multilateral + bilateral + privados + titulos_deuda + fmi_asignaciones + moneda_depositos",
+          "comprobada_en": 240,
+          "no_cumple": [
+            {
+              "anio": 2024,
+              "concepto": "desembolsos_efectivos",
+              "publicado": 673.9,
+              "calculado": 734.4,
+              "diferencia": -60.5
+            }
+          ],
+          "texto": "Deuda pública externa de mediano y largo plazo = Fondo Monetario Internacional (FMI) + Acreedores multilaterales + Acreedores bilaterales + Acreedores privados + Títulos de deuda + Asignaciones del FMI + Moneda y depósitos"
+        }
+      ]
+    }
+  ]
+}

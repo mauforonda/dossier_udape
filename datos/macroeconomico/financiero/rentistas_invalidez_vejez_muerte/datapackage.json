@@ -1,0 +1,116 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "rentistas_invalidez_vejez_muerte",
+  "title": "Rentistas por invalidez, vejez y muerte",
+  "description": "Datos mensuales de 1997 a 2025. Desagregado por `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "financiero",
+    "pensiones_sistema_de_reparto"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01061001.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01061001",
+    "area": "macroeconomico",
+    "subarea": "financiero",
+    "actividad": "PENSIONES - SISTEMA DE REPARTO",
+    "titulo_fuente": "RENTISTAS POR INVALIDEZ, VEJEZ Y MUERTE",
+    "detalle_fuente": "(En número) (1997 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:30Z",
+    "sha256_htm": "39f73814a699bc962f6517e04d55a163800384f81e50b1377bafafd591e6ea0e"
+  },
+  "x-periodo": {
+    "inicio": 1997,
+    "fin": 2025,
+    "frecuencia": "mensual"
+  },
+  "x-territorio": "nacional",
+  "x-filas": 2088,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `mes`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «TOTAL IVM»",
+      "sql": "select anio, mes, valor\nfrom 'datos/macroeconomico/financiero/rentistas_invalidez_vejez_muerte/datos.parquet'\nwhere medida = 'TOTAL IVM'\n  and es_agregado = true\n  and mes is not null\norder by anio, mes;"
+    },
+    {
+      "titulo": "Comparar por `medida` en 2025, mes 12",
+      "sql": "select medida, valor\nfrom 'datos/macroeconomico/financiero/rentistas_invalidez_vejez_muerte/datos.parquet'\nwhere es_agregado = true\n  and medida is not null\n  and anio = 2025\n  and mes = 12\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Servicio Nacional del Sistema de Reparto (SENASIR)."
+  ],
+  "x-notas": [
+    {
+      "id": "1.1",
+      "texto": "Rentistas financiados con recursos del Tesoro General de la Nación.",
+      "marca_filas": false
+    },
+    {
+      "id": "1.2",
+      "texto": "A partir de 2002 se considera al titular que generó la Renta de Orfandad Simple u Orfandad Doble.",
+      "marca_filas": true
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 9705,
+      "hash": "sha256:9ec01d461d86059d499b7c7826df77d27c0ae192dafd5411940177e0f5386061",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "INVALIDEZ",
+              "VEJEZ",
+              "VIUDEZ",
+              "ORFANDAD",
+              "PADRES Y HERMANOS",
+              "TOTAL IVM"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

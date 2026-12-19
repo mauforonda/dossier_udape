@@ -1,0 +1,200 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "tipos_cambio_oficiales_promedio",
+  "title": "Tipos de cambio oficiales promedio",
+  "description": "Datos anuales de 1990 a 2025. Desagregado por `concepto`.",
+  "keywords": [
+    "macroeconomico",
+    "externo",
+    "tipo_de_cambio"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01020105.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01020105",
+    "area": "macroeconomico",
+    "subarea": "externo",
+    "actividad": "TIPO DE CAMBIO",
+    "titulo_fuente": "TIPOS DE CAMBIO OFICIALES PROMEDIO",
+    "detalle_fuente": "(Unidades monetarias por dólar) (1990 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:47:50Z",
+    "sha256_htm": "59b5ff3b0c83536ee02e4ebaa88ec474135d611c4d9c99bf83609e82189b9714"
+  },
+  "x-periodo": {
+    "inicio": 1990,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-filas": 896,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`, `concepto_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Argentina (Peso)»",
+      "sql": "select anio, valor\nfrom 'datos/macroeconomico/externo/tipos_cambio_oficiales_promedio/datos.parquet'\nwhere concepto_ruta = 'PROMEDIO > Argentina (Peso)'\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto_ruta` en 2025",
+      "sql": "select concepto_ruta, valor\nfrom 'datos/macroeconomico/externo/tipos_cambio_oficiales_promedio/datos.parquet'\nwhere concepto_ruta is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/macroeconomico/externo/tipos_cambio_oficiales_promedio/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Fondo Monetario Internacional (FMI) y la Reserva Federal de los Estados Unidos de Norteamérica.",
+    "Fuente: Fondo Monetario Internacional (FMI) n.d.: No disponible."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "El Euro entró en circulación desde el 1 de enero de 2002, aunque las cotizaciones irrevocables de las monedas de los países miembros se fijaron el 1 de enero de 1999.",
+      "marca_filas": true
+    },
+    {
+      "id": "2",
+      "texto": "El dólar rige desde el 1 de enero de 2000.",
+      "marca_filas": true
+    },
+    {
+      "id": "3",
+      "texto": "El Bolivar Fuerte entro en circulación a finales de 2007.",
+      "marca_filas": true
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6756,
+      "hash": "sha256:e7eed0380b1f878ff765903b6438deeb09834634089e8889e2b6da827bc5c2cd",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Argentina (Peso)",
+              "Brasil (Real)",
+              "Chile (Peso)",
+              "Colombia (Peso)",
+              "Ecuador (Sucre)",
+              "México (Peso)",
+              "Paraguay (Guaraní)",
+              "Perú (Sol)",
+              "Uruguay (Peso)",
+              "Venezuela (Bolívar)",
+              "Alemania (Marco)",
+              "Austria (Chelín)",
+              "Bélgica (Franco)",
+              "Canadá (Dólar)",
+              "Dinamarca (Corona)",
+              "España (Peseta)",
+              "Francia (Franco)",
+              "Holanda (Florín)",
+              "Inglaterra (Libra Esterlina)",
+              "Italia (Lira)",
+              "Noruega (Corona)",
+              "Suecia (Corona)",
+              "Suiza (Franco)",
+              "Australia (Dólar)",
+              "Japón (Yen)",
+              "Sudafrica (Rand)",
+              "Corea del Sur (Won)",
+              "Ecuador (Dólar)",
+              "Alemania (Euro)",
+              "Austria (Euro)",
+              "Bélgica (Euro)",
+              "España (Euro)",
+              "Francia (Euro)",
+              "Holanda (Euro)",
+              "Italia (Euro)"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "PROMEDIO > Argentina (Peso)",
+              "PROMEDIO > Brasil (Real)",
+              "PROMEDIO > Chile (Peso)",
+              "PROMEDIO > Colombia (Peso)",
+              "PROMEDIO > Ecuador (Sucre)",
+              "PROMEDIO > México (Peso)",
+              "PROMEDIO > Paraguay (Guaraní)",
+              "PROMEDIO > Perú (Sol)",
+              "PROMEDIO > Uruguay (Peso)",
+              "PROMEDIO > Venezuela (Bolívar)",
+              "PROMEDIO > Alemania (Marco)",
+              "PROMEDIO > Austria (Chelín)",
+              "PROMEDIO > Bélgica (Franco)",
+              "PROMEDIO > Canadá (Dólar)",
+              "PROMEDIO > Dinamarca (Corona)",
+              "PROMEDIO > España (Peseta)",
+              "PROMEDIO > Francia (Franco)",
+              "PROMEDIO > Holanda (Florín)",
+              "PROMEDIO > Inglaterra (Libra Esterlina)",
+              "PROMEDIO > Italia (Lira)",
+              "PROMEDIO > Noruega (Corona)",
+              "PROMEDIO > Suecia (Corona)",
+              "PROMEDIO > Suiza (Franco)",
+              "PROMEDIO > Australia (Dólar)",
+              "PROMEDIO > Japón (Yen)",
+              "PROMEDIO > Sudafrica (Rand)",
+              "PROMEDIO > Corea del Sur (Won)",
+              "PROMEDIO > Ecuador (Dólar)",
+              "PROMEDIO > Alemania (Euro)",
+              "PROMEDIO > Austria (Euro)",
+              "PROMEDIO > Bélgica (Euro)",
+              "PROMEDIO > España (Euro)",
+              "PROMEDIO > Francia (Euro)",
+              "PROMEDIO > Holanda (Euro)",
+              "PROMEDIO > Italia (Euro)"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

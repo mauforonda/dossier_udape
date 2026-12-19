@@ -1,0 +1,124 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "bancarizacion_e_inclusion_financiera_evolucion_puntos_atencion",
+  "title": "Bancarización e inclusión financiera - evolución de puntos de atención financiera",
+  "description": "Datos anuales de 2007 a 2025, en número por área urbana y rural. Desagregado por `area_geografica`, `concepto`.",
+  "keywords": [
+    "macroeconomico",
+    "financiero",
+    "inclusion_financiera"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01060701.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01060701",
+    "area": "macroeconomico",
+    "subarea": "financiero",
+    "actividad": "INCLUSIÓN FINANCIERA",
+    "titulo_fuente": "BANCARIZACIÓN E INCLUSIÓN FINANCIERA - EVOLUCIÓN DE PUNTOS DE ATENCIÓN FINANCIERA",
+    "detalle_fuente": "(En número por área urbana y rural) (2007 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:24Z",
+    "sha256_htm": "14e6e6f716c86f23d185365f56abc19b5775c7fddbfa3b31c966cee7bac1e325"
+  },
+  "x-periodo": {
+    "inicio": 2007,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En número por área urbana y rural"
+  ],
+  "x-filas": 133,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `area_geografica`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Rural»",
+      "sql": "select anio, valor\nfrom 'datos/macroeconomico/financiero/bancarizacion_e_inclusion_financiera_evolucion_puntos_atencion/datos.parquet'\nwhere area_geografica = 'Rural'\n  and concepto is null\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto` en 2025",
+      "sql": "select concepto, valor\nfrom 'datos/macroeconomico/financiero/bancarizacion_e_inclusion_financiera_evolucion_puntos_atencion/datos.parquet'\nwhere area_geografica = 'Rural'\n  and not es_agregado\n  and concepto is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/macroeconomico/financiero/bancarizacion_e_inclusion_financiera_evolucion_puntos_atencion/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Autoridad de Supervisión del Sistema Financiero (ASFI)."
+  ],
+  "x-notas": [
+    {
+      "id": "*",
+      "texto": "Categorización de municipios mencionada en el Anexo 1 del Libro 10°, Título I, Capítulo I de la Recopilación de Normas para Servicios Financieros.",
+      "marca_filas": false
+    },
+    {
+      "id": "**",
+      "texto": "Corresponde a agencias fija y móvil, oficina central, externa y ferial, ventanillas de cobranza, puntos promocionales, puntos de atención corresponsal no financieros.",
+      "marca_filas": true
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2503,
+      "hash": "sha256:732e2e316824d22e0c874e27358451375b51b097fbf37b405bb1be324f15fddd",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "area_geografica",
+            "type": "string",
+            "description": "Área geográfica: Urbana o Rural.",
+            "categories": [
+              "Urbana",
+              "Rural"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Sucursales, Agencias y otros",
+              "Cajeros Automáticos",
+              "TOTAL SISTEMA"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (en número por área urbana y rural). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

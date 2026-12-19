@@ -1,0 +1,141 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "numero_compensacion_cotizaciones_pagadas_sexo_rangos_edad_tipo",
+  "title": "Número de compensación de cotizaciones pagadas por sexo,por rangos de edad y tipo",
+  "description": "Datos anuales de 2002 a 2025, en número (según el título). Desagregado por `sexo`, `concepto`, `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "financiero",
+    "pensiones_sistema_de_reparto"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01061011.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01061011",
+    "area": "macroeconomico",
+    "subarea": "financiero",
+    "actividad": "PENSIONES - SISTEMA DE REPARTO",
+    "titulo_fuente": "NÚMERO DE COMPENSACIÓN DE COTIZACIONES PAGADAS POR SEXO,POR RANGOS DE EDAD Y TIPO",
+    "detalle_fuente": "(En número de compensaciones) (2002 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:31Z",
+    "sha256_htm": "bdd205b7240c6a1933c6d42e2095cc1a386bcbbaf261f1c6eeefcbcd9a39cbb4"
+  },
+  "x-periodo": {
+    "inicio": 2002,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "Número (según el título)"
+  ],
+  "x-filas": 1299,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `sexo`, `concepto`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Una fila con `sexo` nulo no distingue esa dimensión: es el total o el promedio de sus categorías."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «50 - 54» (Total)",
+      "sql": "select anio, valor\nfrom 'datos/macroeconomico/financiero/numero_compensacion_cotizaciones_pagadas_sexo_rangos_edad_tipo/datos.parquet'\nwhere sexo is null\n  and concepto = '50 - 54'\n  and medida = 'Total'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/macroeconomico/financiero/numero_compensacion_cotizaciones_pagadas_sexo_rangos_edad_tipo/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Servicio Nacional del Sistema de Reparto (SENASIR)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "Incluye los casos de CC pagados a miembros de las FF.AA.",
+      "marca_filas": false
+    },
+    {
+      "id": "2",
+      "texto": "Información correspondiente a la planilla de diciembre de cada año",
+      "marca_filas": false
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6151,
+      "hash": "sha256:693be4cfca226fc2d164170ee449585f3b40352526759ce9e5309a9cb727cf33",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Sexo: Hombres o Mujeres.",
+            "categories": [
+              "Hombres",
+              "Mujeres"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Total",
+              "Menores a 50",
+              "50 - 54",
+              "55 - 59",
+              "60 - 64",
+              "65 - 69",
+              "70 - 74",
+              "Mayores o iguales a 75"
+            ]
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "Mensual",
+              "Pago Global",
+              "Total",
+              "CC Mensual",
+              "CC Global"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (número (según el título)). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "guion"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

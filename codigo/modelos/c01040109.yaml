@@ -1,0 +1,121 @@
+# Pasivos del sistema bancario, segunda parte (c01040109). Cuadro traspuesto: periodos en las filas y partidas en las
+# columnas. Revisado contra descarga/htm/c01040109.htm.
+
+transpuesta:
+  encabezado: A fin de
+tablas:
+- nombre: pasivos_1980_2003
+  titulo: Pasivos del sistema bancario, segunda parte (1980–2003)
+  descripcion: 'Pasivos del sistema bancario consolidado que no son obligaciones con el sector privado (vea la primera parte): depósitos del sector público por moneda, depósitos de organismos internacionales,
+    obligaciones externas de mediano y largo plazo, otras cuentas y capital y reservas, en miles de bolivianos. Hasta 1988 o 1989 hay un dato por año, a fin de año; después, uno por mes y el promedio del
+    año.'
+  anios:
+  - 1980
+  - 2003
+  dimensiones:
+    moneda:
+      total: Total
+      mn: Moneda nacional (MN)
+      me: Moneda extranjera (ME)
+      cmv: MN con mantenimiento de valor (CMV)
+  notas:
+  - Monetario, Especializados, FONDESIF y NAFIBO.
+  - Incluye depósitos restringidos.
+  - Incluye Cuentas netas de resultados.
+  - Hasta 1984 las cifras están expresadas en millones de Pesos Bolivianos.
+  filas:
+  - - '1'
+    - depositos_sector_publico
+    - Depósitos del sector público
+    - total
+  - - '2'
+    - depositos_sector_publico
+    - null
+    - mn
+  - - '3'
+    - depositos_sector_publico
+    - null
+    - me
+  - - '4'
+    - depositos_sector_publico
+    - null
+    - cmv
+  - - '5'
+    - depositos_organismos_internacionales
+    - Depósitos de organismos internacionales
+    - total
+  - - '6'
+    - obligaciones_exterior_mlp
+    - Obligaciones con el exterior a mediano y largo plazo
+    - total
+  - - '7'
+    - otras_cuentas_pasivo
+    - Otras cuentas de pasivo
+    - total
+  - - '8'
+    - capital_reservas
+    - Capital y reservas
+    - total
+  identidades:
+  - formula: total = mn + me + cmv
+    entre: moneda
+- nombre: pasivos_2004
+  titulo: Pasivos del sistema bancario, segunda parte (desde 2004)
+  descripcion: 'Pasivos del sistema bancario consolidado que no son obligaciones con el sector privado (vea la primera parte): depósitos del sector público por moneda, depósitos de organismos internacionales,
+    obligaciones externas de mediano y largo plazo, otras cuentas y capital y reservas, en miles de bolivianos. Hasta 1988 o 1989 hay un dato por año, a fin de año; después, uno por mes y el promedio del
+    año.'
+  anios:
+  - 2004
+  - 2100
+  dimensiones:
+    moneda:
+      total: Total
+      mn: Moneda nacional (MN)
+      me: Moneda extranjera (ME)
+      cmv: MN con mantenimiento de valor (CMV)
+      ufv: Unidad de Fomento a la Vivienda (UFV)
+  notas:
+  - Monetario, Especializados, FONDESIF y NAFIBO.
+  - Incluye depósitos restringidos.
+  - Incluye Cuentas netas de resultados.
+  - Hasta 1984 las cifras están expresadas en millones de Pesos Bolivianos.
+  filas:
+  - - '1'
+    - depositos_sector_publico
+    - Depósitos del sector público
+    - total
+  - - '2'
+    - depositos_sector_publico
+    - null
+    - mn
+  - - '3'
+    - depositos_sector_publico
+    - null
+    - ufv
+  - - '4'
+    - depositos_sector_publico
+    - null
+    - me
+  - - '5'
+    - depositos_sector_publico
+    - null
+    - cmv
+  - - '6'
+    - depositos_organismos_internacionales
+    - Depósitos de organismos internacionales
+    - total
+  - - '7'
+    - obligaciones_exterior_mlp
+    - Obligaciones con el exterior a mediano y largo plazo
+    - total
+  - - '8'
+    - otras_cuentas_pasivo
+    - Otras cuentas de pasivo
+    - total
+  - - '9'
+    - capital_reservas
+    - Capital y reservas
+    - total
+  identidades:
+  - formula: total = mn + ufv + me + cmv
+    entre: moneda

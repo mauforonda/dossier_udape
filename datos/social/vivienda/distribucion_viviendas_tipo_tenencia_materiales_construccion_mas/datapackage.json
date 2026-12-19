@@ -1,0 +1,264 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "distribucion_viviendas_tipo_tenencia_materiales_construccion_mas",
+  "title": "Distribución de viviendas según tipo, tenencia y materiales de construcción más utilizados, por año y área geográfica",
+  "description": "Datos anuales de 1992 a 2025, en porcentaje. Desagregado por `area_geografica`, `concepto`.",
+  "keywords": [
+    "social",
+    "vivienda",
+    "vivienda_y_servicios_basicos"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03050102.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03050102",
+    "area": "social",
+    "subarea": "vivienda",
+    "actividad": "VIVIENDA Y SERVICIOS BÁSICOS",
+    "titulo_fuente": "DISTRIBUCIÓN DE VIVIENDAS SEGÚN TIPO, TENENCIA Y MATERIALES DE CONSTRUCCIÓN MÁS UTILIZADOS, POR AÑO Y ÁREA GEOGRÁFICA",
+    "detalle_fuente": "(En porcentaje) (1992 - 2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:48:58Z",
+    "sha256_htm": "b09957e6bc8a6254b23509d84d2700db251e79c38a1b6c30db57b4794b360343"
+  },
+  "x-periodo": {
+    "inicio": 1992,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_sin_datos": [
+      1993,
+      1994,
+      1995,
+      1998,
+      2003,
+      2004,
+      2010,
+      2020
+    ],
+    "anios_preliminares": [
+      2025
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En porcentaje"
+  ],
+  "x-filas": 2940,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `seccion`, `anio`, `periodo`, `area_geografica`, `concepto`, `concepto_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "La unidad es relativa (porcentaje, índice, tasa, precio o promedio): no sume los valores entre filas.",
+    "`area_geografica` nulo: la fila no se desglosa por esa dimensión; es total solo si `es_agregado = true`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Material en el piso» (DISTRIBUCIÓN DE VIVIENDAS SEGÚN TIPO, TENENCIA Y MATERIALES…)",
+      "sql": "select anio, periodo, valor, preliminar\nfrom 'datos/social/vivienda/distribucion_viviendas_tipo_tenencia_materiales_construccion_mas/datos.parquet'\nwhere seccion = 'DISTRIBUCIÓN DE VIVIENDAS SEGÚN TIPO, TENENCIA Y MATERIALES DE CONSTRUCCIÓN MÁS UTILIZADOS EN PAREDES, TECHOS Y PISOS, POR AÑO Y ÁREA GEOGRÁFICA:'\n  and area_geografica is null\n  and concepto_ruta = 'Material en el piso'\n  and es_agregado = true\norder by anio, periodo;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/social/vivienda/distribucion_viviendas_tipo_tenencia_materiales_construccion_mas/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Instituto Nacional de Estadística (INE), Censo Nacional de Población y Vivienda (CNPV) 1992, Encuesta Nacional de Empleo Junio-1996 y 1997, Encuesta de Hogares - Programa Medición de Condiciones de Vida, Noviembre-Diciembre de 1999, 2000 y 2001.",
+    "Fuente: Instituto Nacional de Estadística (INE), Censo Nacional de Población y Vivienda (CNPV) 2001, Encuesta de Hogares - Programa Medición de Condiciones de Vida, Noviembre-Diciembre de 2002, Encuesta de Hogares 2003 - 2004, 2005, 2006 y 2007.",
+    "Fuente: Instituto Nacional de Estadística (INE), Encuesta de Hogares 2008, 2009, 2011, 2012, 2013 y 2014.",
+    "Fuente: Instituto Nacional de Estadística (INE), Encuesta de Hogares 2015, 2016, 2017, 2018, 2019, 2020 y 2021.",
+    "Fuente: Instituto Nacional de Estadística (INE), Encuesta de Hogares 2022, 2023, 2'24 y 2025."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "Incluye locales no destinados para habitación.",
+      "marca_filas": true
+    },
+    {
+      "id": "2",
+      "texto": "Incluye a las viviendas que se encuentran en proceso de pago.",
+      "marca_filas": true
+    },
+    {
+      "id": "*",
+      "texto": "Información recalculada con las bases de datos que contienen factores de expansión en base al Censo de Población y Vivienda 2012.",
+      "marca_filas": true
+    },
+    {
+      "id": "3",
+      "texto": "Nueva categoría a partir del año 2022.",
+      "marca_filas": true
+    }
+  ],
+  "x-notas-generales": [
+    "n.d.: No disponible.",
+    "Nota: A partir de la gestión 2016 hasta 2021, el cálculo de porcentajes incorpora los nuevos factores de expansión.",
+    "Nota: La serie desde 2016 hasta 2024 se actualizó utilizando los nuevos factores de expansión."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 11118,
+      "hash": "sha256:dc48418ad2c55f092a2de42f6a839c6786986af0d14ae8b47cd09cb9c06d77b5",
+      "schema": {
+        "fields": [
+          {
+            "name": "seccion",
+            "type": "string",
+            "description": "Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.",
+            "categories": [
+              "DISTRIBUCIÓN DE VIVIENDAS SEGÚN TIPO, TENENCIA Y MATERIALES DE CONSTRUCCIÓN MÁS UTILIZADOS, POR AÑO Y ÁREA GEOGRÁFICA",
+              "DISTRIBUCIÓN DE VIVIENDAS SEGÚN TIPO, TENENCIA Y MATERIALES DE CONSTRUCCIÓN MÁS UTILIZADOS EN PAREDES, TECHOS Y PISOS, POR AÑO Y ÁREA GEOGRÁFICA:"
+            ]
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.",
+            "categories": [
+              "CNPV-1992",
+              "CNPV-2001",
+              "2003-2004"
+            ]
+          },
+          {
+            "name": "area_geografica",
+            "type": "string",
+            "description": "Área geográfica: Urbana o Rural.",
+            "categories": [
+              "Urbana",
+              "Rural"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Tipo de vivienda",
+              "Casa/choza/pahuichi",
+              "Departamento",
+              "Habitación(es) suelta",
+              "Vivienda improvisada o vivienda móvil",
+              "Tenencia de vivienda",
+              "Alquilada",
+              "Propia",
+              "En contrato anticrético y mixto",
+              "Cedida por servicios",
+              "Cedida por parentesco",
+              "Otro",
+              "Material en la pared",
+              "Ladrillo/bloques de cemento/hormigón",
+              "Adobe o tapial",
+              "Tabique / quinche",
+              "Piedra",
+              "Madera",
+              "Caña/palma/troncos",
+              "Material en el techo",
+              "Calamina o plancha",
+              "Tejas (cemento, arcilla, fibrocemento)",
+              "Losa de hormigón armado",
+              "Paja/caña/palma/barro",
+              "Material en el piso",
+              "Tierra",
+              "Parquet/machihembre",
+              "Tablones de madera",
+              "Cemento",
+              "Mosaico/baldosas/cerámica",
+              "Ladrillo",
+              "Alfombra/tapizón",
+              "Piso flotante"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Tipo de vivienda",
+              "Tipo de vivienda > Casa/choza/pahuichi",
+              "Tipo de vivienda > Departamento",
+              "Tipo de vivienda > Habitación(es) suelta",
+              "Tipo de vivienda > Vivienda improvisada o vivienda móvil",
+              "Tenencia de vivienda",
+              "Tenencia de vivienda > Alquilada",
+              "Tenencia de vivienda > Propia",
+              "Tenencia de vivienda > En contrato anticrético y mixto",
+              "Tenencia de vivienda > Cedida por servicios",
+              "Tenencia de vivienda > Cedida por parentesco",
+              "Tenencia de vivienda > Otro",
+              "Material en la pared",
+              "Material en la pared > Ladrillo/bloques de cemento/hormigón",
+              "Material en la pared > Adobe o tapial",
+              "Material en la pared > Tabique / quinche",
+              "Material en la pared > Piedra",
+              "Material en la pared > Madera",
+              "Material en la pared > Caña/palma/troncos",
+              "Material en la pared > Otro",
+              "Material en el techo",
+              "Material en el techo > Calamina o plancha",
+              "Material en el techo > Tejas (cemento, arcilla, fibrocemento)",
+              "Material en el techo > Losa de hormigón armado",
+              "Material en el techo > Paja/caña/palma/barro",
+              "Material en el techo > Otro",
+              "Material en el piso",
+              "Material en el piso > Tierra",
+              "Material en el piso > Parquet/machihembre",
+              "Material en el piso > Tablones de madera",
+              "Material en el piso > Cemento",
+              "Material en el piso > Mosaico/baldosas/cerámica",
+              "Material en el piso > Ladrillo",
+              "Material en el piso > Alfombra/tapizón",
+              "Material en el piso > Otro",
+              "Material en el piso > Piso flotante"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en porcentaje). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "evolucion_matricula_universitaria_total_area_grado_sexo",
+  "title": "Evolución de la matrícula universitaria total según área, grado y sexo",
+  "description": "Datos anuales de 2001 a 2025. Desagregado por `sexo`, `concepto`.",
+  "keywords": [
+    "social",
+    "educacion",
+    "educacion_superior"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03030502.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03030502",
+    "area": "social",
+    "subarea": "educacion",
+    "actividad": "EDUCACIÓN SUPERIOR",
+    "titulo_fuente": "EVOLUCIÓN DE LA MATRÍCULA UNIVERSITARIA TOTAL SEGÚN ÁREA, GRADO Y SEXO",
+    "detalle_fuente": "(2001 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:53Z",
+    "sha256_htm": "90fd81948ec36b194fb376e1eec3ed84902df1762deae8e74bcadd574c3db629"
+  },
+  "x-periodo": {
+    "inicio": 2001,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2025
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-filas": 825,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `sexo`, `concepto`, `concepto_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "`sexo` nulo: la fila no se desglosa por esa dimensión; es total solo si `es_agregado = true`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Hombres»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/social/educacion/evolucion_matricula_universitaria_total_area_grado_sexo/datos.parquet'\nwhere sexo = 'Hombres'\n  and concepto_ruta is null\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto_ruta` en 2025",
+      "sql": "select concepto_ruta, valor\nfrom 'datos/social/educacion/evolucion_matricula_universitaria_total_area_grado_sexo/datos.parquet'\nwhere sexo = 'Hombres'\n  and not es_agregado\n  and concepto_ruta is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/social/educacion/evolucion_matricula_universitaria_total_area_grado_sexo/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Comité Ejecutivo de la Universidad Boliviana (CEUB)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "La información corresponde a las universidades adscritas al Comité Ejecutivo de la Universidad Boliviana.",
+      "marca_filas": false
+    },
+    {
+      "id": "2",
+      "texto": "Contempla auxiliar, bachiler universitario en ciencias o artesc y mano de obra calificada n.d.: No disponible.",
+      "marca_filas": true
+    },
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6705,
+      "hash": "sha256:dbb31d4e788c6e179dc00fd4af78b43909621fac209c381893c7da2684bdca05",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Sexo: Hombres o Mujeres.",
+            "categories": [
+              "Hombres",
+              "Mujeres"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Total",
+              "Ciencias Puras y Naturales",
+              "Ingeniería y Tecnología",
+              "Ciencias Agrícolas",
+              "Ciencias de la Salud",
+              "Ciencias Sociales y Humanidades",
+              "Ciencias Económicas",
+              "Licenciatura",
+              "Tecnico Universitario Superior",
+              "Tecnico Universitario Medio",
+              "Otro"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Total",
+              "Ciencias Puras y Naturales",
+              "Ingeniería y Tecnología",
+              "Ciencias Agrícolas",
+              "Ciencias de la Salud",
+              "Ciencias Sociales y Humanidades",
+              "Ciencias Económicas",
+              "Grado > Licenciatura",
+              "Grado > Tecnico Universitario Superior",
+              "Grado > Tecnico Universitario Medio",
+              "Grado > Otro"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

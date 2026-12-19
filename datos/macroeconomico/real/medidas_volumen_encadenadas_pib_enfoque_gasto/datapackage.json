@@ -1,0 +1,189 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "medidas_volumen_encadenadas_pib_enfoque_gasto",
+  "title": "Medidas de volumen encadenadas del producto interno bruto por el enfoque del gasto",
+  "description": "Datos de 2017 a 2025, en base Ref. 2017; En millones de bolivianos encadenados. Cuadro contable en una tabla, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "real",
+    "producto_interno_bruto"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01010122.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01010122",
+    "area": "macroeconomico",
+    "subarea": "real",
+    "actividad": "PRODUCTO INTERNO BRUTO",
+    "titulo_fuente": "MEDIDAS DE VOLUMEN ENCADENADAS DEL PRODUCTO INTERNO BRUTO POR EL ENFOQUE DEL GASTO",
+    "detalle_fuente": "(Base Ref. 2017) (En millones de bolivianos encadenados) (2017-2025)",
+    "actualizado_en_fuente": "2026-10-23",
+    "descargado": "2026-11-29T18:47:50Z",
+    "sha256_htm": "393351a8f7f07507a1c75dbdce2c814c1dec1c515893363b253c010745363b98"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "Base Ref. 2017; En millones de bolivianos encadenados"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Instituto Nacional de Estadística (INE)."
+  ],
+  "x-notas-generales": [
+    "Nota: La diferencia entre la suma del valor de los componentes y el valor total se explica por la aplicación del método de medidas de volumen encadenadas en el cálculo del valor del PIB en bolivianos encadenados."
+  ],
+  "x-modelo": "codigo/modelos/c01010122.yaml",
+  "x-periodo": {
+    "inicio": 2017,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-filas": 72,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Producto interno bruto» en la tabla «PIB por el enfoque del gasto en volumen encadenado»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/real/medidas_volumen_encadenadas_pib_enfoque_gasto/pib_gasto.parquet'\nwhere variable = 'pib'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Producto interno bruto = Gasto de consumo final de los hogares y las ISFLSH + Gasto de consumo final de la administración pública + Variación de existencias + Formación bruta de capital fijo + Adquisición menos disposición de objetos valiosos + Exportaciones de bienes y servicios − Importaciones de bienes y servicios (se restan)",
+      "sql": "with t as (\n  pivot (select anio, variable, valor\n         from 'datos/macroeconomico/real/medidas_volumen_encadenadas_pib_enfoque_gasto/pib_gasto.parquet')\n  on variable using first(valor)\n)\nselect anio, pib as publicado, consumo_hogares + consumo_gobierno + variacion_existencias + formacion_bruta_capital_fijo + objetos_valiosos + exportaciones - importaciones as calculado\nfrom t\norder by anio;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "pib_gasto",
+      "title": "PIB por el enfoque del gasto en volumen encadenado",
+      "description": "Medidas de volumen encadenadas (base 2017) del PIB y sus componentes de gasto. No son aditivas: los componentes suman el PIB solo en el año de referencia, 2017. Las importaciones se publican en positivo y se restan.",
+      "path": "pib_gasto.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 1896,
+      "hash": "sha256:242196f559efdb2c724c331eebfca767a4d66e748fb3d62fa1d3b5eca87a6d1e",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "pib",
+              "consumo_hogares",
+              "consumo_gobierno",
+              "variacion_existencias",
+              "formacion_bruta_capital_fijo",
+              "objetos_valiosos",
+              "exportaciones",
+              "importaciones"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2017,
+        "fin": 2025,
+        "frecuencia": "anual",
+        "anios_preliminares": [
+          2022,
+          2023,
+          2024,
+          2025
+        ]
+      },
+      "x-filas": 72,
+      "x-variables": [
+        {
+          "nombre": "pib",
+          "rotulo": "Producto interno bruto",
+          "rotulo_fuente": "PRODUCTO INTERNO BRUTO",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "consumo_hogares",
+          "rotulo": "Gasto de consumo final de los hogares y las ISFLSH",
+          "rotulo_fuente": "Gasto de consumo final de los hogares y las ISFLSH",
+          "tipo": "basica",
+          "notas": [
+            "Instituciones sin fines de lucro que sirven a los hogares."
+          ]
+        },
+        {
+          "nombre": "consumo_gobierno",
+          "rotulo": "Gasto de consumo final de la administración pública",
+          "rotulo_fuente": "Gasto de consumo final de la administración pública",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "variacion_existencias",
+          "rotulo": "Variación de existencias",
+          "rotulo_fuente": "Variación de existencias",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "formacion_bruta_capital_fijo",
+          "rotulo": "Formación bruta de capital fijo",
+          "rotulo_fuente": "Formación bruta de capital fijo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "objetos_valiosos",
+          "rotulo": "Adquisición menos disposición de objetos valiosos",
+          "rotulo_fuente": "Adquisición menos disposición de objetos valiosos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "exportaciones",
+          "rotulo": "Exportaciones de bienes y servicios",
+          "rotulo_fuente": "Exportaciones de bienes y servicios",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "importaciones",
+          "rotulo": "Importaciones de bienes y servicios (se restan)",
+          "rotulo_fuente": "Menos importaciones de bienes y servicios",
+          "tipo": "basica"
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "pib = consumo_hogares + consumo_gobierno + variacion_existencias + formacion_bruta_capital_fijo + objetos_valiosos + exportaciones - importaciones",
+          "anios": [
+            2017,
+            2017
+          ],
+          "comprobada_en": 1,
+          "no_cumple": [],
+          "texto": "Producto interno bruto = Gasto de consumo final de los hogares y las ISFLSH + Gasto de consumo final de la administración pública + Variación de existencias + Formación bruta de capital fijo + Adquisición menos disposición de objetos valiosos + Exportaciones de bienes y servicios − Importaciones de bienes y servicios (se restan)"
+        }
+      ]
+    }
+  ]
+}

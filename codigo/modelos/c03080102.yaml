@@ -1,0 +1,239 @@
+# Movimiento de causas judiciales según materia (c03080102). Generado a partir de las filas de la hoja y revisado contra descarga/htm/c03080102.htm.
+
+tablas:
+- nombre: causas
+  titulo: Movimiento de causas judiciales según materia
+  descripcion: 'Causas atendidas y resueltas por materia, y la proporción de causas resueltas. Las causas se suman entre materias; la proporción es un indicador: 100 × resueltas / atendidas, también para
+    el total.'
+  anios:
+  - 2018
+  - 2100
+  dimensiones:
+    materia:
+      publico_civil_comercial: Público Civil y Comercial
+      publico_familia: Público de Familia
+      publico_ninez_adolescencia: Público Niñez y Adolescencia
+      partido_trabajo_seguridad_social: Partido de Trabajo y Seguridad Social
+      partido_administrativo_coactivo: Partido Administrativo Coactivo y Tributario
+      instruccion_penal: Instrucción Penal
+      instruccion_violencia_contra_mujer: Instrucción Violencia Contra la Mujer
+      instruccion_anticorrupcion: Instrucción Anticorrupción
+      sentencia_penal: Sentencia Penal
+      sentencia_violencia_contra_mujer: Sentencia Violencia Contra la Mujer
+      sentencia_anticorrupcion: Sentencia Anticorrupción
+      tribunal_sentencia_penal: Tribunal de Sentencia Penal
+      tribunal_sentencia_violencia_contra: Tribunal de Sentencia Violencia Contra la Mujer
+      tribunal_sentencia_anticorrupcion: Tribunal de Sentencia Anticorrupción
+      ejecucion_penal: Ejecución Penal
+      total: Total
+  notas:
+  - Comprende las causas ingresadas en la gestión de referencia así como aquellas pendientes de la gestión anterior, tanto en ciudades capitales como en provincias.
+  - Se consideran resueltas las causas con sentencia o auto definitivo, y las que finalizaron mediante otras formas como la conciliación, perención, desistimiento, acumulación, retiro de la demanda, y excusa
+    o recusación, entre otras.
+  filas:
+  - - Público Civil y Comercial
+    - causas_atendidas
+    - Causas atendidas en la gestión
+    - publico_civil_comercial
+  - - Público de Familia
+    - causas_atendidas
+    - null
+    - publico_familia
+  - - Público Niñez y Adolescencia
+    - causas_atendidas
+    - null
+    - publico_ninez_adolescencia
+  - - Partido de Trabajo y Seguridad Social
+    - causas_atendidas
+    - null
+    - partido_trabajo_seguridad_social
+  - - Partido Administrativo Coactivo y Tributario
+    - causas_atendidas
+    - null
+    - partido_administrativo_coactivo
+  - - Instrucción Penal
+    - causas_atendidas
+    - null
+    - instruccion_penal
+  - - Instrucción Violencia Contra la Mujer
+    - causas_atendidas
+    - null
+    - instruccion_violencia_contra_mujer
+  - - Instrucción Anticorrupción
+    - causas_atendidas
+    - null
+    - instruccion_anticorrupcion
+  - - Sentencia Penal
+    - causas_atendidas
+    - null
+    - sentencia_penal
+  - - Sentencia Violencia Contra la Mujer
+    - causas_atendidas
+    - null
+    - sentencia_violencia_contra_mujer
+  - - Sentencia Anticorrupción
+    - causas_atendidas
+    - null
+    - sentencia_anticorrupcion
+  - - Tribunal de Sentencia Penal
+    - causas_atendidas
+    - null
+    - tribunal_sentencia_penal
+  - - Tribunal de Sentencia Violencia Contra la Mujer
+    - causas_atendidas
+    - null
+    - tribunal_sentencia_violencia_contra
+  - - Tribunal de Sentencia Anticorrupción
+    - causas_atendidas
+    - null
+    - tribunal_sentencia_anticorrupcion
+  - - Ejecución Penal
+    - causas_atendidas
+    - null
+    - ejecucion_penal
+  - - Total
+    - causas_atendidas
+    - null
+    - total
+  - - Público Civil y Comercial
+    - causas_resueltas
+    - Causas resueltas
+    - publico_civil_comercial
+  - - Público de Familia
+    - causas_resueltas
+    - null
+    - publico_familia
+  - - Público Niñez y Adolescencia
+    - causas_resueltas
+    - null
+    - publico_ninez_adolescencia
+  - - Partido de Trabajo y Seguridad Social
+    - causas_resueltas
+    - null
+    - partido_trabajo_seguridad_social
+  - - Partido Administrativo Coactivo y Tributario
+    - causas_resueltas
+    - null
+    - partido_administrativo_coactivo
+  - - Instrucción Penal
+    - causas_resueltas
+    - null
+    - instruccion_penal
+  - - Instrucción Violencia Contra la Mujer
+    - causas_resueltas
+    - null
+    - instruccion_violencia_contra_mujer
+  - - Instrucción Anticorrupción
+    - causas_resueltas
+    - null
+    - instruccion_anticorrupcion
+  - - Sentencia Penal
+    - causas_resueltas
+    - null
+    - sentencia_penal
+  - - Sentencia Violencia Contra la Mujer
+    - causas_resueltas
+    - null
+    - sentencia_violencia_contra_mujer
+  - - Sentencia Anticorrupción
+    - causas_resueltas
+    - null
+    - sentencia_anticorrupcion
+  - - Tribunal de Sentencia Penal
+    - causas_resueltas
+    - null
+    - tribunal_sentencia_penal
+  - - Tribunal de Sentencia Violencia Contra la Mujer
+    - causas_resueltas
+    - null
+    - tribunal_sentencia_violencia_contra
+  - - Tribunal de Sentencia Anticorrupción
+    - causas_resueltas
+    - null
+    - tribunal_sentencia_anticorrupcion
+  - - Ejecución Penal
+    - causas_resueltas
+    - null
+    - ejecucion_penal
+  - - Total
+    - causas_resueltas
+    - null
+    - total
+  - - Público Civil y Comercial
+    - proporcion_resueltas
+    - Proporción de causas resueltas (%)
+    - publico_civil_comercial
+  - - Público de Familia
+    - proporcion_resueltas
+    - null
+    - publico_familia
+  - - Público Niñez y Adolescencia
+    - proporcion_resueltas
+    - null
+    - publico_ninez_adolescencia
+  - - Partido de Trabajo y Seguridad Social
+    - proporcion_resueltas
+    - null
+    - partido_trabajo_seguridad_social
+  - - Partido Administrativo Coactivo y Tributario
+    - proporcion_resueltas
+    - null
+    - partido_administrativo_coactivo
+  - - Instrucción Penal
+    - proporcion_resueltas
+    - null
+    - instruccion_penal
+  - - Instrucción Violencia Contra la Mujer
+    - proporcion_resueltas
+    - null
+    - instruccion_violencia_contra_mujer
+  - - Instrucción Anticorrupción
+    - proporcion_resueltas
+    - null
+    - instruccion_anticorrupcion
+  - - Sentencia Penal
+    - proporcion_resueltas
+    - null
+    - sentencia_penal
+  - - Sentencia Violencia Contra la Mujer
+    - proporcion_resueltas
+    - null
+    - sentencia_violencia_contra_mujer
+  - - Sentencia Anticorrupción
+    - proporcion_resueltas
+    - null
+    - sentencia_anticorrupcion
+  - - Tribunal de Sentencia Penal
+    - proporcion_resueltas
+    - null
+    - tribunal_sentencia_penal
+  - - Tribunal de Sentencia Violencia Contra la Mujer
+    - proporcion_resueltas
+    - null
+    - tribunal_sentencia_violencia_contra
+  - - Tribunal de Sentencia Anticorrupción
+    - proporcion_resueltas
+    - null
+    - tribunal_sentencia_anticorrupcion
+  - - Ejecución Penal
+    - proporcion_resueltas
+    - null
+    - ejecucion_penal
+  - - Total
+    - proporcion_resueltas
+    - null
+    - total
+  identidades:
+  - formula: total = publico_civil_comercial + publico_familia + publico_ninez_adolescencia + partido_trabajo_seguridad_social + partido_administrativo_coactivo + instruccion_penal + instruccion_violencia_contra_mujer
+      + instruccion_anticorrupcion + sentencia_penal + sentencia_violencia_contra_mujer + sentencia_anticorrupcion + tribunal_sentencia_penal + tribunal_sentencia_violencia_contra + tribunal_sentencia_anticorrupcion
+      + ejecucion_penal
+    entre: materia
+    donde:
+      variable: causas_atendidas
+  - formula: total = publico_civil_comercial + publico_familia + publico_ninez_adolescencia + partido_trabajo_seguridad_social + partido_administrativo_coactivo + instruccion_penal + instruccion_violencia_contra_mujer
+      + instruccion_anticorrupcion + sentencia_penal + sentencia_violencia_contra_mujer + sentencia_anticorrupcion + tribunal_sentencia_penal + tribunal_sentencia_violencia_contra + tribunal_sentencia_anticorrupcion
+      + ejecucion_penal
+    entre: materia
+    donde:
+      variable: causas_resueltas
+  - proporcion_resueltas = 100 * causas_resueltas / causas_atendidas

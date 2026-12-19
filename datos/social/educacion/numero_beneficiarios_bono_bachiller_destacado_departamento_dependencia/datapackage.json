@@ -1,0 +1,145 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "numero_beneficiarios_bono_bachiller_destacado_departamento_dependencia",
+  "title": "Número de beneficiarios con el bono al bachiller destacado, según departamento y dependencia",
+  "description": "Datos anuales de 2016 a 2025, en número (según el título). Desagregado por `departamento`, `concepto`.",
+  "keywords": [
+    "social",
+    "educacion",
+    "educacion_regular"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03030230.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03030230",
+    "area": "social",
+    "subarea": "educacion",
+    "actividad": "EDUCACIÓN REGULAR",
+    "titulo_fuente": "NÚMERO DE BENEFICIARIOS CON EL BONO AL BACHILLER DESTACADO, SEGÚN DEPARTAMENTO Y DEPENDENCIA",
+    "detalle_fuente": "(2016 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:49Z",
+    "sha256_htm": "b3d5c4784c863d987b616204b55a6446f7d1e67a7808c82e56887638a4f43b57"
+  },
+  "x-periodo": {
+    "inicio": 2016,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2025
+    ]
+  },
+  "x-territorio": "departamento",
+  "x-unidades": [
+    "Número (según el título)"
+  ],
+  "x-filas": 360,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`, `concepto_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "Las filas de total de la fuente que coinciden con la suma de los departamentos se retiraron: obtenga el total sumando."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Alternativa» (Beni)",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/social/educacion/numero_beneficiarios_bono_bachiller_destacado_departamento_dependencia/datos.parquet'\nwhere departamento = 'Beni'\n  and concepto_ruta = 'Alternativa'\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025",
+      "sql": "select departamento, valor\nfrom 'datos/social/educacion/numero_beneficiarios_bono_bachiller_destacado_departamento_dependencia/datos.parquet'\nwhere concepto_ruta = 'Alternativa'\n  and departamento is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/social/educacion/numero_beneficiarios_bono_bachiller_destacado_departamento_dependencia/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Educación (ME)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "n.d.: No disponible."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3252,
+      "hash": "sha256:f1ab78f0024ef417bc884b11427e2a75118b30924e0dee30b070f0a4220f766c",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Fiscal",
+              "Privada",
+              "Regular",
+              "Alternativa"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Dependencia > Fiscal",
+              "Privada",
+              "Subsistema > Regular",
+              "Alternativa"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (número (según el título)). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          }
+        ]
+      }
+    }
+  ]
+}

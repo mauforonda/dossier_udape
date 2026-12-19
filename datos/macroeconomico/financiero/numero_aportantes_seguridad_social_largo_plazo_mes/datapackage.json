@@ -1,0 +1,173 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "numero_aportantes_seguridad_social_largo_plazo_mes",
+  "title": "Número de aportantes a la seguridad social de largo plazo por mes",
+  "description": "Datos mensuales de 1997 a 2025, en número (según el título). Desagregado por `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "financiero",
+    "pensiones_sistema_integral_de_pensiones"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01060901.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01060901",
+    "area": "macroeconomico",
+    "subarea": "financiero",
+    "actividad": "PENSIONES - SISTEMA INTEGRAL DE PENSIONES",
+    "titulo_fuente": "NÚMERO DE APORTANTES A LA SEGURIDAD SOCIAL DE LARGO PLAZO POR MES",
+    "detalle_fuente": "(1997 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:25Z",
+    "sha256_htm": "8abbd78508c191fce27d73ba12a431ce03eb98cef7c30af85666ff9a55591d1a"
+  },
+  "x-periodo": {
+    "inicio": 1997,
+    "fin": 2025,
+    "frecuencia": "mensual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "Número (según el título)"
+  ],
+  "x-filas": 3504,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `seccion`, `anio`, `mes`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «AFP FUTURO DE BOLIVIA SECTORES» (NÚMERO DE COTIZANTES EN LAS ADMINISTRADORAS DE FONDOS DE…)",
+      "sql": "select anio, mes, valor\nfrom 'datos/macroeconomico/financiero/numero_aportantes_seguridad_social_largo_plazo_mes/datos.parquet'\nwhere seccion = 'NÚMERO DE COTIZANTES EN LAS ADMINISTRADORAS DE FONDOS DE PENSIONES POR MES Y SEGÚN SECTORES'\n  and medida = 'AFP FUTURO DE BOLIVIA SECTORES'\n  and es_agregado = true\n  and mes is not null\norder by anio, mes;"
+    },
+    {
+      "titulo": "Comparar por `medida` en 2010, mes 12",
+      "sql": "select medida, valor\nfrom 'datos/macroeconomico/financiero/numero_aportantes_seguridad_social_largo_plazo_mes/datos.parquet'\nwhere seccion = 'NÚMERO DE COTIZANTES EN LAS ADMINISTRADORAS DE FONDOS DE PENSIONES POR MES Y SEGÚN SECTORES'\n  and es_agregado = true\n  and medida is not null\n  and anio = 2010\n  and mes = 12\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Autoridad de Fiscalización y Control Social de Pensiones (AP).",
+    "Fuente: Autoridad de Fiscalización y Control de Pensiones y Seguros (APS)."
+  ],
+  "x-notas": [
+    {
+      "id": "1.1",
+      "texto": "Cotizante comprende al número de personas que efectivamente cotizaron en el mes del reporte.",
+      "marca_filas": false
+    },
+    {
+      "id": "1.2",
+      "texto": "Aportantes comprende al número de personas que efectivamente cotizaron en el mes del reporte.",
+      "marca_filas": false
+    },
+    {
+      "id": "2",
+      "texto": "No se cuenta con información desagregada por sector público y privado desde la gestión 2012 n.d.: No disponible.",
+      "marca_filas": true
+    }
+  ],
+  "x-notas-generales": [
+    "n.d.: No disponible.",
+    "Público: Aportantes que pertenecen únicamente al sector público.",
+    "Privado: Aportantes que pertenecen únicamente al sector privado.",
+    "Ambos: Aportantes que en el mismo periodo hubiesen cotizado en dos o más sectores.",
+    "Nota: Información extraída por la APS de la base de datos de cotizantes remitida por las Administradoras de Fondos de Pensiones. No incluye aportantes militares."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 14882,
+      "hash": "sha256:77f46e4878257f5886a52438fc88228ba44151fe4859132005ad809dcd0deffd",
+      "schema": {
+        "fields": [
+          {
+            "name": "seccion",
+            "type": "string",
+            "description": "Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.",
+            "categories": [
+              "NÚMERO DE COTIZANTES EN LAS ADMINISTRADORAS DE FONDOS DE PENSIONES POR MES Y SEGÚN SECTORES",
+              "NÚMERO DE APORTANTES A LA SEGURIDAD SOCIAL DE LARGO PLAZO POR MES Y SEGÚN SECTORES",
+              "NÚMERO DE APORTANTES A LA SEGURIDAD SOCIAL DE LARGO PLAZO POR MES"
+            ]
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "AFP FUTURO DE BOLIVIA SECTORES > Público",
+              "AFP FUTURO DE BOLIVIA SECTORES > Privado",
+              "AFP FUTURO DE BOLIVIA SECTORES > Otros",
+              "AFP FUTURO DE BOLIVIA SECTORES > Indep.",
+              "AFP FUTURO DE BOLIVIA SECTORES",
+              "AFP PREVISIÓN BBVA SECTORES > Público",
+              "AFP PREVISIÓN BBVA SECTORES > Privado",
+              "AFP PREVISIÓN BBVA SECTORES > Otros",
+              "AFP PREVISIÓN BBVA SECTORES > Indep.",
+              "AFP PREVISIÓN BBVA SECTORES",
+              "TOTAL REGISTRADOS SECTORES > Público",
+              "TOTAL REGISTRADOS SECTORES > Privado",
+              "TOTAL REGISTRADOS SECTORES > Otros",
+              "TOTAL REGISTRADOS SECTORES > Indep.",
+              "TOTAL REGISTRADOS SECTORES",
+              "AFP FUTURO DE BOLIVIA > SECTORES > Público",
+              "AFP FUTURO DE BOLIVIA > SECTORES > Privado",
+              "AFP FUTURO DE BOLIVIA > SECTORES > Ambos",
+              "AFP FUTURO DE BOLIVIA",
+              "AFP PREVISIÓN BBVA > SECTORES > Público",
+              "AFP PREVISIÓN BBVA > SECTORES > Privado",
+              "AFP PREVISIÓN BBVA > SECTORES > Ambos",
+              "AFP PREVISIÓN BBVA",
+              "TOTAL REGISTRADOS > SECTORES > Público",
+              "TOTAL REGISTRADOS > SECTORES > Privado",
+              "TOTAL REGISTRADOS > SECTORES > Ambos",
+              "TOTAL REGISTRADOS",
+              "Total",
+              "GESTORA PÚBLICA DE LA SEGURIDAD SOCIAL DE LARGO PLAZO"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (número (según el título)). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+# Bancos múltiples: estados financieros (miles de Bs), 2014–2025.
+# Revisado contra descarga/htm/c01060207.htm. La hoja pone todo bajo un solo encabezado;
+# se separa en balance, cuentas fuera de balance y estado de resultados.
+# La sangría engaña: «Productos devengados» y «Previsión» aparecen bajo la cartera en
+# ejecución, pero son componentes de la cartera.
+
+tablas:
+  - nombre: situacion_patrimonial
+    titulo: Estado de situación patrimonial
+    descripcion: >-
+      Activo, pasivo y patrimonio al cierre de cada año. La previsión para incobrabilidad se
+      publica con signo negativo y se suma.
+    anios: [2014, 2100]
+    filas:
+      - [ACTIVO, activo, Activo]
+      - [DISPONIBILIDADES, disponibilidades, Disponibilidades]
+      - [INVERSIONES TEMPORARIAS, inversiones_temporarias, Inversiones temporarias]
+      - [CARTERA, cartera, Cartera]
+      - [CARTERA VIGENTE TOTAL, cartera_vigente_total, Cartera vigente total]
+      - [CARTERA VIGENTE, cartera_vigente, Cartera vigente]
+      - [CARTERA REPROGRAMADA VIGENTE, cartera_reprogramada_vigente, Cartera reprogramada vigente]
+      - [CARTERA REESTRUCTURADA VIGENTE, cartera_reestructurada_vigente, Cartera reestructurada vigente]
+      - [CARTERA VENCIDA TOTAL, cartera_vencida_total, Cartera vencida total]
+      - [CARTERA VENCIDA, cartera_vencida, Cartera vencida]
+      - [CARTERA REPROGRAMADA VENCIDA, cartera_reprogramada_vencida, Cartera reprogramada vencida]
+      - [CARTERA REESTRUCTURADA VENCIDA, cartera_reestructurada_vencida, Cartera reestructurada vencida]
+      - [CARTERA EJECUCIÓN TOTAL, cartera_ejecucion_total, Cartera en ejecución total]
+      - [CARTERA EN EJECUCIÓN, cartera_ejecucion, Cartera en ejecución]
+      - [CARTERA REPROGRAMADA EJECUCIÓN, cartera_reprogramada_ejecucion, Cartera reprogramada en ejecución]
+      - [CARTERA REESTRUCTURADA EN EJECUCIÓN, cartera_reestructurada_ejecucion, Cartera reestructurada en ejecución]
+      - [PRODUCTOS DEVENGADOS POR COBRAR CARTERA, productos_devengados_cartera, Productos devengados por cobrar de la cartera]
+      - [(PREVISIÓN PARA INCOBRABILIDAD DE CARTERA), prevision_incobrabilidad, Previsión para incobrabilidad de cartera (negativo)]
+      - [OTRAS CUENTAS POR COBRAR, otras_cuentas_cobrar, Otras cuentas por cobrar]
+      - [BIENES REALIZABLES, bienes_realizables, Bienes realizables]
+      - [INVERSIONES PERMANENTES, inversiones_permanentes, Inversiones permanentes]
+      - [BIENES DE USO, bienes_uso, Bienes de uso]
+      - [OTROS ACTIVOS, otros_activos, Otros activos]
+      - [FIDEICOMISOS CONSTITUIDOS, fideicomisos_constituidos, Fideicomisos constituidos]
+      - [PASIVO, pasivo, Pasivo]
+      - [OBLIGACIONES CON EL PÚBLICO, obligaciones_publico, Obligaciones con el público]
+      - [OBLIGACIONES CON EL PÚBLICO A LA VISTA, obligaciones_publico_vista, Obligaciones con el público a la vista]
+      - [OBLIGACIONES CON EL PÚBLICO POR CUENTAS DE AHORROS, obligaciones_publico_ahorro, Obligaciones con el público por cuentas de ahorro]
+      - [OBLIGACIONES CON EL PÚBLICO A PLAZO, obligaciones_publico_plazo, Obligaciones con el público a plazo]
+      - [OBLIGACIONES CON EL PÚBLICO RESTRINGIDAS, obligaciones_publico_restringidas, Obligaciones con el público restringidas]
+      - [OBLIGACIONES CON EL PÚBLICO A PLAZO FIJO CON ANOTACIÓN EN CUENTA, obligaciones_publico_plazo_fijo, Obligaciones con el público a plazo fijo con anotación en cuenta]
+      - [CARGOS DEVENGADOS POR PAGAR OBLIGACIONES CON EL PÚBLICO, cargos_devengados_obligaciones_publico, Cargos devengados por pagar de obligaciones con el público]
+      - [OBLIGACIONES CON INSTITUCIONES FISCALES, obligaciones_instituciones_fiscales, Obligaciones con instituciones fiscales]
+      - [OBLIGACIONES CON EMPRESAS CON PARTICIPACIÓN ESTATAL, obligaciones_empresas_estatales, Obligaciones con empresas con participación estatal]
+      - [OBLIGACIONES CON BANCOS Y ENTIDADES DE FINANCIAMIENTO, obligaciones_bancos, Obligaciones con bancos y entidades de financiamiento]
+      - [OTRAS CUENTAS POR PAGAR, otras_cuentas_pagar, Otras cuentas por pagar]
+      - [PREVISIONES, previsiones, Previsiones]
+      - [VALORES EN CIRCULACIÓN, valores_circulacion, Valores en circulación]
+      - [OBLIGACIONES SUBORDINADAS, obligaciones_subordinadas, Obligaciones subordinadas]
+      - [PATRIMONIO, patrimonio, Patrimonio]
+      - [CAPITAL SOCIAL, capital_social, Capital social]
+      - [APORTES NO CAPITALIZADOS, aportes_no_capitalizados, Aportes no capitalizados]
+      - [AJUSTES AL PATRIMONIO, ajustes_patrimonio, Ajustes al patrimonio]
+      - [RESERVAS, reservas, Reservas]
+      - [RESULTADOS ACUMULADOS, resultados_acumulados, Resultados acumulados]
+      - [Utilidades (pérdidas) acumuladas, utilidades_acumuladas, Utilidades (pérdidas) acumuladas]
+      - [Utilidades (pérdidas) del periodo o gestión, utilidades_gestion, Utilidades (pérdidas) de la gestión]
+      - [PASIVO + PATRIMONIO, pasivo_patrimonio, Pasivo más patrimonio]
+    notas:
+      - texto: Es igual a `resultado_neto_gestion` de la tabla `estado_resultados`.
+        variables: [utilidades_gestion]
+    identidades:
+      - activo = disponibilidades + inversiones_temporarias + cartera + otras_cuentas_cobrar + bienes_realizables + inversiones_permanentes + bienes_uso + otros_activos + fideicomisos_constituidos
+      - cartera = cartera_vigente_total + cartera_vencida_total + cartera_ejecucion_total + productos_devengados_cartera + prevision_incobrabilidad
+      - cartera_vigente_total = cartera_vigente + cartera_reprogramada_vigente + cartera_reestructurada_vigente
+      - cartera_vencida_total = cartera_vencida + cartera_reprogramada_vencida + cartera_reestructurada_vencida
+      - cartera_ejecucion_total = cartera_ejecucion + cartera_reprogramada_ejecucion + cartera_reestructurada_ejecucion
+      - pasivo = obligaciones_publico + obligaciones_instituciones_fiscales + obligaciones_empresas_estatales + obligaciones_bancos + otras_cuentas_pagar + previsiones + valores_circulacion + obligaciones_subordinadas
+      - obligaciones_publico = obligaciones_publico_vista + obligaciones_publico_ahorro + obligaciones_publico_plazo + obligaciones_publico_restringidas + obligaciones_publico_plazo_fijo + cargos_devengados_obligaciones_publico
+      - patrimonio = capital_social + aportes_no_capitalizados + ajustes_patrimonio + reservas + resultados_acumulados
+      - resultados_acumulados = utilidades_acumuladas + utilidades_gestion
+      - pasivo_patrimonio = pasivo + patrimonio
+      - activo = pasivo_patrimonio
+
+  - nombre: fuera_de_balance
+    titulo: Cuentas contingentes y de orden
+    descripcion: >-
+      Cuentas fuera de balance: compromisos contingentes y valores de terceros que el banco
+      registra pero que no son activo ni pasivo propios.
+    anios: [2014, 2100]
+    filas:
+      - [CUENTAS CONTINGENTES DEUDORAS, contingentes_deudoras, Cuentas contingentes deudoras]
+      - [CARTAS DE CRÉDITO, cartas_credito, Cartas de crédito]
+      - [GARANTÍAS OTORGADAS, garantias_otorgadas, Garantías otorgadas]
+      - [DOCUMENTOS DESCONTADOS, documentos_descontados, Documentos descontados]
+      - [LÍNEAS DE CRÉDITO COMPROMETIDAS, lineas_credito_comprometidas, Líneas de crédito comprometidas]
+      - [OTRAS CONTINGENCIAS, otras_contingencias, Otras contingencias]
+      - [CUENTAS DE ORDEN DEUDORAS, orden_deudoras, Cuentas de orden deudoras]
+      - [VALORES Y BIENES RECIBIDOS EN CUSTODIA, valores_custodia, Valores y bienes recibidos en custodia]
+      - [VALORES Y BIENES RECIBIDOS EN ADMINISTRACIÓN, valores_administracion, Valores y bienes recibidos en administración]
+      - [VALORES EN COBRANZA, valores_cobranza, Valores en cobranza]
+      - [VALORES Y BIENES RECIBIDOS EN CONSIGNACIÓN, valores_consignacion, Valores y bienes recibidos en consignación]
+      - [GARANTÍAS RECIBIDAS, garantias_recibidas, Garantías recibidas]
+      - [CUENTAS DE REGISTRO, cuentas_registro, Cuentas de registro]
+      - [CUENTAS DEUDORAS DE LOS FIDEICOMISOS CON RECURSOS PRIVADOS, fideicomisos_deudoras_privados, Cuentas deudoras de fideicomisos con recursos privados]
+      - [CUENTAS DEUDORAS DE FIDEICOMISOS CON RECURSOS DEL ESTADO, fideicomisos_deudoras_estado, Cuentas deudoras de fideicomisos con recursos del Estado]
+      - [CUENTAS ACREEDORAS DE LOS FIDEICOMISOS, fideicomisos_acreedoras_privados, Cuentas acreedoras de fideicomisos con recursos privados]
+      - [CUENTAS ACREEDORAS DE LOS FIDEICOMISOS CON RECURSOS DEL ESTADO, fideicomisos_acreedoras_estado, Cuentas acreedoras de fideicomisos con recursos del Estado]
+    identidades:
+      - contingentes_deudoras = cartas_credito + garantias_otorgadas + documentos_descontados + lineas_credito_comprometidas + otras_contingencias
+      - orden_deudoras = valores_custodia + valores_administracion + valores_cobranza + valores_consignacion + garantias_recibidas + cuentas_registro + fideicomisos_deudoras_privados + fideicomisos_deudoras_estado
+      - fideicomisos_acreedoras_privados = fideicomisos_deudoras_privados
+      - fideicomisos_acreedoras_estado = fideicomisos_deudoras_estado
+    notas:
+      - texto: >-
+          Contrapartida de las cuentas deudoras de fideicomisos; no forman parte de las cuentas de
+          orden deudoras.
+        variables: [fideicomisos_acreedoras_privados, fideicomisos_acreedoras_estado]
+    sin_desglose:
+      - variables: [valores_custodia, valores_administracion, valores_cobranza, valores_consignacion,
+                    garantias_recibidas, cuentas_registro, fideicomisos_deudoras_privados,
+                    fideicomisos_deudoras_estado, fideicomisos_acreedoras_privados, fideicomisos_acreedoras_estado]
+        anios: [2021, 2021]
+        motivo: En 2021 la fuente publica el total de cuentas de orden deudoras con todo su detalle en 0.
+      - variables: [fideicomisos_acreedoras_privados, fideicomisos_acreedoras_estado]
+        anios: [2022, 2100]
+        motivo: >-
+          Desde 2022 la fuente publica 0 en las cuentas acreedoras de fideicomisos, aunque sus
+          contrapartidas deudoras tienen saldo.
+
+  - nombre: estado_resultados
+    titulo: Estado de resultados
+    descripcion: >-
+      Resultados de la gestión en cadena: cada resultado (=) es el anterior más los ingresos (+)
+      y menos los gastos (-). Los gastos se publican con signo negativo, así que las fórmulas
+      suman. Los abonos y cargos por diferencia de cambio se publican con el signo invertido
+      respecto a su nombre; la suma con el signo publicado cuadra.
+    anios: [2014, 2100]
+    filas:
+      - [(+) INGRESOS FINANCIEROS, ingresos_financieros, Ingresos financieros]
+      - [(-) GASTOS FINANCIEROS, gastos_financieros, Gastos financieros (negativo)]
+      - [(=)RESULTADO FINANCIERO BRUTO, resultado_financiero_bruto, Resultado financiero bruto]
+      - [(+) OTROS INGRESOS OPERATIVOS, otros_ingresos_operativos, Otros ingresos operativos]
+      - [(-) OTROS GASTOS OPERATIVOS, otros_gastos_operativos, Otros gastos operativos (negativo)]
+      - [(=)RESULTADO DE OPERACIÓN BRUTO, resultado_operacion_bruto, Resultado de operación bruto]
+      - [(+) RECUPERACIÓN DE ACTIVOS FINANCIEROS, recuperacion_activos_financieros, Recuperación de activos financieros]
+      - [(-) CARGOS POR INCOBRABILIDAD Y DESVALORIZACIÓN DE ACTIVOS FINANCIEROS, cargos_incobrabilidad, Cargos por incobrabilidad y desvalorización de activos financieros (negativo)]
+      - [(=)RESULTADO DE OPERACIÓN DESPUÉS DE INCOBRABLES, resultado_despues_incobrables, Resultado de operación después de incobrables]
+      - [(-) GASTOS DE ADMINISTRACIÓN, gastos_administracion, Gastos de administración (negativo)]
+      - [(=)RESULTADO DE OPERACIÓN NETO, resultado_operacion_neto, Resultado de operación neto]
+      - [(+) ABONOS POR DIFERENCIA DE CAMBIO Y MANTENIMIENTO DE VALOR, abonos_diferencia_cambio, Abonos por diferencia de cambio y mantenimiento de valor]
+      - [(-) CARGOS POR DIFERENCIA DE CAMBIO Y MANTENIMIENTO DE VALOR, cargos_diferencia_cambio, Cargos por diferencia de cambio y mantenimiento de valor]
+      - [(=)RESULTADO DESPUÉS DE AJUSTE POR DIF. DE CAMBIO Y MANTENIM. DE VALOR, resultado_despues_diferencia_cambio, Resultado después de ajuste por diferencia de cambio]
+      - [(+/-) Ingresos (gastos) extraordinarios, extraordinarios, Ingresos (gastos) extraordinarios]
+      - [(=)RESULTADO NETO DEL EJERCICIO ANTES DE AJUSTES DE GESTIONES ANTERIORES, resultado_antes_gestiones_anteriores, Resultado neto antes de ajustes de gestiones anteriores]
+      - [(+/-) Ingresos (gastos) de gestiones anteriores, gestiones_anteriores, Ingresos (gastos) de gestiones anteriores]
+      - [(=)RESULTADO ANTES DE IMPTOS. Y AJUSTE CONTABLE POR EFECTO DE INFLACIÓN, resultado_antes_impuestos_inflacion, Resultado antes de impuestos y ajuste por inflación]
+      - [(+/-) Ajuste contable por efecto de la inflación, ajuste_inflacion, Ajuste contable por efecto de la inflación]
+      - [(=)RESULTADO ANTES DE IMPUESTOS, resultado_antes_impuestos, Resultado antes de impuestos]
+      - [(-) IMPUESTO SOBRE LAS UTILIDADES DE LAS EMPRESAS, impuesto_utilidades, Impuesto sobre las utilidades (negativo)]
+      - [(=)RESULTADO NETO DE LA GESTIÓN, resultado_neto_gestion, Resultado neto de la gestión]
+    identidades:
+      - resultado_financiero_bruto = ingresos_financieros + gastos_financieros
+      - resultado_operacion_bruto = resultado_financiero_bruto + otros_ingresos_operativos + otros_gastos_operativos
+      - resultado_despues_incobrables = resultado_operacion_bruto + recuperacion_activos_financieros + cargos_incobrabilidad
+      - resultado_operacion_neto = resultado_despues_incobrables + gastos_administracion
+      - resultado_despues_diferencia_cambio = resultado_operacion_neto + abonos_diferencia_cambio + cargos_diferencia_cambio
+      - resultado_antes_gestiones_anteriores = resultado_despues_diferencia_cambio + extraordinarios
+      - resultado_antes_impuestos_inflacion = resultado_antes_gestiones_anteriores + gestiones_anteriores
+      - resultado_antes_impuestos = resultado_antes_impuestos_inflacion + ajuste_inflacion
+      - resultado_neto_gestion = resultado_antes_impuestos + impuesto_utilidades
+    cambio_signo:
+      - variables: [gastos_financieros, otros_gastos_operativos, cargos_incobrabilidad, gastos_administracion,
+                    cargos_diferencia_cambio, impuesto_utilidades]
+        anios: [2024, 2100]
+        motivo: >-
+          Desde 2024 la fuente publica en positivo las partidas que se restan (-); antes las publicaba
+          en negativo. Con el signo invertido, todos los años cumplen las mismas fórmulas.

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "exportacion_recursos_evaporiticos__millones_bs",
+  "title": "Exportación de recursos evaporíticos",
+  "description": "Datos mensuales de 2017 a 2025, en Millones de Dólares. Desagregado por `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "externo",
+    "balanza_comercial"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01020217.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01020217",
+    "area": "macroeconomico",
+    "subarea": "externo",
+    "actividad": "BALANZA COMERCIAL",
+    "titulo_fuente": "EXPORTACIÓN DE RECURSOS EVAPORÍTICOS",
+    "detalle_fuente": "(En millones de bolivianos) (2017 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:47:55Z",
+    "sha256_htm": "62a60c1ed9367c44fbf6057bb78e1dead621ba82be22cfe572f6cd3f43585c73"
+  },
+  "x-periodo": {
+    "inicio": 2017,
+    "fin": 2025,
+    "frecuencia": "mensual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En Millones de Dólares"
+  ],
+  "x-filas": 585,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `mes`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Una fila con `mes` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total»",
+      "sql": "select anio, mes, valor\nfrom 'datos/macroeconomico/externo/exportacion_recursos_evaporiticos__millones_bs/datos.parquet'\nwhere medida = 'Total'\n  and es_agregado = true\n  and mes is not null\norder by anio, mes;"
+    },
+    {
+      "titulo": "Comparar por `medida` en 2025, mes 12",
+      "sql": "select medida, valor\nfrom 'datos/macroeconomico/externo/exportacion_recursos_evaporiticos__millones_bs/datos.parquet'\nwhere es_agregado = true\n  and medida is not null\n  and anio = 2025\n  and mes = 12\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Yacimientos de Litio Bolivianos (YLB)."
+  ],
+  "x-notas-generales": [
+    "Nota: Las diferencias entre los tipos de Cloruro de Potasio se basan en los niveles de concentración de los componentes del producto o sus propiedades físicoquímicas."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3131,
+      "hash": "sha256:529a84ac16cf9335e66c589b7aec6170886541516c17a491f05d0c2e4d08e0a0",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "CARBONATO DE LITIO GRADO TÉCNICO",
+              "CLORURO DE POTASIO",
+              "CLORURO DE MAGNESIO",
+              "SALMUERA – AGUAS SALINAS",
+              "Total"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en Millones de Dólares). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "guion"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

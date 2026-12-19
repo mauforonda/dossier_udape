@@ -1,0 +1,140 @@
+# Operaciones consolidadas del gobierno general (millones de Bs), 1990–2025.
+# Revisado contra descarga/htm/c01030102.htm. Muchas partidas de detalle están en filas
+# ocultas; se incluyen porque completan las identidades.
+
+tablas:
+  - nombre: operaciones
+    titulo: Operaciones consolidadas del gobierno general
+    descripcion: >-
+      Ingresos, egresos, resultado y financiamiento del gobierno general. Las amortizaciones,
+      el pago de mora y el alivio HIPC se publican con signo negativo dentro del crédito externo neto.
+    anios: [1990, 2100]
+    notas:
+      - texto: >-
+          Incluye el registro de los abonos y débitos por el Instrumento de Financiamiento Rápido (IFR)
+          del FMI, que según la fuente incumple los artículos 158 y 322 de la Constitución y no fue
+          reconocido como crédito.
+        variables: [otro_financiamiento]
+    filas:
+      - [INGRESOS TOTALES, ingresos_totales, Ingresos totales]
+      - [INGRESOS CORRIENTES, ingresos_corrientes, Ingresos corrientes]
+      - [INGRESOS TRIBUTARIOS, ingresos_tributarios, Ingresos tributarios]
+      - [(oculta) RENTA INTERNA, renta_interna, Renta interna]
+      - [(oculta) Sector Privado, renta_interna_sector_privado, Renta interna del sector privado]
+      - [(oculta) Empresas Públicas, renta_interna_empresas_publicas, Renta interna de empresas públicas]
+      - [(oculta) RENTA ADUANERA, renta_aduanera, Renta aduanera]
+      - [(oculta) Sector Privado, renta_aduanera_sector_privado, Renta aduanera del sector privado]
+      - [(oculta) Empresas Públicas, renta_aduanera_empresas_publicas, Renta aduanera de empresas públicas]
+      - [(oculta) REGALÍAS MINERAS, regalias_mineras, Regalías mineras]
+      - [IMPUESTOS S/HIDROCARBUROS, impuestos_hidrocarburos, Impuestos sobre hidrocarburos]
+      - [IVA e IT, hidrocarburos_iva_it, IVA e IT sobre hidrocarburos]
+      - [(oculta) IDH, hidrocarburos_idh, Impuesto directo a los hidrocarburos (IDH)]
+      - [(oculta) Impuesto Especial Hidroc. (IEHD), hidrocarburos_iehd, Impuesto especial a los hidrocarburos (IEHD)]
+      - [(oculta) Regalías, hidrocarburos_regalias, Regalías hidrocarburíferas]
+      - [VENTA DE BIENES Y SERVICIOS, venta_bienes_servicios, Venta de bienes y servicios]
+      - [Merc. Interno, venta_mercado_interno, Venta en el mercado interno]
+      - [Merc. Externo, venta_mercado_externo, Venta en el mercado externo]
+      - [TRANSFERENCIAS CORRIENTES, ingresos_tc, Transferencias corrientes recibidas]
+      - [(oculta) De Empresas, ingresos_tc_empresas, Transferencias corrientes recibidas de empresas]
+      - [(oculta) Del Sector Privado, ingresos_tc_sector_privado, Transferencias corrientes recibidas del sector privado]
+      - [OTROS INGRESOS CORRIENTES, otros_ingresos_corrientes, Otros ingresos corrientes]
+      - [(oculta) Recuperación de Préstamos, recuperacion_prestamos, Recuperación de préstamos]
+      - [(oculta) Otros Ingresos, otros_ingresos, Otros ingresos]
+      - [INGRESOS DE CAPITAL, ingresos_capital, Ingresos de capital]
+      - [(oculta) Donaciones, donaciones, Donaciones]
+      - [(oculta) Transferencias de Empresas, ingresos_capital_transferencias_empresas, Transferencias de capital recibidas de empresas]
+      - [(oculta) Otros Ing. de Capital, otros_ingresos_capital, Otros ingresos de capital]
+      - [EGRESOS TOTALES, egresos_totales, Egresos totales]
+      - [EGRESOS CORRIENTES, egresos_corrientes, Egresos corrientes]
+      - [SERVICIOS PERSONALES, servicios_personales, Servicios personales]
+      - [(oculta) Indemnizaciones, indemnizaciones, Indemnizaciones]
+      - [(oculta) Beneméritos, benemeritos, Beneméritos]
+      - [(oculta) Resto de Remuneraciones, resto_remuneraciones, Resto de remuneraciones]
+      - [BIENES Y SERVICIOS, bienes_servicios, Bienes y servicios]
+      - [INTERESES DEUDA EXTERNA, intereses_deuda_externa, Intereses de la deuda externa]
+      - [INTERESES DEUDA INTERNA, intereses_deuda_interna, Intereses de la deuda interna]
+      - [TRANSFERENCIAS CORRIENTES, egresos_tc, Transferencias corrientes otorgadas]
+      - [(oculta) Emisión de Cert. Fisc. Pub., egresos_tc_cert_fiscales_publicos, Emisión de certificados fiscales al sector público]
+      - [(oculta) Emisión de Cert. Fisc. Priv., egresos_tc_cert_fiscales_privados, Emisión de certificados fiscales al sector privado]
+      - [(oculta) Ots. Transf. a Empr., egresos_tc_otras_empresas, Otras transferencias corrientes a empresas]
+      - [(oculta) Rentistas, egresos_tc_rentistas, Transferencias corrientes a rentistas]
+      - [(oculta) Ots. Transf. al S. Privado, egresos_tc_otras_sector_privado, Otras transferencias corrientes al sector privado]
+      - [OTROS EGRESOS CORRIENTES, otros_egresos_corrientes, Otros egresos corrientes]
+      - [Universidades, otros_egresos_universidades, Otros egresos corrientes a universidades]
+      - [Créd. de Ajuste Estruct. (SAC), otros_egresos_sac, Créditos de ajuste estructural (SAC)]
+      - [Concesión de Préstamos, otros_egresos_concesion_prestamos, Concesión de préstamos]
+      - [DIFEM, otros_egresos_difem, DIFEM]
+      - [Otros, otros_egresos_otros, Otros egresos corrientes no clasificados]
+      - [GASTOS NO IDENTIFICADOS, gastos_no_identificados, Gastos no identificados]
+      - [EGRESOS DE CAPITAL, egresos_capital, Egresos de capital]
+      - [(oculta) Formación Bruta de Capital, formacion_bruta_capital, Formación bruta de capital]
+      - [(oculta) Transf. a Empresas, egresos_capital_transferencias_empresas, Transferencias de capital a empresas]
+      - [SUP (DÉF) SIN PENSIONES, sup_def_sin_pensiones, Superávit (déficit) sin pensiones]
+      - [(oculta) PENSIONES, pensiones, Resultado de pensiones]
+      - [Ingresos Corrientes, pensiones_ingresos, Ingresos corrientes de pensiones]
+      - [Aportes Privados, pensiones_aportes_privados, Aportes privados a pensiones]
+      - [(oculta) Gastos Corrientes, pensiones_gastos, Gastos corrientes de pensiones]
+      - [(oculta) Rentas Pensiones, pensiones_rentas, Rentas de pensiones]
+      - [(oculta) SUP (DÉF) CORRIENTE, sup_def_corriente, Superávit (déficit) corriente]
+      - [SUP (DÉF) GLOBAL, sup_def_global, Superávit (déficit) global]
+      - [FINANCIAMIENTO, financiamiento, Financiamiento]
+      - [CRÉDITO EXTERNO NETO, credito_externo_neto, Crédito externo neto]
+      - [(oculta) DESEMBOLSOS, desembolsos, Desembolsos]
+      - [DESEMBOLSOS P/ LÍNEA DE FINANC., desembolsos_linea_financiamiento, Desembolsos por línea de financiamiento]
+      - [PAGO ESPECIAL DE ARGENTINA, pago_especial_argentina, Pago especial de Argentina]
+      - [(oculta) AMORTIZACIONES, amortizaciones, Amortizaciones (negativo)]
+      - [INTERESES NO PAGADOS, intereses_no_pagados, Intereses no pagados]
+      - [PAGO MORA, pago_mora, Pago de mora (negativo)]
+      - [Alivio Deuda Ext. Hipc, alivio_hipc, Alivio de deuda externa HIPC]
+      - [(oculta) OTROS (DEP. ENTEL), credito_externo_otros_entel, Otros (depósitos ENTEL)]
+      - [CRÉDITO INTERNO NETO, credito_interno_neto, Crédito interno neto]
+      - [(oculta) BANCO CENTRAL, credito_interno_bcb, Crédito interno del Banco Central]
+      - [(oculta) Cuasifiscal, credito_interno_bcb_cuasifiscal, "Crédito del Banco Central: cuasifiscal"]
+      - [(oculta) Resto, credito_interno_bcb_resto, "Crédito del Banco Central: resto"]
+      - [(oculta) DEUDA FLOTANTE, deuda_flotante, Deuda flotante]
+      - [(oculta) OTROS, credito_interno_otros, Otro crédito interno]
+      - [(oculta) Certificados Fiscales, credito_interno_certificados_fiscales, Certificados fiscales]
+      - [Depósitos no Corrientes, credito_interno_depositos_no_corrientes, Depósitos no corrientes]
+      - ["(oculta) Lt's, Mutuales y BT's.", credito_interno_letras_bonos, Letras, mutuales y bonos del Tesoro]
+      - [Bonos AFP's, credito_interno_bonos_afp, Bonos AFP]
+      - [(oculta) Otros, credito_interno_otros_otros, Otro crédito interno no clasificado]
+      - [OTRO TIPO DE FINANCIAMIENTO, otro_financiamiento, Otro tipo de financiamiento]
+      - [Otros por clasificar, otro_financiamiento_por_clasificar, Otro financiamiento por clasificar]
+    identidades:
+      - ingresos_totales = ingresos_corrientes + ingresos_capital
+      - ingresos_corrientes = ingresos_tributarios + impuestos_hidrocarburos + venta_bienes_servicios + ingresos_tc + otros_ingresos_corrientes
+      - ingresos_tributarios = renta_interna + renta_aduanera + regalias_mineras
+      - renta_interna = renta_interna_sector_privado + renta_interna_empresas_publicas
+      - renta_aduanera = renta_aduanera_sector_privado + renta_aduanera_empresas_publicas
+      - impuestos_hidrocarburos = hidrocarburos_iva_it + hidrocarburos_idh + hidrocarburos_iehd + hidrocarburos_regalias
+      - venta_bienes_servicios = venta_mercado_interno + venta_mercado_externo
+      - ingresos_tc = ingresos_tc_empresas + ingresos_tc_sector_privado
+      - otros_ingresos_corrientes = recuperacion_prestamos + otros_ingresos
+      - ingresos_capital = donaciones + ingresos_capital_transferencias_empresas + otros_ingresos_capital
+      - egresos_totales = egresos_corrientes + egresos_capital
+      - egresos_corrientes = servicios_personales + bienes_servicios + intereses_deuda_externa + intereses_deuda_interna + egresos_tc + otros_egresos_corrientes + gastos_no_identificados
+      - servicios_personales = indemnizaciones + benemeritos + resto_remuneraciones
+      - egresos_tc = egresos_tc_cert_fiscales_publicos + egresos_tc_cert_fiscales_privados + egresos_tc_otras_empresas + egresos_tc_rentistas + egresos_tc_otras_sector_privado
+      - otros_egresos_corrientes = otros_egresos_universidades + otros_egresos_sac + otros_egresos_concesion_prestamos + otros_egresos_difem + otros_egresos_otros
+      - egresos_capital = formacion_bruta_capital + egresos_capital_transferencias_empresas
+      - sup_def_global = ingresos_totales - egresos_totales
+      - pensiones = pensiones_ingresos - pensiones_gastos
+      - pensiones_ingresos = pensiones_aportes_privados
+      - pensiones_gastos = pensiones_rentas
+      - sup_def_corriente = ingresos_corrientes - egresos_corrientes
+      - sup_def_global = sup_def_sin_pensiones + pensiones
+      - financiamiento = - sup_def_global
+      - financiamiento = credito_externo_neto + credito_interno_neto + otro_financiamiento
+      - credito_externo_neto = desembolsos + desembolsos_linea_financiamiento + pago_especial_argentina + amortizaciones + intereses_no_pagados + pago_mora + alivio_hipc + credito_externo_otros_entel
+      - credito_interno_neto = credito_interno_bcb + deuda_flotante + credito_interno_otros
+      - credito_interno_bcb = credito_interno_bcb_cuasifiscal + credito_interno_bcb_resto
+      - credito_interno_otros = credito_interno_certificados_fiscales + credito_interno_depositos_no_corrientes + credito_interno_letras_bonos + credito_interno_bonos_afp + credito_interno_otros_otros
+      - otro_financiamiento = otro_financiamiento_por_clasificar
+    sin_desglose:
+      - variables: [hidrocarburos_iva_it, hidrocarburos_idh, hidrocarburos_iehd, hidrocarburos_regalias]
+        anios: [2024, 2100]
+        motivo: Desde 2024 la fuente publica el total de impuestos sobre hidrocarburos con su detalle en 0.
+      - variables: [desembolsos, desembolsos_linea_financiamiento, pago_especial_argentina, amortizaciones,
+                    intereses_no_pagados, pago_mora, alivio_hipc, credito_externo_otros_entel]
+        anios: [2024, 2100]
+        motivo: Desde 2024 la fuente publica el crédito externo neto con su detalle en 0.

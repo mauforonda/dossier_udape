@@ -1,0 +1,294 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "licencias_para_conducir_emitidas_dentro_fuera_territorio_nacional_ano",
+  "title": "Licencias para conducir emitidas dentro y fuera del territorio nacional por año, según lugar de emisión",
+  "description": "Datos de 2012 a 2025. Cuadro contable en una tabla, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "social",
+    "ciudadania",
+    "indicadores_de_ciudadania"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03090105.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03090105",
+    "area": "social",
+    "subarea": "ciudadania",
+    "actividad": "INDICADORES DE CIUDADANÍA",
+    "titulo_fuente": "LICENCIAS PARA CONDUCIR EMITIDAS DENTRO Y FUERA DEL TERRITORIO NACIONAL POR AÑO, SEGÚN LUGAR DE EMISIÓN",
+    "detalle_fuente": "(2012 - 2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:03Z",
+    "sha256_htm": "bc5be6e790233450795ad0ab92335c84f1ef93aaa5f1697d5434b9ba224a810a"
+  },
+  "x-territorio": "nacional",
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Gobierno (MG) - Servicio General de Identificación Personal (SEGIP)."
+  ],
+  "x-modelo": "codigo/modelos/c03090105.yaml",
+  "x-periodo": {
+    "inicio": 2012,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-filas": 532,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Licencias para conducir emitidas» en la tabla «Licencias para conducir emitidas»",
+      "sql": "select anio, tramite, lugar, sexo, valor, preliminar\nfrom 'datos/social/ciudadania/licencias_para_conducir_emitidas_dentro_fuera_territorio_nacional_ano/licencias.parquet'\nwhere variable = 'licencias'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Ambos sexos = Hombres + Mujeres",
+      "sql": "with t as (\n  pivot (select anio, variable, tramite, lugar, sexo, valor\n         from 'datos/social/ciudadania/licencias_para_conducir_emitidas_dentro_fuera_territorio_nacional_ano/licencias.parquet')\n  on sexo using first(valor)\n)\nselect anio, variable, tramite, lugar, total as publicado, hombres + mujeres as calculado\nfrom t\norder by anio, variable, tramite, lugar;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "licencias",
+      "title": "Licencias para conducir emitidas",
+      "description": "Licencias para conducir emitidas por año: el total por lugar de emisión (Bolivia o el exterior) y por sexo, y las licencias nuevas, renovadas y repuestas por departamento.",
+      "path": "licencias.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4666,
+      "hash": "sha256:e369771008b8b5e4eb35dd8ed1c368f5039f8e4e93e16c99ba267ec83386b126",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "licencias"
+            ]
+          },
+          {
+            "name": "tramite",
+            "type": "string",
+            "description": "Desglose de la partida por `tramite`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "total",
+                "label": "Todas las licencias"
+              },
+              {
+                "value": "nueva",
+                "label": "Licencias nuevas"
+              },
+              {
+                "value": "renovada",
+                "label": "Licencias renovadas"
+              },
+              {
+                "value": "repuesta",
+                "label": "Licencias repuestas (duplicadas)"
+              }
+            ]
+          },
+          {
+            "name": "lugar",
+            "type": "string",
+            "description": "Desglose de la partida por `lugar`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "total",
+                "label": "Todos los lugares"
+              },
+              {
+                "value": "bolivia",
+                "label": "Bolivia"
+              },
+              {
+                "value": "chuquisaca",
+                "label": "Chuquisaca"
+              },
+              {
+                "value": "la_paz",
+                "label": "La Paz"
+              },
+              {
+                "value": "cochabamba",
+                "label": "Cochabamba"
+              },
+              {
+                "value": "oruro",
+                "label": "Oruro"
+              },
+              {
+                "value": "potosi",
+                "label": "Potosí"
+              },
+              {
+                "value": "tarija",
+                "label": "Tarija"
+              },
+              {
+                "value": "santa_cruz",
+                "label": "Santa Cruz"
+              },
+              {
+                "value": "beni",
+                "label": "Beni"
+              },
+              {
+                "value": "pando",
+                "label": "Pando"
+              },
+              {
+                "value": "exterior",
+                "label": "Exterior del país"
+              }
+            ]
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Desglose de la partida por `sexo`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "total",
+                "label": "Ambos sexos"
+              },
+              {
+                "value": "hombres",
+                "label": "Hombres"
+              },
+              {
+                "value": "mujeres",
+                "label": "Mujeres"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "tramite",
+          "lugar",
+          "sexo"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2012,
+        "fin": 2025,
+        "frecuencia": "anual"
+      },
+      "x-filas": 532,
+      "x-variables": [
+        {
+          "nombre": "licencias",
+          "rotulo": "Licencias para conducir emitidas",
+          "rotulo_fuente": "Total",
+          "tipo": "basica",
+          "valores_tramite": [
+            "total",
+            "nueva",
+            "renovada",
+            "repuesta"
+          ],
+          "valores_lugar": [
+            "total",
+            "bolivia",
+            "exterior",
+            "chuquisaca",
+            "la_paz",
+            "cochabamba",
+            "oruro",
+            "potosi",
+            "tarija",
+            "santa_cruz",
+            "beni",
+            "pando"
+          ],
+          "valores_sexo": [
+            "total",
+            "hombres",
+            "mujeres"
+          ]
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "total = hombres + mujeres",
+          "entre": "sexo",
+          "comprobada_en": 14,
+          "no_cumple": [],
+          "texto": "Ambos sexos = Hombres + Mujeres"
+        },
+        {
+          "formula": "total = nueva + renovada + repuesta",
+          "entre": "tramite",
+          "comprobada_en": 28,
+          "no_cumple": [],
+          "texto": "Todas las licencias = Licencias nuevas + Licencias renovadas + Licencias repuestas (duplicadas)"
+        },
+        {
+          "formula": "total = bolivia + exterior",
+          "entre": "lugar",
+          "donde": {
+            "tramite": "total"
+          },
+          "comprobada_en": 14,
+          "no_cumple": [],
+          "texto": "Todos los lugares = Bolivia + Exterior del país"
+        },
+        {
+          "formula": "total = chuquisaca + la_paz + cochabamba + oruro + potosi + tarija + santa_cruz + beni + pando + exterior",
+          "entre": "lugar",
+          "donde": {
+            "tramite": "nueva"
+          },
+          "comprobada_en": 14,
+          "no_cumple": [],
+          "texto": "Todos los lugares = Chuquisaca + La Paz + Cochabamba + Oruro + Potosí + Tarija + Santa Cruz + Beni + Pando + Exterior del país"
+        },
+        {
+          "formula": "total = chuquisaca + la_paz + cochabamba + oruro + potosi + tarija + santa_cruz + beni + pando + exterior",
+          "entre": "lugar",
+          "donde": {
+            "tramite": "renovada"
+          },
+          "comprobada_en": 14,
+          "no_cumple": [],
+          "texto": "Todos los lugares = Chuquisaca + La Paz + Cochabamba + Oruro + Potosí + Tarija + Santa Cruz + Beni + Pando + Exterior del país"
+        },
+        {
+          "formula": "total = chuquisaca + la_paz + cochabamba + oruro + potosi + tarija + santa_cruz + beni + pando + exterior",
+          "entre": "lugar",
+          "donde": {
+            "tramite": "repuesta"
+          },
+          "comprobada_en": 14,
+          "no_cumple": [],
+          "texto": "Todos los lugares = Chuquisaca + La Paz + Cochabamba + Oruro + Potosí + Tarija + Santa Cruz + Beni + Pando + Exterior del país"
+        }
+      ]
+    }
+  ]
+}

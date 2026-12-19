@@ -1,0 +1,170 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "numero_asegurados_registrados_seguridad_social_largo_plazo",
+  "title": "Número de asegurados registrados en la seguridad social de largo plazo por departamento según dependencia",
+  "description": "Datos anuales de 2000 a 2025, en número (según el título). Desagregado por `departamento`, `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "financiero",
+    "pensiones_sistema_integral_de_pensiones"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01060902.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01060902",
+    "area": "macroeconomico",
+    "subarea": "financiero",
+    "actividad": "PENSIONES - SISTEMA INTEGRAL DE PENSIONES",
+    "titulo_fuente": "NÚMERO DE ASEGURADOS REGISTRADOS EN LA SEGURIDAD SOCIAL DE LARGO PLAZO POR DEPARTAMENTO SEGÚN DEPENDENCIA",
+    "detalle_fuente": "(2000 - 2025)",
+    "actualizado_en_fuente": "2026-10-23",
+    "descargado": "2026-11-29T18:48:25Z",
+    "sha256_htm": "a9ef8fa16826d6d4f615fc75a431544d990f3d62ba19172ce5a23b8eb696f17e"
+  },
+  "x-periodo": {
+    "inicio": 2000,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "departamento",
+  "x-unidades": [
+    "Número (según el título)"
+  ],
+  "x-filas": 1971,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `seccion`, `anio`, `departamento`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas de total de la fuente que coinciden con la suma de los departamentos se retiraron: obtenga el total sumando."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «AFP FUTURO DE BOLIVIA TIPO DE DEPENDENCIA» (Beni)",
+      "sql": "select anio, valor\nfrom 'datos/macroeconomico/financiero/numero_asegurados_registrados_seguridad_social_largo_plazo/datos.parquet'\nwhere seccion = 'NÚMERO DE AFILIADOS EN LAS ADMINISTRADORAS DE FONDOS DE PENSIONES POR DEPARTAMENTO Y SEGÚN DEPENDENCIA'\n  and departamento = 'Beni'\n  and medida = 'AFP FUTURO DE BOLIVIA TIPO DE DEPENDENCIA'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2010",
+      "sql": "select departamento, valor\nfrom 'datos/macroeconomico/financiero/numero_asegurados_registrados_seguridad_social_largo_plazo/datos.parquet'\nwhere seccion = 'NÚMERO DE AFILIADOS EN LAS ADMINISTRADORAS DE FONDOS DE PENSIONES POR DEPARTAMENTO Y SEGÚN DEPENDENCIA'\n  and medida = 'AFP FUTURO DE BOLIVIA TIPO DE DEPENDENCIA'\n  and departamento is not null\n  and anio = 2010\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Intendencia de Pensiones.",
+    "Fuente: Autoridad de Fiscalización y Control Social de Pensiones (AP), ex-Intendencia de Pensiones.",
+    "Fuente: Autoridad de Fiscalización y Control de Pensiones y Seguros (APS)."
+  ],
+  "x-notas": [
+    {
+      "id": "1.1",
+      "texto": "Se discrimina la desagregación de sectores a partir de enero de 2000.",
+      "marca_filas": true
+    },
+    {
+      "id": "1.2",
+      "texto": "En el marco de la Ley N°065 de Pensiones, de 10/12/2010, se denomina \"Asegurado\", anteriormente \"Afiliado\", a las personas incorporadas al Sistema Integral de Pensiones, que poseen una Cuenta Personal Previsional y no necesariamente se encuentran cotizando.",
+      "marca_filas": false
+    },
+    {
+      "id": "2",
+      "texto": "Afiliados comprende a todos los que tienen una Cuenta Individual y no necesariamente se encuentran cotizando.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "Nota: Datos a fin de periodo.",
+    "n.d.: No disponible."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 11911,
+      "hash": "sha256:9a5a51286ea258e86a6004f2682cb6422f60d386c01ca1406c79dd20d2516be9",
+      "schema": {
+        "fields": [
+          {
+            "name": "seccion",
+            "type": "string",
+            "description": "Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.",
+            "categories": [
+              "NÚMERO DE AFILIADOS EN LAS ADMINISTRADORAS DE FONDOS DE PENSIONES POR DEPARTAMENTO Y SEGÚN DEPENDENCIA",
+              "NÚMERO DE ASEGURADOS REGISTRADOS EN LAS ADMINISTRADORAS DE FONDOS DE PENSIONES POR DEPARTAMENTO Y SEGÚN DEPENDENCIA",
+              "NÚMERO DE ASEGURADOS REGISTRADOS EN LAS ADMINISTRADORAS DE FONDOS DE PENSIONES Y GESTORA PÚBLICA DE LA SEGURIDAD SOCIAL DE LARGO PLAZO POR DEPARTAMENTO Y SEGÚN DEPENDENCIA",
+              "NÚMERO DE ASEGURADOS REGISTRADOS EN LA GESTORA PÚBLICA DE LA SEGURIDAD SOCIAL DE LARGO PLAZO POR DEPARTAMENTO Y SEGÚN DEPENDENCIA"
+            ]
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "La Paz",
+              "Cochabamba",
+              "Santa Cruz",
+              "Oruro",
+              "Beni",
+              "Pando",
+              "Chuquisaca",
+              "Potosí",
+              "Tarija"
+            ]
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "AFP FUTURO DE BOLIVIA TIPO DE DEPENDENCIA > Dependientes",
+              "AFP FUTURO DE BOLIVIA TIPO DE DEPENDENCIA > Independientes",
+              "AFP FUTURO DE BOLIVIA TIPO DE DEPENDENCIA",
+              "AFP PREVISIÓN BBVA TIPO DE DEPENDENCIA > Dependientes",
+              "AFP PREVISIÓN BBVA TIPO DE DEPENDENCIA > Independientes",
+              "AFP PREVISIÓN BBVA TIPO DE DEPENDENCIA",
+              "TOTAL AFILIADOS REGISTRADOS TIPO DE DEPENDENCIA > Dependientes",
+              "TOTAL AFILIADOS REGISTRADOS TIPO DE DEPENDENCIA > Independientes",
+              "TOTAL AFILIADOS REGISTRADOS TIPO DE DEPENDENCIA",
+              "TOTAL ASEGURADOS REGISTRADOS TIPO DE DEPENDENCIA > Dependientes",
+              "TOTAL ASEGURADOS REGISTRADOS TIPO DE DEPENDENCIA > Independientes",
+              "TOTAL ASEGURADOS REGISTRADOS TIPO DE DEPENDENCIA",
+              "GESTORA PÚBLICA DE LA SEGURIDAD SOCIAL DE LARGO PLAZO TIPO DE DEPENDENCIA > Dependientes",
+              "GESTORA PÚBLICA DE LA SEGURIDAD SOCIAL DE LARGO PLAZO TIPO DE DEPENDENCIA > Independientes",
+              "GESTORA PÚBLICA DE LA SEGURIDAD SOCIAL DE LARGO PLAZO TIPO DE DEPENDENCIA"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (número (según el título)). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

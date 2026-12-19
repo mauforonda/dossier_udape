@@ -1,0 +1,2688 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "flujo_caja_tgn",
+  "title": "Flujo de caja del tesoro general de la nación",
+  "description": "Datos de 1990 a 2025, en millones de bolivianos. Cuadro contable en una tabla, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "fiscal",
+    "ingresos_y_egresos_del_tesoro_general_de_la_nacion"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01030301.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01030301",
+    "area": "macroeconomico",
+    "subarea": "fiscal",
+    "actividad": "INGRESOS Y EGRESOS DEL TESORO GENERAL DE LA NACIÓN",
+    "titulo_fuente": "FLUJO DE CAJA DEL TESORO GENERAL DE LA NACIÓN",
+    "detalle_fuente": "(En millones de bolivianos) (1990 - 2025)",
+    "actualizado_en_fuente": "2026-10-23",
+    "descargado": "2026-11-29T18:48:00Z",
+    "sha256_htm": "1ab2e3f3621d7a36c63d1986bab6c23e4201f5d84fdd291826725154508d0712"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En millones de bolivianos"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Economía y Finanzas Públicas (MEFP).",
+    "Fuente: Ministerio de Economía y Finanzas Públicas (MEFP)",
+    "Fuente: Ministerio de Economía y Finanzas Públicas (MEFP) - Viceministerio del Tesoro y Crédito Público (VTCP)."
+  ],
+  "x-notas-generales": [
+    "Nota: Los egresos no son comparables con las anteriores gestiones por cambios de metodología en la Secretaría Nacional de Hacienda a partir de 1992."
+  ],
+  "x-modelo": "codigo/modelos/c01030301.yaml",
+  "x-periodo": {
+    "inicio": 1990,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-filas": 10242,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-advertencias": [
+    "En «Flujo de caja del TGN por trimestre», la relación Total del año = Primer trimestre + Segundo trimestre + Tercer trimestre + Cuarto trimestre no se cumple de 1992 a 2002. Es una diferencia de la fuente; el paquete conserva los valores publicados."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Ingresos corrientes» en la tabla «Flujo de caja del TGN por trimestre»",
+      "sql": "select anio, periodo, valor, preliminar\nfrom 'datos/macroeconomico/fiscal/flujo_caja_tgn/flujo_caja.parquet'\nwhere variable = 'ingresos_corrientes'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Total del año = Primer trimestre + Segundo trimestre + Tercer trimestre + Cuarto trimestre",
+      "sql": "with t as (\n  pivot (select anio, variable, periodo, valor\n         from 'datos/macroeconomico/fiscal/flujo_caja_tgn/flujo_caja.parquet')\n  on periodo using first(valor)\n)\nselect anio, variable, anual as publicado, t1 + t2 + t3 + t4 as calculado\nfrom t\norder by anio, variable;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "flujo_caja",
+      "title": "Flujo de caja del TGN por trimestre",
+      "description": "Ingresos, egresos, resultado y financiamiento del Tesoro por trimestre y total del año. El plan de cuentas cambia casi cada año (23 estructuras entre 1990 y 2025), así que una partida puede no existir en todos los años. La única relación declarada es la del total anual con los trimestres; las relaciones entre partidas cambian con cada estructura y no están declaradas.",
+      "path": "flujo_caja.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 38312,
+      "hash": "sha256:435c5e701fdb2559ae510805f88c2fa107e9015a5926dad2d7f09b1de5bf2ed7",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "ingresos_corrientes",
+              "ingresos_corrientes_renta_hidrocarburos",
+              "ingresos_corrientes_mercado_interno",
+              "mercado_externo_liquido",
+              "counter_trade",
+              "ingresos_corrientes_renta_interna",
+              "ingresos_corrientes_impuestos_ley_843",
+              "ingresos_corrientes_otros",
+              "ingresos_corrientes_renta_aduanera",
+              "regalias_mineras",
+              "publicas",
+              "privadas",
+              "renta_empresas_estatales",
+              "ingresos_corrientes_entel",
+              "ingresos_corrientes_varios",
+              "ingresos_extraordinarios",
+              "ingresos_extraordinarios_donaciones",
+              "ingresos_extraordinarios_traspasos",
+              "aporte_local_ffal",
+              "total_ingresos_i_ii",
+              "egresos_corrientes",
+              "egresos_corrientes_servicios_personales",
+              "egresos_corrientes_servicios_no_personales",
+              "egresos_corrientes_materiales_suministros",
+              "egresos_corrientes_activos_reales",
+              "egresos_corrientes_activos_financieros",
+              "deuda_publica_interna",
+              "egresos_corrientes_deuda_publica_externa",
+              "deuda_publica",
+              "egresos_corrientes_transferencias",
+              "egresos_corrientes_otros_gastos",
+              "egresos_corrientes_traspasos",
+              "oblig_pend_reg_d_s",
+              "cierre_gestion",
+              "egresos_extraordinarios",
+              "donaciones_aid_deuda_ext",
+              "total_egresos_iv_v",
+              "sup_def_cte_i_iv",
+              "sup_def_total_iii_vi",
+              "sup_def_total_iii_vi_ejecucion_ffal",
+              "total_ingresos",
+              "ingresos_corrientes_2",
+              "ingresos_corrientes_renta_hidrocarburos_2",
+              "ingresos_corrientes_mercado_interno_2",
+              "ingresos_corrientes_mercado_externo_gas",
+              "ingresos_corrientes_renta_interna_2",
+              "ingresos_corrientes_impuestos_ley_843_2",
+              "ingresos_corrientes_otros_2",
+              "ingresos_corrientes_renta_aduanera_2",
+              "ingresos_corrientes_regalias_mineras_privadas",
+              "ingresos_corrientes_entel_2",
+              "ingresos_corrientes_varios_2",
+              "ingresos_extraordinarios_2",
+              "ingresos_extraordinarios_donaciones_uso",
+              "ingresos_extraordinarios_traspasos_2",
+              "credito_taiwan",
+              "desembolso_donaciones",
+              "total_egresos_autorizados",
+              "total_egresos_autorizados_total_servicios_personales",
+              "total_egresos_autorizados_servicios_personales",
+              "total_egresos_autorizados_acreedores",
+              "total_egresos_autorizados_servicios_no_personales",
+              "total_egresos_autorizados_materiales_suministros",
+              "total_egresos_autorizados_activos_reales",
+              "total_egresos_autorizados_activos_financieros",
+              "total_egresos_autorizados_deuda_publica_interna_total",
+              "total_egresos_autorizados_total",
+              "total_egresos_autorizados_amortizacion_deuda_interna",
+              "total_egresos_autorizados_intereses",
+              "total_egresos_autorizados_corporaciones",
+              "total_egresos_autorizados_contratistas",
+              "total_egresos_autorizados_verificadoras",
+              "total_egresos_autorizados_otros",
+              "total_egresos_autorizados_deuda_publica_externa",
+              "total_egresos_autorizados_transferencias",
+              "total_egresos_autorizados_otros_gastos",
+              "total_egresos_autorizados_inversion",
+              "total_egresos_autorizados_amortizacion_deuda_externa",
+              "egresos_regularizados",
+              "egresos_nota",
+              "ch_transito_otros_meses",
+              "regularizaciones",
+              "egresos_regularizar",
+              "sup_def_cte_ii_iv",
+              "sup_def_total_i_iv",
+              "flotante_inicial_bs126_772_571_31",
+              "caja_inicial_37_568_737_88",
+              "sup_def_total_i_iv_ejecucion_ffal",
+              "creditos_puente",
+              "ingresos_corrientes_3",
+              "ingresos_corrientes_renta_hidrocarburos_3",
+              "ingresos_corrientes_mercado_interno_3",
+              "ingresos_corrientes_mercado_externo_gas_2",
+              "ingresos_corrientes_renta_interna_3",
+              "ingresos_corrientes_impuestos_ley_843_3",
+              "ingresos_corrientes_otros_3",
+              "ingresos_corrientes_renta_aduanera_3",
+              "ingresos_corrientes_regalias_mineras_privadas_2",
+              "renta_emp_est",
+              "ingresos_corrientes_entel_3",
+              "ingresos_corrientes_varios_3",
+              "abonos_directos_1_170",
+              "ingresos_corrientes_letras_tesoreria",
+              "egresos_corrientes_prog",
+              "egresos_corrientes_prog_total_servicios_personales",
+              "egresos_corrientes_prog_servicios_personales",
+              "egresos_corrientes_prog_acreedores",
+              "egresos_corrientes_prog_servicios_no_personales",
+              "egresos_corrientes_prog_materiales_suministros",
+              "egresos_corrientes_prog_activos_reales",
+              "egresos_corrientes_prog_activos_financieros",
+              "egresos_corrientes_prog_deuda_publica_interna_total",
+              "egresos_corrientes_prog_total",
+              "egresos_corrientes_prog_amortizacion_deuda_interna",
+              "egresos_corrientes_prog_intereses",
+              "egresos_corrientes_prog_corporaciones",
+              "egresos_corrientes_prog_contratistas",
+              "egresos_corrientes_prog_verificadoras",
+              "egresos_corrientes_prog_otros",
+              "egresos_corrientes_prog_deuda_publica_externa",
+              "egresos_corrientes_prog_transferencias",
+              "egresos_corrientes_prog_otros_gastos",
+              "sup_def_cte_i_ii",
+              "ingresos_extraordinarios_3",
+              "ingresos_extraordinarios_traspasos_cta_trans",
+              "credito_argentino",
+              "ingresos_extraordinarios_trasp_fondos_custodia",
+              "ingresos_extraordinarios_creditos_b_c_b",
+              "ingresos_extraordinarios_otros",
+              "ingresos_extraordinarios_letras_tesoreria",
+              "egresos_extraordinarios_2",
+              "prestamos_comibol",
+              "lts_no_incluidas",
+              "egresos_extraordinarios_traspasos_cta_trans",
+              "egresos_extraordinarios_trasp_fondos_custodia",
+              "egresos_extraordinarios_creditos_b_c_b",
+              "egresos_extraordinarios_otros",
+              "retencion_lts",
+              "egresos_p_regularizar",
+              "sup_def_extraord",
+              "sup_def_periodo",
+              "caja_siif",
+              "sup_def_extraord_2",
+              "sup_def_periodo_2",
+              "caja_siif_inic_bs46_700_000",
+              "sup_def_periodo_donaciones_uso",
+              "sup_def_periodo_inversion",
+              "amortizacion_d_externa",
+              "pagos_cta_650_egresos",
+              "sup_def_periodo_ejecucion_ffal",
+              "flot_inic_bs185_883_004_18",
+              "ingresos_totales",
+              "ingresos_totales_ingresos_corrientes",
+              "ingresos_tributarios",
+              "ingresos_totales_renta_interna",
+              "iehd",
+              "impuesto_directo_hidrocarburos",
+              "itf",
+              "ingresos_totales_renta_aduanera",
+              "sector_hidrocarburos",
+              "ingresos_sector_hidrocarburos",
+              "produccion",
+              "comercializacion",
+              "produccion_ypfb",
+              "patentes_petroleras",
+              "transferencia_hidrocarburos",
+              "ingresos_totales_mercado_interno",
+              "ice_mercado_interno",
+              "mercado_externo",
+              "transferencias_otras_empresas",
+              "ingresos_totales_otros",
+              "otros_ingresos",
+              "otros_ingresos_seguridad_social",
+              "ingresos_capital",
+              "venta_activos",
+              "ingresos_totales_donaciones",
+              "ingresos_totales_gastos_totales",
+              "gastos_totales",
+              "gasto_corriente",
+              "gastos_totales_servicios_personales",
+              "sueldos",
+              "aporte_laboral",
+              "gastos_totales_acreedores",
+              "reintegros",
+              "indemnizaciones",
+              "bienes_servicios",
+              "defensa",
+              "policia",
+              "relaciones_exteriores",
+              "congreso",
+              "otras_entidades",
+              "renta_aduana",
+              "emergencia_nacional",
+              "gastos_especificos",
+              "servicio_deuda_externa",
+              "servicio_deuda_interna",
+              "gastos_totales_letras_bcb",
+              "gastos_totales_letras_b_bcbc",
+              "gastos_totales_letras_c",
+              "intereses_deuda_externa",
+              "intereses_deuda_interna",
+              "gastos_totales_letras_bcb_2",
+              "gastos_totales_letras_b_bcb",
+              "gastos_totales_letras_bcb_3",
+              "gastos_totales_letras_b_bcb_2",
+              "gastos_totales_letras_b_bcbc_2",
+              "gastos_totales_letras_c_2",
+              "gastos_totales_transferencias",
+              "gastos_totales_otros",
+              "gastos_totales_gasto_capital",
+              "gastos_totales_deficit_superavit_corriente",
+              "gastos_totales_deficit_superavit_global",
+              "gastos_totales_financiamiento",
+              "gastos_totales_credito_interno",
+              "gastos_totales_desembolsos_prestamos",
+              "gastos_totales_recuperacion_prestamos",
+              "bcb",
+              "desembolso_externo",
+              "credito",
+              "liquidez",
+              "recompra_lt_s",
+              "gastos_totales_depositos",
+              "gastos_totales_cta_1_178",
+              "gastos_totales_cta_transitoria",
+              "gastos_totales_cta_bonos",
+              "gastos_totales_cta_lt_s",
+              "gastos_totales_cta_afp_s",
+              "gastos_totales_cta_seguridad_social",
+              "cta_especial_lt_s",
+              "gastos_totales_cta_sac",
+              "gastos_totales_ctas_fondos_custodia",
+              "gastos_totales_cta_difem",
+              "gastos_totales_cta_servicio_civil",
+              "gastos_totales_cta_emergencia_nacional",
+              "gastos_totales_otras_cuentas",
+              "gastos_totales_dpf",
+              "gastos_totales_amortizacion_deuda_externa",
+              "gastos_totales_amortizacion_deuda_interna",
+              "gastos_totales_letras_tesoro",
+              "cd_s",
+              "amortizacion_liquidez",
+              "amortizaciones_deuda",
+              "amortizacion_bonos",
+              "lts_privadas",
+              "gastos_totales_emision",
+              "gastos_totales_redencion",
+              "gastos_totales_bonos",
+              "gastos_totales_otros_2",
+              "gastos_totales_transferencias_2",
+              "universidades",
+              "benemeritos_notables",
+              "gastos_totales_pago_rentas",
+              "gastos_totales_pago_rentas_2",
+              "programa_nal_subsidio_vivienda",
+              "provivienda",
+              "aporte_patronal",
+              "direco_pdic",
+              "direco",
+              "organismos_internacionales",
+              "contravalor_corriente",
+              "copart_iva_it_ypfb_98",
+              "copart_iehd",
+              "difem_corriente",
+              "servicio_civil",
+              "gastos_totales_otros_3",
+              "gastos_totales_otros_gastos",
+              "gastos_totales_otros_4",
+              "gastos_totales_gasto_capital_2",
+              "tgn_fondo_compensacion",
+              "contravalor",
+              "inversion_recursos_sac",
+              "inversion_tgn_fondo_compensacion",
+              "difem_inversion_contravalor",
+              "gastos_totales_deficit_superavit_corriente_2",
+              "def_sup_global",
+              "gastos_totales_deficit_superavit_global_2",
+              "gastos_totales_financiamiento_2",
+              "gastos_totales_credito_interno_2",
+              "desembolso_prestamos",
+              "gastos_totales_desembolsos_prestamos_2",
+              "gastos_totales_recuperacion_prestamos_2",
+              "depositos_usos",
+              "cta_recursos_cut",
+              "cta_rec_ordinarios_tgn",
+              "cta_rec_cut",
+              "gastos_totales_depositos_2",
+              "gastos_totales_cta_1_178_2",
+              "gastos_totales_cta_transitoria_2",
+              "cta_transitoria_mn",
+              "cta_transitoria_me",
+              "cta_tgn_participacion_6_ypfb",
+              "cta_ypfb_participacion_6",
+              "cta_aduana_nacional_10",
+              "cta_transferencias_sin",
+              "cta_nacional_conservacion_vial",
+              "cta_provision_snii_sna_afp_s",
+              "gastos_totales_cta_bonos_2",
+              "gastos_totales_cta_lt_s_2",
+              "gastos_totales_cta_bonos_3",
+              "gastos_totales_cta_afp_s_2",
+              "gastos_totales_cta_seguridad_social_2",
+              "gastos_totales_cta_seguridad_social_3",
+              "gastos_totales_cta_sac_2",
+              "cuentas_fondos_custodia",
+              "cuentas_tgn_ingresos_idh",
+              "cuenta_contravalor",
+              "cuenta_difem",
+              "cuenta_servicio_civil",
+              "cuenta_emergencia_nacional",
+              "gastos_totales_ctas_fondos_custodia_2",
+              "gastos_totales_cta_difem_2",
+              "gastos_totales_cta_servicio_civil_2",
+              "gastos_totales_cta_emergencia_nacional_2",
+              "gastos_totales_otras_cuentas_2",
+              "gastos_totales_dpf_2",
+              "gastos_totales_amortizacion_deuda_interna_2",
+              "titulos_valores_tgn",
+              "titulos_tesoro",
+              "gastos_totales_letras_tesoro_2",
+              "gastos_totales_emision_2",
+              "gastos_totales_emision_afp_s",
+              "gastos_totales_redencion_2",
+              "bonos_afp_s",
+              "gastos_totales_bonos_2",
+              "gastos_totales_emision_3",
+              "gastos_totales_emision_afp_s_2",
+              "gastos_totales_redencion_3",
+              "credito_externo",
+              "aporte_accionario",
+              "desembolsos",
+              "desembolsos_externos",
+              "gastos_totales_amortizacion_deuda_externa_2",
+              "saldo_inicial_rec_ordinarios_tgn",
+              "saldo_final_rec_ordinarios_tgn",
+              "amortizaciones",
+              "saldo_cta_1_178",
+              "saldo_inicial",
+              "saldo_final"
+            ]
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Desglose por `periodo`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "anual",
+                "label": "Total del año"
+              },
+              {
+                "value": "t1",
+                "label": "Primer trimestre"
+              },
+              {
+                "value": "t2",
+                "label": "Segundo trimestre"
+              },
+              {
+                "value": "t3",
+                "label": "Tercer trimestre"
+              },
+              {
+                "value": "t4",
+                "label": "Cuarto trimestre"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "periodo"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1990,
+        "fin": 2025,
+        "frecuencia": "anual",
+        "anios_preliminares": [
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ]
+      },
+      "x-filas": 10242,
+      "x-notas": [
+        "Incluye Donaciones."
+      ],
+      "x-variables": [
+        {
+          "nombre": "ingresos_corrientes",
+          "rotulo": "Ingresos corrientes",
+          "rotulo_fuente": "I. INGRESOS CORRIENTES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_renta_hidrocarburos",
+          "rotulo": "Renta hidrocarburos",
+          "rotulo_fuente": "RENTA HIDROCARBUROS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_mercado_interno",
+          "rotulo": "Mercado Interno",
+          "rotulo_fuente": "Mercado Interno",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "mercado_externo_liquido",
+          "rotulo": "Mercado externo líquido",
+          "rotulo_fuente": "Mercado externo líquido",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "counter_trade",
+          "rotulo": "Counter Trade",
+          "rotulo_fuente": "Counter Trade",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_renta_interna",
+          "rotulo": "Renta interna",
+          "rotulo_fuente": "RENTA INTERNA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_impuestos_ley_843",
+          "rotulo": "Impuestos (Ley 843)",
+          "rotulo_fuente": "Impuestos (Ley 843)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_otros",
+          "rotulo": "Otros",
+          "rotulo_fuente": "Otros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_renta_aduanera",
+          "rotulo": "Renta aduanera",
+          "rotulo_fuente": "RENTA ADUANERA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "regalias_mineras",
+          "rotulo": "Regalías mineras",
+          "rotulo_fuente": "REGALÍAS MINERAS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "publicas",
+          "rotulo": "Públicas",
+          "rotulo_fuente": "Públicas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "privadas",
+          "rotulo": "Privadas",
+          "rotulo_fuente": "Privadas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "renta_empresas_estatales",
+          "rotulo": "Renta empresas estatales",
+          "rotulo_fuente": "RENTA EMPRESAS ESTATALES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_entel",
+          "rotulo": "Entel",
+          "rotulo_fuente": "ENTEL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_varios",
+          "rotulo": "Varios",
+          "rotulo_fuente": "VARIOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_extraordinarios",
+          "rotulo": "Ingresos extraordinarios",
+          "rotulo_fuente": "II. INGRESOS EXTRAORDINARIOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_extraordinarios_donaciones",
+          "rotulo": "Donaciones",
+          "rotulo_fuente": "Donaciones",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_extraordinarios_traspasos",
+          "rotulo": "Traspasos",
+          "rotulo_fuente": "Traspasos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "aporte_local_ffal",
+          "rotulo": "Aporte Local FFAL",
+          "rotulo_fuente": "Aporte Local FFAL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_ingresos_i_ii",
+          "rotulo": "Total ingresos (i+ii)",
+          "rotulo_fuente": "III. TOTAL INGRESOS (I+II)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes",
+          "rotulo": "Egresos corrientes",
+          "rotulo_fuente": "IV. EGRESOS CORRIENTES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_servicios_personales",
+          "rotulo": "Servicios Personales",
+          "rotulo_fuente": "Servicios Personales",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_servicios_no_personales",
+          "rotulo": "Servicios No Personales",
+          "rotulo_fuente": "Servicios No Personales",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_materiales_suministros",
+          "rotulo": "Materiales y Suministros",
+          "rotulo_fuente": "Materiales y Suministros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_activos_reales",
+          "rotulo": "Activos Reales",
+          "rotulo_fuente": "Activos Reales",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_activos_financieros",
+          "rotulo": "Activos Financieros",
+          "rotulo_fuente": "Activos Financieros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "deuda_publica_interna",
+          "rotulo": "Deuda Pública Interna",
+          "rotulo_fuente": "Deuda Pública Interna",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_deuda_publica_externa",
+          "rotulo": "Deuda Pública Externa",
+          "rotulo_fuente": "Deuda Pública Externa",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "deuda_publica",
+          "rotulo": "Deuda Pública",
+          "rotulo_fuente": "Deuda Pública",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_transferencias",
+          "rotulo": "Transferencias",
+          "rotulo_fuente": "Transferencias",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_otros_gastos",
+          "rotulo": "Otros Gastos",
+          "rotulo_fuente": "Otros Gastos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_traspasos",
+          "rotulo": "Traspasos",
+          "rotulo_fuente": "Traspasos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "oblig_pend_reg_d_s",
+          "rotulo": "- oblig. pend. por reg. en el d.s.",
+          "rotulo_fuente": "V.- OBLIG. PEND. POR REG. EN EL D.S.",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cierre_gestion",
+          "rotulo": "De Cierre de Gestión",
+          "rotulo_fuente": "de Cierre de Gestión",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_extraordinarios",
+          "rotulo": "Egresos extraordinarios",
+          "rotulo_fuente": "V. EGRESOS EXTRAORDINARIOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "donaciones_aid_deuda_ext",
+          "rotulo": "Donaciones AID (Deuda Ext.)",
+          "rotulo_fuente": "Donaciones AID (Deuda Ext.)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_egresos_iv_v",
+          "rotulo": "Total egresos (iv + v)",
+          "rotulo_fuente": "VI. TOTAL EGRESOS (IV + V)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sup_def_cte_i_iv",
+          "rotulo": "Sup.(déf.)cte.(i-iv)",
+          "rotulo_fuente": "VII. SUP.(DÉF.)CTE.(I-IV)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sup_def_total_iii_vi",
+          "rotulo": "Sup.(déf.)total(iii-vi)",
+          "rotulo_fuente": "VIII. SUP.(DÉF.)TOTAL(III-VI)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sup_def_total_iii_vi_ejecucion_ffal",
+          "rotulo": "Ejecución FFAL",
+          "rotulo_fuente": "Ejecución FFAL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_ingresos",
+          "rotulo": "Total ingresos",
+          "rotulo_fuente": "I. TOTAL INGRESOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_2",
+          "rotulo": "Ingresos corrientes",
+          "rotulo_fuente": "II. INGRESOS CORRIENTES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_renta_hidrocarburos_2",
+          "rotulo": "Renta hidrocarburos",
+          "rotulo_fuente": "RENTA HIDROCARBUROS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_mercado_interno_2",
+          "rotulo": "Mercado Interno",
+          "rotulo_fuente": "Mercado Interno",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_mercado_externo_gas",
+          "rotulo": "Mercado Externo (Gas)",
+          "rotulo_fuente": "Mercado Externo (Gas)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_renta_interna_2",
+          "rotulo": "Renta interna",
+          "rotulo_fuente": "RENTA INTERNA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_impuestos_ley_843_2",
+          "rotulo": "Impuestos (Ley 843)",
+          "rotulo_fuente": "Impuestos (Ley 843)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_otros_2",
+          "rotulo": "Otros",
+          "rotulo_fuente": "Otros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_renta_aduanera_2",
+          "rotulo": "Renta aduanera",
+          "rotulo_fuente": "RENTA ADUANERA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_regalias_mineras_privadas",
+          "rotulo": "REGALÍAS MINERAS (Privadas)",
+          "rotulo_fuente": "REGALÍAS MINERAS (Privadas)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_entel_2",
+          "rotulo": "Entel",
+          "rotulo_fuente": "ENTEL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_varios_2",
+          "rotulo": "Varios",
+          "rotulo_fuente": "VARIOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_extraordinarios_2",
+          "rotulo": "Ingresos extraordinarios",
+          "rotulo_fuente": "III.INGRESOS EXTRAORDINARIOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_extraordinarios_donaciones_uso",
+          "rotulo": "Donaciones (uso de las)",
+          "rotulo_fuente": "Donaciones (uso de las)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_extraordinarios_traspasos_2",
+          "rotulo": "Traspasos",
+          "rotulo_fuente": "Traspasos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "credito_taiwan",
+          "rotulo": "Crédito Taiwán",
+          "rotulo_fuente": "Crédito Taiwán",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "desembolso_donaciones",
+          "rotulo": "Desembolso de Donaciones",
+          "rotulo_fuente": "Desembolso de Donaciones",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_egresos_autorizados",
+          "rotulo": "Total egresos autorizados",
+          "rotulo_fuente": "IV. TOTAL EGRESOS AUTORIZADOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_egresos_autorizados_total_servicios_personales",
+          "rotulo": "Total Servicios Personales",
+          "rotulo_fuente": "Total Servicios Personales",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_egresos_autorizados_servicios_personales",
+          "rotulo": "Servicios Personales",
+          "rotulo_fuente": "Servicios Personales",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_egresos_autorizados_acreedores",
+          "rotulo": "Acreedores",
+          "rotulo_fuente": "Acreedores",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_egresos_autorizados_servicios_no_personales",
+          "rotulo": "Servicios No Personales",
+          "rotulo_fuente": "Servicios No Personales",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_egresos_autorizados_materiales_suministros",
+          "rotulo": "Materiales y Suministros",
+          "rotulo_fuente": "Materiales y Suministros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_egresos_autorizados_activos_reales",
+          "rotulo": "Activos Reales",
+          "rotulo_fuente": "Activos Reales",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_egresos_autorizados_activos_financieros",
+          "rotulo": "Activos Financieros",
+          "rotulo_fuente": "Activos Financieros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_egresos_autorizados_deuda_publica_interna_total",
+          "rotulo": "Deuda Pública Interna Total",
+          "rotulo_fuente": "Deuda Pública Interna Total",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_egresos_autorizados_total",
+          "rotulo": "C.B. Total",
+          "rotulo_fuente": "B.C.B. Total",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_egresos_autorizados_amortizacion_deuda_interna",
+          "rotulo": "-Amortización Deuda Interna",
+          "rotulo_fuente": "-Amortización Deuda Interna",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_egresos_autorizados_intereses",
+          "rotulo": "-Intereses",
+          "rotulo_fuente": "-Intereses",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_egresos_autorizados_corporaciones",
+          "rotulo": "Corporaciones",
+          "rotulo_fuente": "Corporaciones",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_egresos_autorizados_contratistas",
+          "rotulo": "Contratistas",
+          "rotulo_fuente": "Contratistas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_egresos_autorizados_verificadoras",
+          "rotulo": "Verificadoras",
+          "rotulo_fuente": "Verificadoras",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_egresos_autorizados_otros",
+          "rotulo": "Otros",
+          "rotulo_fuente": "Otros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_egresos_autorizados_deuda_publica_externa",
+          "rotulo": "Deuda Pública Externa",
+          "rotulo_fuente": "Deuda Pública Externa",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_egresos_autorizados_transferencias",
+          "rotulo": "Transferencias",
+          "rotulo_fuente": "Transferencias",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_egresos_autorizados_otros_gastos",
+          "rotulo": "Otros Gastos",
+          "rotulo_fuente": "Otros Gastos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_egresos_autorizados_inversion",
+          "rotulo": "Inversión",
+          "rotulo_fuente": "Inversión",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_egresos_autorizados_amortizacion_deuda_externa",
+          "rotulo": "Amortización Deuda Externa",
+          "rotulo_fuente": "Amortización Deuda Externa",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_regularizados",
+          "rotulo": "Egresos regularizados",
+          "rotulo_fuente": "V. EGRESOS REGULARIZADOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_nota",
+          "rotulo": "Egresos con Nota",
+          "rotulo_fuente": "VI. Egresos con Nota",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ch_transito_otros_meses",
+          "rotulo": "Ch. Tránsito Otros Meses",
+          "rotulo_fuente": "Ch. Tránsito Otros Meses",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "regularizaciones",
+          "rotulo": "Regularizaciones",
+          "rotulo_fuente": "Regularizaciones",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_regularizar",
+          "rotulo": "Egresos por Regularizar",
+          "rotulo_fuente": "Egresos por Regularizar",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sup_def_cte_ii_iv",
+          "rotulo": "Sup. (déf.) cte. (ii-iv)",
+          "rotulo_fuente": "VII. SUP. (DÉF.) CTE. (II-IV)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sup_def_total_i_iv",
+          "rotulo": "Sup. (déf.) total (i-iv)",
+          "rotulo_fuente": "VIII. SUP. (DÉF.) TOTAL (I-IV)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "flotante_inicial_bs126_772_571_31",
+          "rotulo": "FLOTANTE (Inicial Bs126.772.571.31)",
+          "rotulo_fuente": "D.FLOTANTE (Inicial Bs126.772.571.31)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "caja_inicial_37_568_737_88",
+          "rotulo": "CAJA (Inicial 37.568.737.88)",
+          "rotulo_fuente": "CAJA (Inicial 37.568.737.88)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sup_def_total_i_iv_ejecucion_ffal",
+          "rotulo": "Ejecución FFAL",
+          "rotulo_fuente": "Ejecución FFAL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "creditos_puente",
+          "rotulo": "Créditos puente",
+          "rotulo_fuente": "CRÉDITOS PUENTE",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_3",
+          "rotulo": "- ingresos corrientes",
+          "rotulo_fuente": "I.- INGRESOS CORRIENTES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_renta_hidrocarburos_3",
+          "rotulo": "Renta hidrocarburos",
+          "rotulo_fuente": "RENTA HIDROCARBUROS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_mercado_interno_3",
+          "rotulo": "Mercado Interno",
+          "rotulo_fuente": "Mercado Interno",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_mercado_externo_gas_2",
+          "rotulo": "Mercado Externo (Gas)",
+          "rotulo_fuente": "Mercado Externo (Gas)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_renta_interna_3",
+          "rotulo": "Renta interna",
+          "rotulo_fuente": "RENTA INTERNA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_impuestos_ley_843_3",
+          "rotulo": "Impuestos (Ley 843)",
+          "rotulo_fuente": "Impuestos (Ley 843)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_otros_3",
+          "rotulo": "Otros",
+          "rotulo_fuente": "Otros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_renta_aduanera_3",
+          "rotulo": "Renta aduanera",
+          "rotulo_fuente": "RENTA ADUANERA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_regalias_mineras_privadas_2",
+          "rotulo": "REGALÍAS MINERAS (Privadas)",
+          "rotulo_fuente": "REGALÍAS MINERAS (Privadas)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "renta_emp_est",
+          "rotulo": "Renta emp. est.",
+          "rotulo_fuente": "RENTA EMP. EST.",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_entel_3",
+          "rotulo": "Entel",
+          "rotulo_fuente": "ENTEL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_varios_3",
+          "rotulo": "Varios",
+          "rotulo_fuente": "VARIOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "abonos_directos_1_170",
+          "rotulo": "Abonos directos 1-170",
+          "rotulo_fuente": "ABONOS DIRECTOS 1-170",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_corrientes_letras_tesoreria",
+          "rotulo": "Letras de tesoreria",
+          "rotulo_fuente": "LETRAS DE TESORERIA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_prog",
+          "rotulo": "- EGRESOS CORRIENTES(Prog.)",
+          "rotulo_fuente": "II.- EGRESOS CORRIENTES(Prog.)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_prog_total_servicios_personales",
+          "rotulo": "Total Servicios Personales",
+          "rotulo_fuente": "Total Servicios Personales",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_prog_servicios_personales",
+          "rotulo": "Servicios Personales",
+          "rotulo_fuente": "Servicios Personales",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_prog_acreedores",
+          "rotulo": "Acreedores",
+          "rotulo_fuente": "Acreedores",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_prog_servicios_no_personales",
+          "rotulo": "Servicios No Personales",
+          "rotulo_fuente": "Servicios No Personales",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_prog_materiales_suministros",
+          "rotulo": "Materiales y Suministros",
+          "rotulo_fuente": "Materiales y Suministros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_prog_activos_reales",
+          "rotulo": "Activos Reales",
+          "rotulo_fuente": "Activos Reales",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_prog_activos_financieros",
+          "rotulo": "Activos Financieros",
+          "rotulo_fuente": "Activos Financieros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_prog_deuda_publica_interna_total",
+          "rotulo": "Deuda Pública Interna Total",
+          "rotulo_fuente": "Deuda Pública Interna Total",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_prog_total",
+          "rotulo": "C.B. Total",
+          "rotulo_fuente": "B.C.B. Total",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_prog_amortizacion_deuda_interna",
+          "rotulo": "-Amortización Deuda Interna",
+          "rotulo_fuente": "-Amortización Deuda Interna",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_prog_intereses",
+          "rotulo": "-Intereses",
+          "rotulo_fuente": "-Intereses",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_prog_corporaciones",
+          "rotulo": "Corporaciones",
+          "rotulo_fuente": "Corporaciones",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_prog_contratistas",
+          "rotulo": "Contratistas",
+          "rotulo_fuente": "Contratistas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_prog_verificadoras",
+          "rotulo": "Verificadoras",
+          "rotulo_fuente": "Verificadoras",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_prog_otros",
+          "rotulo": "Otros",
+          "rotulo_fuente": "Otros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_prog_deuda_publica_externa",
+          "rotulo": "Deuda Pública Externa",
+          "rotulo_fuente": "Deuda Pública Externa",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_prog_transferencias",
+          "rotulo": "Transferencias",
+          "rotulo_fuente": "Transferencias",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_corrientes_prog_otros_gastos",
+          "rotulo": "Otros Gastos",
+          "rotulo_fuente": "Otros Gastos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sup_def_cte_i_ii",
+          "rotulo": "- sup.(def.) cte.(i - ii)",
+          "rotulo_fuente": "III.- SUP.(DEF.) CTE.(I - II)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_extraordinarios_3",
+          "rotulo": "- ingresos extraordinarios",
+          "rotulo_fuente": "IV.- INGRESOS EXTRAORDINARIOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_extraordinarios_traspasos_cta_trans",
+          "rotulo": "Traspasos Cta.Trans.",
+          "rotulo_fuente": "Traspasos Cta.Trans.",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "credito_argentino",
+          "rotulo": "Crédito Argentino",
+          "rotulo_fuente": "Crédito Argentino",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_extraordinarios_trasp_fondos_custodia",
+          "rotulo": "Trasp. Fondos Custodia",
+          "rotulo_fuente": "Trasp. Fondos Custodia",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_extraordinarios_creditos_b_c_b",
+          "rotulo": "Créditos B.C.B",
+          "rotulo_fuente": "Créditos B.C.B",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_extraordinarios_otros",
+          "rotulo": "Otros",
+          "rotulo_fuente": "Otros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_extraordinarios_letras_tesoreria",
+          "rotulo": "Letras de Tesorería",
+          "rotulo_fuente": "Letras de Tesorería",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_extraordinarios_2",
+          "rotulo": "- egresos extraordinarios",
+          "rotulo_fuente": "V.- EGRESOS EXTRAORDINARIOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "prestamos_comibol",
+          "rotulo": "Préstamos a COMIBOL",
+          "rotulo_fuente": "Préstamos a Comibol",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "lts_no_incluidas",
+          "rotulo": "Lts. no Incluidas",
+          "rotulo_fuente": "Lts. no Incluidas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_extraordinarios_traspasos_cta_trans",
+          "rotulo": "Traspasos Cta.Trans.",
+          "rotulo_fuente": "Traspasos Cta.Trans.",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_extraordinarios_trasp_fondos_custodia",
+          "rotulo": "Trasp. Fondos Custodia",
+          "rotulo_fuente": "Trasp. Fondos Custodia",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_extraordinarios_creditos_b_c_b",
+          "rotulo": "Créditos B.C.B.",
+          "rotulo_fuente": "Créditos B.C.B.",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_extraordinarios_otros",
+          "rotulo": "Otros",
+          "rotulo_fuente": "Otros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "retencion_lts",
+          "rotulo": "Retención de Lts.",
+          "rotulo_fuente": "Retención de Lts.",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_p_regularizar",
+          "rotulo": "Egresos p/Regularizar",
+          "rotulo_fuente": "Egresos p/Regularizar",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sup_def_extraord",
+          "rotulo": "- sup. (déf.) extraord.",
+          "rotulo_fuente": "VI.- SUP. (DÉF.) EXTRAORD.",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sup_def_periodo",
+          "rotulo": "- sup.(déf.) del periodo",
+          "rotulo_fuente": "VII.- SUP.(DÉF.) DEL PERIODO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "caja_siif",
+          "rotulo": "Caja siif",
+          "rotulo_fuente": "CAJA SIIF",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sup_def_extraord_2",
+          "rotulo": "- sup.(déf.)extraord.",
+          "rotulo_fuente": "VI.- SUP.(DÉF.)EXTRAORD.",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sup_def_periodo_2",
+          "rotulo": "- sup. (déf.) del periodo",
+          "rotulo_fuente": "VII.- SUP. (DÉF.) DEL PERIODO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "caja_siif_inic_bs46_700_000",
+          "rotulo": "CAJA SIIF(Inic.Bs46.700.000)",
+          "rotulo_fuente": "CAJA SIIF(Inic.Bs46.700.000)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sup_def_periodo_donaciones_uso",
+          "rotulo": "Donaciones (uso de las)",
+          "rotulo_fuente": "Donaciones (uso de las)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sup_def_periodo_inversion",
+          "rotulo": "Inversión",
+          "rotulo_fuente": "Inversión",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "amortizacion_d_externa",
+          "rotulo": "Amortización D. Externa",
+          "rotulo_fuente": "Amortización D. Externa",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "pagos_cta_650_egresos",
+          "rotulo": "Pagos Cta.650 Egresos",
+          "rotulo_fuente": "Pagos Cta.650 Egresos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sup_def_periodo_ejecucion_ffal",
+          "rotulo": "Ejecución FFAL",
+          "rotulo_fuente": "Ejecución FFAL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "flot_inic_bs185_883_004_18",
+          "rotulo": "FLOT(Inic.Bs185.883.004.18)",
+          "rotulo_fuente": "D.FLOT(Inic.Bs185.883.004.18)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_totales",
+          "rotulo": "- ingresos totales",
+          "rotulo_fuente": "I.- INGRESOS TOTALES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_totales_ingresos_corrientes",
+          "rotulo": "Ingresos corrientes",
+          "rotulo_fuente": "INGRESOS CORRIENTES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_tributarios",
+          "rotulo": "Ingresos Tributarios",
+          "rotulo_fuente": "Ingresos Tributarios",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_totales_renta_interna",
+          "rotulo": "Renta Interna",
+          "rotulo_fuente": "Renta Interna",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "iehd",
+          "rotulo": "IEHD",
+          "rotulo_fuente": "IEHD",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "impuesto_directo_hidrocarburos",
+          "rotulo": "Impuesto Directo a los Hidrocarburos",
+          "rotulo_fuente": "Impuesto Directo a los Hidrocarburos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "itf",
+          "rotulo": "Itf",
+          "rotulo_fuente": "ITF",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_totales_renta_aduanera",
+          "rotulo": "Renta Aduanera",
+          "rotulo_fuente": "Renta Aduanera",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_hidrocarburos",
+          "rotulo": "Sector Hidrocarburos",
+          "rotulo_fuente": "Sector Hidrocarburos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_sector_hidrocarburos",
+          "rotulo": "Ingresos Sector Hidrocarburos",
+          "rotulo_fuente": "Ingresos Sector Hidrocarburos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "produccion",
+          "rotulo": "Producción",
+          "rotulo_fuente": "Producción",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "comercializacion",
+          "rotulo": "Comercialización",
+          "rotulo_fuente": "Comercialización",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "produccion_ypfb",
+          "rotulo": "% Producción YPFB",
+          "rotulo_fuente": "6% Producción YPFB",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "patentes_petroleras",
+          "rotulo": "Patentes Petroleras",
+          "rotulo_fuente": "Patentes Petroleras",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "transferencia_hidrocarburos",
+          "rotulo": "Transferencia Hidrocarburos",
+          "rotulo_fuente": "Transferencia Hidrocarburos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_totales_mercado_interno",
+          "rotulo": "Mercado Interno",
+          "rotulo_fuente": "Mercado Interno",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ice_mercado_interno",
+          "rotulo": "ICE - Mercado Interno",
+          "rotulo_fuente": "ICE - Mercado Interno",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "mercado_externo",
+          "rotulo": "Mercado Externo",
+          "rotulo_fuente": "Mercado Externo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "transferencias_otras_empresas",
+          "rotulo": "Transferencias otras Empresas",
+          "rotulo_fuente": "Transferencias otras Empresas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_totales_otros",
+          "rotulo": "Otros",
+          "rotulo_fuente": "Otros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otros_ingresos",
+          "rotulo": "Otros Ingresos",
+          "rotulo_fuente": "Otros Ingresos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otros_ingresos_seguridad_social",
+          "rotulo": "Otros Ingresos Seguridad Social",
+          "rotulo_fuente": "Otros Ingresos Seguridad Social",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_capital",
+          "rotulo": "Ingresos de capital",
+          "rotulo_fuente": "INGRESOS DE CAPITAL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "venta_activos",
+          "rotulo": "Venta de Activos",
+          "rotulo_fuente": "Venta de Activos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_totales_donaciones",
+          "rotulo": "Donaciones",
+          "rotulo_fuente": "DONACIONES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_totales_gastos_totales",
+          "rotulo": "Gastos totales",
+          "rotulo_fuente": "GASTOS TOTALES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales",
+          "rotulo": "- gastos totales",
+          "rotulo_fuente": "II.- GASTOS TOTALES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gasto_corriente",
+          "rotulo": "Gasto corriente",
+          "rotulo_fuente": "GASTO CORRIENTE",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_servicios_personales",
+          "rotulo": "Servicios Personales",
+          "rotulo_fuente": "Servicios Personales",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sueldos",
+          "rotulo": "Sueldos",
+          "rotulo_fuente": "Sueldos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "aporte_laboral",
+          "rotulo": "Aporte Laboral",
+          "rotulo_fuente": "Aporte Laboral",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_acreedores",
+          "rotulo": "Acreedores",
+          "rotulo_fuente": "Acreedores",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "reintegros",
+          "rotulo": "Reintegros",
+          "rotulo_fuente": "Reintegros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "indemnizaciones",
+          "rotulo": "Indemnizaciones",
+          "rotulo_fuente": "Indemnizaciones",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bienes_servicios",
+          "rotulo": "Bienes y Servicios",
+          "rotulo_fuente": "Bienes y Servicios",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "defensa",
+          "rotulo": "Defensa",
+          "rotulo_fuente": "Defensa",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "policia",
+          "rotulo": "Policía",
+          "rotulo_fuente": "Policía",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "relaciones_exteriores",
+          "rotulo": "Relaciones Exteriores",
+          "rotulo_fuente": "Relaciones Exteriores",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "congreso",
+          "rotulo": "Congreso",
+          "rotulo_fuente": "Congreso",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otras_entidades",
+          "rotulo": "Otras Entidades",
+          "rotulo_fuente": "Otras Entidades",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "renta_aduana",
+          "rotulo": "Renta-Aduana",
+          "rotulo_fuente": "Renta-Aduana",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "emergencia_nacional",
+          "rotulo": "Emergencia Nacional",
+          "rotulo_fuente": "Emergencia Nacional",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_especificos",
+          "rotulo": "Gastos Específicos",
+          "rotulo_fuente": "Gastos Específicos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "servicio_deuda_externa",
+          "rotulo": "Servicio Deuda Externa",
+          "rotulo_fuente": "Servicio Deuda Externa",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "servicio_deuda_interna",
+          "rotulo": "Servicio Deuda Interna",
+          "rotulo_fuente": "Servicio Deuda Interna",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_letras_bcb",
+          "rotulo": "Letras A(BCB)",
+          "rotulo_fuente": "Letras A(BCB)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_letras_b_bcbc",
+          "rotulo": "Letras B(BCBC)",
+          "rotulo_fuente": "Letras B(BCBC)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_letras_c",
+          "rotulo": "Letras C",
+          "rotulo_fuente": "Letras C",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "intereses_deuda_externa",
+          "rotulo": "Intereses Deuda Externa",
+          "rotulo_fuente": "Intereses Deuda Externa",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "intereses_deuda_interna",
+          "rotulo": "Intereses Deuda Interna",
+          "rotulo_fuente": "Intereses Deuda Interna",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_letras_bcb_2",
+          "rotulo": "Letras A (BCB)",
+          "rotulo_fuente": "Letras A (BCB)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_letras_b_bcb",
+          "rotulo": "Letras B (BCB)",
+          "rotulo_fuente": "Letras B (BCB)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_letras_bcb_3",
+          "rotulo": "Letras A(BCB)",
+          "rotulo_fuente": "Letras A(BCB)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_letras_b_bcb_2",
+          "rotulo": "Letras B(BCB)",
+          "rotulo_fuente": "Letras B(BCB)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_letras_b_bcbc_2",
+          "rotulo": "Letras B(BCBC)",
+          "rotulo_fuente": "Letras B(BCBC)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_letras_c_2",
+          "rotulo": "Letras C",
+          "rotulo_fuente": "Letras C",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_transferencias",
+          "rotulo": "Transferencias",
+          "rotulo_fuente": "Transferencias",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_otros",
+          "rotulo": "Otros",
+          "rotulo_fuente": "Otros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_gasto_capital",
+          "rotulo": "Gasto de capital",
+          "rotulo_fuente": "GASTO DE CAPITAL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_deficit_superavit_corriente",
+          "rotulo": "Déficit o superávit corriente",
+          "rotulo_fuente": "DÉFICIT O SUPERÁVIT CORRIENTE",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_deficit_superavit_global",
+          "rotulo": "Déficit o superávit global",
+          "rotulo_fuente": "DÉFICIT O SUPERÁVIT GLOBAL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_financiamiento",
+          "rotulo": "Financiamiento",
+          "rotulo_fuente": "FINANCIAMIENTO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_credito_interno",
+          "rotulo": "Crédito Interno",
+          "rotulo_fuente": "Crédito Interno",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_desembolsos_prestamos",
+          "rotulo": "Desembolsos (Préstamos)",
+          "rotulo_fuente": "Desembolsos (Préstamos)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_recuperacion_prestamos",
+          "rotulo": "Recuperación de Préstamos",
+          "rotulo_fuente": "Recuperación de Préstamos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bcb",
+          "rotulo": "BCB",
+          "rotulo_fuente": "BCB",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "desembolso_externo",
+          "rotulo": "Desembolso Externo",
+          "rotulo_fuente": "Desembolso Externo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "credito",
+          "rotulo": "Crédito",
+          "rotulo_fuente": "Crédito",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "liquidez",
+          "rotulo": "Liquidez",
+          "rotulo_fuente": "Liquidez",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "recompra_lt_s",
+          "rotulo": "Recompra LT´s",
+          "rotulo_fuente": "Recompra LT´s",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_depositos",
+          "rotulo": "Depósitos",
+          "rotulo_fuente": "Depósitos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_cta_1_178",
+          "rotulo": "Cta. 1-178",
+          "rotulo_fuente": "Cta. 1-178",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_cta_transitoria",
+          "rotulo": "Cta. Transitoria",
+          "rotulo_fuente": "Cta. Transitoria",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_cta_bonos",
+          "rotulo": "Cta. Bonos",
+          "rotulo_fuente": "Cta. Bonos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_cta_lt_s",
+          "rotulo": "Cta. Lt's",
+          "rotulo_fuente": "Cta. Lt's",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_cta_afp_s",
+          "rotulo": "Cta. AFP's",
+          "rotulo_fuente": "Cta. AFP's",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_cta_seguridad_social",
+          "rotulo": "Cta. Seguridad Social",
+          "rotulo_fuente": "Cta. Seguridad Social",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cta_especial_lt_s",
+          "rotulo": "Cta. Especial Lt's",
+          "rotulo_fuente": "Cta. Especial Lt's",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_cta_sac",
+          "rotulo": "Cta. SAC",
+          "rotulo_fuente": "Cta. SAC",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_ctas_fondos_custodia",
+          "rotulo": "Ctas. Fondos en Custodia",
+          "rotulo_fuente": "Ctas. Fondos en Custodia",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_cta_difem",
+          "rotulo": "Cta. DIFEM",
+          "rotulo_fuente": "Cta. DIFEM",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_cta_servicio_civil",
+          "rotulo": "Cta. Servicio Civil",
+          "rotulo_fuente": "Cta. Servicio Civil",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_cta_emergencia_nacional",
+          "rotulo": "Cta. Emergencia Nacional",
+          "rotulo_fuente": "Cta. Emergencia Nacional",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_otras_cuentas",
+          "rotulo": "Otras Cuentas",
+          "rotulo_fuente": "Otras Cuentas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_dpf",
+          "rotulo": "Dpf",
+          "rotulo_fuente": "DPF",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_amortizacion_deuda_externa",
+          "rotulo": "Amortización Deuda Externa",
+          "rotulo_fuente": "Amortización Deuda Externa",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_amortizacion_deuda_interna",
+          "rotulo": "Amortización Deuda Interna",
+          "rotulo_fuente": "Amortización Deuda Interna",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_letras_tesoro",
+          "rotulo": "Letras del Tesoro",
+          "rotulo_fuente": "Letras del Tesoro",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cd_s",
+          "rotulo": "Cd's",
+          "rotulo_fuente": "CD'S",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "amortizacion_liquidez",
+          "rotulo": "Amortización Liquidez",
+          "rotulo_fuente": "Amortización Liquidez",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "amortizaciones_deuda",
+          "rotulo": "Amortizaciones Deuda",
+          "rotulo_fuente": "Amortizaciones Deuda",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "amortizacion_bonos",
+          "rotulo": "Amortización Bonos",
+          "rotulo_fuente": "Amortización Bonos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "lts_privadas",
+          "rotulo": "LTS (Privadas)",
+          "rotulo_fuente": "LTS (Privadas)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_emision",
+          "rotulo": "Emisión",
+          "rotulo_fuente": "Emisión",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_redencion",
+          "rotulo": "Redención",
+          "rotulo_fuente": "Redención",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_bonos",
+          "rotulo": "Bonos",
+          "rotulo_fuente": "Bonos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_otros_2",
+          "rotulo": "Otros",
+          "rotulo_fuente": "Otros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_transferencias_2",
+          "rotulo": "Transferencias",
+          "rotulo_fuente": "Transferencias",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "universidades",
+          "rotulo": "Universidades",
+          "rotulo_fuente": "Universidades",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "benemeritos_notables",
+          "rotulo": "Beneméritos y Notables",
+          "rotulo_fuente": "Beneméritos y Notables",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_pago_rentas",
+          "rotulo": "Pago de Rentas:",
+          "rotulo_fuente": "Pago de Rentas:",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_pago_rentas_2",
+          "rotulo": "Pago de Rentas",
+          "rotulo_fuente": "Pago de Rentas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "programa_nal_subsidio_vivienda",
+          "rotulo": "Programa Nal. Subsidio Vivienda",
+          "rotulo_fuente": "Programa Nal. Subsidio Vivienda",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "provivienda",
+          "rotulo": "Provivienda",
+          "rotulo_fuente": "Provivienda",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "aporte_patronal",
+          "rotulo": "Aporte Patronal",
+          "rotulo_fuente": "Aporte Patronal",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "direco_pdic",
+          "rotulo": "Direco (pdic)",
+          "rotulo_fuente": "DIRECO (PDIC)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "direco",
+          "rotulo": "Direco",
+          "rotulo_fuente": "DIRECO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "organismos_internacionales",
+          "rotulo": "Organismos Internacionales",
+          "rotulo_fuente": "Organismos Internacionales",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "contravalor_corriente",
+          "rotulo": "Contravalor Corriente",
+          "rotulo_fuente": "Contravalor Corriente",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "copart_iva_it_ypfb_98",
+          "rotulo": "Copart. IVA-IT YPFB/98",
+          "rotulo_fuente": "Copart. IVA-IT YPFB/98",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "copart_iehd",
+          "rotulo": "Copart. IEHD",
+          "rotulo_fuente": "Copart. IEHD",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "difem_corriente",
+          "rotulo": "DIFEM Corriente",
+          "rotulo_fuente": "DIFEM Corriente",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "servicio_civil",
+          "rotulo": "Servicio Civil",
+          "rotulo_fuente": "Servicio Civil",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_otros_3",
+          "rotulo": "Otros",
+          "rotulo_fuente": "Otros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_otros_gastos",
+          "rotulo": "Otros Gastos",
+          "rotulo_fuente": "Otros Gastos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_otros_4",
+          "rotulo": "Otros",
+          "rotulo_fuente": "Otros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_gasto_capital_2",
+          "rotulo": "Gasto de capital",
+          "rotulo_fuente": "GASTO DE CAPITAL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "tgn_fondo_compensacion",
+          "rotulo": "TGN - Fondo Compensación.",
+          "rotulo_fuente": "TGN - Fondo Compensación.",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "contravalor",
+          "rotulo": "Contravalor",
+          "rotulo_fuente": "Contravalor",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "inversion_recursos_sac",
+          "rotulo": "Inversión Recursos SAC",
+          "rotulo_fuente": "Inversión Recursos SAC",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "inversion_tgn_fondo_compensacion",
+          "rotulo": "Inversión TGN-Fondo de compensación",
+          "rotulo_fuente": "Inversión TGN-Fondo de compensación",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "difem_inversion_contravalor",
+          "rotulo": "DIFEM Inversión Contravalor",
+          "rotulo_fuente": "DIFEM Inversión Contravalor",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_deficit_superavit_corriente_2",
+          "rotulo": "Déficit o superávit corriente",
+          "rotulo_fuente": "DÉFICIT O SUPERÁVIT CORRIENTE",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "def_sup_global",
+          "rotulo": "Def. o sup. global",
+          "rotulo_fuente": "DEF. O SUP. GLOBAL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_deficit_superavit_global_2",
+          "rotulo": "Déficit o superávit global",
+          "rotulo_fuente": "DÉFICIT O SUPERÁVIT GLOBAL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_financiamiento_2",
+          "rotulo": "Financiamiento",
+          "rotulo_fuente": "FINANCIAMIENTO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_credito_interno_2",
+          "rotulo": "Crédito interno",
+          "rotulo_fuente": "CRÉDITO INTERNO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "desembolso_prestamos",
+          "rotulo": "Desembolso (Préstamos)",
+          "rotulo_fuente": "Desembolso (Préstamos)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_desembolsos_prestamos_2",
+          "rotulo": "Desembolsos (Préstamos)",
+          "rotulo_fuente": "Desembolsos (Préstamos)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_recuperacion_prestamos_2",
+          "rotulo": "Recuperación de Préstamos",
+          "rotulo_fuente": "Recuperación de Préstamos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "depositos_usos",
+          "rotulo": "Depósitos/Usos",
+          "rotulo_fuente": "Depósitos/Usos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cta_recursos_cut",
+          "rotulo": "Cta. Recursos CUT",
+          "rotulo_fuente": "Cta. Recursos CUT",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cta_rec_ordinarios_tgn",
+          "rotulo": "Cta. Rec. Ordinarios TGN",
+          "rotulo_fuente": "Cta. Rec. Ordinarios TGN",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cta_rec_cut",
+          "rotulo": "Cta. Rec. CUT",
+          "rotulo_fuente": "Cta. Rec. CUT",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_depositos_2",
+          "rotulo": "Depósitos",
+          "rotulo_fuente": "Depósitos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_cta_1_178_2",
+          "rotulo": "Cta. 1-178",
+          "rotulo_fuente": "Cta. 1-178",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_cta_transitoria_2",
+          "rotulo": "Cta. Transitoria",
+          "rotulo_fuente": "Cta. Transitoria",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cta_transitoria_mn",
+          "rotulo": "Cta. Transitoria MN",
+          "rotulo_fuente": "Cta. Transitoria MN",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cta_transitoria_me",
+          "rotulo": "Cta. Transitoria ME",
+          "rotulo_fuente": "Cta. Transitoria ME",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cta_tgn_participacion_6_ypfb",
+          "rotulo": "Cta. TGN Participación 6% YPFB",
+          "rotulo_fuente": "Cta. TGN Participación 6% YPFB",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cta_ypfb_participacion_6",
+          "rotulo": "Cta. YPFB Participación 6%",
+          "rotulo_fuente": "Cta. YPFB Participación 6%",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cta_aduana_nacional_10",
+          "rotulo": "Cta. Aduana Nacional 10%",
+          "rotulo_fuente": "Cta. Aduana Nacional 10%",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cta_transferencias_sin",
+          "rotulo": "Cta. Transferencias SIN",
+          "rotulo_fuente": "Cta. Transferencias SIN",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cta_nacional_conservacion_vial",
+          "rotulo": "Cta. Nacional Conservación Vial",
+          "rotulo_fuente": "Cta. Nacional Conservación Vial",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cta_provision_snii_sna_afp_s",
+          "rotulo": "Cta. Provisión (SNII, SNA,AFP´s)",
+          "rotulo_fuente": "Cta. Provisión (SNII, SNA,AFP´s)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_cta_bonos_2",
+          "rotulo": "Cta. Bonos",
+          "rotulo_fuente": "Cta. Bonos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_cta_lt_s_2",
+          "rotulo": "Cta. Lt's",
+          "rotulo_fuente": "Cta. Lt's",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_cta_bonos_3",
+          "rotulo": "Cta. Bonos",
+          "rotulo_fuente": "Cta. Bonos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_cta_afp_s_2",
+          "rotulo": "Cta. AFP's",
+          "rotulo_fuente": "Cta. AFP's",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_cta_seguridad_social_2",
+          "rotulo": "Cta Seguridad Social",
+          "rotulo_fuente": "Cta Seguridad Social",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_cta_seguridad_social_3",
+          "rotulo": "Cta. Seguridad Social",
+          "rotulo_fuente": "Cta. Seguridad Social",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_cta_sac_2",
+          "rotulo": "Cta. SAC",
+          "rotulo_fuente": "Cta. SAC",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cuentas_fondos_custodia",
+          "rotulo": "Cuentas Fondos en Custodia",
+          "rotulo_fuente": "Cuentas Fondos en Custodia",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cuentas_tgn_ingresos_idh",
+          "rotulo": "Cuentas TGN Ingresos IDH",
+          "rotulo_fuente": "Cuentas TGN Ingresos IDH",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cuenta_contravalor",
+          "rotulo": "Cuenta Contravalor",
+          "rotulo_fuente": "Cuenta Contravalor",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cuenta_difem",
+          "rotulo": "Cuenta DIFEM",
+          "rotulo_fuente": "Cuenta DIFEM",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cuenta_servicio_civil",
+          "rotulo": "Cuenta Servicio Civil",
+          "rotulo_fuente": "Cuenta Servicio Civil",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cuenta_emergencia_nacional",
+          "rotulo": "Cuenta Emergencia Nacional",
+          "rotulo_fuente": "Cuenta Emergencia Nacional",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_ctas_fondos_custodia_2",
+          "rotulo": "Ctas. Fondos en Custodia",
+          "rotulo_fuente": "Ctas. Fondos en Custodia",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_cta_difem_2",
+          "rotulo": "Cta. DIFEM",
+          "rotulo_fuente": "Cta. DIFEM",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_cta_servicio_civil_2",
+          "rotulo": "Cta. Servicio Civil",
+          "rotulo_fuente": "Cta. Servicio Civil",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_cta_emergencia_nacional_2",
+          "rotulo": "Cta. Emergencia Nacional",
+          "rotulo_fuente": "Cta. Emergencia Nacional",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_otras_cuentas_2",
+          "rotulo": "Otras Cuentas",
+          "rotulo_fuente": "Otras Cuentas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_dpf_2",
+          "rotulo": "Dpf",
+          "rotulo_fuente": "DPF",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_amortizacion_deuda_interna_2",
+          "rotulo": "Amortización Deuda Interna",
+          "rotulo_fuente": "Amortización Deuda Interna",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "titulos_valores_tgn",
+          "rotulo": "Títulos Valores del TGN",
+          "rotulo_fuente": "Títulos Valores del TGN",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "titulos_tesoro",
+          "rotulo": "Títulos del Tesoro",
+          "rotulo_fuente": "Títulos del Tesoro",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_letras_tesoro_2",
+          "rotulo": "Letras del Tesoro",
+          "rotulo_fuente": "Letras del Tesoro",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_emision_2",
+          "rotulo": "Emisión",
+          "rotulo_fuente": "Emisión",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_emision_afp_s",
+          "rotulo": "Emisión (AFP´s)",
+          "rotulo_fuente": "Emisión (AFP´s)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_redencion_2",
+          "rotulo": "Redención",
+          "rotulo_fuente": "Redención",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bonos_afp_s",
+          "rotulo": "Bonos (AFP's)",
+          "rotulo_fuente": "Bonos (AFP's)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_bonos_2",
+          "rotulo": "Bonos",
+          "rotulo_fuente": "Bonos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_emision_3",
+          "rotulo": "Emisión",
+          "rotulo_fuente": "Emisión",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_emision_afp_s_2",
+          "rotulo": "Emisión (AFP´s)",
+          "rotulo_fuente": "Emisión (AFP´s)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_redencion_3",
+          "rotulo": "Redención",
+          "rotulo_fuente": "Redención",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "credito_externo",
+          "rotulo": "Crédito Externo",
+          "rotulo_fuente": "Crédito Externo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "aporte_accionario",
+          "rotulo": "Aporte Accionario",
+          "rotulo_fuente": "Aporte Accionario",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "desembolsos",
+          "rotulo": "Desembolsos",
+          "rotulo_fuente": "Desembolsos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "desembolsos_externos",
+          "rotulo": "Desembolsos Externos",
+          "rotulo_fuente": "Desembolsos Externos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_totales_amortizacion_deuda_externa_2",
+          "rotulo": "Amortización Deuda Externa",
+          "rotulo_fuente": "Amortización Deuda Externa",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "saldo_inicial_rec_ordinarios_tgn",
+          "rotulo": "Saldo Inicial Rec. Ordinarios TGN",
+          "rotulo_fuente": "Saldo Inicial Rec. Ordinarios TGN",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "saldo_final_rec_ordinarios_tgn",
+          "rotulo": "Saldo Final Rec. Ordinarios TGN",
+          "rotulo_fuente": "Saldo Final Rec. Ordinarios TGN",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "amortizaciones",
+          "rotulo": "Amortizaciones",
+          "rotulo_fuente": "Amortizaciones",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "saldo_cta_1_178",
+          "rotulo": "Saldo de la Cta. 1-178",
+          "rotulo_fuente": "Saldo de la Cta. 1-178",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "saldo_inicial",
+          "rotulo": "Saldo Inicial",
+          "rotulo_fuente": "Saldo Inicial",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "saldo_final",
+          "rotulo": "Saldo Final",
+          "rotulo_fuente": "Saldo Final",
+          "tipo": "basica"
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "anual = t1 + t2 + t3 + t4",
+          "entre": "periodo",
+          "comprobada_en": 2048,
+          "no_cumple": [
+            {
+              "anio": 1992,
+              "variable": "caja_inicial_37_568_737_88",
+              "publicado": 0.0,
+              "calculado": 314.3,
+              "diferencia": -314.3
+            },
+            {
+              "anio": 1992,
+              "variable": "flotante_inicial_bs126_772_571_31",
+              "publicado": 0.0,
+              "calculado": 382.9,
+              "diferencia": -382.9
+            },
+            {
+              "anio": 1993,
+              "variable": "caja_siif_inic_bs46_700_000",
+              "publicado": 0.0,
+              "calculado": 290.6,
+              "diferencia": -290.6
+            },
+            {
+              "anio": 1993,
+              "variable": "flot_inic_bs185_883_004_18",
+              "publicado": 0.0,
+              "calculado": 668.0,
+              "diferencia": -668.0
+            },
+            {
+              "anio": 1994,
+              "variable": "caja_siif",
+              "publicado": 0.0,
+              "calculado": 390.5,
+              "diferencia": -390.5
+            },
+            {
+              "anio": 1994,
+              "variable": "flot_inic_bs185_883_004_18",
+              "publicado": 0.0,
+              "calculado": 519.0,
+              "diferencia": -519.0
+            },
+            {
+              "anio": 1995,
+              "variable": "saldo_final",
+              "publicado": 52.6,
+              "calculado": 78.5,
+              "diferencia": -25.9
+            },
+            {
+              "anio": 1995,
+              "variable": "saldo_inicial",
+              "publicado": 0.0,
+              "calculado": 26.0,
+              "diferencia": -26.0
+            },
+            {
+              "anio": 1996,
+              "variable": "saldo_final",
+              "publicado": 36.5,
+              "calculado": 82.9,
+              "diferencia": -46.4
+            },
+            {
+              "anio": 1996,
+              "variable": "saldo_inicial",
+              "publicado": 0.0,
+              "calculado": 99.0,
+              "diferencia": -99.0
+            },
+            {
+              "anio": 1997,
+              "variable": "saldo_final",
+              "publicado": 24.6,
+              "calculado": 69.5,
+              "diferencia": -44.9
+            },
+            {
+              "anio": 1997,
+              "variable": "saldo_inicial",
+              "publicado": 0.0,
+              "calculado": 81.4,
+              "diferencia": -81.4
+            },
+            {
+              "anio": 1998,
+              "variable": "saldo_final",
+              "publicado": 31.1,
+              "calculado": 142.4,
+              "diferencia": -111.3
+            },
+            {
+              "anio": 1998,
+              "variable": "saldo_inicial",
+              "publicado": 0.0,
+              "calculado": 135.9,
+              "diferencia": -135.9
+            },
+            {
+              "anio": 1999,
+              "variable": "saldo_final",
+              "publicado": 46.8,
+              "calculado": 159.4,
+              "diferencia": -112.6
+            },
+            {
+              "anio": 1999,
+              "variable": "saldo_inicial",
+              "publicado": 0.0,
+              "calculado": 143.7,
+              "diferencia": -143.7
+            },
+            {
+              "anio": 2000,
+              "variable": "saldo_final",
+              "publicado": 52.4,
+              "calculado": 150.3,
+              "diferencia": -97.9
+            },
+            {
+              "anio": 2000,
+              "variable": "saldo_inicial",
+              "publicado": 0.0,
+              "calculado": 144.7,
+              "diferencia": -144.7
+            },
+            {
+              "anio": 2001,
+              "variable": "saldo_final_rec_ordinarios_tgn",
+              "publicado": 12.6,
+              "calculado": 45.5,
+              "diferencia": -32.9
+            },
+            {
+              "anio": 2001,
+              "variable": "saldo_inicial_rec_ordinarios_tgn",
+              "publicado": 0.0,
+              "calculado": 85.3,
+              "diferencia": -85.3
+            },
+            {
+              "anio": 2002,
+              "variable": "saldo_final_rec_ordinarios_tgn",
+              "publicado": 31.8,
+              "calculado": 97.6,
+              "diferencia": -65.8
+            },
+            {
+              "anio": 2002,
+              "variable": "saldo_inicial_rec_ordinarios_tgn",
+              "publicado": 0.0,
+              "calculado": 78.4,
+              "diferencia": -78.4
+            }
+          ],
+          "texto": "Total del año = Primer trimestre + Segundo trimestre + Tercer trimestre + Cuarto trimestre"
+        }
+      ]
+    }
+  ]
+}

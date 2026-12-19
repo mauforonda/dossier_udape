@@ -1,0 +1,168 @@
+# Indicadores seleccionados para el seguimiento de los Objetivos de Desarrollo Sostenible (c03100201).
+# Revisado contra descarga/htm/c03100201.htm. Cada indicador publica línea base, dato actual y meta, con el
+# año de cada cifra en la fila de abajo. codigo/modelo.py (leer_metas) lee esa forma.
+
+metas:
+  desgloses:
+    'Papa': papa
+    'Maíz': maiz
+    'Quinua': quinua
+    'Trigo': trigo
+    'Haba': haba
+    'Cebolla': cebolla
+    'Tomate': tomate
+    'Banano': banano
+    'Mujer/hombre': mujer_hombre
+    'Rural/urbano': rural_urbano
+    'Hombre': hombre
+    'Mujer': mujer
+tablas:
+- nombre: indicadores
+  titulo: Indicadores de seguimiento de los Objetivos de Desarrollo Sostenible
+  descripcion: 'Indicadores seleccionados por Bolivia para seguir los Objetivos de Desarrollo Sostenible: línea base, dato más reciente y meta, cada uno con su año. Algunos indicadores tienen desgloses (cultivos, sexo, razones mujer/hombre y rural/urbano).'
+  anios: [2010, 2100]
+  dimensiones:
+    desglose:
+      total: Total
+      papa: Papa
+      maiz: Maíz
+      quinua: Quinua
+      trigo: Trigo
+      haba: Haba
+      cebolla: Cebolla
+      tomate: Tomate
+      banano: Banano
+      mujer_hombre: Razón mujer/hombre
+      rural_urbano: Razón rural/urbano
+      hombre: Hombre
+      mujer: Mujer
+  indicadores: [i001, i002, i003, i004, i005, i006, i007, i008, i009, i010, i011, i012, i013, i014, i015, i016, i017, i018, i019, i020, i021, i022, i023, i024, i025, i026, i027, i028, i029, i030, i031, i032, i033, i034, i035, i036, i037, i038, i039, i041, i042, i043, i044, i045, i046, i047, i048, i049, i050, i051, i052, i053, i054, i055, i056, i057, i058, i059, i060, i061, i062, i063, i064, i065, i066, i067, i068, i069, i070, i071, i072, i073, i074, i075, i076, i077, i078, i079, i080, i081, i082, i083, i084, i085, i086, i087, i088, i089, i090, i091, i092, i093, i094, i095, i096, i097, i098, i099, i100, i101, i102, i103, i104]
+  notas:
+    - De acuerdo al Informe de Seguimiento de la Educación en el Mundo 2016. La educación al servicio de los pueblos y el planeta, de UNESCO (2017), sugiere que cuando se efectúe el seguimiento de las competencias básicas de los adultos, se debe separar la aritmética elemental de la alfabetización. Información disponible 2016 y 2019.
+    - Información disponible recién a partir del 2019.
+    - 'La suscripción de instrumentos internacionales, puede referirse a la firma de: Acuerdos, Convenios, Notas Revérsales, Memorándums, Protocolos y Comunicados Conjuntos que son la materialización de la voluntad de ambos Estados por estrechar sus lazos a través de compromisos específicos que permiten ejecutar las acciones establecidas en la Agenda Bilateral y los objetivos comunes.'
+    - A marzo 2021
+  avisos:
+  - 'Cada indicador tiene su propia unidad, que va en su nombre. Las cifras de un mismo indicador son comparables entre sí; las de indicadores distintos, no.'
+  - 'El año de la meta es el que indica la hoja; si no indica ninguno, es 2030.'
+  - 'Dos celdas no son cifras y no están en el paquete: la meta del indicador 15 («<2,0») y la línea base del indicador 40 («Se encuentra en el documento»).'
+  filas:
+  - ['1. Proporción de la población que vive por debajo del umbral nacional de pobreza extrema', i001, '1. Proporción de la población que vive por debajo del umbral nacional de pobreza extrema', total]
+  - ['2. Proporción de la población que vive por debajo del umbral nacional de pobreza moderada', i002, '2. Proporción de la población que vive por debajo del umbral nacional de pobreza moderada', total]
+  - ['3. Porcentaje de niños menores de cinco años con desnutrición crónica', i003, '3. Porcentaje de niños menores de cinco años con desnutrición crónica', total]
+  - ['4. Porcentaje de niños menores de cinco años con desnutrición aguda', i004, '4. Porcentaje de niños menores de cinco años con desnutrición aguda', total]
+  - ['5. Rendimiento de los principales cultivos (kilogramos por hectárea):', i005, '5. Rendimiento de los principales cultivos (kilogramos por hectárea):', papa]
+  - ['5. Rendimiento de los principales cultivos (kilogramos por hectárea):', i005, null, maiz]
+  - ['5. Rendimiento de los principales cultivos (kilogramos por hectárea):', i005, null, quinua]
+  - ['5. Rendimiento de los principales cultivos (kilogramos por hectárea):', i005, null, trigo]
+  - ['5. Rendimiento de los principales cultivos (kilogramos por hectárea):', i005, null, haba]
+  - ['5. Rendimiento de los principales cultivos (kilogramos por hectárea):', i005, null, cebolla]
+  - ['5. Rendimiento de los principales cultivos (kilogramos por hectárea):', i005, null, tomate]
+  - ['5. Rendimiento de los principales cultivos (kilogramos por hectárea):', i005, null, banano]
+  - ['6. Superficie cultivada (millones de hectáreas)', i006, '6. Superficie cultivada (millones de hectáreas)', total]
+  - ['7. Producción agrícola (millones de toneladas métricas)', i007, '7. Producción agrícola (millones de toneladas métricas)', total]
+  - ['8. Cantidad total de accesiones caracterizadas fenotípicamente (miles de accesiones)', i008, '8. Cantidad total de accesiones caracterizadas fenotípicamente (miles de accesiones)', total]
+  - ['9. Porcentaje de partos atendidos por personal calificado', i009, '9. Porcentaje de partos atendidos por personal calificado', total]
+  - ['10. Tasa de Mortalidad de la Niñez (Por 1.000 nacidos vivos)', i010, '10. Tasa de Mortalidad de la Niñez (Por 1.000 nacidos vivos)', total]
+  - ['11. Tasa de Mortalidad Infantil (Por 1.000 nacidos vivos)', i011, '11. Tasa de Mortalidad Infantil (Por 1.000 nacidos vivos)', total]
+  - ['12. Tasa de Mortalidad Neonatal (Por 1.000 nacidos vivos)', i012, '12. Tasa de Mortalidad Neonatal (Por 1.000 nacidos vivos)', total]
+  - ['13. Incidencia de VIH/SIDA (Por mil habitantes)', i013, '13. Incidencia de VIH/SIDA (Por mil habitantes)', total]
+  - ['14. Tasa de Incidencia de Tuberculosis (Por 100.000 habitantes)', i014, '14. Tasa de Incidencia de Tuberculosis (Por 100.000 habitantes)', total]
+  - ['15. Índice Parasitario Anual (IPA) (Por 1.000 habitantes)', i015, '15. Índice Parasitario Anual (IPA) (Por 1.000 habitantes)', total]
+  - ['16. Prevalencia de consumo de alcohol de la población en general (Porcentaje)', i016, '16. Prevalencia de consumo de alcohol de la población en general (Porcentaje)', total]
+  - ['17. Porcentaje de mujeres de 15 a 49 años que usan algún método anticonceptivo moderno', i017, '17. Porcentaje de mujeres de 15 a 49 años que usan algún método anticonceptivo moderno', total]
+  - ['18. Tasa de Fecundidad de Adolescentes (Nacimientos por 1.000 mujeres)', i018, '18. Tasa de Fecundidad de Adolescentes (Nacimientos por 1.000 mujeres)', total]
+  - ['19. Tasa de embarazo en adolescentes (En Porcentaje)', i019, '19. Tasa de embarazo en adolescentes (En Porcentaje)', total]
+  - ['20. Densidad de recursos humanos en salud por cada 10.000 habitantes', i020, '20. Densidad de recursos humanos en salud por cada 10.000 habitantes', total]
+  - ['21. Tasa de asistencia de educación regular de 4 a 17 años', i021, '21. Tasa de asistencia de educación regular de 4 a 17 años', total]
+  - ['22. Tasa de abandono escolar de 4 a 17 años', i022, '22. Tasa de abandono escolar de 4 a 17 años', total]
+  - ['23. Tasa de abandono del nivel inicial', i023, '23. Tasa de abandono del nivel inicial', total]
+  - ['24. Tasa de participación en la enseñanza organizada (un año antes de la edad oficial de ingreso en la enseñanza primaria)', i024, '24. Tasa de participación en la enseñanza organizada (un año antes de la edad oficial de ingreso en la enseñanza primaria)', total]
+  - ['25. Tasa de matriculación en la educación superior, población de 19 a 23 años', i025, '25. Tasa de matriculación en la educación superior, población de 19 a 23 años', total]
+  - ['26. Proporción de la población de 19 a 23 años con más de 12 años de estudio', i026, '26. Proporción de la población de 19 a 23 años con más de 12 años de estudio', total]
+  - ['27. Personas matriculadas con 15 o más años de edad en educación alternativa técnica', i027, '27. Personas matriculadas con 15 o más años de edad en educación alternativa técnica', total]
+  - ['28. Porcentaje de la población joven y adulta que utiliza teléfono celular', i028, '28. Porcentaje de la población joven y adulta que utiliza teléfono celular', total]
+  - ['29. Porcentaje de la población joven y adulta que utiliza computadora', i029, '29. Porcentaje de la población joven y adulta que utiliza computadora', total]
+  - ['30. Porcentaje de la población joven y adulta que utiliza internet', i030, '30. Porcentaje de la población joven y adulta que utiliza internet', total]
+  - ['31. Ratios en la tasa de asistencia de 4 a 17 años de edad', i031, '31. Ratios en la tasa de asistencia de 4 a 17 años de edad', total]
+  - ['31. Ratios en la tasa de asistencia de 4 a 17 años de edad', i031, null, mujer_hombre]
+  - ['31. Ratios en la tasa de asistencia de 4 a 17 años de edad', i031, null, rural_urbano]
+  - ['32. Ratios en la tasa de abandono de la población de 4 - 17 años de edad', i032, '32. Ratios en la tasa de abandono de la población de 4 - 17 años de edad', total]
+  - ['32. Ratios en la tasa de abandono de la población de 4 - 17 años de edad', i032, null, mujer_hombre]
+  - ['32. Ratios en la tasa de abandono de la población de 4 - 17 años de edad', i032, null, rural_urbano]
+  - ['33. Ratios en la tasa de abandono de nivel inicial', i033, '33. Ratios en la tasa de abandono de nivel inicial', total]
+  - ['33. Ratios en la tasa de abandono de nivel inicial', i033, null, mujer_hombre]
+  - ['33. Ratios en la tasa de abandono de nivel inicial', i033, null, rural_urbano]
+  - ['34. Ratios en la población matriculada en educación superior, de 19 a 23 años', i034, '34. Ratios en la población matriculada en educación superior, de 19 a 23 años', total]
+  - ['34. Ratios en la población matriculada en educación superior, de 19 a 23 años', i034, null, mujer_hombre]
+  - ['34. Ratios en la población matriculada en educación superior, de 19 a 23 años', i034, null, rural_urbano]
+  - ['35. Tasa de alfabetismo de 15 a 24 años', i035, '35. Tasa de alfabetismo de 15 a 24 años', total]
+  - ['36. Porcentaje de jóvenes de 15 a 24 años con nociones elementales de aritmética*', i036, '36. Porcentaje de jóvenes de 15 a 24 años con nociones elementales de aritmética*', total]
+  - ['37. Personas jóvenes y adultas que concluyen el programa post-alfabetización', i037, '37. Personas jóvenes y adultas que concluyen el programa post-alfabetización', total]
+  - ['38. Porcentaje de docentes con formación Post-Gradual', i038, '38. Porcentaje de docentes con formación Post-Gradual', total]
+  - ['39. Porcentaje de maestros de secundaria con formación para el bachillerato técnico humanístico', i039, '39. Porcentaje de maestros de secundaria con formación para el bachillerato técnico humanístico', total]
+  - ['41. Porcentaje de mujeres casadas o en unión libre que han vivido o viven en situaciones de violencia en su relación de pareja', i041, '41. Porcentaje de mujeres casadas o en unión libre que han vivido o viven en situaciones de violencia en su relación de pareja', total]
+  - ['42. Porcentaje de mujeres de 15 años o más de edad que ha vivido algún tipo de violencia en el ámbito social', i042, '42. Porcentaje de mujeres de 15 años o más de edad que ha vivido algún tipo de violencia en el ámbito social', total]
+  - ['43. Porcentaje de mujeres de 15 años o más de edad que ha vivido algún tipo de violencia en el ámbito educativo', i043, '43. Porcentaje de mujeres de 15 años o más de edad que ha vivido algún tipo de violencia en el ámbito educativo', total]
+  - ['44. Porcentaje de mujeres de 15 años o más de edad que ha vivido algún tipo de violencia en el ámbito laboral', i044, '44. Porcentaje de mujeres de 15 años o más de edad que ha vivido algún tipo de violencia en el ámbito laboral', total]
+  - ['45. Número de delitos relacionados con la violencia hacia las mujeres', i045, '45. Número de delitos relacionados con la violencia hacia las mujeres', total]
+  - ['46. Número de delitos relacionados con feminicidio', i046, '46. Número de delitos relacionados con feminicidio', total]
+  - ['47. Porcentaje de mujeres electas a la Asamblea Legislativa Plurinacional (ALP)', i047, '47. Porcentaje de mujeres electas a la Asamblea Legislativa Plurinacional (ALP)', total]
+  - ['48. Porcentaje de autoridades del Órgano Judicial que son mujeres', i048, '48. Porcentaje de autoridades del Órgano Judicial que son mujeres', total]
+  - ['49. Proporción de mujeres en cargos directivos', i049, '49. Proporción de mujeres en cargos directivos', total]
+  - ['50. Proporción de mujeres propietarias de la tierra (En porcentaje)', i050, '50. Proporción de mujeres propietarias de la tierra (En porcentaje)', total]
+  - ['51. Porcentaje de población con acceso a fuentes mejoradas de agua', i051, '51. Porcentaje de población con acceso a fuentes mejoradas de agua', total]
+  - ['52. Porcentaje de población con acceso a saneamiento básico', i052, '52. Porcentaje de población con acceso a saneamiento básico', total]
+  - ['53. Porcentaje de puntos de monitoreo con calidad hídrica buena', i053, '53. Porcentaje de puntos de monitoreo con calidad hídrica buena', total]
+  - ['54. Cobertura del servicio básico de electricidad', i054, '54. Cobertura del servicio básico de electricidad', total]
+  - ['55. Porcentaje de potencia instalada con hidroeléctricas', i055, '55. Porcentaje de potencia instalada con hidroeléctricas', total]
+  - ['56. Porcentaje de potencia instalada con energías alternativas', i056, '56. Porcentaje de potencia instalada con energías alternativas', total]
+  - ['57. Potencia instalada en el Sistema Interconectado Nacional (SIN)', i057, '57. Potencia instalada en el Sistema Interconectado Nacional (SIN)', total]
+  - ['58. Líneas de transmisión extendidas', i058, '58. Líneas de transmisión extendidas', total]
+  - ['59. Tasa de crecimiento del PIB Real per cápita (En porcentaje)', i059, '59. Tasa de crecimiento del PIB Real per cápita (En porcentaje)', total]
+  - ['60. Tasa de crecimiento anual de PIB real por persona ocupada', i060, '60. Tasa de crecimiento anual de PIB real por persona ocupada', total]
+  - ['61. Proporción de empleo informal en el empleo total', i061, '61. Proporción de empleo informal en el empleo total', total]
+  - ['62. Ingreso medio por hora de empleadas y empleados (Bs/Hora)', i062, '62. Ingreso medio por hora de empleadas y empleados (Bs/Hora)', hombre]
+  - ['62. Ingreso medio por hora de empleadas y empleados (Bs/Hora)', i062, null, mujer]
+  - ['63. Tasa de desocupación (En porcentaje)', i063, '63. Tasa de desocupación (En porcentaje)', total]
+  - ['64. Proporción de jóvenes (entre 15 y 24 años) que no cursan estudios, no están empleados ni reciben capacitación', i064, '64. Proporción de jóvenes (entre 15 y 24 años) que no cursan estudios, no están empleados ni reciben capacitación', total]
+  - ['65. Proporción de niños entre 5 y 17 años que realizan trabajo infantil.', i065, '65. Proporción de niños entre 5 y 17 años que realizan trabajo infantil.', total]
+  - ['66. Porcentaje de municipios con atención de servicios financieros', i066, '66. Porcentaje de municipios con atención de servicios financieros', total]
+  - ['67. Kilómetros de carreteras y puentes construidos vinculados a la Red Vial Fundamental', i067, '67. Kilómetros de carreteras y puentes construidos vinculados a la Red Vial Fundamental', total]
+  - ['68. Producto Interno Bruto – PIB del sector agropecuario y agroindustrial (En millones de dólares)', i068, '68. Producto Interno Bruto – PIB del sector agropecuario y agroindustrial (En millones de dólares)', total]
+  - ['69. Porcentaje de participación de la industria manufacturera en el PIB', i069, '69. Porcentaje de participación de la industria manufacturera en el PIB', total]
+  - ['70. Valor Bruto de Producción de las MyPES de la Industria Manufacturera (En millones de dólares)', i070, '70. Valor Bruto de Producción de las MyPES de la Industria Manufacturera (En millones de dólares)', total]
+  - ['71. Número de Pequeñas y Medianas Empresas (PyMEs) que acceden a financiamiento', i071, '71. Número de Pequeñas y Medianas Empresas (PyMEs) que acceden a financiamiento', total]
+  - ['72. Número de Micro y Pequeñas Empresas (MyPEs) que acceden a financiamiento', i072, '72. Número de Micro y Pequeñas Empresas (MyPEs) que acceden a financiamiento', total]
+  - ['73. Cumplimiento al nivel mínimo de Cartera Banco PYME (En porcentaje)', i073, '73. Cumplimiento al nivel mínimo de Cartera Banco PYME (En porcentaje)', total]
+  - ['74. Porcentaje de localidades con población mayor a 50 habitantes, con servicio de comunicación telefónica', i074, '74. Porcentaje de localidades con población mayor a 50 habitantes, con servicio de comunicación telefónica', total]
+  - ['75. Porcentaje de localidades con población mayor a 50 habitantes, con servicio de Internet', i075, '75. Porcentaje de localidades con población mayor a 50 habitantes, con servicio de Internet', total]
+  - ['76. Tasa de crecimiento de gastos o ingresos per cápita entre el 40 por ciento más bajo de la población y el total de la población', i076, '76. Tasa de crecimiento de gastos o ingresos per cápita entre el 40 por ciento más bajo de la población y el total de la población', total]
+  - ['77. Coeficiente de Gini', i077, '77. Coeficiente de Gini', total]
+  - ['78. Porcentaje de población en estrato de ingresos medios', i078, '78. Porcentaje de población en estrato de ingresos medios', total]
+  - ['79. Coeficiente de Adecuación Patrimonial (CAP) (En porcentaje)', i079, '79. Coeficiente de Adecuación Patrimonial (CAP) (En porcentaje)', total]
+  - ['80. Índice de Mora del Sistema de Intermediación Financiera (En porcentaje)', i080, '80. Índice de Mora del Sistema de Intermediación Financiera (En porcentaje)', total]
+  - ['81. Déficit habitacional', i081, '81. Déficit habitacional', total]
+  - ['82. Porcentaje de hogares con vivienda propia', i082, '82. Porcentaje de hogares con vivienda propia', total]
+  - ['83. Porcentaje de hogares con viviendas inadecuadas', i083, '83. Porcentaje de hogares con viviendas inadecuadas', total]
+  - ['84. Población primaria afectada debido a desastres por cada 100.000 personas de la población total', i084, '84. Población primaria afectada debido a desastres por cada 100.000 personas de la población total', total]
+  - ['85. Pérdidas económicas por daños y pérdidas atribuidos a desastres en relación al PIB (En porcentaje)', i085, '85. Pérdidas económicas por daños y pérdidas atribuidos a desastres en relación al PIB (En porcentaje)', total]
+  - ['86. Porcentaje de municipios de la Red MoniCA que no superan el Índice de Contaminación Atmosférica (ICA) = 300 Riesgo Muy Alto', i086, '86. Porcentaje de municipios de la Red MoniCA que no superan el Índice de Contaminación Atmosférica (ICA) = 300 Riesgo Muy Alto', total]
+  - ['87. Ratio de deforestación ilegal respecto a la deforestación total (En porcentaje)', i087, '87. Ratio de deforestación ilegal respecto a la deforestación total (En porcentaje)', total]
+  - ['88. Superficie forestada y reforestada (Ha)', i088, '88. Superficie forestada y reforestada (Ha)', total]
+  - ['89. Tasa de prevalencia delictiva (En porcentaje)', i089, '89. Tasa de prevalencia delictiva (En porcentaje)', total]
+  - ['90. Percepción de inseguridad (En porcentaje)', i090, '90. Percepción de inseguridad (En porcentaje)', total]
+  - ['91. Tasa de denuncias por delitos de violencia familiar y doméstica (Por cada 100.000 habitantes)', i091, '91. Tasa de denuncias por delitos de violencia familiar y doméstica (Por cada 100.000 habitantes)', total]
+  - ['92. Tasa de denuncias de trata de personas (Por cada 100.000 personas)', i092, '92. Tasa de denuncias de trata de personas (Por cada 100.000 personas)', total]
+  - ['93. Tasa de denuncia de tráfico de personas y delitos conexos (Por cada 100.000 personas)', i093, '93. Tasa de denuncia de tráfico de personas y delitos conexos (Por cada 100.000 personas)', total]
+  - ['94. Tasa de denuncias de violación a infante, niña, niño o adolescente (Por cada 100.000 personas)', i094, '94. Tasa de denuncias de violación a infante, niña, niño o adolescente (Por cada 100.000 personas)', total]
+  - ['95. Porcentaje de causas resueltas', i095, '95. Porcentaje de causas resueltas', total]
+  - ['96. Porcentaje de privados de libertad con sentencia ejecutoriada', i096, '96. Porcentaje de privados de libertad con sentencia ejecutoriada', total]
+  - ['97. Cantidad de entidades públicas que rinden cuentas', i097, '97. Cantidad de entidades públicas que rinden cuentas', total]
+  - ['98. Ingresos totales del Gobierno General como proporción del PIB', i098, '98. Ingresos totales del Gobierno General como proporción del PIB', total]
+  - ['99. Proporción del presupuesto nacional financiado por impuestos internos', i099, '99. Proporción del presupuesto nacional financiado por impuestos internos', total]
+  - ['100. Inversión extranjera directa en proporción al PIB', i100, '100. Inversión extranjera directa en proporción al PIB', total]
+  - ['101. Volumen de remesas en proporción al PIB', i101, '101. Volumen de remesas en proporción al PIB', total]
+  - ['102. Servicio de la deuda externa pública en proporción a las exportaciones de bienes y servicios', i102, '102. Servicio de la deuda externa pública en proporción a las exportaciones de bienes y servicios', total]
+  - ['103. Número de instrumentos internacionales***, bilaterales, suscritos en materia de ciencia y tecnología.', i103, '103. Número de instrumentos internacionales***, bilaterales, suscritos en materia de ciencia y tecnología.', total]
+  - ['104. Número de programas de asistencia técnica ejecutados en el marco de la cooperación Sur – Sur.', i104, '104. Número de programas de asistencia técnica ejecutados en el marco de la cooperación Sur – Sur.', total]

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "beneficiarios_bono_contra_hambre_grupos_edad_departamento",
+  "title": "Beneficiarios del bono contra el hambre por grupos de edad, según departamento",
+  "description": "Beneficiarios del bono contra el hambre por grupos de edad, según departamento. Desagregado por `departamento`, `medida`.",
+  "keywords": [
+    "social",
+    "proteccion_social",
+    "indicadores_de_proteccion_social"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03070109.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03070109",
+    "area": "social",
+    "subarea": "proteccion_social",
+    "actividad": "INDICADORES DE PROTECCIÓN SOCIAL",
+    "titulo_fuente": "BENEFICIARIOS DEL BONO CONTRA EL HAMBRE POR GRUPOS DE EDAD, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(Acumulado) (2020 - 2021)",
+    "actualizado_en_fuente": "2024-10-30",
+    "descargado": "2026-11-29T18:49:02Z",
+    "sha256_htm": "7321a4e91f1b5d5439a9165f5769eedb9b3b32969b52fe8312070fe77d640c8c"
+  },
+  "x-territorio": "departamento",
+  "x-filas": 90,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `periodo`, `departamento`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas de total de la fuente que coinciden con la suma de los departamentos se retiraron: obtenga el total sumando."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total» (Beni)",
+      "sql": "select periodo, valor\nfrom 'datos/social/proteccion_social/beneficiarios_bono_contra_hambre_grupos_edad_departamento/datos.parquet'\nwhere departamento = 'Beni'\n  and medida = 'Total'\n  and es_agregado = true\norder by periodo;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en periodo 2020-2021",
+      "sql": "select departamento, valor\nfrom 'datos/social/proteccion_social/beneficiarios_bono_contra_hambre_grupos_edad_departamento/datos.parquet'\nwhere medida = 'Total'\n  and departamento is not null\n  and periodo = '2020-2021'\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Gestora Pública de la Seguridad Social de Largo Plazo (GESTORA)."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2134,
+      "hash": "sha256:9887e341f8611c0676a3ff41db9e96cd8c0fb97fb48e092a8a2b60422ddc9bc2",
+      "schema": {
+        "fields": [
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.",
+            "categories": [
+              "2020-2021"
+            ]
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "18 a 19 años",
+              "20 a 24 años",
+              "25 a 29 años",
+              "30 a 34 años",
+              "35 a 39 años",
+              "40 a 44 años",
+              "45 a 49 años",
+              "50 a 54 años",
+              "50 a 59 años",
+              "Total"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

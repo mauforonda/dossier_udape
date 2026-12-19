@@ -1,0 +1,173 @@
+# Deuda pública externa de mediano y largo plazo según acreedor (c01020401). Un bloque por año; las
+# columnas son los movimientos del año. Revisado contra descarga/htm/c01020401.htm.
+
+columnas:
+  tipo: posiciones
+  nombre: concepto
+  encabezado: ACREEDOR
+  posiciones:
+    1: saldo_inicial
+    2: desembolsos_efectivos
+    3: desembolsos_reprogramacion
+    4: amortizaciones_pagadas
+    5: amortizaciones_reprogramadas
+    6: intereses_comisiones
+    7: variaciones_cambiarias
+    8: saldo_final
+  etiquetas:
+    saldo_inicial: Saldo adeudado al inicio del año
+    desembolsos_efectivos: Desembolsos efectivos
+    desembolsos_reprogramacion: Desembolsos por reprogramación
+    amortizaciones_pagadas: Amortizaciones pagadas
+    amortizaciones_reprogramadas: Amortizaciones reprogramadas o condonadas
+    intereses_comisiones: Intereses y comisiones pagados
+    variaciones_cambiarias: Variaciones cambiarias
+    saldo_final: Saldo adeudado al final del año
+tablas:
+- nombre: deuda
+  titulo: Deuda pública externa de mediano y largo plazo por acreedor
+  descripcion: 'Saldo de la deuda pública externa por acreedor y sus movimientos en el año, en millones de dólares: desembolsos, amortizaciones, intereses y variaciones cambiarias. La lista de acreedores
+    cambia de un año a otro. Desde 2009 los préstamos se agrupan bajo «Préstamos» y aparecen los títulos de deuda.'
+  anios:
+  - 1996
+  - 2100
+  orden_libre: true
+  notas:
+  - 'De acuerdo al Quinto Manual de Balanza de Pagos no incluye: i) Asignaciones DEG otorgadas por el FMI, ii) Asignaciones de Pesos Andinos (FLAR), iii) Depósitos de organismos internacionales que mantienen
+    en el BCB.'
+  - 'De acuerdo al Quinto Manual de Balanza de Pagos no incluye: i) Asignaciones DEG otorgadas por el FMI, ii) Asignaciones de Sucres o Pesos Andinos (FLAR), iii) Depósitos de organismos internacionales
+    que mantienen en el BCB.'
+  - El registro de la Deuda Pública Externa de Mediano y Largo Plazo se realiza en el marco de la implementación del Sexto Manual de Balanza de Pagos (MBP6)
+  - Los desembolsos y servicio corresponden al manejo de pasivos por la emisión de bonos soberanos de marzo de 2022.
+  - La información de amortización para moneda y depósitos no corresponde a pagos en efectivo sino a un ajuste por diferencia de saldo.
+  - Corresponde a préstamos, emisión de títulos u otros instrumentos de financiamiento, que por su naturaleza fueron aprobados por la Asamblea Legislativa Plurinacional conforme a la Constitución Política
+    del Estado.
+  filas:
+  - - 1. PRÉSTAMOS
+    - prestamos
+    - Préstamos
+  - - FMI
+    - fmi
+    - Fondo Monetario Internacional (FMI)
+  - - MULTILATERAL
+    - multilateral
+    - Acreedores multilaterales
+  - - BID
+    - bid
+    - Banco Interamericano de Desarrollo (BID)
+  - - BIRF
+    - birf
+    - Banco Internacional de Reconstrucción y Fomento (BIRF)
+  - - CAF
+    - caf
+    - Corporación Andina de Fomento (CAF)
+  - - FIDA
+    - fida
+    - Fondo Internacional de Desarrollo Agrícola (FIDA)
+  - - FND
+    - fnd
+    - Fondo Nórdico de Desarrollo (FND)
+  - - FONPLATA
+    - fonplata
+    - FONPLATA
+  - - IDA
+    - ida
+    - Asociación Internacional de Fomento (IDA)
+  - - OPEP
+    - opep
+    - Fondo OPEP
+  - - BIAPE
+    - biape
+    - BIAPE
+  - - BEI
+    - bei
+    - Banco Europeo de Inversiones (BEI)
+  - - BANCO MUNDIAL
+    - banco_mundial
+    - Banco Mundial
+  - - BILATERAL
+    - bilateral
+    - Acreedores bilaterales
+  - - Alemania
+    - alemania
+    - Alemania
+  - - Austria
+    - austria
+    - Austria
+  - - Bélgica
+    - belgica
+    - Bélgica
+  - - Brasil
+    - brasil
+    - Brasil
+  - - Canadá
+    - canada
+    - Canadá
+  - - Dinamarca
+    - dinamarca
+    - Dinamarca
+  - - España
+    - espana
+    - España
+  - - Estados Unidos
+    - estados_unidos
+    - Estados Unidos
+  - - Francia
+    - francia
+    - Francia
+  - - Gran Bretaña
+    - gran_bretana
+    - Gran Bretaña
+  - - Holanda
+    - holanda
+    - Holanda
+  - - Italia
+    - italia
+    - Italia
+  - - Japón
+    - japon
+    - Japón
+  - - Suecia
+    - suecia
+    - Suecia
+  - - Venezuela
+    - venezuela
+    - Venezuela
+  - - Argentina
+    - argentina
+    - Argentina
+  - - Rep. Corea | Corea del Sur
+    - corea_sur
+    - Corea del Sur
+  - - Rep. Popular de China
+    - china
+    - China
+  - - Rep. de China (Taiwan)
+    - taiwan
+    - Taiwán
+  - - Otros
+    - bilateral_otros
+    - Otros acreedores bilaterales
+  - - PRIVADOS
+    - privados
+    - Acreedores privados
+  - - 2. TÍTULOS DE DEUDA
+    - titulos_deuda
+    - Títulos de deuda
+  - - 3. FMI (Asignaciones)
+    - fmi_asignaciones
+    - Asignaciones del FMI
+  - - 4. MONEDA Y DEPÓSITOS
+    - moneda_depositos
+    - Moneda y depósitos
+  - - TOTAL
+    - total
+    - Deuda pública externa de mediano y largo plazo
+  identidades:
+  - formula: saldo_final = saldo_inicial + desembolsos_efectivos + desembolsos_reprogramacion - amortizaciones_pagadas - amortizaciones_reprogramadas + variaciones_cambiarias
+    entre: concepto
+  - multilateral = bid + birf + caf + fida + fnd + fonplata + ida + opep + biape + bei + banco_mundial
+  - bilateral = alemania + austria + belgica + brasil + canada + dinamarca + espana + estados_unidos + francia + gran_bretana + holanda + italia + japon + suecia + venezuela + argentina + corea_sur + china
+    + taiwan + bilateral_otros
+  - prestamos = multilateral + bilateral + privados
+  - total = fmi + multilateral + bilateral + privados + titulos_deuda + fmi_asignaciones + moneda_depositos

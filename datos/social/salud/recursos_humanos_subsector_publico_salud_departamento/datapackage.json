@@ -1,0 +1,167 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "recursos_humanos_subsector_publico_salud_departamento",
+  "title": "Recursos humanos del subsector público de salud, según departamento",
+  "description": "Datos anuales de 2011 a 2022. Desagregado por `departamento`, `medida`.",
+  "keywords": [
+    "social",
+    "salud",
+    "infraestructura_y_recursos_humanos"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03040103.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03040103",
+    "area": "social",
+    "subarea": "salud",
+    "actividad": "INFRAESTRUCTURA Y RECURSOS HUMANOS",
+    "titulo_fuente": "RECURSOS HUMANOS DEL SUBSECTOR PÚBLICO DE SALUD, SEGÚN DEPARTAMENTO",
+    "detalle_fuente": "(2011-2022)",
+    "actualizado_en_fuente": "2024-10-30",
+    "descargado": "2026-11-29T18:48:54Z",
+    "sha256_htm": "f6f2e95311df0263218dfcd478a23a5e9ed486ec8aca4dfa3e79f60320f2a576"
+  },
+  "x-periodo": {
+    "inicio": 2011,
+    "fin": 2022,
+    "frecuencia": "anual",
+    "anios_sin_datos": [
+      2012,
+      2013,
+      2014,
+      2018
+    ],
+    "anios_preliminares": [
+      2020,
+      2021,
+      2022
+    ]
+  },
+  "x-territorio": "departamento",
+  "x-filas": 872,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas con `departamento` nulo son del ámbito nacional (total o promedio publicado por la fuente); no las sume con las de los departamentos."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total» (Beni)",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/social/salud/recursos_humanos_subsector_publico_salud_departamento/datos.parquet'\nwhere departamento = 'Beni'\n  and medida = 'Total'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2022",
+      "sql": "select departamento, valor\nfrom 'datos/social/salud/recursos_humanos_subsector_publico_salud_departamento/datos.parquet'\nwhere medida = 'Total'\n  and departamento is not null\n  and anio = 2022\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Salud y Deportes (MSyD)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "; En el año 2015 la información presentada a nivel nacional contempla 162 personas sin información que no fueron asignados a las categorías correspondientes, por lo que no se toma en cuenta este monto en los Totales.",
+      "marca_filas": true
+    },
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "En los años 2011 y 2015 la información distinguía entre médico especialista y médico general, a partir del año 2016 no se realiza esta distinción.",
+    "No se cuenta con información para el año 2018, toda vez que los establecimientos de salud del subsector público no reportaron información al nuevo sistema de Registro Único de Establecimientos de Salud.",
+    "La gestión 2023 presenta un rezago mayor a 6 meses en la recolección y consolidación de la información."
+  ],
+  "x-advertencias": [
+    "Algunos totales nacionales no coinciden con la suma de los departamentos; esos se conservan como filas con `departamento` nulo."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 5025,
+      "hash": "sha256:030cb4aadb809342e8e51f844955bb1f662eca0c102ee9557ebaddb782465fad",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "Auxiliar en Enfermería",
+              "Lic. en Enfermería",
+              "Medico",
+              "Odontólogo",
+              "Otro Auxiliar En Salud",
+              "Otro Profesional en Salud",
+              "Personal Administrativo",
+              "Personal De Servicio",
+              "Otro Auxiliar de Servicio",
+              "Técnico en Salud",
+              "Prestadores de Servicios de Medicina Tradicional",
+              "Total"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "guion",
+              "no aplica"
+            ]
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,525 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "recaudaciones_tributarias_actividad_economica_tipo_impuesto",
+  "title": "Recaudaciones tributarias por actividad económica y tipo de impuesto",
+  "description": "Datos de 2006 a 2025, en miles de bolivianos. Cuadro contable en una tabla, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "fiscal",
+    "recaudaciones_renta_interna"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01030406.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01030406",
+    "area": "macroeconomico",
+    "subarea": "fiscal",
+    "actividad": "RECAUDACIONES RENTA INTERNA",
+    "titulo_fuente": "RECAUDACIONES TRIBUTARIAS POR ACTIVIDAD ECONÓMICA Y TIPO DE IMPUESTO",
+    "detalle_fuente": "(En miles de bolivianos) (2006 - 2025)",
+    "actualizado_en_fuente": "2026-10-23",
+    "descargado": "2026-11-29T18:48:00Z",
+    "sha256_htm": "8ecad47b0b95d2901a05ce8991550710fc423a2063658ba415f30edffbc98f3a"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En miles de bolivianos"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Elaborado por UDAPE con datos del Servicio de Impuestos Nacionales (SIN).",
+    "Fuente: Elaborado por UDAPE con datos del Ministerio de Economía y Finanzas Públicas (MEFP)."
+  ],
+  "x-notas-generales": [
+    "Nota: La clasificación por Actividad Económica no es comparable con la Clasificación Internacional Industrial Uniforme (CIIU)."
+  ],
+  "x-modelo": "codigo/modelos/c01030406.yaml",
+  "x-periodo": {
+    "inicio": 2006,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-filas": 8185,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-advertencias": [
+    "En «Recaudaciones tributarias por actividad económica y tipo de impuesto»: Hasta 2020 las columnas de IVA, ICE e IEHD son del mercado interno y los tributos de importación van en su propia columna. Desde 2021 no hay esa columna: los tributos aduaneros son una fila, repartida entre los impuestos.",
+    "En «Recaudaciones tributarias por actividad económica y tipo de impuesto»: En 2011 la fuente no publica la columna del total.",
+    "En «Recaudaciones tributarias por actividad económica y tipo de impuesto», la relación Recaudación total = Recaudación en efectivo del mercado interno + Tributos aduaneros en efectivo + Recaudación en valores + Programa transitorio no se cumple en 2008 y 2020. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Recaudaciones tributarias por actividad económica y tipo de impuesto», la relación Total = Impuesto al Valor Agregado (IVA) + Impuesto a los Consumos Específicos (ICE) + Impuesto a las Transacciones (IT) + Régimen Complementario al IVA (RC-IVA) + Impuesto sobre las Utilidades de las Empresas (IUE) + Impuesto a las Transacciones Financieras (ITF) + Impuesto a la Venta de Moneda Extranjera (IVME) + Impuesto Especial a los Hidrocarburos y sus Derivados (IEHD) + Impuesto Directo a los Hidrocarburos (IDH) + Impuesto a los Juegos y a la Participación en Juegos (IJ/IPJ) + Otros impuestos + Tributos de importación o aduaneros + Programa transitorio no se cumple en 2008 y 2020. Es una diferencia de la fuente; el paquete conserva los valores publicados."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Productos agrícolas no industriales» en la tabla «Recaudaciones tributarias por actividad económica y tipo de impuesto»",
+      "sql": "select anio, impuesto, valor, preliminar\nfrom 'datos/macroeconomico/fiscal/recaudaciones_tributarias_actividad_economica_tipo_impuesto/recaudaciones.parquet'\nwhere variable = 'agricolas_no_industriales'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Recaudación en efectivo del mercado interno = Productos agrícolas no industriales + Productos agrícolas industriales + Productos pecuarios + Silvicultura caza y pesca + Petróleo crudo y gas natural + Minerales metálicos y no metálicos + Carnes frescas elaboradas + Productos lácteos + Productos de molinería y panadería + Azúcar y confitería + Productos alimenticios diversos + Bebidas + Tabaco elaborado + Textiles, prendas de vestir y productos del cuero + Madera y productos de madera + Papel y productos de papel + Substancias y productos químicos + Productos de refinación del petróleo + Productos de minerales no metálicos + Productos básicos de metales + Productos metálicos, maquinaria y equipo + Productos manufacturados diversos + Electricidad, gas y agua + Construcción y obras públicas + Comercio + Transporte y almacenamiento + Comunicaciones + Servicios financieros + Servicios a las empresas + Servicios comunales, sociales y personales + Restaurantes y hoteles + Servicios de la administración pública",
+      "sql": "with t as (\n  pivot (select anio, impuesto, variable, valor\n         from 'datos/macroeconomico/fiscal/recaudaciones_tributarias_actividad_economica_tipo_impuesto/recaudaciones.parquet')\n  on variable using first(valor)\n)\nselect anio, impuesto, efectivo_mercado_interno as publicado, agricolas_no_industriales + agricolas_industriales + pecuarios + silvicultura_caza_pesca + petroleo_gas + minerales + carnes + lacteos + molineria_panaderia + azucar_confiteria + alimenticios_diversos + bebidas + tabaco + textiles_cuero + madera + papel + quimicos + refinacion_petroleo + minerales_no_metalicos + metales_basicos + metalicos_maquinaria + manufacturados_diversos + electricidad_gas_agua + construccion + comercio + transporte + comunicaciones + servicios_financieros + servicios_empresas + servicios_comunales + restaurantes_hoteles + administracion_publica as calculado\nfrom t\norder by anio, impuesto;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "recaudaciones",
+      "title": "Recaudaciones tributarias por actividad económica y tipo de impuesto",
+      "description": "Recaudación tributaria en miles de bolivianos, por actividad económica del contribuyente y por impuesto. La recaudación total suma la recaudación en efectivo del mercado interno (el detalle por actividad), los tributos aduaneros en efectivo, la recaudación en valores y el programa transitorio.",
+      "path": "recaudaciones.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 28541,
+      "hash": "sha256:ff79b793790ded8097a0537b849905116f3e394edf0d4bbd619e5275902e3519",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "agricolas_no_industriales",
+              "agricolas_industriales",
+              "pecuarios",
+              "silvicultura_caza_pesca",
+              "petroleo_gas",
+              "minerales",
+              "carnes",
+              "lacteos",
+              "molineria_panaderia",
+              "azucar_confiteria",
+              "alimenticios_diversos",
+              "bebidas",
+              "tabaco",
+              "textiles_cuero",
+              "madera",
+              "papel",
+              "quimicos",
+              "refinacion_petroleo",
+              "minerales_no_metalicos",
+              "metales_basicos",
+              "metalicos_maquinaria",
+              "manufacturados_diversos",
+              "electricidad_gas_agua",
+              "construccion",
+              "comercio",
+              "transporte",
+              "comunicaciones",
+              "servicios_financieros",
+              "servicios_empresas",
+              "servicios_comunales",
+              "restaurantes_hoteles",
+              "administracion_publica",
+              "efectivo_mercado_interno",
+              "tributos_aduaneros_efectivo",
+              "valores",
+              "programa_transitorio",
+              "recaudacion_total"
+            ]
+          },
+          {
+            "name": "impuesto",
+            "type": "string",
+            "description": "Desglose por `impuesto`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "ice",
+                "label": "Impuesto a los Consumos Específicos (ICE)"
+              },
+              {
+                "value": "idh",
+                "label": "Impuesto Directo a los Hidrocarburos (IDH)"
+              },
+              {
+                "value": "iehd",
+                "label": "Impuesto Especial a los Hidrocarburos y sus Derivados (IEHD)"
+              },
+              {
+                "value": "ij_ipj",
+                "label": "Impuesto a los Juegos y a la Participación en Juegos (IJ/IPJ)"
+              },
+              {
+                "value": "it",
+                "label": "Impuesto a las Transacciones (IT)"
+              },
+              {
+                "value": "itf",
+                "label": "Impuesto a las Transacciones Financieras (ITF)"
+              },
+              {
+                "value": "iue",
+                "label": "Impuesto sobre las Utilidades de las Empresas (IUE)"
+              },
+              {
+                "value": "iva",
+                "label": "Impuesto al Valor Agregado (IVA)"
+              },
+              {
+                "value": "ivme",
+                "label": "Impuesto a la Venta de Moneda Extranjera (IVME)"
+              },
+              {
+                "value": "otros",
+                "label": "Otros impuestos"
+              },
+              {
+                "value": "programa_transitorio",
+                "label": "Programa transitorio"
+              },
+              {
+                "value": "rc_iva",
+                "label": "Régimen Complementario al IVA (RC-IVA)"
+              },
+              {
+                "value": "total",
+                "label": "Total"
+              },
+              {
+                "value": "tributos_aduaneros",
+                "label": "Tributos de importación o aduaneros"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "impuesto"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2006,
+        "fin": 2025,
+        "frecuencia": "anual"
+      },
+      "x-filas": 8185,
+      "x-notas": [
+        "Otros incluyen los Conceptos Varios, ISAE, TGB, Otros Ingresos en Efectivo y Regímenes Especiales.",
+        "Otros incluye los Conceptos Varios, ISAE, TGB, Otros Ingresos en Efectivo y Regímenes Especiales.",
+        "Otros incluye los Conceptos Varios, ISAE, TGB, IJ/IPJ yOtros Ingresos en Efectivo y Regímenes Especiales.",
+        "Otros incluyen los Conceptos Varios, ISAE, TGB, IJ/IPJ yOtros Ingresos en Efectivo y Regímenes Especiales.",
+        "Incluye IVA, ICE e IEHD importaciones en efectivo.",
+        "El cobro por concepto de IDH se inicia en la gestión 2005.",
+        "Incluye IUE, IUE RE, IUM.",
+        "En la gestión 2009 se efectúa una acción de repetición en el pago por concepto de IUE de YPFB, por la cual, el SIN emitió valores CENOCREF-I (Pago Indebido) por Bs1.041,3 millones a la empresa. Posteriormente YPFB realiza el pago concepto de IEHD por Bs436,6 millones de octubre a diciembre de 2009 y Bs605,0 millones de enero a mayo de 2010 con los mismos valores. Esta corrección estadística no se contempla en la Memoria de la Economía Boliviana 2012.",
+        "El cobro por concepto de IJ/IPJ se inicia en la gestión 2011 mediante Ley Nº060."
+      ],
+      "x-variables": [
+        {
+          "nombre": "agricolas_no_industriales",
+          "rotulo": "Productos agrícolas no industriales",
+          "rotulo_fuente": "Productos agrícolas no industriales",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "agricolas_industriales",
+          "rotulo": "Productos agrícolas industriales",
+          "rotulo_fuente": "Productos agrícolas industriales",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "pecuarios",
+          "rotulo": "Productos pecuarios",
+          "rotulo_fuente": "Productos pecuarios",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "silvicultura_caza_pesca",
+          "rotulo": "Silvicultura caza y pesca",
+          "rotulo_fuente": "Silvicultura caza y pesca | Silvicultura, caza y pesca",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "petroleo_gas",
+          "rotulo": "Petróleo crudo y gas natural",
+          "rotulo_fuente": "Petróleo crudo y gas natural",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "minerales",
+          "rotulo": "Minerales metálicos y no metálicos",
+          "rotulo_fuente": "Minerales metálicos y no metálicos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "carnes",
+          "rotulo": "Carnes frescas elaboradas",
+          "rotulo_fuente": "Carnes frescas elaboradas | Carnes frescas y elaboradas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "lacteos",
+          "rotulo": "Productos lácteos",
+          "rotulo_fuente": "Productos lácteos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "molineria_panaderia",
+          "rotulo": "Productos de molinería y panadería",
+          "rotulo_fuente": "Productos de molinería y panadería",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "azucar_confiteria",
+          "rotulo": "Azúcar y confitería",
+          "rotulo_fuente": "Azúcar y confitería",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "alimenticios_diversos",
+          "rotulo": "Productos alimenticios diversos",
+          "rotulo_fuente": "Productos alimenticios diversos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bebidas",
+          "rotulo": "Bebidas",
+          "rotulo_fuente": "Bebidas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "tabaco",
+          "rotulo": "Tabaco elaborado",
+          "rotulo_fuente": "Tabaco elaborado",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "textiles_cuero",
+          "rotulo": "Textiles, prendas de vestir y productos del cuero",
+          "rotulo_fuente": "Textiles, prendas de vestir y productos del cuero | Textiles, prendas de vestir y productos de cuero | Textiles, prendas de vestir y prod del cuero",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "madera",
+          "rotulo": "Madera y productos de madera",
+          "rotulo_fuente": "Madera y productos de madera",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "papel",
+          "rotulo": "Papel y productos de papel",
+          "rotulo_fuente": "Papel y productos de papel",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "quimicos",
+          "rotulo": "Substancias y productos químicos",
+          "rotulo_fuente": "Substancias y productos químicos | Sustancias y productos químicos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "refinacion_petroleo",
+          "rotulo": "Productos de refinación del petróleo",
+          "rotulo_fuente": "Productos de refinación del petróleo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "minerales_no_metalicos",
+          "rotulo": "Productos de minerales no metálicos",
+          "rotulo_fuente": "Productos de minerales no metálicos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "metales_basicos",
+          "rotulo": "Productos básicos de metales",
+          "rotulo_fuente": "Productos básicos de metales",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "metalicos_maquinaria",
+          "rotulo": "Productos metálicos, maquinaria y equipo",
+          "rotulo_fuente": "Productos metálicos, maquinaria y equipo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "manufacturados_diversos",
+          "rotulo": "Productos manufacturados diversos",
+          "rotulo_fuente": "Productos manufacturados diversos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "electricidad_gas_agua",
+          "rotulo": "Electricidad, gas y agua",
+          "rotulo_fuente": "Electricidad, gas y agua",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "construccion",
+          "rotulo": "Construcción y obras públicas",
+          "rotulo_fuente": "Construcción y obras públicas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "comercio",
+          "rotulo": "Comercio",
+          "rotulo_fuente": "Comercio",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "transporte",
+          "rotulo": "Transporte y almacenamiento",
+          "rotulo_fuente": "Transporte y almacenamiento",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "comunicaciones",
+          "rotulo": "Comunicaciones",
+          "rotulo_fuente": "Comunicaciones",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "servicios_financieros",
+          "rotulo": "Servicios financieros",
+          "rotulo_fuente": "Servicios financieros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "servicios_empresas",
+          "rotulo": "Servicios a las empresas",
+          "rotulo_fuente": "Servicios a las empresas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "servicios_comunales",
+          "rotulo": "Servicios comunales, sociales y personales",
+          "rotulo_fuente": "Servicios comunales, sociales y personales",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "restaurantes_hoteles",
+          "rotulo": "Restaurantes y hoteles",
+          "rotulo_fuente": "Restaurantes y hoteles",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "administracion_publica",
+          "rotulo": "Servicios de la administración pública",
+          "rotulo_fuente": "Servicios de la administración pública",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "efectivo_mercado_interno",
+          "rotulo": "Recaudación en efectivo del mercado interno",
+          "rotulo_fuente": "Recaudación en Efectivo de mercado interno | Recaudación Tributaria en efectivo",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "tributos_aduaneros_efectivo",
+          "rotulo": "Tributos aduaneros en efectivo",
+          "rotulo_fuente": "Tributos de Importación en efectivo | Tributos Aduaneros en efectivo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "valores",
+          "rotulo": "Recaudación en valores",
+          "rotulo_fuente": "Recaudación en valores",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "programa_transitorio",
+          "rotulo": "Programa transitorio",
+          "rotulo_fuente": "Programa Transitorio",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "recaudacion_total",
+          "rotulo": "Recaudación total",
+          "rotulo_fuente": "Recaudación Total",
+          "tipo": "compuesta"
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "efectivo_mercado_interno = agricolas_no_industriales + agricolas_industriales + pecuarios + silvicultura_caza_pesca + petroleo_gas + minerales + carnes + lacteos + molineria_panaderia + azucar_confiteria + alimenticios_diversos + bebidas + tabaco + textiles_cuero + madera + papel + quimicos + refinacion_petroleo + minerales_no_metalicos + metales_basicos + metalicos_maquinaria + manufacturados_diversos + electricidad_gas_agua + construccion + comercio + transporte + comunicaciones + servicios_financieros + servicios_empresas + servicios_comunales + restaurantes_hoteles + administracion_publica",
+          "comprobada_en": 223,
+          "no_cumple": [],
+          "texto": "Recaudación en efectivo del mercado interno = Productos agrícolas no industriales + Productos agrícolas industriales + Productos pecuarios + Silvicultura caza y pesca + Petróleo crudo y gas natural + Minerales metálicos y no metálicos + Carnes frescas elaboradas + Productos lácteos + Productos de molinería y panadería + Azúcar y confitería + Productos alimenticios diversos + Bebidas + Tabaco elaborado + Textiles, prendas de vestir y productos del cuero + Madera y productos de madera + Papel y productos de papel + Substancias y productos químicos + Productos de refinación del petróleo + Productos de minerales no metálicos + Productos básicos de metales + Productos metálicos, maquinaria y equipo + Productos manufacturados diversos + Electricidad, gas y agua + Construcción y obras públicas + Comercio + Transporte y almacenamiento + Comunicaciones + Servicios financieros + Servicios a las empresas + Servicios comunales, sociales y personales + Restaurantes y hoteles + Servicios de la administración pública"
+        },
+        {
+          "formula": "recaudacion_total = efectivo_mercado_interno + tributos_aduaneros_efectivo + valores + programa_transitorio",
+          "comprobada_en": 188,
+          "no_cumple": [
+            {
+              "anio": 2008,
+              "impuesto": "it",
+              "publicado": 2560332.0,
+              "calculado": 2572276.0,
+              "diferencia": -11944.0
+            },
+            {
+              "anio": 2008,
+              "impuesto": "iue",
+              "publicado": 4614788.0,
+              "calculado": 4681334.0,
+              "diferencia": -66546.0
+            },
+            {
+              "anio": 2008,
+              "impuesto": "iva",
+              "publicado": 4190504.0,
+              "calculado": 4230539.0,
+              "diferencia": -40035.0
+            },
+            {
+              "anio": 2008,
+              "impuesto": "rc_iva",
+              "publicado": 258421.0,
+              "calculado": 258709.0,
+              "diferencia": -288.0
+            },
+            {
+              "anio": 2020,
+              "impuesto": "total",
+              "publicado": 40539347.0,
+              "calculado": 39943062.0,
+              "diferencia": 596285.0
+            }
+          ],
+          "texto": "Recaudación total = Recaudación en efectivo del mercado interno + Tributos aduaneros en efectivo + Recaudación en valores + Programa transitorio"
+        },
+        {
+          "formula": "total = iva + ice + it + rc_iva + iue + itf + ivme + iehd + idh + ij_ipj + otros + tributos_aduaneros + programa_transitorio",
+          "entre": "impuesto",
+          "comprobada_en": 613,
+          "no_cumple": [
+            {
+              "anio": 2008,
+              "variable": "recaudacion_total",
+              "publicado": 28349626.0,
+              "calculado": 28230815.0,
+              "diferencia": 118811.0
+            },
+            {
+              "anio": 2020,
+              "variable": "valores",
+              "publicado": 2489248.0,
+              "calculado": 3085532.0,
+              "diferencia": -596284.0
+            }
+          ],
+          "texto": "Total = Impuesto al Valor Agregado (IVA) + Impuesto a los Consumos Específicos (ICE) + Impuesto a las Transacciones (IT) + Régimen Complementario al IVA (RC-IVA) + Impuesto sobre las Utilidades de las Empresas (IUE) + Impuesto a las Transacciones Financieras (ITF) + Impuesto a la Venta de Moneda Extranjera (IVME) + Impuesto Especial a los Hidrocarburos y sus Derivados (IEHD) + Impuesto Directo a los Hidrocarburos (IDH) + Impuesto a los Juegos y a la Participación en Juegos (IJ/IPJ) + Otros impuestos + Tributos de importación o aduaneros + Programa transitorio"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "numero_accidentes_trabajo_reportados_ministerio_trabajo_empleo",
+  "title": "Número de accidentes de trabajo reportados al ministerio de trabajo, empleo y previsión social, por gestión y sexo según departamento y trimestre",
+  "description": "Datos trimestrales de 2009 a 2025, en número (según el título). Desagregado por `departamento`, `sexo`.",
+  "keywords": [
+    "social",
+    "empleo_y_salarios",
+    "trabajo_empleo_y_prevision_social"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03020409.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03020409",
+    "area": "social",
+    "subarea": "empleo_y_salarios",
+    "actividad": "TRABAJO EMPLEO Y PREVISIÓN SOCIAL",
+    "titulo_fuente": "NÚMERO DE ACCIDENTES DE TRABAJO REPORTADOS AL MINISTERIO DE TRABAJO, EMPLEO Y PREVISIÓN SOCIAL, POR GESTIÓN Y SEXO SEGÚN DEPARTAMENTO Y TRIMESTRE",
+    "detalle_fuente": "(2009 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:47Z",
+    "sha256_htm": "6936473e139da572929dff87f08f87f0d8e931b1b552e5b937808c3f643fbd0e"
+  },
+  "x-periodo": {
+    "inicio": 2009,
+    "fin": 2025,
+    "frecuencia": "trimestral"
+  },
+  "x-territorio": "departamento",
+  "x-unidades": [
+    "Número (según el título)"
+  ],
+  "x-filas": 2426,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `trimestre`, `departamento`, `sexo`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas de total de la fuente que coinciden con la suma de los departamentos se retiraron: obtenga el total sumando.",
+    "Una fila con `sexo` nulo no distingue esa dimensión: es el total o el promedio de sus categorías.",
+    "Una fila con `trimestre` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Beni»",
+      "sql": "select anio, trimestre, valor\nfrom 'datos/social/empleo_y_salarios/numero_accidentes_trabajo_reportados_ministerio_trabajo_empleo/datos.parquet'\nwhere departamento = 'Beni'\n  and sexo is null\n  and es_agregado = true\n  and trimestre is not null\norder by anio, trimestre;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025, trimestre 4",
+      "sql": "select departamento, valor\nfrom 'datos/social/empleo_y_salarios/numero_accidentes_trabajo_reportados_ministerio_trabajo_empleo/datos.parquet'\nwhere sexo is null\n  and departamento is not null\n  and anio = 2025\n  and trimestre = 4\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Trabajo, Empleo y Previsión Social (MTEPS)."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6789,
+      "hash": "sha256:3667a144d8ee44b7712ea675182c5d7c6df1c60554e93af779a0785bb27d74f8",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "trimestre",
+            "type": "integer",
+            "description": "Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Sexo: Hombres o Mujeres.",
+            "categories": [
+              "Hombres",
+              "Mujeres",
+              "Sin especificar"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (número (según el título)). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

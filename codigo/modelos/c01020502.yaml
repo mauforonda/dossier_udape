@@ -1,0 +1,152 @@
+# Balanza de pagos en porcentaje del PIB (c01020502). Misma estructura que c01020501.
+# Revisado contra descarga/htm/c01020502.htm.
+
+tablas:
+  - nombre: mbp5
+    titulo: Balanza de pagos según el Quinto Manual (1980–2013)
+    descripcion: >-
+      Presentación analítica del Quinto Manual de Balanza de Pagos del FMI. Los débitos
+      (importaciones, intereses debidos, amortizaciones) se publican con signo negativo,
+      por lo que todas las identidades son sumas.
+    anios: [1980, 2013]
+    notas:
+      - Desde 1993, según los lineamientos del Quinto Manual de Balanza de Pagos.
+      - texto: No incluye gastos de realización ni reexportaciones.
+        variables: [exportaciones_fob]
+      - texto: >-
+          Valor CIF menos las importaciones temporales, considerando la venta de combustible
+          a aerolíneas bolivianas en el exterior y otros.
+        variables: [importaciones_cif]
+    filas:
+      - [I. CUENTA CORRIENTE (1+2+3+4), cuenta_corriente, Cuenta corriente]
+      - [1. Balanza Comercial de Bienes, balanza_comercial, Balanza comercial de bienes]
+      - [i) Exportaciones FOB, exportaciones_fob, Exportaciones de bienes FOB]
+      - [ii) Importaciones CIF Ajustado, importaciones_cif, Importaciones de bienes CIF ajustado (negativo)]
+      - [2. Servicios factoriales, servicios_factoriales, Servicios factoriales (renta)]
+      - [2.1. Intereses Netos, intereses_netos, Intereses netos]
+      - [i) Intereses Recibidos, intereses_recibidos, Intereses recibidos]
+      - [ii) Intereses Debidos, intereses_debidos, Intereses debidos (negativo)]
+      - [2.2. Otra renta de la inversión (neta), otra_renta_inversion, Otra renta de la inversión (neta)]
+      - [2.3. Renta del Trabajo (neta), renta_trabajo, Renta del trabajo (neta)]
+      - [3. Servicios no factoriales, servicios_no_factoriales, Servicios no factoriales]
+      - [i) Exportaciones, exportaciones_servicios, Exportaciones de servicios]
+      - [ii) Importaciones, importaciones_servicios, Importaciones de servicios (negativo)]
+      - [4. Transf. Unilaterales Netas, transferencias_unilaterales, Transferencias unilaterales netas]
+      - [II. CUENTA CAPITAL (1+2+3+4+5+6+7), cuenta_capital, Cuenta capital y financiera]
+      - [1. Inversión Directa, inversion_directa, Inversión directa]
+      - [2. Inversión de Cartera, inversion_cartera, Inversión de cartera]
+      - [3. Endeudamiento Público de Mediano y Largo Plazo, endeudamiento_publico_mlp, Endeudamiento público de mediano y largo plazo]
+      - [i) Desembolsos, desembolsos, Desembolsos de deuda pública de mediano y largo plazo]
+      - [ii) Amortizaciones, amortizaciones, Amortizaciones de deuda pública de mediano y largo plazo (negativo)]
+      - [4. Endeudamiento Público de Corto Plazo (Neto), endeudamiento_publico_cp, Endeudamiento público de corto plazo (neto)]
+      - [5. Endeudamiento Privado Neto, endeudamiento_privado, Endeudamiento privado neto]
+      - [6. Bancos comerciales - RIN, bancos_comerciales_rin, Bancos comerciales (RIN)]
+      - [7. Transferencias de capital, transferencias_capital, Transferencias de capital]
+      - [III. ERRORES Y OMISIONES, errores_omisiones, Errores y omisiones]
+      - [IV. SUPERÁVIT O DÉFICIT DE BdeP (I+II+III), resultado_global, Superávit o déficit de la balanza de pagos]
+      - [V. FINANCIAMIENTO (1+2+3), financiamiento, Financiamiento]
+      - [1. Financiamiento Excepcional, financiamiento_excepcional, Financiamiento excepcional]
+      - [2. Alivio HIPC, alivio_hipc, Alivio HIPC]
+      - [3. Cambio Reservas Netas BCB, cambio_reservas_bcb, Cambio de reservas netas del BCB]
+    identidades:
+      - cuenta_corriente = balanza_comercial + servicios_factoriales + servicios_no_factoriales + transferencias_unilaterales
+      - balanza_comercial = exportaciones_fob + importaciones_cif
+      - servicios_factoriales = intereses_netos + otra_renta_inversion + renta_trabajo
+      - intereses_netos = intereses_recibidos + intereses_debidos
+      - servicios_no_factoriales = exportaciones_servicios + importaciones_servicios
+      - cuenta_capital = inversion_directa + inversion_cartera + endeudamiento_publico_mlp + endeudamiento_publico_cp + endeudamiento_privado + bancos_comerciales_rin + transferencias_capital
+      - endeudamiento_publico_mlp = desembolsos + amortizaciones
+      - resultado_global = cuenta_corriente + cuenta_capital + errores_omisiones
+      - financiamiento = financiamiento_excepcional + alivio_hipc + cambio_reservas_bcb
+      - financiamiento = - resultado_global
+
+  - nombre: mbp6
+    titulo: Balanza de pagos según el Sexto Manual (desde 2014)
+    descripcion: >-
+      Presentación del Sexto Manual de Balanza de Pagos del FMI. En bienes y servicios, el crédito son las
+      exportaciones y el débito las importaciones. Créditos y débitos se publican
+      en positivo; en la cuenta financiera el saldo es préstamo neto (+) o endeudamiento neto (-),
+      igual a la adquisición neta de activos menos los pasivos netos incurridos.
+    anios: [2014, 2100]
+    notas:
+      - >-
+        A partir del 2016, el Banco Central de Bolivia adopta los lineamientos del Sexto Manual de
+        Balanza de Pagos y Posición de Inversión Internacional (MBP6) del FMI. La serie remitida por
+        el BCB bajo esta nueva metodología inicia en el año 2014.
+      - texto: >-
+          Las transacciones se valoran al precio de mercado de la fecha de operación, por lo que la
+          variación de reservas en la balanza de pagos puede diferir de la diferencia de saldos de fin
+          de periodo, valorados a precios de la fecha de referencia.
+        variables: [activos_reserva]
+    dimensiones:
+      asiento:
+        neto: Saldo neto
+        credito: Crédito
+        debito: Débito
+        activos: Adquisición neta de activos financieros
+        pasivos: Pasivos netos incurridos
+    filas:
+      - [Cuenta Corriente, cuenta_corriente, Cuenta corriente, neto]
+      - [Crédito, cuenta_corriente, ~, credito]
+      - [Débito, cuenta_corriente, ~, debito]
+      - [Bienes y Servicios, bienes_servicios, Bienes y servicios, neto]
+      - [Exportaciones, bienes_servicios, ~, credito]
+      - [Importaciones, bienes_servicios, ~, debito]
+      - [Bienes, bienes, Bienes, neto]
+      - [Exportaciones FOB, bienes, ~, credito]
+      - [Importaciones FOB, bienes, ~, debito]
+      - [Servicios, servicios, Servicios, neto]
+      - [Exportaciones, servicios, ~, credito]
+      - [Importaciones, servicios, ~, debito]
+      - [Ingreso Primario, ingreso_primario, Ingreso primario, neto]
+      - [Crédito, ingreso_primario, ~, credito]
+      - [Débito, ingreso_primario, ~, debito]
+      - [Ingreso Secundario, ingreso_secundario, Ingreso secundario, neto]
+      - [Crédito, ingreso_secundario, ~, credito]
+      - [Débito, ingreso_secundario, ~, debito]
+      - [Cuenta Capital, cuenta_capital, Cuenta capital, neto]
+      - [Crédito, cuenta_capital, ~, credito]
+      - [Débito, cuenta_capital, ~, debito]
+      - [Capacidad (+) o necesidad (-) de financiamiento, capacidad_financiamiento, Capacidad (+) o necesidad (-) de financiamiento, neto]
+      - ["Cuenta Financiera (Préstamo neto (+)/Endeudamiento neto (-))", cuenta_financiera, Cuenta financiera (préstamo neto (+) / endeudamiento neto (-)), neto]
+      - [Inversión Directa, inversion_directa, Inversión directa, neto]
+      - [Adquisición neta de activos financieros, inversion_directa, ~, activos]
+      - [Participaciones de capital y reinversión de utilidades, id_participaciones_capital, Inversión directa en participaciones de capital y reinversión de utilidades, activos]
+      - [Pasivos netos incurridos, inversion_directa, ~, pasivos]
+      - [Participaciones de capital y reinversión de utilidades, id_participaciones_capital, ~, pasivos]
+      - [Instrumentos de deuda, id_instrumentos_deuda, Inversión directa en instrumentos de deuda, pasivos]
+      - [Inversión de cartera, inversion_cartera, Inversión de cartera, neto]
+      - [Adquisición neta de activos financieros, inversion_cartera, ~, activos]
+      - [Participaciones de capital y participaciones en fondos de inversión, cartera_participaciones_capital, Inversión de cartera en participaciones de capital y fondos de inversión, activos]
+      - [Títulos de deuda, cartera_titulos_deuda, Inversión de cartera en títulos de deuda, activos]
+      - [Pasivos netos incurridos, inversion_cartera, ~, pasivos]
+      - [Derivados Financieros, derivados_financieros, Derivados financieros, neto]
+      - [Adquisición neta de activos financieros, derivados_financieros, ~, activos]
+      - [Pasivos netos incurridos, derivados_financieros, ~, pasivos]
+      - [Otra inversión, otra_inversion, Otra inversión, neto]
+      - [Adquisición neta de activos financieros, otra_inversion, ~, activos]
+      - [Moneda y depósitos, oi_moneda_depositos, Otra inversión en moneda y depósitos, activos]
+      - [Créditos comerciales, oi_creditos_comerciales, Otra inversión en créditos comerciales, activos]
+      - [Pasivos netos incurridos, otra_inversion, ~, pasivos]
+      - [Préstamos, oi_prestamos, Otra inversión en préstamos, pasivos]
+      - [Activos de reserva, activos_reserva, Activos de reserva, neto]
+      - [Errores y Omisiones, errores_omisiones, Errores y omisiones, neto]
+    identidades:
+      - formula: neto = credito - debito
+        entre: asiento
+      - formula: neto = activos - pasivos
+        entre: asiento
+      - cuenta_corriente = bienes_servicios + ingreso_primario + ingreso_secundario
+      - bienes_servicios = bienes + servicios
+      - capacidad_financiamiento = cuenta_corriente + cuenta_capital
+      - cuenta_financiera = inversion_directa + inversion_cartera + derivados_financieros + otra_inversion + activos_reserva
+      - errores_omisiones = cuenta_financiera - capacidad_financiamiento
+      - formula: inversion_directa = id_participaciones_capital + id_instrumentos_deuda
+        donde: {asiento: pasivos}
+      - formula: inversion_cartera = cartera_participaciones_capital + cartera_titulos_deuda
+        donde: {asiento: activos}
+    partes:
+      - {parte: id_participaciones_capital, de: inversion_directa, donde: {asiento: activos}}
+      - {parte: oi_moneda_depositos, de: otra_inversion, donde: {asiento: activos}}
+      - {parte: oi_creditos_comerciales, de: otra_inversion, donde: {asiento: activos}}
+      - {parte: oi_prestamos, de: otra_inversion, donde: {asiento: pasivos}}

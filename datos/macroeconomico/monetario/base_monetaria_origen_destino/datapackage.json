@@ -1,0 +1,558 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "base_monetaria_origen_destino",
+  "title": "Base monetaria por origen y destino",
+  "description": "Datos de 1980 a 2025, en miles de bolivianos. Cuadro contable en dos tablas, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "monetario",
+    "base_y_variables_monetarias"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01040101.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01040101",
+    "area": "macroeconomico",
+    "subarea": "monetario",
+    "actividad": "BASE Y VARIABLES MONETARIAS",
+    "titulo_fuente": "BASE MONETARIA POR ORIGEN Y DESTINO",
+    "detalle_fuente": "(En miles de bolivianos) (1980 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:05Z",
+    "sha256_htm": "91b50865f45765eea0f736fd93365baa2f407d958441b38937db8ee82a7a9277"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En miles de bolivianos"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Banco Central de Bolivia (BCB)."
+  ],
+  "x-modelo": "codigo/modelos/c01040101.yaml",
+  "x-periodo": {
+    "inicio": 1980,
+    "fin": 2025,
+    "frecuencia": "mensual"
+  },
+  "x-filas": 4693,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-advertencias": [
+    "En «Base monetaria por origen y destino»: En 2013 y 2014 las columnas del origen de la base monetaria no son coherentes: la del crédito neto al sector público repite casi el valor de las reservas internacionales. Es un error de la fuente; el paquete conserva los valores publicados.",
+    "En «Base monetaria por origen y destino», la relación Base monetaria = Reservas internacionales netas + Crédito neto al sector público + Crédito a bancos − CLB y SRD (pasivos del BCB que reducen la base monetaria) + Otras cuentas netas no se cumple en 2013 y 2014. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Base monetaria por origen y destino: cifras anuales», la relación Base monetaria = Reservas internacionales netas + Crédito neto al sector público + Crédito a bancos − CLB y SRD (pasivos del BCB que reducen la base monetaria) + Otras cuentas netas no se cumple en 2013 y 2014. Es una diferencia de la fuente; el paquete conserva los valores publicados."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Reservas internacionales netas» en la tabla «Base monetaria por origen y destino»",
+      "sql": "select anio, mes, dato, valor, preliminar\nfrom 'datos/macroeconomico/monetario/base_monetaria_origen_destino/base_monetaria.parquet'\nwhere variable = 'rin'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Base monetaria = Reservas internacionales netas + Crédito neto al sector público + Crédito a bancos − CLB y SRD (pasivos del BCB que reducen la base monetaria) + Otras cuentas netas",
+      "sql": "with t as (\n  pivot (select anio, mes, dato, variable, valor\n         from 'datos/macroeconomico/monetario/base_monetaria_origen_destino/base_monetaria.parquet')\n  on variable using first(valor)\n)\nselect anio, mes, dato, base_monetaria as publicado, rin + credito_neto_sector_publico + credito_bancos - clb_srd + otras_cuentas_netas as calculado\nfrom t\norder by anio, mes, dato;"
+    },
+    {
+      "titulo": "Serie de «Reservas internacionales netas» en la tabla «Base monetaria por origen y destino: cifras anuales»",
+      "sql": "select anio, dato, valor, preliminar\nfrom 'datos/macroeconomico/monetario/base_monetaria_origen_destino/base_monetaria_anual.parquet'\nwhere variable = 'rin'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Base monetaria = Reservas internacionales netas + Crédito neto al sector público + Crédito a bancos − CLB y SRD (pasivos del BCB que reducen la base monetaria) + Otras cuentas netas",
+      "sql": "with t as (\n  pivot (select anio, dato, variable, valor\n         from 'datos/macroeconomico/monetario/base_monetaria_origen_destino/base_monetaria_anual.parquet')\n  on variable using first(valor)\n)\nselect anio, dato, base_monetaria as publicado, rin + credito_neto_sector_publico + credito_bancos - clb_srd + otras_cuentas_netas as calculado\nfrom t\norder by anio, dato;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "base_monetaria",
+      "title": "Base monetaria por origen y destino",
+      "description": "Base monetaria del Banco Central de Bolivia según su origen (reservas internacionales netas, crédito neto al sector público, crédito a bancos y otras cuentas) y su destino (billetes y monedas en poder del público y reservas bancarias), en miles de bolivianos. Hasta 1988 o 1989 hay un dato por año, a fin de año; después, uno por mes y el promedio del año. Las cifras anuales están en la tabla `base_monetaria_anual`.",
+      "path": "base_monetaria.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 27510,
+      "hash": "sha256:18138f40b8ae45dfd96e5854f875ad4db94030b82b4e3b96f1a078d9063105e8",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "rin",
+              "credito_neto_sector_publico",
+              "credito_bancos",
+              "clb_srd",
+              "otras_cuentas_netas",
+              "base_monetaria",
+              "billetes_monedas_publico",
+              "reservas_bancarias"
+            ]
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre)."
+          },
+          {
+            "name": "dato",
+            "type": "string",
+            "description": "Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "saldo",
+                "label": "Saldo a fin de periodo"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "mes",
+          "variable",
+          "dato"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1980,
+        "fin": 2025,
+        "frecuencia": "mensual"
+      },
+      "x-filas": 4332,
+      "x-notas": [
+        "CLB (CD's + Letras del Tesoro + Bonos). SRD Servicio Restringido de Depósitos.",
+        "A partir de mayo de 1998, parte del encaje requerido por depósitos en moneda extranjera y con mantenimiento de valor se constituye en títulos en el exterior. Éstos no forman parte de las reservas bancarias en el BCB.",
+        "Devolución de los activos y pasivos al TGN, de la línea 1925 BO."
+      ],
+      "x-variables": [
+        {
+          "nombre": "rin",
+          "rotulo": "Reservas internacionales netas",
+          "rotulo_fuente": "1",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "credito_neto_sector_publico",
+          "rotulo": "Crédito neto al sector público",
+          "rotulo_fuente": "2",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "credito_bancos",
+          "rotulo": "Crédito a bancos",
+          "rotulo_fuente": "3",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "clb_srd",
+          "rotulo": "CLB y SRD (pasivos del BCB que reducen la base monetaria)",
+          "rotulo_fuente": "4",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otras_cuentas_netas",
+          "rotulo": "Otras cuentas netas",
+          "rotulo_fuente": "5",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "base_monetaria",
+          "rotulo": "Base monetaria",
+          "rotulo_fuente": "6",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "billetes_monedas_publico",
+          "rotulo": "Billetes y monedas en poder del público",
+          "rotulo_fuente": "7",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "reservas_bancarias",
+          "rotulo": "Reservas bancarias",
+          "rotulo_fuente": "8",
+          "tipo": "basica"
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "base_monetaria = rin + credito_neto_sector_publico + credito_bancos - clb_srd + otras_cuentas_netas",
+          "comprobada_en": 552,
+          "no_cumple": [
+            {
+              "anio": 2013,
+              "mes": 1,
+              "dato": "saldo",
+              "publicado": 45853153.0,
+              "calculado": 173769100.0,
+              "diferencia": -127915947.0
+            },
+            {
+              "anio": 2013,
+              "mes": 10,
+              "dato": "saldo",
+              "publicado": 43193946.0,
+              "calculado": 182618085.0,
+              "diferencia": -139424139.0
+            },
+            {
+              "anio": 2013,
+              "mes": 11,
+              "dato": "saldo",
+              "publicado": 43378119.0,
+              "calculado": 182183770.0,
+              "diferencia": -138805651.0
+            },
+            {
+              "anio": 2013,
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 51605915.0,
+              "calculado": 184410013.0,
+              "diferencia": -132804098.0
+            },
+            {
+              "anio": 2013,
+              "mes": 2,
+              "dato": "saldo",
+              "publicado": 45106015.0,
+              "calculado": 175093157.0,
+              "diferencia": -129987142.0
+            },
+            {
+              "anio": 2013,
+              "mes": 3,
+              "dato": "saldo",
+              "publicado": 43142449.0,
+              "calculado": 174722306.0,
+              "diferencia": -131579857.0
+            },
+            {
+              "anio": 2013,
+              "mes": 4,
+              "dato": "saldo",
+              "publicado": 41892661.0,
+              "calculado": 175693829.0,
+              "diferencia": -133801168.0
+            },
+            {
+              "anio": 2013,
+              "mes": 5,
+              "dato": "saldo",
+              "publicado": 41468493.0,
+              "calculado": 174543271.0,
+              "diferencia": -133074778.0
+            },
+            {
+              "anio": 2013,
+              "mes": 6,
+              "dato": "saldo",
+              "publicado": 43314166.0,
+              "calculado": 174672031.0,
+              "diferencia": -131357865.0
+            },
+            {
+              "anio": 2013,
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 42593306.0,
+              "calculado": 178672959.0,
+              "diferencia": -136079653.0
+            },
+            {
+              "anio": 2013,
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 43705429.0,
+              "calculado": 183798846.0,
+              "diferencia": -140093417.0
+            },
+            {
+              "anio": 2013,
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 42603227.0,
+              "calculado": 183531664.0,
+              "diferencia": -140928437.0
+            },
+            {
+              "anio": 2014,
+              "mes": 1,
+              "dato": "saldo",
+              "publicado": 46502026.0,
+              "calculado": 232343199.0,
+              "diferencia": -185841173.0
+            },
+            {
+              "anio": 2014,
+              "mes": 10,
+              "dato": "saldo",
+              "publicado": 51843439.0,
+              "calculado": 251309177.0,
+              "diferencia": -199465738.0
+            },
+            {
+              "anio": 2014,
+              "mes": 11,
+              "dato": "saldo",
+              "publicado": 52751708.0,
+              "calculado": 251979186.0,
+              "diferencia": -199227478.0
+            },
+            {
+              "anio": 2014,
+              "mes": 12,
+              "dato": "saldo",
+              "publicado": 61256800.0,
+              "calculado": 236884901.0,
+              "diferencia": -175628101.0
+            },
+            {
+              "anio": 2014,
+              "mes": 2,
+              "dato": "saldo",
+              "publicado": 44971026.0,
+              "calculado": 232590305.0,
+              "diferencia": -187619279.0
+            },
+            {
+              "anio": 2014,
+              "mes": 3,
+              "dato": "saldo",
+              "publicado": 43583380.0,
+              "calculado": 233246116.0,
+              "diferencia": -189662736.0
+            },
+            {
+              "anio": 2014,
+              "mes": 4,
+              "dato": "saldo",
+              "publicado": 44933133.0,
+              "calculado": 234959186.0,
+              "diferencia": -190026053.0
+            },
+            {
+              "anio": 2014,
+              "mes": 5,
+              "dato": "saldo",
+              "publicado": 44710186.0,
+              "calculado": 236922790.0,
+              "diferencia": -192212604.0
+            },
+            {
+              "anio": 2014,
+              "mes": 6,
+              "dato": "saldo",
+              "publicado": 46248208.0,
+              "calculado": 239015825.0,
+              "diferencia": -192767617.0
+            },
+            {
+              "anio": 2014,
+              "mes": 7,
+              "dato": "saldo",
+              "publicado": 45999455.0,
+              "calculado": 243195459.0,
+              "diferencia": -197196004.0
+            },
+            {
+              "anio": 2014,
+              "mes": 8,
+              "dato": "saldo",
+              "publicado": 47132791.0,
+              "calculado": 252998938.0,
+              "diferencia": -205866147.0
+            },
+            {
+              "anio": 2014,
+              "mes": 9,
+              "dato": "saldo",
+              "publicado": 48305382.0,
+              "calculado": 250901870.0,
+              "diferencia": -202596488.0
+            }
+          ],
+          "texto": "Base monetaria = Reservas internacionales netas + Crédito neto al sector público + Crédito a bancos − CLB y SRD (pasivos del BCB que reducen la base monetaria) + Otras cuentas netas"
+        },
+        {
+          "formula": "base_monetaria = billetes_monedas_publico + reservas_bancarias",
+          "comprobada_en": 552,
+          "no_cumple": [],
+          "texto": "Base monetaria = Billetes y monedas en poder del público + Reservas bancarias"
+        }
+      ]
+    },
+    {
+      "name": "base_monetaria_anual",
+      "title": "Base monetaria por origen y destino: cifras anuales",
+      "description": "Base monetaria del Banco Central de Bolivia según su origen (reservas internacionales netas, crédito neto al sector público, crédito a bancos y otras cuentas) y su destino (billetes y monedas en poder del público y reservas bancarias), en miles de bolivianos. Hasta 1988 o 1989 hay un dato por año, a fin de año; después, uno por mes y el promedio del año. Una cifra por año: el saldo a fin de año o el promedio del año, según la columna `dato`.",
+      "path": "base_monetaria_anual.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4172,
+      "hash": "sha256:9a07370f2dcd7fc8efc9ff310cf8fecae6d6d569d2d60945d8763c4676b4cbc1",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "rin",
+              "credito_neto_sector_publico",
+              "credito_bancos",
+              "clb_srd",
+              "otras_cuentas_netas",
+              "base_monetaria",
+              "billetes_monedas_publico",
+              "reservas_bancarias"
+            ]
+          },
+          {
+            "name": "dato",
+            "type": "string",
+            "description": "Desglose por `dato`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "promedio",
+                "label": "Promedio del año"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "dato"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1980,
+        "fin": 2025,
+        "frecuencia": "anual"
+      },
+      "x-filas": 361,
+      "x-notas": [
+        "CLB (CD's + Letras del Tesoro + Bonos). SRD Servicio Restringido de Depósitos.",
+        "A partir de mayo de 1998, parte del encaje requerido por depósitos en moneda extranjera y con mantenimiento de valor se constituye en títulos en el exterior. Éstos no forman parte de las reservas bancarias en el BCB.",
+        "Devolución de los activos y pasivos al TGN, de la línea 1925 BO."
+      ],
+      "x-variables": [
+        {
+          "nombre": "rin",
+          "rotulo": "Reservas internacionales netas",
+          "rotulo_fuente": "1",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "credito_neto_sector_publico",
+          "rotulo": "Crédito neto al sector público",
+          "rotulo_fuente": "2",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "credito_bancos",
+          "rotulo": "Crédito a bancos",
+          "rotulo_fuente": "3",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "clb_srd",
+          "rotulo": "CLB y SRD (pasivos del BCB que reducen la base monetaria)",
+          "rotulo_fuente": "4",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otras_cuentas_netas",
+          "rotulo": "Otras cuentas netas",
+          "rotulo_fuente": "5",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "base_monetaria",
+          "rotulo": "Base monetaria",
+          "rotulo_fuente": "6",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "billetes_monedas_publico",
+          "rotulo": "Billetes y monedas en poder del público",
+          "rotulo_fuente": "7",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "reservas_bancarias",
+          "rotulo": "Reservas bancarias",
+          "rotulo_fuente": "8",
+          "tipo": "basica"
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "base_monetaria = rin + credito_neto_sector_publico + credito_bancos - clb_srd + otras_cuentas_netas",
+          "comprobada_en": 46,
+          "no_cumple": [
+            {
+              "anio": 2013,
+              "dato": "promedio",
+              "publicado": 43988073.0,
+              "calculado": 178642419.0,
+              "diferencia": -134654346.0
+            },
+            {
+              "anio": 2014,
+              "dato": "promedio",
+              "publicado": 48186461.0,
+              "calculado": 241362246.0,
+              "diferencia": -193175785.0
+            }
+          ],
+          "texto": "Base monetaria = Reservas internacionales netas + Crédito neto al sector público + Crédito a bancos − CLB y SRD (pasivos del BCB que reducen la base monetaria) + Otras cuentas netas"
+        },
+        {
+          "formula": "base_monetaria = billetes_monedas_publico + reservas_bancarias",
+          "comprobada_en": 46,
+          "no_cumple": [],
+          "texto": "Base monetaria = Billetes y monedas en poder del público + Reservas bancarias"
+        }
+      ]
+    }
+  ]
+}

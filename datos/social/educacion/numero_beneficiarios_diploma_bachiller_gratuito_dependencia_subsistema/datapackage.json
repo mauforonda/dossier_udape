@@ -1,0 +1,129 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "numero_beneficiarios_diploma_bachiller_gratuito_dependencia_subsistema",
+  "title": "Número de beneficiarios con el diploma de bachiller gratuito por dependencia y subsistema, según departamento y dependencia",
+  "description": "Datos anuales de 2021 a 2025, en número (según el título). Desagregado por `departamento`, `concepto`.",
+  "keywords": [
+    "social",
+    "educacion",
+    "educacion_regular"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03030227.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03030227",
+    "area": "social",
+    "subarea": "educacion",
+    "actividad": "EDUCACIÓN REGULAR",
+    "titulo_fuente": "NÚMERO DE BENEFICIARIOS CON EL DIPLOMA DE BACHILLER GRATUITO POR DEPENDENCIA Y SUBSISTEMA, SEGÚN DEPARTAMENTO Y DEPENDENCIA",
+    "detalle_fuente": "(2021 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:48Z",
+    "sha256_htm": "55abba93a5c877c5d185f40577d26f77dd841b79dd5599f8c909cf445515e6ec"
+  },
+  "x-periodo": {
+    "inicio": 2021,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2024,
+      2025
+    ]
+  },
+  "x-territorio": "departamento",
+  "x-unidades": [
+    "Número (según el título)"
+  ],
+  "x-filas": 180,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Las filas de total de la fuente que coinciden con la suma de los departamentos se retiraron: obtenga el total sumando."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Alternativa» (Beni)",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/social/educacion/numero_beneficiarios_diploma_bachiller_gratuito_dependencia_subsistema/datos.parquet'\nwhere departamento = 'Beni'\n  and concepto = 'Alternativa'\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025",
+      "sql": "select departamento, valor\nfrom 'datos/social/educacion/numero_beneficiarios_diploma_bachiller_gratuito_dependencia_subsistema/datos.parquet'\nwhere concepto = 'Alternativa'\n  and departamento is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/educacion/numero_beneficiarios_diploma_bachiller_gratuito_dependencia_subsistema/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Educación (ME)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "n.d.: No disponible."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2361,
+      "hash": "sha256:cf00938e734b2ab7cb341c0ffb21f443e60431a6a2ad280a83f38f47137fff46",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Fiscal",
+              "Privada",
+              "Regular",
+              "Alternativa"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (número (según el título)). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          }
+        ]
+      }
+    }
+  ]
+}

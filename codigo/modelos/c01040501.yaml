@@ -1,0 +1,64 @@
+# Reservas internacionales del sistema bancario consolidado (c01040501). Cuadro traspuesto: periodos en las
+# filas y sector × concepto en las columnas. Revisado contra descarga/htm/c01040501.htm.
+
+transpuesta:
+  encabezado: A fin de
+tablas:
+- nombre: reservas_1990_2012
+  titulo: Reservas internacionales del sistema bancario consolidado (1990–2012)
+  descripcion: 'Reservas internacionales del BCB y activos externos de las demás entidades del sistema financiero: netos, brutos y obligaciones externas, en millones de dólares. Hasta 1995 hay un dato por año, a fin de año; después, uno por mes.'
+  anios: [1990, 2012]
+  dimensiones:
+    sector:
+      bcb: Banco Central de Bolivia
+      bancos: Bancos comerciales
+      total: Total
+  notas:
+    - El total incluye Reservas Netas, Reservas Brutas y Obligaciones de Bancos Especializados
+    - Por recomendación de una Misión de Salvaguardas del FMI , a partir del 30 de junio 2003 se excluyen los Pesos Andinos de los Activos Internacionales de Reserva, que pasan a formar parte de Otros Activos.
+    - El incremento de RIN del BCB y la reducción del crédito interno neto (CIN) total y al SPNF en fecha 19 de enero 2006, corresponden al registro de la condonación de la deuda con el FMI en el marco de la
+  filas:
+  - ['1', netos, 'Reservas o activos externos netos', bcb]
+  - ['2', brutos, 'Reservas o activos externos brutos', bcb]
+  - ['3', obligaciones, 'Obligaciones externas', bcb]
+  - ['4', netos, null, bancos]
+  - ['5', brutos, null, bancos]
+  - ['6', obligaciones, null, bancos]
+  - ['7', netos, null, total]
+  - ['8', brutos, null, total]
+  - ['9', obligaciones, null, total]
+  identidades:
+  - netos = brutos - obligaciones
+  - formula: total = bcb + bancos
+    entre: sector
+- nombre: reservas_2013
+  titulo: Reservas internacionales del sistema bancario consolidado (desde 2013)
+  descripcion: 'Reservas internacionales del BCB y activos externos de las demás entidades del sistema financiero: netos, brutos y obligaciones externas, en millones de dólares. Hasta 1995 hay un dato por año, a fin de año; después, uno por mes.'
+  anios: [2013, 2100]
+  dimensiones:
+    sector:
+      bcb: Banco Central de Bolivia
+      eif_bancaria: Entidades de intermediación financiera bancarias
+      eif_no_bancaria: Entidades de intermediación financiera no bancarias
+      firp: Fondo para la Revolución Industrial y Productiva (FINPRO)
+      total: Total
+  filas:
+  - ['1', netos, 'Reservas o activos externos netos', bcb]
+  - ['2', brutos, 'Reservas o activos externos brutos', bcb]
+  - ['3', obligaciones, 'Obligaciones externas', bcb]
+  - ['4', netos, null, eif_bancaria]
+  - ['5', brutos, null, eif_bancaria]
+  - ['6', obligaciones, null, eif_bancaria]
+  - ['7', netos, null, eif_no_bancaria]
+  - ['8', brutos, null, eif_no_bancaria]
+  - ['9', obligaciones, null, eif_no_bancaria]
+  - ['10', netos, null, firp]
+  - ['11', brutos, null, firp]
+  - ['12', obligaciones, null, firp]
+  - ['13', netos, null, total]
+  - ['14', brutos, null, total]
+  - ['15', obligaciones, null, total]
+  identidades:
+  - netos = brutos - obligaciones
+  - formula: total = bcb + eif_bancaria + eif_no_bancaria + firp
+    entre: sector

@@ -1,0 +1,103 @@
+# Movimiento de causas en el Tribunal Supremo de Justicia según sala (c03080103). Generado a partir de las filas de la hoja y revisado contra descarga/htm/c03080103.htm.
+
+tablas:
+- nombre: causas
+  titulo: Movimiento de causas en el Tribunal Supremo de Justicia según sala
+  descripcion: 'Causas atendidas y resueltas por sala, y la proporción de causas resueltas. Las causas se suman entre salas; la proporción es un indicador: 100 × resueltas / atendidas, también para el total.'
+  anios:
+  - 2015
+  - 2100
+  dimensiones:
+    sala:
+      plena: Plena
+      civil: Civil
+      penal: Penal
+      contenciosa_administrativa_social_primera: Contenciosa y Contenciosa Administrativa, Social y Administrativa Primera
+      contenciosa_administrativa_social_segunda: Contenciosa y Contenciosa Administrativa, Social y Administrativa Segunda
+      total: Total
+  notas:
+  - Comprende las causas ingresadas en la gestión de referencia así como aquellas pendientes de la gestión anterior.
+  - Se consideran resueltas las causas declaradas improcedentes, infundadas, fundadas, aquellas anuladas, desistidas, o las que finalizaron mediante otras formas previstas en la normativa vigente.
+  filas:
+  - - Plena
+    - causas_atendidas
+    - Causas atendidas en la gestión
+    - plena
+  - - Civil
+    - causas_atendidas
+    - null
+    - civil
+  - - Penal
+    - causas_atendidas
+    - null
+    - penal
+  - - Contenciosa y Contenciosa Administrativa, Social y Administrativa Primera
+    - causas_atendidas
+    - null
+    - contenciosa_administrativa_social_primera
+  - - Contenciosa y Contenciosa Administrativa, Social y Administrativa Segunda
+    - causas_atendidas
+    - null
+    - contenciosa_administrativa_social_segunda
+  - - Total
+    - causas_atendidas
+    - null
+    - total
+  - - Plena
+    - causas_resueltas
+    - Causas resueltas
+    - plena
+  - - Civil
+    - causas_resueltas
+    - null
+    - civil
+  - - Penal
+    - causas_resueltas
+    - null
+    - penal
+  - - Contenciosa y Contenciosa Administrativa, Social y Administrativa Primera
+    - causas_resueltas
+    - null
+    - contenciosa_administrativa_social_primera
+  - - Contenciosa y Contenciosa Administrativa, Social y Administrativa Segunda
+    - causas_resueltas
+    - null
+    - contenciosa_administrativa_social_segunda
+  - - Total
+    - causas_resueltas
+    - null
+    - total
+  - - Plena
+    - proporcion_resueltas
+    - Proporción de causas resueltas (%)
+    - plena
+  - - Civil
+    - proporcion_resueltas
+    - null
+    - civil
+  - - Penal
+    - proporcion_resueltas
+    - null
+    - penal
+  - - Contenciosa y Contenciosa Administrativa, Social y Administrativa Primera
+    - proporcion_resueltas
+    - null
+    - contenciosa_administrativa_social_primera
+  - - Contenciosa y Contenciosa Administrativa, Social y Administrativa Segunda
+    - proporcion_resueltas
+    - null
+    - contenciosa_administrativa_social_segunda
+  - - Total
+    - proporcion_resueltas
+    - null
+    - total
+  identidades:
+  - formula: total = plena + civil + penal + contenciosa_administrativa_social_primera + contenciosa_administrativa_social_segunda
+    entre: sala
+    donde:
+      variable: causas_atendidas
+  - formula: total = plena + civil + penal + contenciosa_administrativa_social_primera + contenciosa_administrativa_social_segunda
+    entre: sala
+    donde:
+      variable: causas_resueltas
+  - proporcion_resueltas = 100 * causas_resueltas / causas_atendidas

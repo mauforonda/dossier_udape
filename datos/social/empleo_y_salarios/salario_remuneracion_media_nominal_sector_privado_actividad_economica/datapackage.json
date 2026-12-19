@@ -1,0 +1,251 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "salario_remuneracion_media_nominal_sector_privado_actividad_economica",
+  "title": "Salario y remuneración media nominal del sector privado según actividad económica",
+  "description": "Datos mensuales de 1996 a 2025, en bolivianos. Desagregado por `actividad_economica`.",
+  "keywords": [
+    "social",
+    "empleo_y_salarios",
+    "salarios_y_remuneraciones"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03020204.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03020204",
+    "area": "social",
+    "subarea": "empleo_y_salarios",
+    "actividad": "SALARIOS Y REMUNERACIONES",
+    "titulo_fuente": "SALARIO Y REMUNERACIÓN MEDIA NOMINAL DEL SECTOR PRIVADO SEGÚN ACTIVIDAD ECONÓMICA",
+    "detalle_fuente": "(En bolivianos) (1996 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:46Z",
+    "sha256_htm": "245d4da811df3b7541e84c4873d09e3c17068efe39937e5eb9ee244a86b48743"
+  },
+  "x-periodo": {
+    "inicio": 1996,
+    "fin": 2025,
+    "frecuencia": "mensual",
+    "anios_preliminares": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En bolivianos"
+  ],
+  "x-filas": 8580,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `mes`, `actividad_economica`, `actividad_economica_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `actividad_economica_ruta` para filtrar sin ambigüedad cuando `actividad_economica` se repite en distintos grupos.",
+    "La unidad es relativa (porcentaje, índice, tasa, precio o promedio): no sume los valores entre filas.",
+    "Una fila con `mes` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «General»",
+      "sql": "select anio, mes, valor, preliminar\nfrom 'datos/social/empleo_y_salarios/salario_remuneracion_media_nominal_sector_privado_actividad_economica/datos.parquet'\nwhere actividad_economica_ruta = 'Remuneración Media Nominal > General'\n  and es_agregado = true\n  and mes is not null\norder by anio, mes;"
+    },
+    {
+      "titulo": "Comparar por `actividad_economica_ruta` en 2025, mes 12",
+      "sql": "select actividad_economica_ruta, valor\nfrom 'datos/social/empleo_y_salarios/salario_remuneracion_media_nominal_sector_privado_actividad_economica/datos.parquet'\nwhere not es_agregado\n  and actividad_economica_ruta is not null\n  and anio = 2025\n  and mes = 12\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `actividad_economica_ruta`",
+      "sql": "select distinct actividad_economica_ruta, nivel\nfrom 'datos/social/empleo_y_salarios/salario_remuneracion_media_nominal_sector_privado_actividad_economica/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Elaborado con datos del Instituto Nacional de Estadística (INE), Encuesta de Empleo, Salarios y Remuneraciones del Sector Público y Registros Administrativos del Sector Público y Privado."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "Nota: La cobertura de información del Sector Privado corresponde a ciudades capitales del eje troncal La Paz, Cochabamba y Santa Cruz de la Sierra.",
+    "n.d.: No disponible."
+  ],
+  "x-advertencias": [
+    "Los valores son salarios y remuneraciones medias (nominales). «General» es el promedio de todas las actividades, no su suma: no sume actividades."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 26501,
+      "hash": "sha256:202ce95acefbd2305e905ebb193710cdad104dc485e496ca1172b58bc9ee2e5d",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "actividad_economica",
+            "type": "string",
+            "description": "Actividad economica de la fila.",
+            "categories": [
+              "General",
+              "Extracción de Petróleo y Gas Natural",
+              "Extracción de Minerales",
+              "Producción, Procesamiento y Conservación de Carne y Productos Cárnicos",
+              "Preparación, Elaboración y Conservación de Frutas, Legumbres, Hortalizas y Elaboración de Aceites y Grasas de Origen Vegetal (Productos Alimenticios diversos)",
+              "Elaboración de Productos Lácteos",
+              "Elaboración de Productos de Molinería, Almidones y Productos de Panadería",
+              "Elaboración de Azucar y Productos de Confitería, Elaboración de Fideos y Pastas",
+              "Elaboración de Bebidas y Productos del Tabaco",
+              "Fabricación de Productos Textiles, Prendas de Vestir, Productos de Cuero y Zapatos",
+              "Producción de Madera y Fabricación de Productos de Madera y Corcho, Excepto Muebles",
+              "Fabricación de Productos de Papel y Actividades de Edición e Impresión y de Reproducción de Grabaciones",
+              "Fabricación de Sustancias y Productos Químicos,",
+              "Fabricación de Productos Minerales no Metálicos",
+              "Fabricación de Productos Elaborados de Metal, Maquinaria, Equipo y Fabricación de Metales Comunes",
+              "Producción y Distribución de Electricidad, Gas y Agua",
+              "Construcción",
+              "Comercio",
+              "Hoteles",
+              "Restaurantes, Bares y Cantinas",
+              "Transporte y Almacenamiento",
+              "Comunicaciones",
+              "Intermediación Financiera",
+              "Servicios inmobiliarios, Empresariales y de Alquiler",
+              "Educación Primaria, Secundaria y Superior",
+              "Educación para Adultos y Otro Tipo de Educación",
+              "Servicios Sociales y de Salud",
+              "Servicios de Cinematografía, Radio, Televisión y Otros Servicios de Entretenimiento",
+              "Agricultura",
+              "Ganadería",
+              "Productos de Refineria",
+              "Comercio al por Menor",
+              "Educación Primaria y Secundaria"
+            ]
+          },
+          {
+            "name": "actividad_economica_ruta",
+            "type": "string",
+            "description": "Ruta completa de `actividad_economica` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Salario Medio Nominal > General",
+              "Salario Medio Nominal > General > Extracción de Petróleo y Gas Natural",
+              "Salario Medio Nominal > General > Extracción de Minerales",
+              "Salario Medio Nominal > General > Producción, Procesamiento y Conservación de Carne y Productos Cárnicos",
+              "Salario Medio Nominal > General > Preparación, Elaboración y Conservación de Frutas, Legumbres, Hortalizas y Elaboración de Aceites y Grasas de Origen Vegetal (Productos Alimenticios diversos)",
+              "Salario Medio Nominal > General > Elaboración de Productos Lácteos",
+              "Salario Medio Nominal > General > Elaboración de Productos de Molinería, Almidones y Productos de Panadería",
+              "Salario Medio Nominal > General > Elaboración de Azucar y Productos de Confitería, Elaboración de Fideos y Pastas",
+              "Salario Medio Nominal > General > Elaboración de Bebidas y Productos del Tabaco",
+              "Salario Medio Nominal > General > Fabricación de Productos Textiles, Prendas de Vestir, Productos de Cuero y Zapatos",
+              "Salario Medio Nominal > General > Producción de Madera y Fabricación de Productos de Madera y Corcho, Excepto Muebles",
+              "Salario Medio Nominal > General > Fabricación de Productos de Papel y Actividades de Edición e Impresión y de Reproducción de Grabaciones",
+              "Salario Medio Nominal > General > Fabricación de Sustancias y Productos Químicos,",
+              "Salario Medio Nominal > General > Fabricación de Productos Minerales no Metálicos",
+              "Salario Medio Nominal > General > Fabricación de Productos Elaborados de Metal, Maquinaria, Equipo y Fabricación de Metales Comunes",
+              "Salario Medio Nominal > General > Producción y Distribución de Electricidad, Gas y Agua",
+              "Salario Medio Nominal > General > Construcción",
+              "Salario Medio Nominal > General > Comercio",
+              "Salario Medio Nominal > General > Hoteles",
+              "Salario Medio Nominal > General > Restaurantes, Bares y Cantinas",
+              "Salario Medio Nominal > General > Transporte y Almacenamiento",
+              "Salario Medio Nominal > General > Comunicaciones",
+              "Salario Medio Nominal > General > Intermediación Financiera",
+              "Salario Medio Nominal > General > Servicios inmobiliarios, Empresariales y de Alquiler",
+              "Salario Medio Nominal > General > Educación Primaria, Secundaria y Superior",
+              "Salario Medio Nominal > General > Educación para Adultos y Otro Tipo de Educación",
+              "Salario Medio Nominal > General > Servicios Sociales y de Salud",
+              "Salario Medio Nominal > General > Servicios de Cinematografía, Radio, Televisión y Otros Servicios de Entretenimiento",
+              "Remuneración Media Nominal > General",
+              "Remuneración Media Nominal > General > Extracción de Petróleo y Gas Natural",
+              "Remuneración Media Nominal > General > Extracción de Minerales",
+              "Remuneración Media Nominal > General > Producción, Procesamiento y Conservación de Carne y Productos Cárnicos",
+              "Remuneración Media Nominal > General > Preparación, Elaboración y Conservación de Frutas, Legumbres, Hortalizas y Elaboración de Aceites y Grasas de Origen Vegetal (Productos Alimenticios diversos)",
+              "Remuneración Media Nominal > General > Elaboración de Productos Lácteos",
+              "Remuneración Media Nominal > General > Elaboración de Productos de Molinería, Almidones y Productos de Panadería",
+              "Remuneración Media Nominal > General > Elaboración de Azucar y Productos de Confitería, Elaboración de Fideos y Pastas",
+              "Remuneración Media Nominal > General > Elaboración de Bebidas y Productos del Tabaco",
+              "Remuneración Media Nominal > General > Fabricación de Productos Textiles, Prendas de Vestir, Productos de Cuero y Zapatos",
+              "Remuneración Media Nominal > General > Producción de Madera y Fabricación de Productos de Madera y Corcho, Excepto Muebles",
+              "Remuneración Media Nominal > General > Fabricación de Productos de Papel y Actividades de Edición e Impresión y de Reproducción de Grabaciones",
+              "Remuneración Media Nominal > General > Fabricación de Sustancias y Productos Químicos,",
+              "Remuneración Media Nominal > General > Fabricación de Productos Minerales no Metálicos",
+              "Remuneración Media Nominal > General > Fabricación de Productos Elaborados de Metal, Maquinaria, Equipo y Fabricación de Metales Comunes",
+              "Remuneración Media Nominal > General > Producción y Distribución de Electricidad, Gas y Agua",
+              "Remuneración Media Nominal > General > Construcción",
+              "Remuneración Media Nominal > General > Comercio",
+              "Remuneración Media Nominal > General > Hoteles",
+              "Remuneración Media Nominal > General > Restaurantes, Bares y Cantinas",
+              "Remuneración Media Nominal > General > Transporte y Almacenamiento",
+              "Remuneración Media Nominal > General > Comunicaciones",
+              "Remuneración Media Nominal > General > Intermediación Financiera",
+              "Remuneración Media Nominal > General > Servicios inmobiliarios, Empresariales y de Alquiler",
+              "Remuneración Media Nominal > General > Educación Primaria, Secundaria y Superior",
+              "Remuneración Media Nominal > General > Educación para Adultos y Otro Tipo de Educación",
+              "Remuneración Media Nominal > General > Servicios Sociales y de Salud",
+              "Remuneración Media Nominal > General > Servicios de Cinematografía, Radio, Televisión y Otros Servicios de Entretenimiento",
+              "Salario Medio Nominal > General > Agricultura",
+              "Salario Medio Nominal > General > Ganadería",
+              "Salario Medio Nominal > General > Productos de Refineria",
+              "Salario Medio Nominal > General > Comercio al por Menor",
+              "Salario Medio Nominal > General > Educación Primaria y Secundaria",
+              "Remuneración Media Nominal > General > Agricultura",
+              "Remuneración Media Nominal > General > Ganadería",
+              "Remuneración Media Nominal > General > Productos de Refineria",
+              "Remuneración Media Nominal > General > Comercio al por Menor",
+              "Remuneración Media Nominal > General > Educación Primaria y Secundaria"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (en bolivianos). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

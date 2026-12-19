@@ -1,0 +1,161 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "poblacion_ocupada_10_anos_o_mas_actividad_economica_ciudades_capitales",
+  "title": "Población ocupada de 10 años o más por actividad económica en ciudades capitales",
+  "description": "Datos trimestrales de 1989 a 2025, en porcentaje. Desagregado por `actividad_economica`.",
+  "keywords": [
+    "social",
+    "empleo_y_salarios",
+    "encuesta_de_hogares"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03020110.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03020110",
+    "area": "social",
+    "subarea": "empleo_y_salarios",
+    "actividad": "ENCUESTA DE HOGARES",
+    "titulo_fuente": "POBLACIÓN OCUPADA DE 10 AÑOS O MÁS POR ACTIVIDAD ECONÓMICA EN CIUDADES CAPITALES",
+    "detalle_fuente": "(En porcentaje) (1989 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:44Z",
+    "sha256_htm": "4c572c495e80b935efbc64c336f87c0a631065e921fdb0bbaa29ffc053b9b8f4"
+  },
+  "x-periodo": {
+    "inicio": 1989,
+    "fin": 2025,
+    "frecuencia": "trimestral",
+    "anios_sin_datos": [
+      1998,
+      2004,
+      2010
+    ]
+  },
+  "x-territorio": "ciudad",
+  "x-unidades": [
+    "En porcentaje"
+  ],
+  "x-filas": 692,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `seccion`, `anio`, `trimestre`, `actividad_economica`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "La unidad es relativa (porcentaje, índice, tasa, precio o promedio): no sume los valores entre filas.",
+    "Una fila con `trimestre` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total» (POBLACIÓN OCUPADA DE 14 AÑOS O MÁS POR ACTIVIDAD ECONÓMICA EN…)",
+      "sql": "select anio, trimestre, valor\nfrom 'datos/social/empleo_y_salarios/poblacion_ocupada_10_anos_o_mas_actividad_economica_ciudades_capitales/datos.parquet'\nwhere seccion = 'POBLACIÓN OCUPADA DE 14 AÑOS O MÁS POR ACTIVIDAD ECONÓMICA EN CIUDADES CAPITALES'\n  and actividad_economica = 'Total'\n  and es_agregado = true\n  and trimestre is not null\norder by anio, trimestre;"
+    },
+    {
+      "titulo": "Comparar por `actividad_economica` en 2025, trimestre 4",
+      "sql": "select actividad_economica, valor\nfrom 'datos/social/empleo_y_salarios/poblacion_ocupada_10_anos_o_mas_actividad_economica_ciudades_capitales/datos.parquet'\nwhere seccion = 'POBLACIÓN OCUPADA DE 14 AÑOS O MÁS POR ACTIVIDAD ECONÓMICA EN CIUDADES CAPITALES'\n  and not es_agregado\n  and actividad_economica is not null\n  and anio = 2025\n  and trimestre = 4\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `actividad_economica`",
+      "sql": "select distinct actividad_economica\nfrom 'datos/social/empleo_y_salarios/poblacion_ocupada_10_anos_o_mas_actividad_economica_ciudades_capitales/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Elaborado con datos del Instituto Nacional de Estadística (INE), Encuesta Integrada de Hogares, Marzo 1989, Septiembre 1990, Noviembre 1991, Noviembre 1992, Junio-Diciembre 1993, Junio-Diciembre 1994, Junio 1995; Encuesta Nacional de Empleo, Noviembre 1996, Noviembre 1997. Encuesta de Hogares - Programa Medición de Condiciones de Vida Noviembre-Diciembre de 1999, 2000, 2001 y 2002 y Encuesta de Hogares 2003-2004, 2005, 2006, 2007, 2008, 2009, 2011, 2012, 2013, 2014 y 2015.",
+    "Fuente: Elaborado con datos del Instituto Nacional de Estadística (INE), Encuesta Continua de Empleo (ECE)."
+  ],
+  "x-notas": [
+    {
+      "id": "1.1",
+      "texto": "Incluye las Ciudades Capitales de Departamento y El Alto. En la Ciudad de Cochabamba se excluye los ejes de Sacaba y Quillacollo. De 1989 a 1995 no incluye Cobija.",
+      "marca_filas": false
+    },
+    {
+      "id": "1.2",
+      "texto": "Incluye las ciudades capitales de departamento y El Alto.",
+      "marca_filas": false
+    },
+    {
+      "id": "2",
+      "texto": "A partir del año 2016, las cifras oficiales de empleo provienen de la Encuesta Continua de Empleo.",
+      "marca_filas": false
+    },
+    {
+      "id": "3",
+      "texto": "Considera factores de expansión basados en las Estimaciones y Proyecciones de Población Revisión 2025.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "Nota: Los datos provenientes de la Encuesta de Hogares que corresponden al año 2004, no son estadísticamente significativos por lo tanto no se incluyen en la serie.",
+    "n.a.: No aplica."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4416,
+      "hash": "sha256:86fac7c5b97e8af43a833878fb7c34d7e7a78960eb596df5d85c5de0bb3ae0d5",
+      "schema": {
+        "fields": [
+          {
+            "name": "seccion",
+            "type": "string",
+            "description": "Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.",
+            "categories": [
+              "POBLACIÓN OCUPADA DE 10 AÑOS O MÁS POR ACTIVIDAD ECONÓMICA EN CIUDADES CAPITALES",
+              "POBLACIÓN OCUPADA DE 14 AÑOS O MÁS POR ACTIVIDAD ECONÓMICA EN CIUDADES CAPITALES"
+            ]
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "trimestre",
+            "type": "integer",
+            "description": "Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular."
+          },
+          {
+            "name": "actividad_economica",
+            "type": "string",
+            "description": "Actividad economica de la fila.",
+            "categories": [
+              "Total",
+              "Agropecuaria",
+              "Explotación de Minas y Extracción de Hidrocarburos",
+              "Industria Manufacturera",
+              "Electricidad, Gas y Agua",
+              "Construcción",
+              "Comercio, Restaurant y Hoteles",
+              "Transporte y Comunicaciones",
+              "Actividades Financieras y Empresariales",
+              "Administración Pública, Servicios Sociales y Comunales",
+              "No sabe/no responde"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en porcentaje). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no aplica"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

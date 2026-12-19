@@ -1,0 +1,215 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "poblacion_ocupada_10_anos_o_mas_sexo_situacion_empleo_ciudades",
+  "title": "Población ocupada de 10 años o más, según sexo y situación en el empleo en ciudades capitales",
+  "description": "Datos trimestrales de 1989 a 2025, en porcentaje. Desagregado por `concepto`.",
+  "keywords": [
+    "social",
+    "empleo_y_salarios",
+    "encuesta_de_hogares"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03020112.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03020112",
+    "area": "social",
+    "subarea": "empleo_y_salarios",
+    "actividad": "ENCUESTA DE HOGARES",
+    "titulo_fuente": "POBLACIÓN OCUPADA DE 10 AÑOS O MÁS, SEGÚN SEXO Y SITUACIÓN EN EL EMPLEO EN CIUDADES CAPITALES",
+    "detalle_fuente": "(En porcentaje) (1989 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:44Z",
+    "sha256_htm": "b603d174552c4ab1e90c474195911c6e88790385f5bb06b0c5f97ef66d6be945"
+  },
+  "x-periodo": {
+    "inicio": 1989,
+    "fin": 2025,
+    "frecuencia": "trimestral",
+    "anios_sin_datos": [
+      1998,
+      2004,
+      2010
+    ]
+  },
+  "x-territorio": "ciudad",
+  "x-unidades": [
+    "En porcentaje"
+  ],
+  "x-filas": 1536,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `seccion`, `anio`, `trimestre`, `concepto`, `concepto_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "La unidad es relativa (porcentaje, índice, tasa, precio o promedio): no sume los valores entre filas.",
+    "Una fila con `trimestre` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Población Ocupada Femenina» (POBLACIÓN OCUPADA DE 14 AÑOS O MÁS, SEGÚN SEXO Y SITUACIÓN EN…)",
+      "sql": "select anio, trimestre, valor\nfrom 'datos/social/empleo_y_salarios/poblacion_ocupada_10_anos_o_mas_sexo_situacion_empleo_ciudades/datos.parquet'\nwhere seccion = 'POBLACIÓN OCUPADA DE 14 AÑOS O MÁS, SEGÚN SEXO Y SITUACIÓN EN EL EMPLEO EN CIUDADES CAPITALES'\n  and concepto_ruta = 'Población Ocupada Femenina'\n  and es_agregado = true\n  and trimestre is not null\norder by anio, trimestre;"
+    },
+    {
+      "titulo": "Comparar por `concepto_ruta` en 2025, trimestre 4",
+      "sql": "select concepto_ruta, valor\nfrom 'datos/social/empleo_y_salarios/poblacion_ocupada_10_anos_o_mas_sexo_situacion_empleo_ciudades/datos.parquet'\nwhere seccion = 'POBLACIÓN OCUPADA DE 14 AÑOS O MÁS, SEGÚN SEXO Y SITUACIÓN EN EL EMPLEO EN CIUDADES CAPITALES'\n  and not es_agregado\n  and concepto_ruta is not null\n  and anio = 2025\n  and trimestre = 4\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/social/empleo_y_salarios/poblacion_ocupada_10_anos_o_mas_sexo_situacion_empleo_ciudades/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Elaborado con datos del Instituto Nacional de Estadística (INE), Encuesta Integrada de Hogares, Marzo 1989, Septiembre 1990, Noviembre 1991, Noviembre 1992, Junio-Diciembre 1993, Junio-Diciembre 1994, Junio 1995; Encuesta Nacional de Empleo, Noviembre 1996, Noviembre 1997, Encuesta Continua de Hogares, 1er Trimestre 1999; Encuesta de Hogares - Programa Medición de Condiciones de Vida Noviembre-Diciembre de 2000, 2001 y 2002; Encuesta de Hogares 2003-2004, 2005, 2006, 2007, 2008, 2009, 2011, 2012, 2013, 2014, 2015.",
+    "Fuente: Elaborado con datos del Instituto Nacional de Estadística (INE), Encuesta Continua de Empleo (ECE).",
+    "Fuente: Elaborado con datos del Instituto Nacional de Estadística (INE), Encuesta Trimestral de Empleo (ETE)."
+  ],
+  "x-notas": [
+    {
+      "id": "1.1",
+      "texto": "Incluye las Ciudades Capitales de Departamento y El Alto. En la Ciudad de Cochabamba se excluye los ejes de Sacaba y Quillacollo. De 1989 a 1995 no incluye Cobija.",
+      "marca_filas": false
+    },
+    {
+      "id": "1.2",
+      "texto": "Incluye las ciudades capitales de departamento y El Alto. En la Ciudad de Cochabamba se excluye los ejes de Sacaba y Quillacollo.",
+      "marca_filas": false
+    },
+    {
+      "id": "2.1",
+      "texto": "A partir del año 2016, las cifras oficiales de empleo provienen de la Encuesta Continua de Empleo. Las cifras comparables con la anterior serie corresponden al último trimestre de los años 2016, 2017 y 2018.",
+      "marca_filas": false
+    },
+    {
+      "id": "2.2",
+      "texto": "A partir del año 2016, las cifras oficiales de empleo provienen de la Encuesta Continua de Empleo. Las cifras comparables con la anterior serie corresponden al último trimestre de cada año.",
+      "marca_filas": false
+    },
+    {
+      "id": "3",
+      "texto": "Considera factores de expansión basados en las Estimaciones y Proyecciones de Población Revisión 2025.",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "n.d.: No disponible.",
+    "Nota: Los datos provenientes de la Encuesta de Hogares que corresponden al año 2004, no son estadísticamente significativos por lo tanto no se incluyen en la serie."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6618,
+      "hash": "sha256:69b6bc5ad03398338c18ebcdb5db7f67b3a7af5f4bed2b7f57927cc3887db070",
+      "schema": {
+        "fields": [
+          {
+            "name": "seccion",
+            "type": "string",
+            "description": "Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.",
+            "categories": [
+              "POBLACIÓN OCUPADA DE 10 AÑOS O MÁS, SEGÚN SEXO Y SITUACIÓN EN EL EMPLEO EN CIUDADES CAPITALES",
+              "POBLACIÓN OCUPADA DE 14 AÑOS O MÁS, SEGÚN SEXO Y SITUACIÓN EN EL EMPLEO EN CIUDADES CAPITALES"
+            ]
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "trimestre",
+            "type": "integer",
+            "description": "Trimestre (1 a 4). Nulo: la fila no es de un trimestre en particular."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Población Ocupada Total",
+              "Obrero",
+              "Empleado",
+              "Empleada del Hogar",
+              "Empleador o socio, cooperativista",
+              "Profesional Independiente",
+              "Trabajador Familiar",
+              "Trabajador por Cuenta Propia",
+              "Población Ocupada Masculina",
+              "Población Ocupada Femenina",
+              "Obrero/Empleado",
+              "Trabajador Familiar/Aprendiz",
+              "No sabe/No responde"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Población Ocupada Total",
+              "Población Ocupada Total > Obrero",
+              "Población Ocupada Total > Empleado",
+              "Población Ocupada Total > Empleada del Hogar",
+              "Población Ocupada Total > Empleador o socio, cooperativista",
+              "Población Ocupada Total > Profesional Independiente",
+              "Población Ocupada Total > Trabajador Familiar",
+              "Población Ocupada Total > Trabajador por Cuenta Propia",
+              "Población Ocupada Masculina",
+              "Población Ocupada Masculina > Obrero",
+              "Población Ocupada Masculina > Empleado",
+              "Población Ocupada Masculina > Empleada del Hogar",
+              "Población Ocupada Masculina > Empleador o socio, cooperativista",
+              "Población Ocupada Masculina > Profesional Independiente",
+              "Población Ocupada Masculina > Trabajador Familiar",
+              "Población Ocupada Masculina > Trabajador por Cuenta Propia",
+              "Población Ocupada Femenina",
+              "Población Ocupada Femenina > Obrero",
+              "Población Ocupada Femenina > Empleado",
+              "Población Ocupada Femenina > Empleada del Hogar",
+              "Población Ocupada Femenina > Empleador o socio, cooperativista",
+              "Población Ocupada Femenina > Profesional Independiente",
+              "Población Ocupada Femenina > Trabajador Familiar",
+              "Población Ocupada Femenina > Trabajador por Cuenta Propia",
+              "Población Ocupada Total > Obrero/Empleado",
+              "Población Ocupada Total > Trabajador Familiar/Aprendiz",
+              "Población Ocupada Total > No sabe/No responde",
+              "Población Ocupada Masculina > Obrero/Empleado",
+              "Población Ocupada Masculina > Trabajador Familiar/Aprendiz",
+              "Población Ocupada Masculina > No sabe/No responde",
+              "Población Ocupada Femenina > Obrero/Empleado",
+              "Población Ocupada Femenina > Trabajador Familiar/Aprendiz",
+              "Población Ocupada Femenina > No sabe/No responde"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en porcentaje). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

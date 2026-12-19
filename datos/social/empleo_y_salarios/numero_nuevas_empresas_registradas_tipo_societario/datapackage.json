@@ -1,0 +1,110 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "numero_nuevas_empresas_registradas_tipo_societario",
+  "title": "Número de nuevas empresas registradas según tipo societario",
+  "description": "Datos anuales de 2005 a 2025, en número (según el título). Desagregado por `concepto`.",
+  "keywords": [
+    "social",
+    "empleo_y_salarios",
+    "registro_de_empresas"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03020302.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03020302",
+    "area": "social",
+    "subarea": "empleo_y_salarios",
+    "actividad": "REGISTRO DE EMPRESAS",
+    "titulo_fuente": "NÚMERO DE NUEVAS EMPRESAS REGISTRADAS SEGÚN TIPO SOCIETARIO",
+    "detalle_fuente": "(2005 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:46Z",
+    "sha256_htm": "a3e53c0a474aa30bfb502e96331c1b693e4ebef23ed77525807dec0bc5c4b21a"
+  },
+  "x-periodo": {
+    "inicio": 2005,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "Número (según el título)"
+  ],
+  "x-filas": 215,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total»",
+      "sql": "select anio, valor\nfrom 'datos/social/empleo_y_salarios/numero_nuevas_empresas_registradas_tipo_societario/datos.parquet'\nwhere concepto = 'Total'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto` en 2025",
+      "sql": "select concepto, valor\nfrom 'datos/social/empleo_y_salarios/numero_nuevas_empresas_registradas_tipo_societario/datos.parquet'\nwhere not es_agregado\n  and concepto is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/empleo_y_salarios/numero_nuevas_empresas_registradas_tipo_societario/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: FUNDEMPRESA (2005-2020).",
+    "Fuente: Unidad de Registro de Comercio (2021-2025)."
+  ],
+  "x-notas-generales": [
+    "Nota. Corresponde a las empresas inscritas en el Registro de Comercio de Bolivia."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2132,
+      "hash": "sha256:200e63f50c16a0dca42000922dbcd91f8c93474f49d37ca628a7e5e1316d9eb5",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Empresa Unipersonal",
+              "Sociedad de Responsabilidad Limitada",
+              "Sociedad Anónima",
+              "Sucursal de Sociedad Constituida en el Extranjero",
+              "Entidad financiera de la vivienda",
+              "Sociedad en Comandita Simple",
+              "Sociedad en Comandita por Acciones",
+              "Sociedad Colectiva",
+              "Sociedad Anónima Mixta",
+              "Total",
+              "Empresa Pública Departamental Mixta"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (número (según el título)). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

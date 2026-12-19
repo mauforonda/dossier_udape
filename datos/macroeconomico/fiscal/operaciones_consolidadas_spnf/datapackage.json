@@ -1,0 +1,385 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "operaciones_consolidadas_spnf",
+  "title": "Operaciones consolidadas del sector público no financiero",
+  "description": "Datos de 1990 a 2025, en millones de bolivianos. Cuadro contable en una tabla, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "fiscal",
+    "operaciones_consolidadas_s_p_n_f_y_gobierno"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01030101.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01030101",
+    "area": "macroeconomico",
+    "subarea": "fiscal",
+    "actividad": "OPERACIONES CONSOLIDADAS S.P.N.F. Y GOBIERNO",
+    "titulo_fuente": "OPERACIONES CONSOLIDADAS DEL SECTOR PÚBLICO NO FINANCIERO",
+    "detalle_fuente": "(En millones de bolivianos) (1990 - 2025)",
+    "actualizado_en_fuente": "2026-10-23",
+    "descargado": "2026-11-29T18:47:58Z",
+    "sha256_htm": "ec3317fd1e4e27aaad0beac33f34db5c8976260d2e5dafe09d04d83914a14669"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En millones de bolivianos"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Economía y Finanzas Públicas (MEFP)."
+  ],
+  "x-modelo": "codigo/modelos/c01030101.yaml",
+  "x-periodo": {
+    "inicio": 1990,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-filas": 900,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-advertencias": [
+    "En «Operaciones consolidadas del sector público no financiero», la relación Superávit (déficit) corriente = Ingresos corrientes − Egresos corrientes no se cumple en 2025. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Operaciones consolidadas del sector público no financiero», la relación Financiamiento = Crédito externo neto + Crédito interno neto no se cumple en 2020 y 2021. Es una diferencia de la fuente; el paquete conserva los valores publicados."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Ingresos totales» en la tabla «Operaciones consolidadas del sector público no financiero»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/fiscal/operaciones_consolidadas_spnf/operaciones.parquet'\nwhere variable = 'ingresos_totales'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Ingresos totales = Ingresos corrientes + Ingresos de capital",
+      "sql": "with t as (\n  pivot (select anio, variable, valor\n         from 'datos/macroeconomico/fiscal/operaciones_consolidadas_spnf/operaciones.parquet')\n  on variable using first(valor)\n)\nselect anio, ingresos_totales as publicado, ingresos_corrientes + ingresos_capital as calculado\nfrom t\norder by anio;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "operaciones",
+      "title": "Operaciones consolidadas del sector público no financiero",
+      "description": "Ingresos, egresos, resultados y financiamiento del SPNF. Ingresos y egresos se publican en positivo; los resultados restan los egresos de los ingresos.",
+      "path": "operaciones.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6384,
+      "hash": "sha256:f5f4ba68382947df3e8b13d70335869dc62c0d9c5a735d3b8c4770e9fc840ab9",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "ingresos_totales",
+              "ingresos_corrientes",
+              "ingresos_tributarios",
+              "impuestos_hidrocarburos",
+              "venta_hidrocarburos",
+              "venta_otras_empresas",
+              "ingresos_tc",
+              "otros_ingresos_corrientes",
+              "ingresos_capital",
+              "egresos_totales",
+              "egresos_corrientes",
+              "servicios_personales",
+              "bienes_servicios",
+              "intereses_deuda_externa",
+              "intereses_deuda_interna",
+              "egresos_tc",
+              "otros_egresos_corrientes",
+              "gastos_no_identificados",
+              "egresos_capital",
+              "sup_def_corriente",
+              "sup_def_global",
+              "financiamiento",
+              "credito_externo_neto",
+              "credito_interno_neto",
+              "sup_def_primario"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1990,
+        "fin": 2025,
+        "frecuencia": "anual",
+        "anios_preliminares": [
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ]
+      },
+      "x-filas": 900,
+      "x-notas": [
+        "Desde junio de 2005 se recauda el Impuesto Directo a los Hidrocarburos (IDH) según la Nueva Ley de Hidrocarburos.",
+        "Desde mayo de 2006, Yacimientos Petrolíferos Fiscales Bolivianos (YPFB) realiza operaciones de mayorista.",
+        "Desde 2005 no se registran venta mercado externo y contratistas por tratarse de operaciones de empresas capitalizadas. En 2007 se incluye la facturación de la venta de gas y petróleo de YPFB.",
+        "En mayo de 2007, por D.S. Nº 29117, se determinó que la Corporación Minera de Bolivia (COMIBOL) explote la reserva fiscal, que actualmente incluye las operaciones mineras en Huanuni.",
+        "Mediante D.S. Nº 29026, en febrero 2007 se nacionalizó la Empresa Metalúrgica Vinto, asumiendo nuevamente operaciones como entidad estatal desde su transferencia al sector privado en 2004.",
+        "En 1997 se incluye Bs.397 MM. por concepto de \"Aportes Privados\".",
+        "La reforma del sistema de pensiones en 1997 (Ley Nº 1732, 29/11/1996) establece el Seguro Social Obligatorio (SSO), sistema de capitalización individual y de administración privada. Las pensiones calificadas como los aportes al anterior sistema son reconocidas por el Estado (TGN).",
+        "Desde 2003, el gasto de Universidades se registra por partidas.",
+        "Líneas de Desarrollo: en 2004 se realizó la devolución por parte del Banco Central de Bolivia (BCB) de la línea de crédito IDA 1925-BO del Banco Mundial (BM) al Tesoro General de la Nación (TGN).",
+        "Desde 1998 se registra el Alivio HIPC bajo la modalidad Donación, Reprogramación y Stock. Y en el 2006 bajo la nueva modalidad Donación y Stock.",
+        "Se calcula como la diferencia entre los ingresos y egresos totales sin tomar en cuenta los intereses de deuda interna y externa."
+      ],
+      "x-variables": [
+        {
+          "nombre": "ingresos_totales",
+          "rotulo": "Ingresos totales",
+          "rotulo_fuente": "INGRESOS TOTALES",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "ingresos_corrientes",
+          "rotulo": "Ingresos corrientes",
+          "rotulo_fuente": "INGRESOS CORRIENTES",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "ingresos_tributarios",
+          "rotulo": "Ingresos tributarios",
+          "rotulo_fuente": "INGRESOS TRIBUTARIOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "impuestos_hidrocarburos",
+          "rotulo": "Impuestos sobre hidrocarburos",
+          "rotulo_fuente": "IMPUESTOS S/ HIDROCARBUROS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "venta_hidrocarburos",
+          "rotulo": "Venta de hidrocarburos",
+          "rotulo_fuente": "HIDROCARBUROS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "venta_otras_empresas",
+          "rotulo": "Venta de otras empresas públicas",
+          "rotulo_fuente": "OTRAS EMPRESAS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_tc",
+          "rotulo": "Transferencias corrientes recibidas",
+          "rotulo_fuente": "TRANSFERENCIAS CORRIENTES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otros_ingresos_corrientes",
+          "rotulo": "Otros ingresos corrientes",
+          "rotulo_fuente": "OTROS INGRESOS CORRIENTES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ingresos_capital",
+          "rotulo": "Ingresos de capital",
+          "rotulo_fuente": "INGRESOS DE CAPITAL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_totales",
+          "rotulo": "Egresos totales",
+          "rotulo_fuente": "EGRESOS TOTALES",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "egresos_corrientes",
+          "rotulo": "Egresos corrientes",
+          "rotulo_fuente": "EGRESOS CORRIENTES",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "servicios_personales",
+          "rotulo": "Servicios personales",
+          "rotulo_fuente": "SERVICIOS PERSONALES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bienes_servicios",
+          "rotulo": "Bienes y servicios",
+          "rotulo_fuente": "BIENES Y SERVICIOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "intereses_deuda_externa",
+          "rotulo": "Intereses de la deuda externa",
+          "rotulo_fuente": "INTERESES DEUDA EXTERNA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "intereses_deuda_interna",
+          "rotulo": "Intereses de la deuda interna",
+          "rotulo_fuente": "INTERESES DEUDA INTERNA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_tc",
+          "rotulo": "Transferencias corrientes otorgadas",
+          "rotulo_fuente": "TRANSFERENCIAS CORRIENTES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otros_egresos_corrientes",
+          "rotulo": "Otros egresos corrientes",
+          "rotulo_fuente": "OTROS EGRESOS CORRIENTES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_no_identificados",
+          "rotulo": "Gastos no identificados",
+          "rotulo_fuente": "GASTOS NO IDENTIFICADOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egresos_capital",
+          "rotulo": "Egresos de capital",
+          "rotulo_fuente": "EGRESOS DE CAPITAL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sup_def_corriente",
+          "rotulo": "Superávit (déficit) corriente",
+          "rotulo_fuente": "SUP (DÉF) CORRIENTE",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "sup_def_global",
+          "rotulo": "Superávit (déficit) global",
+          "rotulo_fuente": "SUP (DÉF) GLOBAL",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "financiamiento",
+          "rotulo": "Financiamiento",
+          "rotulo_fuente": "FINANCIAMIENTO",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "credito_externo_neto",
+          "rotulo": "Crédito externo neto",
+          "rotulo_fuente": "CRÉDITO EXTERNO NETO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "credito_interno_neto",
+          "rotulo": "Crédito interno neto",
+          "rotulo_fuente": "CRÉDITO INTERNO NETO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sup_def_primario",
+          "rotulo": "Superávit (déficit) primario",
+          "rotulo_fuente": "SUP (DÉF) PRIMARIO",
+          "tipo": "compuesta"
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "ingresos_totales = ingresos_corrientes + ingresos_capital",
+          "comprobada_en": 36,
+          "no_cumple": [],
+          "texto": "Ingresos totales = Ingresos corrientes + Ingresos de capital"
+        },
+        {
+          "formula": "ingresos_corrientes = ingresos_tributarios + impuestos_hidrocarburos + venta_hidrocarburos + venta_otras_empresas + ingresos_tc + otros_ingresos_corrientes",
+          "comprobada_en": 36,
+          "no_cumple": [],
+          "texto": "Ingresos corrientes = Ingresos tributarios + Impuestos sobre hidrocarburos + Venta de hidrocarburos + Venta de otras empresas públicas + Transferencias corrientes recibidas + Otros ingresos corrientes"
+        },
+        {
+          "formula": "egresos_totales = egresos_corrientes + egresos_capital",
+          "comprobada_en": 36,
+          "no_cumple": [],
+          "texto": "Egresos totales = Egresos corrientes + Egresos de capital"
+        },
+        {
+          "formula": "egresos_corrientes = servicios_personales + bienes_servicios + intereses_deuda_externa + intereses_deuda_interna + egresos_tc + otros_egresos_corrientes + gastos_no_identificados",
+          "comprobada_en": 36,
+          "no_cumple": [],
+          "texto": "Egresos corrientes = Servicios personales + Bienes y servicios + Intereses de la deuda externa + Intereses de la deuda interna + Transferencias corrientes otorgadas + Otros egresos corrientes + Gastos no identificados"
+        },
+        {
+          "formula": "sup_def_corriente = ingresos_corrientes - egresos_corrientes",
+          "comprobada_en": 36,
+          "no_cumple": [
+            {
+              "anio": 2025,
+              "publicado": -29036.2,
+              "calculado": -29036.0,
+              "diferencia": -0.2
+            }
+          ],
+          "texto": "Superávit (déficit) corriente = Ingresos corrientes − Egresos corrientes"
+        },
+        {
+          "formula": "sup_def_global = ingresos_totales - egresos_totales",
+          "comprobada_en": 36,
+          "no_cumple": [],
+          "texto": "Superávit (déficit) global = Ingresos totales − Egresos totales"
+        },
+        {
+          "formula": "financiamiento = - sup_def_global",
+          "comprobada_en": 36,
+          "no_cumple": [],
+          "texto": "Financiamiento = − Superávit (déficit) global"
+        },
+        {
+          "formula": "financiamiento = credito_externo_neto + credito_interno_neto",
+          "comprobada_en": 36,
+          "no_cumple": [
+            {
+              "anio": 2020,
+              "publicado": 32075.9,
+              "calculado": 29849.7,
+              "diferencia": 2226.2
+            },
+            {
+              "anio": 2021,
+              "publicado": 25945.7,
+              "calculado": 28339.1,
+              "diferencia": -2393.4
+            }
+          ],
+          "texto": "Financiamiento = Crédito externo neto + Crédito interno neto"
+        },
+        {
+          "formula": "sup_def_primario = sup_def_global + intereses_deuda_externa + intereses_deuda_interna",
+          "comprobada_en": 36,
+          "no_cumple": [],
+          "texto": "Superávit (déficit) primario = Superávit (déficit) global + Intereses de la deuda externa + Intereses de la deuda interna"
+        }
+      ]
+    }
+  ]
+}

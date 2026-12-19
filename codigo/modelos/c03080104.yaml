@@ -1,0 +1,66 @@
+# Movimiento de causas en el Tribunal Agroambiental según instancia (c03080104). Generado a partir de las filas de la hoja y revisado contra descarga/htm/c03080104.htm.
+
+tablas:
+- nombre: causas
+  titulo: Movimiento de causas en el Tribunal Agroambiental según instancia
+  descripcion: 'Causas atendidas y concluidas por instancia, y la proporción de causas concluidas. Las causas se suman entre instancias; la proporción es un indicador: 100 × concluidas / atendidas, también
+    para el total.'
+  anios:
+  - 2015
+  - 2100
+  dimensiones:
+    instancia:
+      tribunal_agroambiental: Tribunal Agroambiental
+      juzgados_agroambientales: Juzgados Agroambientales
+      total: Total
+  notas:
+  - Comprende las causas ingresadas en la gestión de referencia así como aquellas pendientes de la gestión anterior.
+  - Se consideran concluidas las causas declaradas improcedentes, infundadas, fundadas, probadas, improbadas, infundadas, o aquellas anuladas. rechazadas, desistidas o las que finalizaron mediante otras
+    formas previstas en la normativa vigente.
+  filas:
+  - - Tribunal Agroambiental
+    - causas_atendidas
+    - Causas atendidas en la gestión
+    - tribunal_agroambiental
+  - - Juzgados Agroambientales
+    - causas_atendidas
+    - null
+    - juzgados_agroambientales
+  - - Total
+    - causas_atendidas
+    - null
+    - total
+  - - Tribunal Agroambiental
+    - causas_concluidas
+    - Causas concluidas
+    - tribunal_agroambiental
+  - - Juzgados Agroambientales
+    - causas_concluidas
+    - null
+    - juzgados_agroambientales
+  - - Total
+    - causas_concluidas
+    - null
+    - total
+  - - Tribunal Agroambiental
+    - proporcion_concluidas
+    - Proporción de causas concluidas (%)
+    - tribunal_agroambiental
+  - - Juzgados Agroambientales
+    - proporcion_concluidas
+    - null
+    - juzgados_agroambientales
+  - - Total
+    - proporcion_concluidas
+    - null
+    - total
+  identidades:
+  - formula: total = tribunal_agroambiental + juzgados_agroambientales
+    entre: instancia
+    donde:
+      variable: causas_atendidas
+  - formula: total = tribunal_agroambiental + juzgados_agroambientales
+    entre: instancia
+    donde:
+      variable: causas_concluidas
+  - proporcion_concluidas = 100 * causas_concluidas / causas_atendidas

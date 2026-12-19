@@ -1,0 +1,275 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "distribucion_recaudaciones_sip_gestora_publica_seguridad_social_largo",
+  "title": "Distribución de las recaudaciones del SIP gestora pública de la seguridad social de largo plazo",
+  "description": "Datos mensuales de 1997 a 2025, en miles de bolivianos. Desagregado por `medida`.",
+  "keywords": [
+    "macroeconomico",
+    "financiero",
+    "pensiones_sistema_integral_de_pensiones"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01060908.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01060908",
+    "area": "macroeconomico",
+    "subarea": "financiero",
+    "actividad": "PENSIONES - SISTEMA INTEGRAL DE PENSIONES",
+    "titulo_fuente": "DISTRIBUCIÓN DE LAS RECAUDACIONES DEL SIP GESTORA PÚBLICA DE LA SEGURIDAD SOCIAL DE LARGO PLAZO",
+    "detalle_fuente": "(En miles de bolivianos) (1997 - 2025)",
+    "actualizado_en_fuente": "2026-11-18",
+    "descargado": "2026-11-29T18:48:26Z",
+    "sha256_htm": "022c4500d1731002ecc28566fdbfc216a8df69b0465bc1a132623bf9b8742fa9"
+  },
+  "x-periodo": {
+    "inicio": 1997,
+    "fin": 2025,
+    "frecuencia": "mensual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En miles de bolivianos"
+  ],
+  "x-filas": 3744,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `seccion`, `anio`, `mes`, `periodo`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Una fila con `mes` nulo es el valor del año (total, promedio o cierre, según el cuadro)."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «TOTAL PATRIMONIO» (DISTRIBUCIÓN DE LAS RECAUDACIONES DEL SIP ADMINISTRADORAS DE…)",
+      "sql": "select anio, mes, periodo, valor\nfrom 'datos/macroeconomico/financiero/distribucion_recaudaciones_sip_gestora_publica_seguridad_social_largo/datos.parquet'\nwhere seccion = 'DISTRIBUCIÓN DE LAS RECAUDACIONES DEL SIP ADMINISTRADORAS DE FONDOS DE PENSIONES'\n  and medida = 'TOTAL PATRIMONIO'\n  and es_agregado = true\n  and mes is not null\norder by anio, mes, periodo;"
+    },
+    {
+      "titulo": "Comparar por `medida` en 2023, mes 12",
+      "sql": "select medida, valor\nfrom 'datos/macroeconomico/financiero/distribucion_recaudaciones_sip_gestora_publica_seguridad_social_largo/datos.parquet'\nwhere seccion = 'DISTRIBUCIÓN DE LAS RECAUDACIONES DEL SIP ADMINISTRADORAS DE FONDOS DE PENSIONES'\n  and es_agregado = true\n  and medida is not null\n  and anio = 2023\n  and mes = 12\n  and periodo is null\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Autoridad de Fiscalización y Control de Pensiones y Seguros (APS)."
+  ],
+  "x-notas": [
+    {
+      "id": "1.1",
+      "texto": "Corresponde a cuotas del fondo de MVV y de RC, RP y RL.",
+      "marca_filas": true
+    },
+    {
+      "id": "1.2",
+      "texto": "En el marco de la Ley N°065 de Pensiones de 10/12/2010, se establece el Sistema Integral de Pensiones - SIP (ex-Seguro Social Obligatorio SSO).",
+      "marca_filas": true
+    },
+    {
+      "id": "1.3",
+      "texto": "En el marco de la Ley N°065 de Pensiones de 10/12/2010, se establece el Sistema Integral de Pensiones.",
+      "marca_filas": true
+    },
+    {
+      "id": "1.4",
+      "texto": "Acumulado al último día de cada mes.",
+      "marca_filas": false
+    },
+    {
+      "id": "1.5",
+      "texto": "La Recaudación mensual es el total del patrimonio generado.",
+      "marca_filas": true
+    },
+    {
+      "id": "2.1",
+      "texto": "No se pudo contar con información desagregada para la gestión 2009.",
+      "marca_filas": true
+    },
+    {
+      "id": "2.2",
+      "texto": "Corresponde a cuotas del fondo de FCC, MVV, RC, RP, RL y CBP. No se registran datos en las gestiones 2016 y 2017",
+      "marca_filas": true
+    },
+    {
+      "id": "3",
+      "texto": "No se registran datos en las gestiones 2014, 2015, 2016 y 2017.",
+      "marca_filas": true
+    }
+  ],
+  "x-notas-generales": [
+    "(n.d.) No disponible.",
+    "La información que, precede con el título \"Recaudaciones de las Administradoras de Fondos Pensiones por tipo de Seguro\", contiene información de las \"Recaudaciones Acreditadas en las Cuentas Individuales de los Afiliados al SSO. La diferencia que existe con la \"Recaudación Global\" son los Rezagos y las Cuentas por Cobrar, entre los más relevantes. A partir del último trimestre del año 2001, se publicó esta recaudación con el nombre de \"Distribución de las Recaudaciones del SSO\"."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 19880,
+      "hash": "sha256:c4555eca8f67ef198f01385c8e0bd04ab6649b2aa95e0220ba3300180afb6b72",
+      "schema": {
+        "fields": [
+          {
+            "name": "seccion",
+            "type": "string",
+            "description": "Sección de la hoja a la que pertenece la fila. Filtre por una sección en cada consulta.",
+            "categories": [
+              "DISTRIBUCIÓN DE LAS RECAUDACIONES DEL SSO POR AÑOS AFP FUTURO DE BOLIVIA",
+              "DISTRIBUCIÓN DE LAS RECAUDACIONES DEL SIP POR AÑOS AFP FUTURO DE BOLIVIA",
+              "DISTRIBUCIÓN DE LAS RECAUDACIONES DEL SSO POR AÑOS AFP PREVISIÓN BBVA",
+              "DISTRIBUCIÓN DE LAS RECAUDACIONES DEL SIP POR AÑOS AFP PREVISIÓN BBVA",
+              "DISTRIBUCIÓN DE LAS RECAUDACIONES DEL SSO POR AÑOS ADMINISTRADORAS DE FONDOS DE PENSIONES",
+              "DISTRIBUCIÓN DE LAS RECAUDACIONES DEL SIP ADMINISTRADORAS DE FONDOS DE PENSIONES",
+              "DISTRIBUCIÓN DE LAS RECAUDACIONES DEL SIP GESTORA PÚBLICA DE LA SEGURIDAD SOCIAL DE LARGO PLAZO"
+            ]
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 = enero, 12 = diciembre). Nulo: la fila no es de un mes en particular."
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Periodo tal como lo escribe la fuente cuando no es un año, mes o trimestre simple.",
+            "categories": [
+              "31/12/1997",
+              "31/12/1998",
+              "31/12/1999",
+              "31/12/2000",
+              "31/12/2001",
+              "31/12/2002",
+              "31/1/2003",
+              "28/2/2003",
+              "31/3/2003",
+              "30/4/2003",
+              "31/5/2003",
+              "30/6/2003",
+              "31/7/2003",
+              "31/8/2003",
+              "30/9/2003",
+              "31/10/2003",
+              "30/11/2003",
+              "31/12/2003",
+              "31/1/2004",
+              "29/2/2004",
+              "31/3/2004",
+              "30/4/2004",
+              "31/5/2004",
+              "30/6/2004",
+              "31/7/2004",
+              "31/8/2004",
+              "30/9/2004",
+              "31/10/2004",
+              "30/11/2004",
+              "31/12/2004",
+              "31/1/2005",
+              "28/2/2005",
+              "31/3/2005",
+              "30/4/2005",
+              "31/5/2005",
+              "30/6/2005",
+              "31/7/2005",
+              "31/8/2005",
+              "30/9/2005",
+              "31/10/2005",
+              "30/11/2005",
+              "31/12/2005",
+              "31/1/2006",
+              "28/2/2006",
+              "31/3/2006",
+              "30/4/2006",
+              "31/5/2006",
+              "30/6/2006",
+              "31/7/2006",
+              "31/8/2006",
+              "30/9/2006",
+              "31/10/2006",
+              "30/11/2006",
+              "31/12/2006",
+              "31/3/2007",
+              "30/6/2007",
+              "30/9/2007",
+              "31/12/2007",
+              "31/3/2008",
+              "30/6/2008",
+              "30/9/2008",
+              "31/12/2008",
+              "31/1/2010",
+              "28/2/2010",
+              "31/3/2010",
+              "30/4/2010",
+              "31/5/2010",
+              "30/6/2010",
+              "31/7/2010",
+              "31/8/2010",
+              "30/9/2010",
+              "31/10/2010",
+              "30/11/2010",
+              "31/12/2010",
+              "31/1/2011",
+              "29/02/2011",
+              "31/3/2011",
+              "30/4/2011",
+              "31/5/2011",
+              "30/6/2011",
+              "31/7/2011",
+              "31/8/2011",
+              "30/9/2011",
+              "31/10/2011",
+              "30/11/2011",
+              "31/12/2011"
+            ]
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "RECAUDOS EN PROCESO",
+              "CUENTAS INDIVIDUALES",
+              "REZAGOS",
+              "TRASPASOS EN PROCESO",
+              "CUOTAS DEL FCC",
+              "CUOTAS OTROS FONDOS",
+              "COTIZACIONES EN EXCESO",
+              "DESCUADRATURAS MENORES",
+              "TOTAL PATRIMONIO",
+              "RECAUDACIÓN",
+              "OTROS FONDOS",
+              "COTIZACIONES EN EXCESOS"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (en miles de bolivianos). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

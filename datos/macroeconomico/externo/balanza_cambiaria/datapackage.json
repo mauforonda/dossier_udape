@@ -1,0 +1,1617 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "balanza_cambiaria",
+  "title": "Balanza cambiaria",
+  "description": "Datos de 1985 a 2025, en millones de dólares. Cuadro contable en dos tablas, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "externo",
+    "balanza_cambiaria_e_indicadores_bolsin_b_c_b"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01020301.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01020301",
+    "area": "macroeconomico",
+    "subarea": "externo",
+    "actividad": "BALANZA CAMBIARIA E INDICADORES BOLSÍN B.C.B.",
+    "titulo_fuente": "BALANZA CAMBIARIA",
+    "detalle_fuente": "(En millones de dólares) (1985 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:47:57Z",
+    "sha256_htm": "1ea8cfcffd6fc84495b107876707b5b7dfbaf52c013c59663c9fcd5d99a1198e"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En millones de dólares"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Banco Central de Bolivia (BCB).",
+    "Fuente: Banco Central de Bolivia (BCB). Continúa……"
+  ],
+  "x-modelo": "codigo/modelos/c01020301.yaml",
+  "x-periodo": {
+    "inicio": 1985,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-filas": 24330,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-advertencias": [
+    "En «Balanza cambiaria mensual (desde 1996)», la relación Total del año = Enero + Febrero + Marzo + Abril + Mayo + Junio + Julio + Agosto + Septiembre + Octubre + Noviembre + Diciembre no se cumple en 1999, 2007, 2011 y 2023. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Balanza cambiaria mensual (desde 1996)», la relación Flujo neto de divisas = Ingreso de divisas − Egreso de divisas no se cumple en 1997. Es una diferencia de la fuente; el paquete conserva los valores publicados."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Ingreso de divisas» en la tabla «Balanza cambiaria anual (1985–1995)»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/externo/balanza_cambiaria/anual.parquet'\nwhere variable = 'ingreso_divisas'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Flujo neto de divisas = Ingreso de divisas − Egreso de divisas",
+      "sql": "with t as (\n  pivot (select anio, variable, valor\n         from 'datos/macroeconomico/externo/balanza_cambiaria/anual.parquet')\n  on variable using first(valor)\n)\nselect anio, flujo_neto_divisas as publicado, ingreso_divisas - egreso_divisas as calculado\nfrom t\norder by anio;"
+    },
+    {
+      "titulo": "Serie de «Ingreso de divisas» en la tabla «Balanza cambiaria mensual (desde 1996)»",
+      "sql": "select anio, periodo, valor, preliminar\nfrom 'datos/macroeconomico/externo/balanza_cambiaria/mensual.parquet'\nwhere variable = 'ingreso_divisas'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Flujo neto de divisas = Ingreso de divisas − Egreso de divisas",
+      "sql": "with t as (\n  pivot (select anio, periodo, variable, valor\n         from 'datos/macroeconomico/externo/balanza_cambiaria/mensual.parquet')\n  on variable using first(valor)\n)\nselect anio, periodo, flujo_neto_divisas as publicado, ingreso_divisas - egreso_divisas as calculado\nfrom t\norder by anio, periodo;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "anual",
+      "title": "Balanza cambiaria anual (1985–1995)",
+      "description": "Ingresos y egresos de divisas registrados por el BCB y su flujo neto, en millones de dólares. El detalle de partidas cambia de un periodo a otro; solo están declaradas las relaciones que valen en todas las estructuras.",
+      "path": "anual.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4928,
+      "hash": "sha256:da1cfb4cb0953248a46e712ce508125781bca3a5f96a7c4e98e5b6208e2ca1da",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "ingreso_divisas",
+              "exportaciones",
+              "bienes",
+              "1_sector_publico",
+              "exportaciones_enaf_comibol",
+              "ypfb_libre_disponibilidad",
+              "ypfb_otros",
+              "exportaciones_bamin",
+              "exportaciones_otras_empresas",
+              "sector_privado",
+              "mineria_mediana",
+              "agropecuarios",
+              "sector_privado_otros",
+              "convenio_credito_reciproco",
+              "servicios",
+              "corrientes",
+              "2_financieros",
+              "b_donaciones",
+              "c_compra_ventanilla_bcb",
+              "d_bancos_cheques",
+              "encaje_legal",
+              "captacion_bancos",
+              "desembolso_deuda_externa",
+              "desembolso_deuda_mediano_largo_plazo",
+              "1_sect_pub_no_financiero",
+              "sect_pub_financiero",
+              "sect_pub_financiero_corto_plazo",
+              "i",
+              "r",
+              "f_otros",
+              "g_agencias",
+              "h_cedes",
+              "i_reversion_bolsin",
+              "egreso_divisas",
+              "importacion",
+              "i_bienes",
+              "sector_publico",
+              "sector_publico_enaf_comibol",
+              "ypfb",
+              "sector_publico_bamin",
+              "sector_publico_otras_empresas",
+              "sector_privado_2",
+              "bolsin",
+              "convenio_cred_rec",
+              "conv_cred_rec_arg",
+              "i_servicios_corrientes",
+              "varios",
+              "contratistas_ypfb",
+              "conv_cred_rec_arg_otros",
+              "b_servicio_deuda_externa",
+              "i_capital",
+              "b_servicio_deuda_mediano_largo_plazo",
+              "b_servicio_deuda_corto_plazo",
+              "i_intereses",
+              "b_servicio_deuda_mediano_largo_plazo_2",
+              "b_servicio_deuda_corto_plazo_2",
+              "otros_cargos_fmi",
+              "c_sector_privado",
+              "d_bolsin_rezagado",
+              "agencias",
+              "f_cedes",
+              "g_letras_tesoreria",
+              "h_otros",
+              "i_recompra_deg_bonos_andinos",
+              "i_otros",
+              "i_fmi",
+              "flujo_neto_divisas"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1985,
+        "fin": 1995,
+        "frecuencia": "anual"
+      },
+      "x-filas": 735,
+      "x-notas": [
+        "Para el periodo 1985 - 1987 corresponde a retenciones por exportación de gas y pago de obligaciones a la Rep. Argentina.",
+        "Incluye donación de Argentina por compensación en la disminución del precio del gas.",
+        "Mecanismo utilizado por el sector público y privado, incluye negociación con Brasil.",
+        "Mecanismo utilizado por el sector público y privado.",
+        "Mecanismo utilizado tanto por el Sector Público como Privado.",
+        "No incluye operaciones con la República Argentina.",
+        "No incluye operaciones con la Rep. Argentina.",
+        "Incluye remesas.",
+        "Incluye Fondos RAL.",
+        "Incluye el servicio de la deuda a la Rep. Argentina.",
+        "Incluye pago especial por compensación por la disminución del precio del gas a partir de marzo/93.",
+        "Incluye pago especial por compensación de precio del gas a partir de mar/93.",
+        "Incluye transferencias.",
+        "Bonos y Pesos Andinos desde 1989.",
+        "Incluye donación de Argentina de $us54 millones por compensación por la disminución del precio del gas (en cuotas mensuales a partir de mayo/94).",
+        "Incluye donación Argentina $us 54.0 millones por compensación de precio del gas (en cuotas mensuales a partir de may/94).",
+        "A partir de nov/94 se ajustan Inversiones con títulos \"T. Notes y T. Bills\" del Tesoro americano.",
+        "Incluye entrega directa, bancos-cheques, remesas, encaje legal, captación bancos y prepagos-bancos.",
+        "Incluye redención anticipada y vencimientos de CDDs. en ME, a partir de enero de 1995.",
+        "Incluye redención anticipada y vencimientos de CDDs. en M/E, a partir de enero de 1995.",
+        "Se refiere al monto adjudicado.",
+        "VINTO-COMIBOL desde 1993.",
+        "Incluye redención anticipada y vencimientos de CDDs en M/E, a partir de enero de 1995.",
+        "Incluye compensación por disminución en el precio del gas, pago especial (11 cuotas iguales de $us10 millones a partir de marzo/93).",
+        "Se refiere a valores nominales netos.",
+        "Incluye Donación Argentina $us54 millones, por compensación de la disminución en el precio del gas (en cuotas mensuales a partir de mayo/94).",
+        "A partir de julio/01 incluye Bonos del TGN (BTS).",
+        "Incluye haberes, viáticos, becas, seguros, servicios técnicos, fletes y transportes, gastos portuarios y cuotas a organismos internacionales."
+      ],
+      "x-variables": [
+        {
+          "nombre": "ingreso_divisas",
+          "rotulo": "Ingreso de divisas",
+          "rotulo_fuente": "I. INGRESO DE DIVISAS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "exportaciones",
+          "rotulo": "A exportaciones",
+          "rotulo_fuente": "I.A EXPORTACIONES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bienes",
+          "rotulo": "Bienes",
+          "rotulo_fuente": "BIENES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "1_sector_publico",
+          "rotulo": ".1 Sector Público",
+          "rotulo_fuente": ".1 Sector Público",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "exportaciones_enaf_comibol",
+          "rotulo": "Enaf-comibol",
+          "rotulo_fuente": "ENAF-COMIBOL(7)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ypfb_libre_disponibilidad",
+          "rotulo": "YPFB Libre Disponibilidad",
+          "rotulo_fuente": "YPFB Libre Disponibilidad",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ypfb_otros",
+          "rotulo": "YPFB Otros",
+          "rotulo_fuente": "YPFB Otros (1)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "exportaciones_bamin",
+          "rotulo": "Bamin",
+          "rotulo_fuente": "BAMIN",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "exportaciones_otras_empresas",
+          "rotulo": "Otras Empresas",
+          "rotulo_fuente": "Otras Empresas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_privado",
+          "rotulo": "Sector Privado",
+          "rotulo_fuente": "I. Sector Privado",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "mineria_mediana",
+          "rotulo": "Minería Mediana",
+          "rotulo_fuente": "Minería Mediana",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "agropecuarios",
+          "rotulo": "Agropecuarios",
+          "rotulo_fuente": "Agropecuarios",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_privado_otros",
+          "rotulo": "Otros",
+          "rotulo_fuente": "Otros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "convenio_credito_reciproco",
+          "rotulo": "Convenio Crédito Recíproco",
+          "rotulo_fuente": "I. Convenio Crédito Recíproco (2)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "servicios",
+          "rotulo": "Servicios",
+          "rotulo_fuente": "SERVICIOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "corrientes",
+          "rotulo": "Corrientes",
+          "rotulo_fuente": "Corrientes",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "2_financieros",
+          "rotulo": ".2 Financieros",
+          "rotulo_fuente": ".2 Financieros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "b_donaciones",
+          "rotulo": "B donaciones",
+          "rotulo_fuente": "I.B DONACIONES (9)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "c_compra_ventanilla_bcb",
+          "rotulo": "C compra ventanilla BCB",
+          "rotulo_fuente": "I.C COMPRA VENTANILLA BCB (6)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "d_bancos_cheques",
+          "rotulo": "D bancos-cheques",
+          "rotulo_fuente": "I.D BANCOS-CHEQUES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "encaje_legal",
+          "rotulo": "Encaje Legal",
+          "rotulo_fuente": "Encaje Legal",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "captacion_bancos",
+          "rotulo": "Captación Bancos",
+          "rotulo_fuente": "Captación Bancos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "desembolso_deuda_externa",
+          "rotulo": "E desembolso deuda externa",
+          "rotulo_fuente": "I.E DESEMBOLSO DEUDA EXTERNA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "desembolso_deuda_mediano_largo_plazo",
+          "rotulo": "Mediano y Largo Plazo",
+          "rotulo_fuente": "Mediano y Largo Plazo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "1_sect_pub_no_financiero",
+          "rotulo": ".1 Sect. Púb. no Financiero",
+          "rotulo_fuente": ".1 Sect. Púb. no Financiero",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sect_pub_financiero",
+          "rotulo": "Sect. Pub. Financiero",
+          "rotulo_fuente": "I. Sect. Pub. Financiero",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sect_pub_financiero_corto_plazo",
+          "rotulo": "Corto Plazo",
+          "rotulo_fuente": "Corto Plazo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "i",
+          "rotulo": "M.i",
+          "rotulo_fuente": "F.M.I",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "r",
+          "rotulo": "A.r",
+          "rotulo_fuente": "F.A.R",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "f_otros",
+          "rotulo": "F otros",
+          "rotulo_fuente": "I.F OTROS (8)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "g_agencias",
+          "rotulo": "G agencias",
+          "rotulo_fuente": "I.G AGENCIAS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "h_cedes",
+          "rotulo": "H cedes",
+          "rotulo_fuente": "I.H CEDES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "i_reversion_bolsin",
+          "rotulo": "I reversion bolsín",
+          "rotulo_fuente": "I.I REVERSION BOLSÍN",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egreso_divisas",
+          "rotulo": "Egreso de divisas",
+          "rotulo_fuente": "II. EGRESO DE DIVISAS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "importacion",
+          "rotulo": "A importación",
+          "rotulo_fuente": "II.A IMPORTACIÓN",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "i_bienes",
+          "rotulo": "I bienes",
+          "rotulo_fuente": "I BIENES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_publico",
+          "rotulo": "1 Sector Público",
+          "rotulo_fuente": "I.1 Sector Público",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_publico_enaf_comibol",
+          "rotulo": "Enaf-comibol",
+          "rotulo_fuente": "ENAF-COMIBOL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ypfb",
+          "rotulo": "YPFB",
+          "rotulo_fuente": "YPFB",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_publico_bamin",
+          "rotulo": "Bamin",
+          "rotulo_fuente": "BAMIN",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_publico_otras_empresas",
+          "rotulo": "Otras Empresas",
+          "rotulo_fuente": "Otras Empresas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_privado_2",
+          "rotulo": "Sector Privado",
+          "rotulo_fuente": "II. Sector Privado",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bolsin",
+          "rotulo": "Bolsín",
+          "rotulo_fuente": "II. Bolsín",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "convenio_cred_rec",
+          "rotulo": "Convenio Cred.Rec.",
+          "rotulo_fuente": "II. Convenio Cred.Rec.(2)(3)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "conv_cred_rec_arg",
+          "rotulo": "Conv.Cred.Rec.-Arg.",
+          "rotulo_fuente": "II. Conv.Cred.Rec.-Arg.(1)(2)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "i_servicios_corrientes",
+          "rotulo": "I servicios corrientes",
+          "rotulo_fuente": "I SERVICIOS CORRIENTES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "varios",
+          "rotulo": "Varios",
+          "rotulo_fuente": "Varios (10)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "contratistas_ypfb",
+          "rotulo": "Contratistas YPFB",
+          "rotulo_fuente": "Contratistas YPFB",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "conv_cred_rec_arg_otros",
+          "rotulo": "Otros",
+          "rotulo_fuente": "Otros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "b_servicio_deuda_externa",
+          "rotulo": "B servicio deuda externa",
+          "rotulo_fuente": "II.B SERVICIO DEUDA EXTERNA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "i_capital",
+          "rotulo": "I Capital",
+          "rotulo_fuente": "I Capital",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "b_servicio_deuda_mediano_largo_plazo",
+          "rotulo": "Mediano y Largo Plazo",
+          "rotulo_fuente": "Mediano y Largo Plazo (4)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "b_servicio_deuda_corto_plazo",
+          "rotulo": "Corto Plazo",
+          "rotulo_fuente": "Corto Plazo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "i_intereses",
+          "rotulo": "I Intereses",
+          "rotulo_fuente": "I Intereses",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "b_servicio_deuda_mediano_largo_plazo_2",
+          "rotulo": "Mediano y Largo Plazo",
+          "rotulo_fuente": "Mediano y Largo Plazo (4)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "b_servicio_deuda_corto_plazo_2",
+          "rotulo": "Corto Plazo",
+          "rotulo_fuente": "Corto Plazo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otros_cargos_fmi",
+          "rotulo": "Otros-Cargos FMI",
+          "rotulo_fuente": "Otros-Cargos FMI",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "c_sector_privado",
+          "rotulo": "C sector privado",
+          "rotulo_fuente": "II.C SECTOR PRIVADO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "d_bolsin_rezagado",
+          "rotulo": "D bolsín rezagado",
+          "rotulo_fuente": "II.D BOLSÍN REZAGADO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "agencias",
+          "rotulo": "E agencias",
+          "rotulo_fuente": "II.E AGENCIAS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "f_cedes",
+          "rotulo": "F cedes",
+          "rotulo_fuente": "II.F CEDES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "g_letras_tesoreria",
+          "rotulo": "G letras de tesorería",
+          "rotulo_fuente": "II.G LETRAS DE TESORERÍA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "h_otros",
+          "rotulo": "H otros",
+          "rotulo_fuente": "II.H OTROS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "i_recompra_deg_bonos_andinos",
+          "rotulo": "I Recompra DEG-Bonos-$ Andinos",
+          "rotulo_fuente": "I Recompra DEG-Bonos-$ Andinos (5)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "i_otros",
+          "rotulo": "I Otros",
+          "rotulo_fuente": "I Otros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "i_fmi",
+          "rotulo": "I fmi",
+          "rotulo_fuente": "II.I FMI",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "flujo_neto_divisas",
+          "rotulo": "Flujo neto de divisas",
+          "rotulo_fuente": "FLUJO NETO DE DIVISAS",
+          "tipo": "compuesta"
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "flujo_neto_divisas = ingreso_divisas - egreso_divisas",
+          "comprobada_en": 11,
+          "no_cumple": [],
+          "texto": "Flujo neto de divisas = Ingreso de divisas − Egreso de divisas"
+        }
+      ]
+    },
+    {
+      "name": "mensual",
+      "title": "Balanza cambiaria mensual (desde 1996)",
+      "description": "Ingresos y egresos de divisas registrados por el BCB y su flujo neto, en millones de dólares. El detalle de partidas cambia de un periodo a otro; solo están declaradas las relaciones que valen en todas las estructuras.",
+      "path": "mensual.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 41460,
+      "hash": "sha256:65053d2b6c70955c6abd9362a1f412276705bf152da87e551812a0820922ab7c",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "ingreso_divisas",
+              "exportaciones",
+              "exportaciones_bienes",
+              "exportaciones_2",
+              "exportaciones_bienes_2",
+              "exportaciones_1_sector_publico",
+              "enaf_comibol",
+              "b_libre_disponibilidad",
+              "b_otros",
+              "otros_sector_publico",
+              "sector_privado",
+              "mineria_mediana",
+              "agropecuarios",
+              "sector_privado_otros",
+              "convenio_cred_recip",
+              "convenio_cred_recip_servicios",
+              "1_corrientes",
+              "convenio_cred_recip_servicios_2",
+              "corrientes",
+              "2_financieros",
+              "renta",
+              "c_donaciones",
+              "donaciones",
+              "bancos_cheques",
+              "encaje_legal",
+              "captacion_bancos",
+              "desembolso_deuda_externa",
+              "desembolso_deuda_largo_plazo",
+              "desembolso_deuda_spnf",
+              "desembolso_deuda_spnf_2",
+              "bcb",
+              "desembolso_deuda_fmi",
+              "desembolso_deuda_corto_plazo",
+              "remesas_familiares",
+              "certificados_deposito_cd",
+              "fmi_bcb",
+              "cedes",
+              "letras_tesoreria_lt_s",
+              "bonos_tesoreria_lt_s",
+              "otros",
+              "otros_titulos_valores",
+              "otros_2",
+              "otros_convenio_cred_recip",
+              "b_donaciones",
+              "c_encaje_legal",
+              "d_captacion_bancos",
+              "desembolso_deuda_externa_2",
+              "desembolso_deuda_largo_plazo_2",
+              "1_sect_pub_no_financiero",
+              "sect_pub_financiero",
+              "corto_plazo_bcb_cr_puente",
+              "f_titulos_valores",
+              "g_agencias",
+              "h_cedes",
+              "i_letras_tesoreria",
+              "j_varios",
+              "k_fmi_saf_esaf",
+              "egreso_divisas",
+              "importacion",
+              "bienes",
+              "sector_publico",
+              "comibol_enaf",
+              "b",
+              "otras_empresas",
+              "sector_publico_conv_cred_recip_1",
+              "importacion_2",
+              "i_bienes",
+              "importacion_1_sector_publico",
+              "bolsin",
+              "conv_cred_recip_1",
+              "servicios_corrientes",
+              "haberes",
+              "servicio_tecnico",
+              "fletes_transportes",
+              "gastos_portuarios",
+              "cuota_organismos_internacionales",
+              "servicios_corrientes_otros",
+              "servicio_deuda_externa",
+              "capital",
+              "i_servicios_corrientes",
+              "b_servicio_deuda_externa",
+              "i_capital",
+              "b_servicio_deuda_mediano_largo_plazo",
+              "b_servicio_deuda_corto_plazo",
+              "b_servicio_deuda_fmi",
+              "intereses",
+              "intereses_corto_plazo_bcb",
+              "i_intereses",
+              "intereses_mediano_largo_plazo",
+              "intereses_corto_plazo",
+              "intereses_fmi",
+              "intereses_corto_plazo_bcb_2",
+              "c_sector_privado_bancos",
+              "retiro_encaje_legal",
+              "operaciones_bancarias",
+              "f_certificados_deposito",
+              "c_operaciones_bancarias",
+              "d_agencias",
+              "titulos_valores",
+              "f_cedes",
+              "g_letras_tesoreria_lt_s",
+              "h_bonos_tesoreria_lt_s",
+              "h_otros",
+              "h_otros_titulos_valores",
+              "h_otros_otros",
+              "j_ypfb_costos_recuperables",
+              "retribuciones_empresas",
+              "i_s_f",
+              "i_s_f_2",
+              "g_letras_tesoreria",
+              "h_varios_incluye_fmi",
+              "flujo_neto_divisas"
+            ]
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Desglose por `periodo`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "abr",
+                "label": "Abril"
+              },
+              {
+                "value": "ago",
+                "label": "Agosto"
+              },
+              {
+                "value": "anual",
+                "label": "Total del año"
+              },
+              {
+                "value": "dic",
+                "label": "Diciembre"
+              },
+              {
+                "value": "ene",
+                "label": "Enero"
+              },
+              {
+                "value": "feb",
+                "label": "Febrero"
+              },
+              {
+                "value": "jul",
+                "label": "Julio"
+              },
+              {
+                "value": "jun",
+                "label": "Junio"
+              },
+              {
+                "value": "mar",
+                "label": "Marzo"
+              },
+              {
+                "value": "may",
+                "label": "Mayo"
+              },
+              {
+                "value": "nov",
+                "label": "Noviembre"
+              },
+              {
+                "value": "oct",
+                "label": "Octubre"
+              },
+              {
+                "value": "sep",
+                "label": "Septiembre"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "periodo"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1996,
+        "fin": 2025,
+        "frecuencia": "anual"
+      },
+      "x-filas": 23595,
+      "x-notas": [
+        "Para el periodo 1985 - 1987 corresponde a retenciones por exportación de gas y pago de obligaciones a la Rep. Argentina.",
+        "Incluye donación de Argentina por compensación en la disminución del precio del gas.",
+        "Mecanismo utilizado por el sector público y privado, incluye negociación con Brasil.",
+        "Mecanismo utilizado por el sector público y privado.",
+        "Mecanismo utilizado tanto por el Sector Público como Privado.",
+        "No incluye operaciones con la República Argentina.",
+        "No incluye operaciones con la Rep. Argentina.",
+        "Incluye remesas.",
+        "Incluye Fondos RAL.",
+        "Incluye el servicio de la deuda a la Rep. Argentina.",
+        "Incluye pago especial por compensación por la disminución del precio del gas a partir de marzo/93.",
+        "Incluye pago especial por compensación de precio del gas a partir de mar/93.",
+        "Incluye transferencias.",
+        "Bonos y Pesos Andinos desde 1989.",
+        "Incluye donación de Argentina de $us54 millones por compensación por la disminución del precio del gas (en cuotas mensuales a partir de mayo/94).",
+        "Incluye donación Argentina $us 54.0 millones por compensación de precio del gas (en cuotas mensuales a partir de may/94).",
+        "A partir de nov/94 se ajustan Inversiones con títulos \"T. Notes y T. Bills\" del Tesoro americano.",
+        "Incluye entrega directa, bancos-cheques, remesas, encaje legal, captación bancos y prepagos-bancos.",
+        "Incluye redención anticipada y vencimientos de CDDs. en ME, a partir de enero de 1995.",
+        "Incluye redención anticipada y vencimientos de CDDs. en M/E, a partir de enero de 1995.",
+        "Se refiere al monto adjudicado.",
+        "VINTO-COMIBOL desde 1993.",
+        "Incluye redención anticipada y vencimientos de CDDs en M/E, a partir de enero de 1995.",
+        "Incluye compensación por disminución en el precio del gas, pago especial (11 cuotas iguales de $us10 millones a partir de marzo/93).",
+        "Se refiere a valores nominales netos.",
+        "Incluye Donación Argentina $us54 millones, por compensación de la disminución en el precio del gas (en cuotas mensuales a partir de mayo/94).",
+        "A partir de julio/01 incluye Bonos del TGN (BTS).",
+        "Incluye haberes, viáticos, becas, seguros, servicios técnicos, fletes y transportes, gastos portuarios y cuotas a organismos internacionales."
+      ],
+      "x-variables": [
+        {
+          "nombre": "ingreso_divisas",
+          "rotulo": "Ingreso de divisas",
+          "rotulo_fuente": "I. INGRESO DE DIVISAS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "exportaciones",
+          "rotulo": "A. por exportaciones",
+          "rotulo_fuente": "I.A. POR EXPORTACIONES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "exportaciones_bienes",
+          "rotulo": ". de bienes",
+          "rotulo_fuente": ". DE BIENES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "exportaciones_2",
+          "rotulo": "A exportaciones",
+          "rotulo_fuente": "I.A EXPORTACIONES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "exportaciones_bienes_2",
+          "rotulo": "Bienes",
+          "rotulo_fuente": "BIENES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "exportaciones_1_sector_publico",
+          "rotulo": ".1 Sector Público",
+          "rotulo_fuente": ".1 Sector Público",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "enaf_comibol",
+          "rotulo": "Enaf-comibol",
+          "rotulo_fuente": "ENAF-COMIBOL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "b_libre_disponibilidad",
+          "rotulo": "P.F.B. Libre Disponibilidad",
+          "rotulo_fuente": "Y.P.F.B. Libre Disponibilidad",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "b_otros",
+          "rotulo": "P.F.B. Otros",
+          "rotulo_fuente": "Y.P.F.B. Otros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otros_sector_publico",
+          "rotulo": "Otros Sector Público",
+          "rotulo_fuente": "Otros Sector Público",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_privado",
+          "rotulo": "Sector Privado",
+          "rotulo_fuente": "I. Sector Privado",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "mineria_mediana",
+          "rotulo": "Minería mediana",
+          "rotulo_fuente": "Minería mediana",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "agropecuarios",
+          "rotulo": "Agropecuarios",
+          "rotulo_fuente": "Agropecuarios",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_privado_otros",
+          "rotulo": "Otros",
+          "rotulo_fuente": "Otros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "convenio_cred_recip",
+          "rotulo": "Convenio Créd. Recíp.",
+          "rotulo_fuente": "I. Convenio Créd. Recíp. (1)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "convenio_cred_recip_servicios",
+          "rotulo": ". de servicios",
+          "rotulo_fuente": ". DE SERVICIOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "1_corrientes",
+          "rotulo": ".1 Corrientes",
+          "rotulo_fuente": ".1 Corrientes",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "convenio_cred_recip_servicios_2",
+          "rotulo": "Servicios",
+          "rotulo_fuente": "SERVICIOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "corrientes",
+          "rotulo": "Corrientes",
+          "rotulo_fuente": "Corrientes",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "2_financieros",
+          "rotulo": ".2 Financieros",
+          "rotulo_fuente": ".2 Financieros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "renta",
+          "rotulo": "B. renta",
+          "rotulo_fuente": "I.B. RENTA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "c_donaciones",
+          "rotulo": "C donaciones",
+          "rotulo_fuente": "I.C DONACIONES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "donaciones",
+          "rotulo": "B. donaciones",
+          "rotulo_fuente": "I.B. DONACIONES (5)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bancos_cheques",
+          "rotulo": "D. bancos-cheques",
+          "rotulo_fuente": "I.D. BANCOS-CHEQUES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "encaje_legal",
+          "rotulo": "Encaje legal",
+          "rotulo_fuente": "Encaje legal",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "captacion_bancos",
+          "rotulo": "Captación Bancos",
+          "rotulo_fuente": "Captación Bancos (3)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "desembolso_deuda_externa",
+          "rotulo": "E. desembolso deuda externa",
+          "rotulo_fuente": "I.E. DESEMBOLSO DEUDA EXTERNA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "desembolso_deuda_largo_plazo",
+          "rotulo": ". largo plazo",
+          "rotulo_fuente": ". LARGO PLAZO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "desembolso_deuda_spnf",
+          "rotulo": "SPNF",
+          "rotulo_fuente": "SPNF",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "desembolso_deuda_spnf_2",
+          "rotulo": "SPNF.",
+          "rotulo_fuente": "SPNF.",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bcb",
+          "rotulo": "BCB",
+          "rotulo_fuente": "BCB",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "desembolso_deuda_fmi",
+          "rotulo": ". fmi",
+          "rotulo_fuente": ". FMI",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "desembolso_deuda_corto_plazo",
+          "rotulo": ". Corto Plazo",
+          "rotulo_fuente": ". Corto Plazo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "remesas_familiares",
+          "rotulo": "F. remesas familiares",
+          "rotulo_fuente": "I.F. REMESAS FAMILIARES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "certificados_deposito_cd",
+          "rotulo": "G. certificados de depósito (cd)",
+          "rotulo_fuente": "I.G. CERTIFICADOS DE DEPÓSITO (CD)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "fmi_bcb",
+          "rotulo": ". fmi-bcb",
+          "rotulo_fuente": ". FMI-BCB",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cedes",
+          "rotulo": "G. cedes",
+          "rotulo_fuente": "I.G. CEDES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "letras_tesoreria_lt_s",
+          "rotulo": "H. LETRAS DE TESORERÍA (LT's)",
+          "rotulo_fuente": "I.H. LETRAS DE TESORERÍA (LT's)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bonos_tesoreria_lt_s",
+          "rotulo": "I. BONOS DE TESORERÍA (LT's)",
+          "rotulo_fuente": "I.I. BONOS DE TESORERÍA (LT's) (8)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otros",
+          "rotulo": "J. otros",
+          "rotulo_fuente": "I.J. OTROS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otros_titulos_valores",
+          "rotulo": "Títulos y valores",
+          "rotulo_fuente": "TÍTULOS Y VALORES (7)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otros_2",
+          "rotulo": "Otros",
+          "rotulo_fuente": "OTROS(4)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otros_convenio_cred_recip",
+          "rotulo": "Convenio cred. recip.",
+          "rotulo_fuente": "CONVENIO CRED. RECIP.",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "b_donaciones",
+          "rotulo": "B donaciones",
+          "rotulo_fuente": "I.B DONACIONES (1)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "c_encaje_legal",
+          "rotulo": "C encaje legal",
+          "rotulo_fuente": "I.C ENCAJE LEGAL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "d_captacion_bancos",
+          "rotulo": "D captacion bancos",
+          "rotulo_fuente": "I.D CAPTACION BANCOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "desembolso_deuda_externa_2",
+          "rotulo": "E desembolso deuda externa",
+          "rotulo_fuente": "I.E DESEMBOLSO DEUDA EXTERNA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "desembolso_deuda_largo_plazo_2",
+          "rotulo": "Largo Plazo",
+          "rotulo_fuente": "Largo Plazo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "1_sect_pub_no_financiero",
+          "rotulo": ".1 Sect.Pub. no Financiero",
+          "rotulo_fuente": ".1 Sect.Pub. no Financiero",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sect_pub_financiero",
+          "rotulo": "Sect. Pub. Financiero",
+          "rotulo_fuente": "I. Sect. Pub. Financiero",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "corto_plazo_bcb_cr_puente",
+          "rotulo": "Corto Plazo (BCB-Cr.Puente)",
+          "rotulo_fuente": "Corto Plazo (BCB-Cr.Puente)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "f_titulos_valores",
+          "rotulo": "F títulos y valores",
+          "rotulo_fuente": "I.F TÍTULOS Y VALORES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "g_agencias",
+          "rotulo": "G agencias",
+          "rotulo_fuente": "I.G AGENCIAS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "h_cedes",
+          "rotulo": "H cedes",
+          "rotulo_fuente": "I.H CEDES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "i_letras_tesoreria",
+          "rotulo": "I letras de tesorería",
+          "rotulo_fuente": "I.I LETRAS DE TESORERÍA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "j_varios",
+          "rotulo": "J varios",
+          "rotulo_fuente": "I.J VARIOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "k_fmi_saf_esaf",
+          "rotulo": "K fmi-saf-esaf",
+          "rotulo_fuente": "I.K FMI-SAF-ESAF",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "egreso_divisas",
+          "rotulo": "Egreso de divisas",
+          "rotulo_fuente": "II. EGRESO DE DIVISAS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "importacion",
+          "rotulo": "A. por importación",
+          "rotulo_fuente": "II.A. POR IMPORTACIÓN",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bienes",
+          "rotulo": "De bienes",
+          "rotulo_fuente": "I. DE BIENES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_publico",
+          "rotulo": "1 sector público",
+          "rotulo_fuente": "I.1 SECTOR PÚBLICO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "comibol_enaf",
+          "rotulo": "Comibol-enaf",
+          "rotulo_fuente": "COMIBOL-ENAF",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "b",
+          "rotulo": "P.f.b.",
+          "rotulo_fuente": "Y.P.F.B.",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otras_empresas",
+          "rotulo": "Otras empresas",
+          "rotulo_fuente": "OTRAS EMPRESAS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_publico_conv_cred_recip_1",
+          "rotulo": "Conv.cred.recip.(1),",
+          "rotulo_fuente": "CONV.CRED.RECIP.(1),(2)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "importacion_2",
+          "rotulo": "A importación",
+          "rotulo_fuente": "II.A IMPORTACIÓN",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "i_bienes",
+          "rotulo": "I bienes",
+          "rotulo_fuente": "I BIENES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "importacion_1_sector_publico",
+          "rotulo": ".1 Sector Público",
+          "rotulo_fuente": ".1 Sector Público",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bolsin",
+          "rotulo": "Bolsín",
+          "rotulo_fuente": "II. Bolsín",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "conv_cred_recip_1",
+          "rotulo": "Conv.cred.recip.(1),",
+          "rotulo_fuente": "II. CONV.CRED.RECIP.(1),(2)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "servicios_corrientes",
+          "rotulo": "De servicios corrientes",
+          "rotulo_fuente": "I. DE SERVICIOS CORRIENTES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "haberes",
+          "rotulo": "Haberes",
+          "rotulo_fuente": "Haberes",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "servicio_tecnico",
+          "rotulo": "Servicio Técnico",
+          "rotulo_fuente": "Servicio Técnico",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "fletes_transportes",
+          "rotulo": "Fletes y transportes",
+          "rotulo_fuente": "Fletes y transportes",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gastos_portuarios",
+          "rotulo": "Gastos portuarios",
+          "rotulo_fuente": "Gastos portuarios",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "cuota_organismos_internacionales",
+          "rotulo": "Cuota a Organismos Internacionales",
+          "rotulo_fuente": "Cuota a Organismos Internacionales",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "servicios_corrientes_otros",
+          "rotulo": "Otros",
+          "rotulo_fuente": "Otros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "servicio_deuda_externa",
+          "rotulo": "B. servicio deuda externa",
+          "rotulo_fuente": "II.B. SERVICIO DEUDA EXTERNA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "capital",
+          "rotulo": "Capital",
+          "rotulo_fuente": "I. CAPITAL",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "i_servicios_corrientes",
+          "rotulo": "I servicios corrientes",
+          "rotulo_fuente": "I SERVICIOS CORRIENTES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "b_servicio_deuda_externa",
+          "rotulo": "B servicio deuda externa",
+          "rotulo_fuente": "II.B SERVICIO DEUDA EXTERNA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "i_capital",
+          "rotulo": "I Capital",
+          "rotulo_fuente": "I Capital",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "b_servicio_deuda_mediano_largo_plazo",
+          "rotulo": "Mediano y Largo Plazo",
+          "rotulo_fuente": "Mediano y Largo Plazo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "b_servicio_deuda_corto_plazo",
+          "rotulo": "Corto plazo",
+          "rotulo_fuente": "Corto plazo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "b_servicio_deuda_fmi",
+          "rotulo": "Fmi",
+          "rotulo_fuente": "FMI",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "intereses",
+          "rotulo": "Intereses",
+          "rotulo_fuente": "I. INTERESES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "intereses_corto_plazo_bcb",
+          "rotulo": "Corto Plazo - BCB",
+          "rotulo_fuente": "Corto Plazo - BCB",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "i_intereses",
+          "rotulo": "I Intereses",
+          "rotulo_fuente": "I Intereses",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "intereses_mediano_largo_plazo",
+          "rotulo": "Mediano y Largo Plazo",
+          "rotulo_fuente": "Mediano y Largo Plazo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "intereses_corto_plazo",
+          "rotulo": "Corto plazo",
+          "rotulo_fuente": "Corto plazo",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "intereses_fmi",
+          "rotulo": "Fmi",
+          "rotulo_fuente": "FMI",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "intereses_corto_plazo_bcb_2",
+          "rotulo": "Corto Plazo - BCB",
+          "rotulo_fuente": "Corto Plazo - BCB",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "c_sector_privado_bancos",
+          "rotulo": "C sector privado-bancos",
+          "rotulo_fuente": "II.C SECTOR PRIVADO-BANCOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "retiro_encaje_legal",
+          "rotulo": "Retiro encaje legal",
+          "rotulo_fuente": "Retiro encaje legal",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "operaciones_bancarias",
+          "rotulo": "Operaciones bancarias",
+          "rotulo_fuente": "Operaciones bancarias (3)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "f_certificados_deposito",
+          "rotulo": "F certificados de depósito",
+          "rotulo_fuente": "II.F CERTIFICADOS DE DEPÓSITO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "c_operaciones_bancarias",
+          "rotulo": "C operaciones bancarias",
+          "rotulo_fuente": "II.C OPERACIONES BANCARIAS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "d_agencias",
+          "rotulo": "D agencias",
+          "rotulo_fuente": "II.D AGENCIAS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "titulos_valores",
+          "rotulo": "E títulos y valores",
+          "rotulo_fuente": "II.E TÍTULOS Y VALORES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "f_cedes",
+          "rotulo": "F cedes",
+          "rotulo_fuente": "II.F CEDES",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "g_letras_tesoreria_lt_s",
+          "rotulo": "G LETRAS DE TESORERÍA (LT's)",
+          "rotulo_fuente": "II.G LETRAS DE TESORERÍA (LT's)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "h_bonos_tesoreria_lt_s",
+          "rotulo": "H Bonos de Tesorería (LT's)",
+          "rotulo_fuente": "II.H Bonos de Tesorería (LT's) (8)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "h_otros",
+          "rotulo": "H otros",
+          "rotulo_fuente": "II.H OTROS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "h_otros_titulos_valores",
+          "rotulo": "Títulos valores",
+          "rotulo_fuente": "Títulos valores (7)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "h_otros_otros",
+          "rotulo": "Otros",
+          "rotulo_fuente": "Otros (6)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "j_ypfb_costos_recuperables",
+          "rotulo": "J YPFB Costos Recuperables",
+          "rotulo_fuente": "II.J YPFB Costos Recuperables",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "retribuciones_empresas",
+          "rotulo": "Y Retribuciones a Empresas",
+          "rotulo_fuente": "y Retribuciones a Empresas",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "i_s_f",
+          "rotulo": "F.m.i - s.a.f.",
+          "rotulo_fuente": "III. F.M.I - S.A.F.",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "i_s_f_2",
+          "rotulo": "F.m.i -e.s.a.f.",
+          "rotulo_fuente": "IV. F.M.I -E.S.A.F.",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "g_letras_tesoreria",
+          "rotulo": "G letras de tesorería",
+          "rotulo_fuente": "II.G LETRAS DE TESORERÍA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "h_varios_incluye_fmi",
+          "rotulo": "H VARIOS (Incluye FMI)",
+          "rotulo_fuente": "II.H VARIOS (Incluye FMI)",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "flujo_neto_divisas",
+          "rotulo": "Flujo neto de divisas",
+          "rotulo_fuente": "FLUJO NETO DE DIVISAS",
+          "tipo": "compuesta"
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "anual = ene + feb + mar + abr + may + jun + jul + ago + sep + oct + nov + dic",
+          "entre": "periodo",
+          "comprobada_en": 1777,
+          "no_cumple": [
+            {
+              "anio": 1999,
+              "variable": "b_libre_disponibilidad",
+              "publicado": 18.0,
+              "calculado": 28.5,
+              "diferencia": -10.5
+            },
+            {
+              "anio": 2007,
+              "variable": "retribuciones_empresas",
+              "publicado": 57.3,
+              "calculado": 0.0,
+              "diferencia": 57.3
+            },
+            {
+              "anio": 2011,
+              "variable": "sector_privado_otros",
+              "publicado": 245.9,
+              "calculado": 269.0,
+              "diferencia": -23.1
+            },
+            {
+              "anio": 2011,
+              "variable": "servicios_corrientes_otros",
+              "publicado": 132.6,
+              "calculado": 141.4,
+              "diferencia": -8.8
+            },
+            {
+              "anio": 2023,
+              "variable": "bienes",
+              "publicado": 2848.7,
+              "calculado": 2814.6,
+              "diferencia": 34.1
+            }
+          ],
+          "texto": "Total del año = Enero + Febrero + Marzo + Abril + Mayo + Junio + Julio + Agosto + Septiembre + Octubre + Noviembre + Diciembre"
+        },
+        {
+          "formula": "flujo_neto_divisas = ingreso_divisas - egreso_divisas",
+          "comprobada_en": 390,
+          "no_cumple": [
+            {
+              "anio": 1997,
+              "periodo": "anual",
+              "publicado": 85.5,
+              "calculado": 85.7,
+              "diferencia": -0.2
+            },
+            {
+              "anio": 1997,
+              "periodo": "dic",
+              "publicado": -34.1,
+              "calculado": -33.9,
+              "diferencia": -0.2
+            }
+          ],
+          "texto": "Flujo neto de divisas = Ingreso de divisas − Egreso de divisas"
+        }
+      ]
+    }
+  ]
+}

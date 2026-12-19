@@ -1,0 +1,406 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "stock_deuda_publica_interna_tgn",
+  "title": "Stock de la deuda pública interna del tesoro general de la nación",
+  "description": "Datos de 1993 a 2025, en millones de dólares. Cuadro contable en una tabla, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "fiscal",
+    "stock_de_la_deuda_publica"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01030901.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01030901",
+    "area": "macroeconomico",
+    "subarea": "fiscal",
+    "actividad": "STOCK DE LA DEUDA PÚBLICA",
+    "titulo_fuente": "STOCK DE LA DEUDA PÚBLICA INTERNA DEL TESORO GENERAL DE LA NACIÓN",
+    "detalle_fuente": "(En millones de dólares) (1993 - 2025)",
+    "actualizado_en_fuente": "2026-10-23",
+    "descargado": "2026-11-29T18:48:04Z",
+    "sha256_htm": "0dafefbac1f82fda7f6bb7a639d1d037ad694caf71e07ee8ca60f769c038fbd4"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En millones de dólares"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Economía y Finanzas Públicas (MEFP)."
+  ],
+  "x-notas-generales": [
+    "n.d.: No disponible."
+  ],
+  "x-modelo": "codigo/modelos/c01030901.yaml",
+  "x-periodo": {
+    "inicio": 1993,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-filas": 847,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-advertencias": [
+    "En «Stock de la deuda pública interna del TGN», la relación Deuda pública interna total = Deuda con el sector público + Deuda con el sector privado + Deuda garantizada por el TGN no se cumple en 1998, 1999, 2005, 2006, 2011 y 2012. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Stock de la deuda pública interna del TGN», la relación Deuda con el sector privado = Bonos en poder del sector privado + Letras C + Otra deuda con el sector privado + Deuda con fondos + Bonos del Tesoro extrabursátiles no se cumple en 1998 y 2001. Es una diferencia de la fuente; el paquete conserva los valores publicados."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Deuda con el sector público» en la tabla «Stock de la deuda pública interna del TGN»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/fiscal/stock_deuda_publica_interna_tgn/stock.parquet'\nwhere variable = 'sector_publico'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Deuda pública interna total = Deuda con el sector público + Deuda con el sector privado + Deuda garantizada por el TGN",
+      "sql": "with t as (\n  pivot (select anio, variable, valor\n         from 'datos/macroeconomico/fiscal/stock_deuda_publica_interna_tgn/stock.parquet')\n  on variable using first(valor)\n)\nselect anio, total as publicado, sector_publico + sector_privado + deuda_garantizada as calculado\nfrom t\norder by anio;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "stock",
+      "title": "Stock de la deuda pública interna del TGN",
+      "description": "Saldo de la deuda interna del Tesoro al cierre de cada año, por acreedor (sector público y sector privado) e instrumento, más la deuda garantizada por el TGN.",
+      "path": "stock.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3918,
+      "hash": "sha256:3592f0e7eea70bc130777ed621d09d97032f508f130a67ca1140652d25a19491",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "sector_publico",
+              "bcb",
+              "bcb_letras_pagares",
+              "bcb_letra_a",
+              "bcb_letra_a_me",
+              "bcb_letra_a_mn",
+              "bcb_letra_a_ufv",
+              "bcb_letra_b",
+              "bcb_letra_b_me",
+              "bcb_letra_b_mn",
+              "bcb_letra_b_ufv",
+              "bcb_letras_otros",
+              "bcb_creditos_liquidez",
+              "bcb_bonos",
+              "bcb_creditos_emergencia",
+              "sector_publico_otros",
+              "sector_privado",
+              "privado_bonos",
+              "privado_bonos_afp",
+              "privado_bonos_c",
+              "privado_letras_c",
+              "privado_otros",
+              "privado_fondos",
+              "privado_bonos_tesoro_extrabursatil",
+              "deuda_garantizada",
+              "total"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1993,
+        "fin": 2025,
+        "frecuencia": "anual",
+        "anios_preliminares": [
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ]
+      },
+      "x-filas": 847,
+      "x-variables": [
+        {
+          "nombre": "sector_publico",
+          "rotulo": "Deuda con el sector público",
+          "rotulo_fuente": "Sector Público",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "bcb",
+          "rotulo": "Deuda con el Banco Central de Bolivia",
+          "rotulo_fuente": "Banco Central de Bolivia",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "bcb_letras_pagares",
+          "rotulo": "Letras y pagarés del BCB",
+          "rotulo_fuente": "Letras y Pagarés",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "bcb_letra_a",
+          "rotulo": "Letra A",
+          "rotulo_fuente": "Letra \"A\"",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "bcb_letra_a_me",
+          "rotulo": "Letra A en moneda extranjera",
+          "rotulo_fuente": "ME",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bcb_letra_a_mn",
+          "rotulo": "Letra A en moneda nacional",
+          "rotulo_fuente": "MN",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bcb_letra_a_ufv",
+          "rotulo": "Letra A en UFV",
+          "rotulo_fuente": "UFV",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bcb_letra_b",
+          "rotulo": "Letra B",
+          "rotulo_fuente": "Letra \"B\"",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "bcb_letra_b_me",
+          "rotulo": "Letra B en moneda extranjera",
+          "rotulo_fuente": "ME",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bcb_letra_b_mn",
+          "rotulo": "Letra B en moneda nacional",
+          "rotulo_fuente": "MN",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bcb_letra_b_ufv",
+          "rotulo": "Letra B en UFV",
+          "rotulo_fuente": "UFV",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bcb_letras_otros",
+          "rotulo": "Otras letras y pagarés del BCB",
+          "rotulo_fuente": "Otros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bcb_creditos_liquidez",
+          "rotulo": "Créditos de liquidez del BCB",
+          "rotulo_fuente": "Créditos de Liquidez",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bcb_bonos",
+          "rotulo": "Bonos en poder del BCB",
+          "rotulo_fuente": "Bonos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "bcb_creditos_emergencia",
+          "rotulo": "Créditos de emergencia del BCB",
+          "rotulo_fuente": "Créditos de Emergencia",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_publico_otros",
+          "rotulo": "Deuda con otras entidades del sector público",
+          "rotulo_fuente": "Otros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "sector_privado",
+          "rotulo": "Deuda con el sector privado",
+          "rotulo_fuente": "Sector Privado",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "privado_bonos",
+          "rotulo": "Bonos en poder del sector privado",
+          "rotulo_fuente": "Bonos",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "privado_bonos_afp",
+          "rotulo": "Bonos en poder de las AFP",
+          "rotulo_fuente": "AFP",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "privado_bonos_c",
+          "rotulo": "Bonos C",
+          "rotulo_fuente": "Bonos \"C\"",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "privado_letras_c",
+          "rotulo": "Letras C",
+          "rotulo_fuente": "Letras \"C\"",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "privado_otros",
+          "rotulo": "Otra deuda con el sector privado",
+          "rotulo_fuente": "Otros",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "privado_fondos",
+          "rotulo": "Deuda con fondos",
+          "rotulo_fuente": "Fondos",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "privado_bonos_tesoro_extrabursatil",
+          "rotulo": "Bonos del Tesoro extrabursátiles",
+          "rotulo_fuente": "Bts-Extrabursátil",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "deuda_garantizada",
+          "rotulo": "Deuda garantizada por el TGN",
+          "rotulo_fuente": "Deuda Garantizada del TGN",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total",
+          "rotulo": "Deuda pública interna total",
+          "rotulo_fuente": "Total",
+          "tipo": "compuesta"
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "total = sector_publico + sector_privado + deuda_garantizada",
+          "comprobada_en": 22,
+          "no_cumple": [
+            {
+              "anio": 1998,
+              "publicado": 1142.1,
+              "calculado": 1147.5,
+              "diferencia": -5.4
+            },
+            {
+              "anio": 1999,
+              "publicado": 1343.3,
+              "calculado": 1358.6,
+              "diferencia": -15.3
+            },
+            {
+              "anio": 2005,
+              "publicado": 2968.4,
+              "calculado": 2968.1,
+              "diferencia": 0.3
+            },
+            {
+              "anio": 2006,
+              "publicado": 3042.8,
+              "calculado": 3043.1,
+              "diferencia": -0.3
+            },
+            {
+              "anio": 2011,
+              "publicado": 4603.0,
+              "calculado": 4815.0,
+              "diferencia": -212.0
+            },
+            {
+              "anio": 2012,
+              "publicado": 4812.8,
+              "calculado": 4820.1,
+              "diferencia": -7.3
+            }
+          ],
+          "texto": "Deuda pública interna total = Deuda con el sector público + Deuda con el sector privado + Deuda garantizada por el TGN"
+        },
+        {
+          "formula": "sector_publico = bcb + sector_publico_otros",
+          "comprobada_en": 33,
+          "no_cumple": [],
+          "texto": "Deuda con el sector público = Deuda con el Banco Central de Bolivia + Deuda con otras entidades del sector público"
+        },
+        {
+          "formula": "bcb = bcb_letras_pagares + bcb_creditos_liquidez + bcb_bonos + bcb_creditos_emergencia",
+          "comprobada_en": 33,
+          "no_cumple": [],
+          "texto": "Deuda con el Banco Central de Bolivia = Letras y pagarés del BCB + Créditos de liquidez del BCB + Bonos en poder del BCB + Créditos de emergencia del BCB"
+        },
+        {
+          "formula": "bcb_letras_pagares = bcb_letra_a + bcb_letra_b + bcb_letras_otros",
+          "comprobada_en": 33,
+          "no_cumple": [],
+          "texto": "Letras y pagarés del BCB = Letra A + Letra B + Otras letras y pagarés del BCB"
+        },
+        {
+          "formula": "bcb_letra_a = bcb_letra_a_me + bcb_letra_a_mn + bcb_letra_a_ufv",
+          "comprobada_en": 33,
+          "no_cumple": [],
+          "texto": "Letra A = Letra A en moneda extranjera + Letra A en moneda nacional + Letra A en UFV"
+        },
+        {
+          "formula": "bcb_letra_b = bcb_letra_b_me + bcb_letra_b_mn + bcb_letra_b_ufv",
+          "comprobada_en": 33,
+          "no_cumple": [],
+          "texto": "Letra B = Letra B en moneda extranjera + Letra B en moneda nacional + Letra B en UFV"
+        },
+        {
+          "formula": "sector_privado = privado_bonos + privado_letras_c + privado_otros + privado_fondos + privado_bonos_tesoro_extrabursatil",
+          "comprobada_en": 33,
+          "no_cumple": [
+            {
+              "anio": 1998,
+              "publicado": 422.7,
+              "calculado": 434.5,
+              "diferencia": -11.8
+            },
+            {
+              "anio": 2001,
+              "publicado": 1192.9,
+              "calculado": 1197.9,
+              "diferencia": -5.0
+            }
+          ],
+          "texto": "Deuda con el sector privado = Bonos en poder del sector privado + Letras C + Otra deuda con el sector privado + Deuda con fondos + Bonos del Tesoro extrabursátiles"
+        },
+        {
+          "formula": "privado_bonos = privado_bonos_afp + privado_bonos_c",
+          "comprobada_en": 33,
+          "no_cumple": [],
+          "texto": "Bonos en poder del sector privado = Bonos en poder de las AFP + Bonos C"
+        }
+      ]
+    }
+  ]
+}

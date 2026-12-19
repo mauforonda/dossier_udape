@@ -1,0 +1,141 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "numero_viviendas_concluidas_tipo_intervencion",
+  "title": "Número de viviendas concluidas, por tipo de intervención",
+  "description": "Datos anuales de 2006 a 2025, en número (según el título). Desagregado por `departamento`, `concepto`.",
+  "keywords": [
+    "social",
+    "vivienda",
+    "vivienda_y_servicios_basicos"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03050107.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03050107",
+    "area": "social",
+    "subarea": "vivienda",
+    "actividad": "VIVIENDA Y SERVICIOS BÁSICOS",
+    "titulo_fuente": "NÚMERO DE VIVIENDAS CONCLUIDAS, POR TIPO DE INTERVENCIÓN",
+    "detalle_fuente": "(2006 - 2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:48:58Z",
+    "sha256_htm": "eb4793ba74dc2bfcffbd8f6aa18c968046defdefec014cfd62fbdb028ba71126"
+  },
+  "x-periodo": {
+    "inicio": 2006,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2025
+    ]
+  },
+  "x-territorio": "departamento",
+  "x-unidades": [
+    "Número (según el título)"
+  ],
+  "x-filas": 540,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas de total de la fuente que coinciden con la suma de los departamentos se retiraron: obtenga el total sumando."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Beni»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/social/vivienda/numero_viviendas_concluidas_tipo_intervencion/datos.parquet'\nwhere departamento = 'Beni'\n  and concepto is null\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025",
+      "sql": "select departamento, valor\nfrom 'datos/social/vivienda/numero_viviendas_concluidas_tipo_intervencion/datos.parquet'\nwhere concepto is null\n  and departamento is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/vivienda/numero_viviendas_concluidas_tipo_intervencion/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Obras Públicas, Servicios y Vivienda (MOPSV)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    },
+    {
+      "id": "1",
+      "texto": "Incluye información de:",
+      "marca_filas": false
+    }
+  ],
+  "x-notas-generales": [
+    "PVS - Programa de Vivienda Social y Solidaria ejecutó proyectos desde 2006 a 2014.",
+    "UEVE - Unidad Ejecutora de Viviendas de Emergencia ejecutó proyectos entre 2012 y 2014.",
+    "AEVIVIENDA - Agencia Estatal de Vivienda ejecutó proyectos entre 2013 y 2024.",
+    "Vivienda nueva incluye viviendas construidas y reposición de viviendas por emergencia provocadas por desastres y comunidades urbanas.",
+    "Vivienda cualitativa incluye mejoramiento, ampliación y renovación de viviendas."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3394,
+      "hash": "sha256:605256416331c841d1ede3a74ff7127bdfa1e251425c5ad3e5398e90367658ac",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Viviendas Nuevas",
+              "Viviendas Cualitativas"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado (número (según el título)). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

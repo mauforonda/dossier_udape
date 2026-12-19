@@ -1,0 +1,215 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "oferta_demanda_final__miles_bs_1990",
+  "title": "Oferta y demanda final",
+  "description": "Datos de 1980 a 2024, en miles de bolivianos de 1990. Cuadro contable en una tabla, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "real",
+    "producto_interno_bruto"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01010111.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01010111",
+    "area": "macroeconomico",
+    "subarea": "real",
+    "actividad": "PRODUCTO INTERNO BRUTO",
+    "titulo_fuente": "OFERTA Y DEMANDA FINAL",
+    "detalle_fuente": "(En miles de bolivianos de 1990) (1980 - 2024)",
+    "actualizado_en_fuente": "2025-08-28",
+    "descargado": "2026-11-29T18:47:48Z",
+    "sha256_htm": "db684a0150d09dae33eb3e35d2963b6c8ca9e5a76a40b8ac3ce6d7cd507ef241"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En miles de bolivianos de 1990"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Instituto Nacional de Estadística (INE)."
+  ],
+  "x-modelo": "codigo/modelos/c01010111.yaml",
+  "x-periodo": {
+    "inicio": 1980,
+    "fin": 2024,
+    "frecuencia": "anual"
+  },
+  "x-filas": 450,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Oferta final» en la tabla «Oferta y demanda final a precios constantes de 1990»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/macroeconomico/real/oferta_demanda_final__miles_bs_1990/oferta_demanda.parquet'\nwhere variable = 'oferta_final'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Oferta final = Producto interno bruto + Importaciones de bienes y servicios",
+      "sql": "with t as (\n  pivot (select anio, variable, valor\n         from 'datos/macroeconomico/real/oferta_demanda_final__miles_bs_1990/oferta_demanda.parquet')\n  on variable using first(valor)\n)\nselect anio, oferta_final as publicado, pib + importaciones as calculado\nfrom t\norder by anio;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "oferta_demanda",
+      "title": "Oferta y demanda final a precios constantes de 1990",
+      "description": "Oferta final (PIB más importaciones) y demanda final (consumo, inversión y exportaciones), con base 1990. La oferta final es igual a la demanda final. En miles de bolivianos de 1990.",
+      "path": "oferta_demanda.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3932,
+      "hash": "sha256:eb5dc273339a630d7019a08745025968769272d472350b24dc91ac04d0b8eba2",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "oferta_final",
+              "pib",
+              "importaciones",
+              "demanda_final",
+              "consumo_final",
+              "consumo_gobierno",
+              "consumo_hogares",
+              "variacion_existencias",
+              "formacion_bruta_capital_fijo",
+              "exportaciones"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 1980,
+        "fin": 2024,
+        "frecuencia": "anual",
+        "anios_preliminares": [
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024
+        ]
+      },
+      "x-filas": 450,
+      "x-variables": [
+        {
+          "nombre": "oferta_final",
+          "rotulo": "Oferta final",
+          "rotulo_fuente": "OFERTA FINAL",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "pib",
+          "rotulo": "Producto interno bruto",
+          "rotulo_fuente": "PRODUCTO INTERNO BRUTO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "importaciones",
+          "rotulo": "Importaciones de bienes y servicios",
+          "rotulo_fuente": "IMPORTACIONES DE BIENES Y SERVICIOS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "demanda_final",
+          "rotulo": "Demanda final",
+          "rotulo_fuente": "DEMANDA FINAL",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "consumo_final",
+          "rotulo": "Consumo final",
+          "rotulo_fuente": "CONSUMO FINAL",
+          "tipo": "compuesta"
+        },
+        {
+          "nombre": "consumo_gobierno",
+          "rotulo": "Gasto de consumo público",
+          "rotulo_fuente": "GASTO DE CONSUMO PÚBLICO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "consumo_hogares",
+          "rotulo": "Gasto de consumo privado",
+          "rotulo_fuente": "GASTO DE CONSUMO PRIVADO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "variacion_existencias",
+          "rotulo": "Variación de existencias",
+          "rotulo_fuente": "VAR. DE EXISTENCIAS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "formacion_bruta_capital_fijo",
+          "rotulo": "Formación bruta de capital fijo",
+          "rotulo_fuente": "FORMACIÓN BRUTA DE CAPITAL FIJO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "exportaciones",
+          "rotulo": "Exportaciones de bienes y servicios",
+          "rotulo_fuente": "EXPORTACIONES DE BIENES Y SERVICIOS",
+          "tipo": "basica"
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "oferta_final = pib + importaciones",
+          "comprobada_en": 45,
+          "no_cumple": [],
+          "texto": "Oferta final = Producto interno bruto + Importaciones de bienes y servicios"
+        },
+        {
+          "formula": "demanda_final = consumo_final + variacion_existencias + formacion_bruta_capital_fijo + exportaciones",
+          "comprobada_en": 45,
+          "no_cumple": [],
+          "texto": "Demanda final = Consumo final + Variación de existencias + Formación bruta de capital fijo + Exportaciones de bienes y servicios"
+        },
+        {
+          "formula": "consumo_final = consumo_gobierno + consumo_hogares",
+          "comprobada_en": 45,
+          "no_cumple": [],
+          "texto": "Consumo final = Gasto de consumo público + Gasto de consumo privado"
+        },
+        {
+          "formula": "oferta_final = demanda_final",
+          "comprobada_en": 45,
+          "no_cumple": [],
+          "texto": "Oferta final = Demanda final"
+        }
+      ]
+    }
+  ]
+}

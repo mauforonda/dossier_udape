@@ -1,0 +1,343 @@
+# Población de 10 años o más por condición de actividad (c03020101). Columnas año × área.
+# Revisado contra descarga/htm/c03020101.htm.
+
+columnas:
+  tipo: anio_y_dimension
+  nombre: area
+  renombrar:
+    Nacional: nacional
+    Urbana: urbana
+    Rural: rural
+  etiquetas:
+    nacional: Nacional
+    urbana: Urbana
+    rural: Rural
+tablas:
+- nombre: anual
+  titulo: Población por condición de actividad, área y sexo (1996–2015)
+  descripcion: Población estimada por condición de actividad en miles de personas, por área geográfica y sexo, según las encuestas de hogares. La población en edad de trabajar tiene 10 años o más.
+  anios:
+  - 1996
+  - 2015
+  dimensiones:
+    sexo:
+      total: Total
+      hombres: Hombres
+      mujeres: Mujeres
+  filas:
+  - - Población total (PT)
+    - pt
+    - Población total
+    - total
+  - - Hombres
+    - pt
+    - null
+    - hombres
+  - - Mujeres
+    - pt
+    - null
+    - mujeres
+  - - Población en edad de trabajar (PET)
+    - pet
+    - Población en edad de trabajar
+    - total
+  - - Hombres
+    - pet
+    - null
+    - hombres
+  - - Mujeres
+    - pet
+    - null
+    - mujeres
+  - - Población Económicamente Activa (PEA)
+    - pea
+    - Población económicamente activa
+    - total
+  - - Hombres
+    - pea
+    - null
+    - hombres
+  - - Mujeres
+    - pea
+    - null
+    - mujeres
+  - - Población Ocupada (PO)
+    - po
+    - Población ocupada
+    - total
+  - - Hombres
+    - po
+    - null
+    - hombres
+  - - Mujeres
+    - po
+    - null
+    - mujeres
+  - - Población Desocupada (PD)
+    - pd
+    - Población desocupada
+    - total
+  - - Hombres
+    - pd
+    - null
+    - hombres
+  - - Mujeres
+    - pd
+    - null
+    - mujeres
+  - - Desocupada Cesante (DC)
+    - dc
+    - Población desocupada cesante
+    - total
+  - - Hombres
+    - dc
+    - null
+    - hombres
+  - - Mujeres
+    - dc
+    - null
+    - mujeres
+  - - Desocupada Aspirante (DA)
+    - da
+    - Población desocupada aspirante
+    - total
+  - - Hombres
+    - da
+    - null
+    - hombres
+  - - Mujeres
+    - da
+    - null
+    - mujeres
+  - - Población Económicamente Inactiva (PEI)
+    - pei
+    - Población económicamente inactiva
+    - total
+  - - Hombres
+    - pei
+    - null
+    - hombres
+  - - Mujeres
+    - pei
+    - null
+    - mujeres
+  - - Inactiva Temporal (IT)
+    - it
+    - Población inactiva temporal
+    - total
+  - - Hombres
+    - it
+    - null
+    - hombres
+  - - Mujeres
+    - it
+    - null
+    - mujeres
+  - - Inactiva Permanente (IP)
+    - ip
+    - Población inactiva permanente
+    - total
+  - - Hombres
+    - ip
+    - null
+    - hombres
+  - - Mujeres
+    - ip
+    - null
+    - mujeres
+  - - Población en Edad de No Trabajar (PENT)
+    - pent
+    - Población en edad de no trabajar
+    - total
+  - - Hombres
+    - pent
+    - null
+    - hombres
+  - - Mujeres
+    - pent
+    - null
+    - mujeres
+  identidades:
+  - pt = pet + pent
+  - pet = pea + pei
+  - pea = po + pd
+  - pd = dc + da
+  - pei = it + ip
+  - formula: total = hombres + mujeres
+    entre: sexo
+  - formula: nacional = urbana + rural
+    entre: area
+  notas:
+  - Los datos de la Encuesta de Hogares de 2004 no son estadísticamente significativos y no se incluyen en la serie.
+  - Las series no son estrictamente comparables en términos absolutos de un año a otro, porque usan marcos muestrales distintos.
+  - texto: 'La fuente marca con * algunos valores de esta partida porque su coeficiente de variación supera el 20%; úselos solo como referencia. El paquete no conserva esa marca: compruebe en el HTML si
+      un valor la tiene.'
+    variables:
+    - pd
+    - dc
+    - da
+- nombre: trimestral
+  titulo: Población por condición de actividad, área y sexo, por trimestre (desde 2016)
+  descripcion: Población estimada por condición de actividad en miles de personas, por área geográfica y sexo, según las encuestas de hogares. La población en edad de trabajar tiene 10 años o más. Desde
+    2016 la fuente es la Encuesta Continua de Empleo, trimestral.
+  anios:
+  - 2016
+  - 2100
+  dimensiones:
+    sexo:
+      total: Total
+      hombres: Hombres
+      mujeres: Mujeres
+  filas:
+  - - Población total (PT)
+    - pt
+    - Población total
+    - total
+  - - Hombres
+    - pt
+    - null
+    - hombres
+  - - Mujeres
+    - pt
+    - null
+    - mujeres
+  - - Población en edad de trabajar (PET)
+    - pet
+    - Población en edad de trabajar
+    - total
+  - - Hombres
+    - pet
+    - null
+    - hombres
+  - - Mujeres
+    - pet
+    - null
+    - mujeres
+  - - Población Económicamente Activa (PEA)
+    - pea
+    - Población económicamente activa
+    - total
+  - - Hombres
+    - pea
+    - null
+    - hombres
+  - - Mujeres
+    - pea
+    - null
+    - mujeres
+  - - Población Ocupada (PO)
+    - po
+    - Población ocupada
+    - total
+  - - Hombres
+    - po
+    - null
+    - hombres
+  - - Mujeres
+    - po
+    - null
+    - mujeres
+  - - Población Desocupada (PD)
+    - pd
+    - Población desocupada
+    - total
+  - - Hombres
+    - pd
+    - null
+    - hombres
+  - - Mujeres
+    - pd
+    - null
+    - mujeres
+  - - Desocupada Cesante (DC)
+    - dc
+    - Población desocupada cesante
+    - total
+  - - Hombres
+    - dc
+    - null
+    - hombres
+  - - Mujeres
+    - dc
+    - null
+    - mujeres
+  - - Desocupada Aspirante (DA)
+    - da
+    - Población desocupada aspirante
+    - total
+  - - Hombres
+    - da
+    - null
+    - hombres
+  - - Mujeres
+    - da
+    - null
+    - mujeres
+  - - Población Económicamente Inactiva (PEI)
+    - pei
+    - Población económicamente inactiva
+    - total
+  - - Hombres
+    - pei
+    - null
+    - hombres
+  - - Mujeres
+    - pei
+    - null
+    - mujeres
+  - - Inactiva Temporal (IT)
+    - it
+    - Población inactiva temporal
+    - total
+  - - Hombres
+    - it
+    - null
+    - hombres
+  - - Mujeres
+    - it
+    - null
+    - mujeres
+  - - Inactiva Permanente (IP)
+    - ip
+    - Población inactiva permanente
+    - total
+  - - Hombres
+    - ip
+    - null
+    - hombres
+  - - Mujeres
+    - ip
+    - null
+    - mujeres
+  - - Población en Edad de No Trabajar (PENT)
+    - pent
+    - Población en edad de no trabajar
+    - total
+  - - Hombres
+    - pent
+    - null
+    - hombres
+  - - Mujeres
+    - pent
+    - null
+    - mujeres
+  identidades:
+  - pt = pet + pent
+  - pet = pea + pei
+  - pea = po + pd
+  - pd = dc + da
+  - pei = it + ip
+  - formula: total = hombres + mujeres
+    entre: sexo
+  - formula: nacional = urbana + rural
+    entre: area
+  trimestral: true
+  notas:
+  - De abril a diciembre de 2020 no hay datos de empleo del área rural, ni por tanto del total nacional, por la cuarentena del COVID-19. La captura en el área rural continuó desde enero de 2021.
+  - Considera factores de expansión basados en las Estimaciones y Proyecciones de Población, revisión 2025.
+  - texto: 'La fuente marca con * algunos valores de esta partida porque su coeficiente de variación supera el 20%; úselos solo como referencia. El paquete no conserva esa marca: compruebe en el HTML si
+      un valor la tiene.'
+    variables:
+    - pd
+    - dc
+    - da

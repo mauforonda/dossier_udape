@@ -1,0 +1,23 @@
+# PIB por el enfoque del gasto en volumen encadenado (c01010122). Revisado contra descarga/htm/c01010122.htm.
+
+tablas:
+  - nombre: pib_gasto
+    titulo: PIB por el enfoque del gasto en volumen encadenado
+    descripcion: >-
+      Medidas de volumen encadenadas (base 2017) del PIB y sus componentes de gasto. No son aditivas: los componentes suman el PIB solo en el año de referencia, 2017. Las importaciones se publican en positivo y se restan.
+    anios: [2017, 2100]
+    notas:
+      - texto: Instituciones sin fines de lucro que sirven a los hogares.
+        variables: [consumo_hogares]
+    filas:
+      - [PRODUCTO INTERNO BRUTO, pib, Producto interno bruto]
+      - [Gasto de consumo final de los hogares y las ISFLSH, consumo_hogares, Gasto de consumo final de los hogares y las ISFLSH]
+      - [Gasto de consumo final de la administración pública, consumo_gobierno, Gasto de consumo final de la administración pública]
+      - [Variación de existencias, variacion_existencias, Variación de existencias]
+      - [Formación bruta de capital fijo, formacion_bruta_capital_fijo, Formación bruta de capital fijo]
+      - [Adquisición menos disposición de objetos valiosos, objetos_valiosos, Adquisición menos disposición de objetos valiosos]
+      - [Exportaciones de bienes y servicios, exportaciones, Exportaciones de bienes y servicios]
+      - [Menos importaciones de bienes y servicios, importaciones, Importaciones de bienes y servicios (se restan)]
+    identidades:
+      - formula: pib = consumo_hogares + consumo_gobierno + variacion_existencias + formacion_bruta_capital_fijo + objetos_valiosos + exportaciones - importaciones
+        anios: [2017, 2017]

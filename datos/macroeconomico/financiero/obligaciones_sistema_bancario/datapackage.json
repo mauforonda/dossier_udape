@@ -1,0 +1,201 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "obligaciones_sistema_bancario",
+  "title": "Obligaciones del sistema bancario",
+  "description": "Datos anuales de 1997 a 2013, en miles de dólares. Desagregado por `concepto`.",
+  "keywords": [
+    "macroeconomico",
+    "financiero",
+    "sistema_bancario"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01060206.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01060206",
+    "area": "macroeconomico",
+    "subarea": "financiero",
+    "actividad": "SISTEMA BANCARIO",
+    "titulo_fuente": "OBLIGACIONES DEL SISTEMA BANCARIO",
+    "detalle_fuente": "(En miles de dólares) (1997 - 2013)",
+    "actualizado_en_fuente": "2025-03-05",
+    "descargado": "2026-11-29T18:48:20Z",
+    "sha256_htm": "ed6d6ee8e614f5359883df0ff122055b91f48f1a5bd3a1ce65864ce60cc861d5"
+  },
+  "x-periodo": {
+    "inicio": 1997,
+    "fin": 2013,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En miles de dólares"
+  ],
+  "x-filas": 416,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `concepto`, `concepto_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `concepto_ruta` para filtrar sin ambigüedad cuando `concepto` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Obligaciones con el público a la vista»",
+      "sql": "select anio, valor\nfrom 'datos/macroeconomico/financiero/obligaciones_sistema_bancario/datos.parquet'\nwhere concepto_ruta = 'OBLIGACIONES CON EL PÚBLICO > Obligaciones con el público a la vista'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `concepto_ruta` en 2013",
+      "sql": "select concepto_ruta, valor\nfrom 'datos/macroeconomico/financiero/obligaciones_sistema_bancario/datos.parquet'\nwhere not es_agregado\n  and concepto_ruta is not null\n  and anio = 2013\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `concepto_ruta`",
+      "sql": "select distinct concepto_ruta, nivel\nfrom 'datos/macroeconomico/financiero/obligaciones_sistema_bancario/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Autoridad de Supervisión del Sistema Financiero (ASFI) ex Superintendencia de Bancos y Entidades Financieras (SBEF)."
+  ],
+  "x-notas": [
+    {
+      "id": "1",
+      "texto": "No incluye BIN (en liquidación forzosa a partir del 12.12.9 según Resolución SB/143/97).",
+      "marca_filas": true
+    },
+    {
+      "id": "2",
+      "texto": "Contabilizados hasta el 31.12.97 en la cuenta 213.06 \"Depósitos a plazo fijo por más de 360 días\".",
+      "marca_filas": true
+    },
+    {
+      "id": "3",
+      "texto": "Desagregado de la cuenta \"Obligaciones con el público\" a partir de 1997.",
+      "marca_filas": true
+    },
+    {
+      "id": "4",
+      "texto": "Desagregado de la cuenta \"Obligaciones con el público\" a partir de 08.2009.",
+      "marca_filas": true
+    }
+  ],
+  "x-advertencias": [
+    "En «OBLIGACIONES CON EL PÚBLICO > Obligaciones con el público a la vista» el valor publicado difiere de la suma de su detalle en: 2003.",
+    "En «OBLIGACIONES CON EL PÚBLICO > Obligaciones con el público a plazo > Depósitos a plazo fijo» el valor publicado difiere de la suma de su detalle en: 2008."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 5442,
+      "hash": "sha256:26e2a4f98c9fb00eca8e2f630d38e0a256176b706ab97af6c27e10ff00094150",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "OBLIGACIONES CON EL PÚBLICO",
+              "Obligaciones con el público a la vista",
+              "Depósitos en cuenta corriente",
+              "Otras obligaciones con el público a la vista",
+              "Obligaciones con el público por cuentas de ahorros",
+              "Depósitos en caja de ahorros",
+              "Oblig. con participantes de planes de ahorro",
+              "Depósitos en caja de ahorros clausuradas por inactividad",
+              "Depósitos fiduciarios en caja de ahorros",
+              "Obligaciones con el público a plazo",
+              "Depósitos a plazo fijo",
+              "Depósitos a plazo fijo hasta 30 días",
+              "Depósitos a plazo fijo de 31 a 60 días",
+              "Depósitos a plazo fijo de 61 a 90 días",
+              "Depósitos a plazo fijo de 91 a 180 días",
+              "Depósitos a plazo fijo de 181 a 360 días",
+              "Depósitos a plazo fijo de 361 a 720 días",
+              "Depósitos a plazo fijo de 720 a 1080 días",
+              "Depósitos a plazo fijo mayor a 1080 días",
+              "Otras obligaciones con el público a plazo",
+              "Cargos devengados por pagar",
+              "Obligaciones con el público restringidas",
+              "OBLIGACIONES CON INSTITUCIONES FISCALES",
+              "OBLIGACIONES CON EMPRESAS CON PARTICIPACIÓN ESTATAL",
+              "Obligaciones con el público a plazo fijo con anotación en cuenta"
+            ]
+          },
+          {
+            "name": "concepto_ruta",
+            "type": "string",
+            "description": "Ruta completa de `concepto` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "OBLIGACIONES CON EL PÚBLICO",
+              "OBLIGACIONES CON EL PÚBLICO > Obligaciones con el público a la vista",
+              "OBLIGACIONES CON EL PÚBLICO > Obligaciones con el público a la vista > Depósitos en cuenta corriente",
+              "OBLIGACIONES CON EL PÚBLICO > Obligaciones con el público a la vista > Otras obligaciones con el público a la vista",
+              "OBLIGACIONES CON EL PÚBLICO > Obligaciones con el público por cuentas de ahorros",
+              "OBLIGACIONES CON EL PÚBLICO > Obligaciones con el público por cuentas de ahorros > Depósitos en caja de ahorros",
+              "OBLIGACIONES CON EL PÚBLICO > Obligaciones con el público por cuentas de ahorros > Oblig. con participantes de planes de ahorro",
+              "Depósitos en caja de ahorros clausuradas por inactividad",
+              "Depósitos fiduciarios en caja de ahorros",
+              "OBLIGACIONES CON EL PÚBLICO > Obligaciones con el público a plazo",
+              "Depósitos a plazo fijo",
+              "Depósitos a plazo fijo > Depósitos a plazo fijo hasta 30 días",
+              "Depósitos a plazo fijo > Depósitos a plazo fijo de 31 a 60 días",
+              "Depósitos a plazo fijo > Depósitos a plazo fijo de 61 a 90 días",
+              "Depósitos a plazo fijo > Depósitos a plazo fijo de 91 a 180 días",
+              "Depósitos a plazo fijo > Depósitos a plazo fijo de 181 a 360 días",
+              "Depósitos a plazo fijo > Depósitos a plazo fijo de 361 a 720 días",
+              "Depósitos a plazo fijo > Depósitos a plazo fijo de 720 a 1080 días",
+              "Depósitos a plazo fijo > Depósitos a plazo fijo mayor a 1080 días",
+              "Otras obligaciones con el público a plazo",
+              "OBLIGACIONES CON EL PÚBLICO > Cargos devengados por pagar",
+              "OBLIGACIONES CON EL PÚBLICO > Obligaciones con el público restringidas",
+              "OBLIGACIONES CON INSTITUCIONES FISCALES",
+              "OBLIGACIONES CON EMPRESAS CON PARTICIPACIÓN ESTATAL",
+              "OBLIGACIONES CON EL PÚBLICO > Obligaciones con el público por cuentas de ahorros > Depósitos en caja de ahorros clausuradas por inactividad",
+              "OBLIGACIONES CON EL PÚBLICO > Obligaciones con el público por cuentas de ahorros > Depósitos fiduciarios en caja de ahorros",
+              "OBLIGACIONES CON EL PÚBLICO > Obligaciones con el público a plazo > Depósitos a plazo fijo",
+              "OBLIGACIONES CON EL PÚBLICO > Obligaciones con el público a plazo > Depósitos a plazo fijo > Depósitos a plazo fijo hasta 30 días",
+              "OBLIGACIONES CON EL PÚBLICO > Obligaciones con el público a plazo > Depósitos a plazo fijo > Depósitos a plazo fijo de 31 a 60 días",
+              "OBLIGACIONES CON EL PÚBLICO > Obligaciones con el público a plazo > Depósitos a plazo fijo > Depósitos a plazo fijo de 61 a 90 días",
+              "OBLIGACIONES CON EL PÚBLICO > Obligaciones con el público a plazo > Depósitos a plazo fijo > Depósitos a plazo fijo de 91 a 180 días",
+              "OBLIGACIONES CON EL PÚBLICO > Obligaciones con el público a plazo > Depósitos a plazo fijo > Depósitos a plazo fijo de 181 a 360 días",
+              "OBLIGACIONES CON EL PÚBLICO > Obligaciones con el público a plazo > Depósitos a plazo fijo > Depósitos a plazo fijo de 361 a 720 días",
+              "OBLIGACIONES CON EL PÚBLICO > Obligaciones con el público a plazo > Depósitos a plazo fijo > Depósitos a plazo fijo de 720 a 1080 días",
+              "OBLIGACIONES CON EL PÚBLICO > Obligaciones con el público a plazo > Depósitos a plazo fijo > Depósitos a plazo fijo mayor a 1080 días",
+              "OBLIGACIONES CON EL PÚBLICO > Obligaciones con el público a plazo > Depósitos a plazo fijo > Otras obligaciones con el público a plazo",
+              "OBLIGACIONES CON EL PÚBLICO > Obligaciones con el público a plazo fijo con anotación en cuenta"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en miles de dólares). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

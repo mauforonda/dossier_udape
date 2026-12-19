@@ -1,0 +1,118 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "personas_discapacidad_tutores_personas_discapacidad_que_trabajan",
+  "title": "Personas con discapacidad y tutores de personas con discapacidad que trabajan en entidades públicas",
+  "description": "Datos anuales de 2018 a 2025. Desagregado por `departamento`, `concepto`, `medida`.",
+  "keywords": [
+    "social",
+    "proteccion_social",
+    "indicadores_de_proteccion_social"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03070118.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03070118",
+    "area": "social",
+    "subarea": "proteccion_social",
+    "actividad": "INDICADORES DE PROTECCIÓN SOCIAL",
+    "titulo_fuente": "PERSONAS CON DISCAPACIDAD Y TUTORES DE PERSONAS CON DISCAPACIDAD QUE TRABAJAN EN ENTIDADES PÚBLICAS",
+    "detalle_fuente": "(2018 - 2025)",
+    "actualizado_en_fuente": "2026-10-01",
+    "descargado": "2026-11-29T18:49:02Z",
+    "sha256_htm": "6ef74873b2f293d565ef584dfdff9242ddbd2e995e1225ce4d19283f099aec03"
+  },
+  "x-periodo": {
+    "inicio": 2018,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "departamento",
+  "x-filas": 160,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `concepto`, `medida`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "`departamento` nulo: con `es_agregado = true` es un total o promedio; con `es_agregado = false` es una partida sin departamento asignado, que forma parte de las sumas."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total» (Personas con Discapacidad)",
+      "sql": "select anio, valor\nfrom 'datos/social/proteccion_social/personas_discapacidad_tutores_personas_discapacidad_que_trabajan/datos.parquet'\nwhere departamento is null\n  and concepto = 'Total'\n  and medida = 'Personas con Discapacidad'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Listar valores de `concepto`",
+      "sql": "select distinct concepto\nfrom 'datos/social/proteccion_social/personas_discapacidad_tutores_personas_discapacidad_que_trabajan/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Trabajo, Empleo y Previsión Social (MTEPS)."
+  ],
+  "x-notas-generales": [
+    "Nota: Dato actualizado a diciembre de cada gestión, según declaraciones de Planilla."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2477,
+      "hash": "sha256:951c69d8aeb51f66b68ac5d82c779def29ba768a5d135defa5778191fe4d26c7",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Categoría o concepto de la fila.",
+            "categories": [
+              "Total",
+              "Cochabamaba"
+            ]
+          },
+          {
+            "name": "medida",
+            "type": "string",
+            "description": "Encabezado de columna del cuadro: qué mide el valor. Los niveles se separan con ' > '.",
+            "categories": [
+              "Personas con Discapacidad",
+              "Tutores de Personas con Discapacidad"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          }
+        ]
+      }
+    }
+  ]
+}

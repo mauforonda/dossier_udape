@@ -1,0 +1,225 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "seguros_siniestros",
+  "title": "Seguros - siniestros",
+  "description": "Datos anuales de 1998 a 2025, en miles de dólares. Desagregado por `ramo`.",
+  "keywords": [
+    "macroeconomico",
+    "financiero",
+    "seguros"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01061102.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01061102",
+    "area": "macroeconomico",
+    "subarea": "financiero",
+    "actividad": "SEGUROS",
+    "titulo_fuente": "SEGUROS - SINIESTROS",
+    "detalle_fuente": "(En miles de dólares) (1998 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:31Z",
+    "sha256_htm": "0028e082fb11ac31c4fabb545db5fb3fbc0f5d51e935bac1264192b2e0116ffe"
+  },
+  "x-periodo": {
+    "inicio": 1998,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En miles de dólares"
+  ],
+  "x-filas": 1115,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `ramo`, `ramo_ruta`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Use `ramo_ruta` para filtrar sin ambigüedad cuando `ramo` se repite en distintos grupos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total»",
+      "sql": "select anio, valor\nfrom 'datos/macroeconomico/financiero/seguros_siniestros/datos.parquet'\nwhere ramo_ruta = 'Total'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `ramo_ruta` en 2025",
+      "sql": "select ramo_ruta, valor\nfrom 'datos/macroeconomico/financiero/seguros_siniestros/datos.parquet'\nwhere not es_agregado\n  and ramo_ruta is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `ramo_ruta`",
+      "sql": "select distinct ramo_ruta, nivel\nfrom 'datos/macroeconomico/financiero/seguros_siniestros/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Superintendencia de Pensiones, Valores y Seguros (SPVS).",
+    "Fuente: Datos 2001 a 2007 por la Superintendencia de Pensiones, Valores y Seguros (SPVS); datos 2008 y 2009 por la Autoridad de Supervisión del Sistema Financiero (ASFI) que mediante Decreto Supremo Nº 0071 de 9/04/2009 asumió el control y fiscalización del Mercado de Seguros. Los datos 2010 por la Autoridad de Pensiones y Seguros (APS)mediante Ley Nº 065 de Pensiones de 10/12/2010.",
+    "Fuente: Autoridad de Fiscalización y Control de Pensiones y Seguros (APS)."
+  ],
+  "x-notas": [
+    {
+      "id": "1.1",
+      "texto": "A partir del 1/11/06 los siniestros del Sistema de Reparto son cubiertos con las primas recaudadas por las AFP (Decreto Supremo Nº 28926 de 15/11/2006).",
+      "marca_filas": true
+    },
+    {
+      "id": "1.2",
+      "texto": "Mediante Ley Nº 1155 de 12/03/2019, se establece el Seguro Obligatorio de Accidentes de la Trabajadora y el Trabajador en el Ámbito de la Construcción (SOATC). LA APS a través de Resolución Administrativa N° 380/2021 de 22/04/2021, habilita a Univida S.A. para su administración y comercialización.",
+      "marca_filas": true
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 7883,
+      "hash": "sha256:e02efe81658045493f7fc2e5eaec99f570a3b893def6dc3b6fae54572fc7d703",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "ramo",
+            "type": "string",
+            "description": "Ramo de la fila.",
+            "categories": [
+              "Incendio y aliados",
+              "Robo",
+              "Transportes",
+              "Naves o embarcaciones",
+              "Automotores",
+              "Aeronavegación",
+              "Ramos técnicos",
+              "Responsabilidad civil",
+              "Riesgos varios misceláneos",
+              "Total Seguros Generales",
+              "Fidelidad de empleados",
+              "Total Seguros de Fianzas",
+              "Vida individual",
+              "Defunción",
+              "Vida en grupo",
+              "Salud o enfermedad",
+              "Desgravamen hipotecario",
+              "Accidentes personales",
+              "Total Seg. Personas",
+              "Total",
+              "Naves y embarcaciones",
+              "Agropecuarios",
+              "Seriedad de propuesta",
+              "Cumplimiento de obra",
+              "Buena ejecución de obra",
+              "Cumplimiento de servicios",
+              "Cumplimiento de suministros",
+              "Inversión de anticipos",
+              "Créditos",
+              "Cump. Oblig. Aduaneras",
+              "Cump. Oblig. Legales y Derechos Contrac.",
+              "Vitalicios",
+              "Invalidez",
+              "Muerte",
+              "Gastos funerarios",
+              "Sistema de reparto",
+              "Riesgo común",
+              "Riesgo profesional",
+              "SOAT",
+              "Total Seguros Obligatorios SOAT",
+              "Rentas",
+              "SOATC",
+              "Total Seguros Obligatorios"
+            ]
+          },
+          {
+            "name": "ramo_ruta",
+            "type": "string",
+            "description": "Ruta completa de `ramo` con los grupos que la contienen, separados por ' > '. Identifica la categoría sin ambigüedad cuando el nombre se repite.",
+            "categories": [
+              "Total Seguros Generales > Incendio y aliados",
+              "Total Seguros Generales > Robo",
+              "Total Seguros Generales > Transportes",
+              "Total Seguros Generales > Naves o embarcaciones",
+              "Total Seguros Generales > Automotores",
+              "Total Seguros Generales > Aeronavegación",
+              "Total Seguros Generales > Ramos técnicos",
+              "Total Seguros Generales > Responsabilidad civil",
+              "Total Seguros Generales > Riesgos varios misceláneos",
+              "Total Seguros Generales",
+              "Fidelidad de empleados",
+              "Total Seguros de Fianzas",
+              "Total Seg. Personas > Vida individual",
+              "Total Seg. Personas > Defunción",
+              "Total Seg. Personas > Vida en grupo",
+              "Total Seg. Personas > Salud o enfermedad",
+              "Total Seg. Personas > Desgravamen hipotecario",
+              "Total Seg. Personas > Accidentes personales",
+              "Total Seg. Personas",
+              "Total",
+              "Total Seguros Generales > Naves y embarcaciones",
+              "Total Seguros Generales > Agropecuarios",
+              "Total Seguros Generales > Salud o enfermedad",
+              "Total Seguros Generales > Accidentes personales",
+              "Total Seguros de Fianzas > Seriedad de propuesta",
+              "Total Seguros de Fianzas > Cumplimiento de obra",
+              "Total Seguros de Fianzas > Buena ejecución de obra",
+              "Total Seguros de Fianzas > Cumplimiento de servicios",
+              "Total Seguros de Fianzas > Cumplimiento de suministros",
+              "Total Seguros de Fianzas > Inversión de anticipos",
+              "Total Seguros de Fianzas > Fidelidad de empleados",
+              "Total Seguros de Fianzas > Créditos",
+              "Total Seguros de Fianzas > Cump. Oblig. Aduaneras",
+              "Total Seguros de Fianzas > Cump. Oblig. Legales y Derechos Contrac.",
+              "Total Seg. Personas > Vitalicios",
+              "Total Seg. Personas > Invalidez",
+              "Total Seg. Personas > Muerte",
+              "Total Seg. Personas > Gastos funerarios",
+              "Total Seg. Personas > Sistema de reparto",
+              "Total Seg. Personas > Riesgo común",
+              "Total Seg. Personas > Riesgo profesional",
+              "SOAT",
+              "Total Seguros Obligatorios SOAT",
+              "Total Seg. Personas > Rentas",
+              "Total Seguros Obligatorios > SOAT",
+              "Total Seguros Obligatorios > SOATC",
+              "Total Seguros Obligatorios"
+            ]
+          },
+          {
+            "name": "nivel",
+            "type": "integer",
+            "description": "Nivel de profundidad en la jerarquía (1 = más general)."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en miles de dólares). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "dato_faltante",
+            "type": "string",
+            "description": "Por qué no hay número (según el símbolo de la fuente). Nulo cuando hay valor.",
+            "categories": [
+              "no disponible"
+            ]
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

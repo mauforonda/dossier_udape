@@ -1,0 +1,381 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "deuda_publica_externa_mediano_largo_plazo_deudor__millones_usd__2021_2025",
+  "title": "Deuda pública externa de mediano y largo plazo según deudor",
+  "description": "Datos de 2021 a 2025, en millones de dólares. Cuadro contable en una tabla, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "externo",
+    "deuda_externa"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01020406.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01020406",
+    "area": "macroeconomico",
+    "subarea": "externo",
+    "actividad": "DEUDA EXTERNA",
+    "titulo_fuente": "DEUDA PÚBLICA EXTERNA DE MEDIANO Y LARGO PLAZO SEGÚN DEUDOR",
+    "detalle_fuente": "(En millones de dólares) (2021 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:47:57Z",
+    "sha256_htm": "c24150398e12f39b717ad53e61ba68d52a25186f3e9c69f3c4cf4be208d5fb7b"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En millones de dólares"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Banco Central de Bolivia (BCB)."
+  ],
+  "x-modelo": "codigo/modelos/c01020406.yaml",
+  "x-periodo": {
+    "inicio": 2021,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-filas": 768,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-advertencias": [
+    "En «Deuda pública externa de mediano y largo plazo por deudor (versión desde 2021)», la relación Saldo adeudado al final del año = Saldo adeudado al inicio del año + Desembolsos − Amortizaciones + Variaciones cambiarias no se cumple de 2023 a 2025. Es una diferencia de la fuente; el paquete conserva los valores publicados."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «TGN» en la tabla «Deuda pública externa de mediano y largo plazo por deudor (versión desde 2021)»",
+      "sql": "select anio, concepto, valor, preliminar\nfrom 'datos/macroeconomico/externo/deuda_publica_externa_mediano_largo_plazo_deudor__millones_usd__2021_2025/deuda.parquet'\nwhere variable = 'tgn'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Saldo adeudado al final del año = Saldo adeudado al inicio del año + Desembolsos − Amortizaciones + Variaciones cambiarias",
+      "sql": "with t as (\n  pivot (select anio, variable, concepto, valor\n         from 'datos/macroeconomico/externo/deuda_publica_externa_mediano_largo_plazo_deudor__millones_usd__2021_2025/deuda.parquet')\n  on concepto using first(valor)\n)\nselect anio, variable, saldo_final as publicado, saldo_inicial + desembolsos - amortizaciones + variaciones_cambiarias as calculado\nfrom t\norder by anio, variable;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "deuda",
+      "title": "Deuda pública externa de mediano y largo plazo por deudor (versión desde 2021)",
+      "description": "Saldo de la deuda pública externa de mediano y largo plazo y sus movimientos en el año, en millones de dólares. La lista de filas cambia de un año a otro. Los intereses y comisiones se pagan pero no cambian el saldo. Por deudor.",
+      "path": "deuda.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3701,
+      "hash": "sha256:c1262103451f2b8bc83c6cfc7d2549912908a7aae5c7bcbb11354d57723b9202",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "tgn",
+              "ende",
+              "gob_aut_mun_paz",
+              "empresa_siderurgica_mutun",
+              "ypfb",
+              "gob_aut_mun_santa_cruz",
+              "gob_aut_mun_alto",
+              "gob_aut_dept_santa_cruz",
+              "banco_desarrollo",
+              "gob_aut_dept_chuquisaca",
+              "gob_aut_dept_cochabamba",
+              "gob_aut_dept_beni",
+              "fndr",
+              "saguapac",
+              "gob_aut_dept_potosi",
+              "gob_aut_dept_paz",
+              "gob_aut_mun_tarija",
+              "gob_aut_mun_cochabamba",
+              "gob_aut_dept_pando",
+              "gob_aut_dept_oruro",
+              "gob_aut_mun_potosi",
+              "gob_aut_dept_tarija",
+              "gob_aut_mun_sucre",
+              "gob_aut_mun_oruro",
+              "otros",
+              "total_mediano_largo_plazo"
+            ]
+          },
+          {
+            "name": "concepto",
+            "type": "string",
+            "description": "Desglose por `concepto`, que en la hoja va en las columnas. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "amortizaciones",
+                "label": "Amortizaciones"
+              },
+              {
+                "value": "desembolsos",
+                "label": "Desembolsos"
+              },
+              {
+                "value": "intereses_comisiones",
+                "label": "Intereses y comisiones pagados"
+              },
+              {
+                "value": "saldo_final",
+                "label": "Saldo adeudado al final del año"
+              },
+              {
+                "value": "saldo_inicial",
+                "label": "Saldo adeudado al inicio del año"
+              },
+              {
+                "value": "variaciones_cambiarias",
+                "label": "Variaciones cambiarias"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "concepto"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2021,
+        "fin": 2025,
+        "frecuencia": "anual",
+        "anios_preliminares": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ]
+      },
+      "x-filas": 768,
+      "x-notas": [
+        "El registro de la deuda pública externa de mediano y largo plazo, corresponde a préstamos, emisión de títulos u otros instrumentos de financiamiento, que por su naturaleza fueron aprobados por la Asamblea Legislativa Plurinacional conforme a la Constitución Política del Estado."
+      ],
+      "x-variables": [
+        {
+          "nombre": "tgn",
+          "rotulo": "TGN",
+          "rotulo_fuente": "TGN",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ende",
+          "rotulo": "ENDE",
+          "rotulo_fuente": "ENDE",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gob_aut_mun_paz",
+          "rotulo": "Gob. aut. mun. la paz",
+          "rotulo_fuente": "GOB. AUT. MUN. LA PAZ",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "empresa_siderurgica_mutun",
+          "rotulo": "Empresa siderúrgica del mutún",
+          "rotulo_fuente": "EMPRESA SIDERÚRGICA DEL MUTÚN",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "ypfb",
+          "rotulo": "YPFB",
+          "rotulo_fuente": "YPFB",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gob_aut_mun_santa_cruz",
+          "rotulo": "Gob. aut. mun. santa cruz",
+          "rotulo_fuente": "GOB. AUT. MUN. SANTA CRUZ",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gob_aut_mun_alto",
+          "rotulo": "Gob. aut. mun. el alto",
+          "rotulo_fuente": "GOB. AUT. MUN. EL ALTO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gob_aut_dept_santa_cruz",
+          "rotulo": "Gob. aut. dept. santa cruz",
+          "rotulo_fuente": "GOB. AUT. DEPT. SANTA CRUZ",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "banco_desarrollo",
+          "rotulo": "Banco de desarrollo",
+          "rotulo_fuente": "BANCO DE DESARROLLO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gob_aut_dept_chuquisaca",
+          "rotulo": "Gob. aut. dept. chuquisaca",
+          "rotulo_fuente": "GOB. AUT. DEPT. CHUQUISACA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gob_aut_dept_cochabamba",
+          "rotulo": "Gob. aut. dept. cochabamba",
+          "rotulo_fuente": "GOB. AUT. DEPT. COCHABAMBA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gob_aut_dept_beni",
+          "rotulo": "Gob. aut. dept. beni",
+          "rotulo_fuente": "GOB. AUT. DEPT. BENI",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "fndr",
+          "rotulo": "Fndr",
+          "rotulo_fuente": "FNDR",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "saguapac",
+          "rotulo": "Saguapac",
+          "rotulo_fuente": "SAGUAPAC",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gob_aut_dept_potosi",
+          "rotulo": "Gob. aut. dept. potosí",
+          "rotulo_fuente": "GOB. AUT. DEPT. POTOSÍ",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gob_aut_dept_paz",
+          "rotulo": "Gob. aut. dept. la paz",
+          "rotulo_fuente": "GOB. AUT. DEPT. LA PAZ",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gob_aut_mun_tarija",
+          "rotulo": "Gob. aut. mun. tarija",
+          "rotulo_fuente": "GOB. AUT. MUN. TARIJA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gob_aut_mun_cochabamba",
+          "rotulo": "Gob. aut. mun. cochabamba",
+          "rotulo_fuente": "GOB. AUT. MUN. COCHABAMBA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gob_aut_dept_pando",
+          "rotulo": "Gob. aut. dept. pando",
+          "rotulo_fuente": "GOB. AUT. DEPT. PANDO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gob_aut_dept_oruro",
+          "rotulo": "Gob. aut. dept. oruro",
+          "rotulo_fuente": "GOB. AUT. DEPT. ORURO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gob_aut_mun_potosi",
+          "rotulo": "Gob. aut. mun. potosí",
+          "rotulo_fuente": "GOB. AUT. MUN. POTOSÍ",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gob_aut_dept_tarija",
+          "rotulo": "Gob. aut. dept. tarija",
+          "rotulo_fuente": "GOB. AUT. DEPT. TARIJA",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gob_aut_mun_sucre",
+          "rotulo": "Gob. aut. mun. sucre",
+          "rotulo_fuente": "GOB. AUT. MUN. SUCRE",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "gob_aut_mun_oruro",
+          "rotulo": "Gob. aut. mun. oruro",
+          "rotulo_fuente": "GOB. AUT. MUN. ORURO",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "otros",
+          "rotulo": "Otros",
+          "rotulo_fuente": "OTROS",
+          "tipo": "basica"
+        },
+        {
+          "nombre": "total_mediano_largo_plazo",
+          "rotulo": "Total mediano y largo plazo",
+          "rotulo_fuente": "TOTAL MEDIANO Y LARGO PLAZO",
+          "tipo": "basica"
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "saldo_final = saldo_inicial + desembolsos - amortizaciones + variaciones_cambiarias",
+          "entre": "concepto",
+          "comprobada_en": 128,
+          "no_cumple": [
+            {
+              "anio": 2023,
+              "variable": "gob_aut_dept_beni",
+              "publicado": 14.3,
+              "calculado": 14.8,
+              "diferencia": -0.5
+            },
+            {
+              "anio": 2024,
+              "variable": "gob_aut_dept_cochabamba",
+              "publicado": 26.5,
+              "calculado": 24.8,
+              "diferencia": 1.7
+            },
+            {
+              "anio": 2024,
+              "variable": "gob_aut_dept_santa_cruz",
+              "publicado": 18.2,
+              "calculado": 17.7,
+              "diferencia": 0.5
+            },
+            {
+              "anio": 2025,
+              "variable": "gob_aut_dept_chuquisaca",
+              "publicado": 2.4,
+              "calculado": 40.6,
+              "diferencia": -38.2
+            },
+            {
+              "anio": 2025,
+              "variable": "otros",
+              "publicado": 48.5,
+              "calculado": 9.6,
+              "diferencia": 38.9
+            }
+          ],
+          "texto": "Saldo adeudado al final del año = Saldo adeudado al inicio del año + Desembolsos − Amortizaciones + Variaciones cambiarias"
+        }
+      ]
+    }
+  ]
+}

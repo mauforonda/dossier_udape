@@ -1,0 +1,3357 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "hipc_transferencias_gobiernos_autonomos_municipales_derivadas_ley",
+  "title": "HIPC - transferencias a gobiernos autónomos municipales derivadas de la ley del diálogo 2000",
+  "description": "Datos de 2001 a 2016, en millones de bolivianos. Cuadro contable en una tabla, con partidas y relaciones comprobadas con los valores publicados.",
+  "keywords": [
+    "macroeconomico",
+    "fiscal",
+    "coparticipacion_tributaria"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01030804.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01030804",
+    "area": "macroeconomico",
+    "subarea": "fiscal",
+    "actividad": "COPARTICIPACIÓN TRIBUTARIA",
+    "titulo_fuente": "HIPC - TRANSFERENCIAS A GOBIERNOS AUTÓNOMOS MUNICIPALES DERIVADAS DE LA LEY DEL DIÁLOGO 2000",
+    "detalle_fuente": "(En millones de bolivianos) (2001 - 2016)",
+    "actualizado_en_fuente": "2025-02-04",
+    "descargado": "2026-11-29T18:48:02Z",
+    "sha256_htm": "e18a3f2b25b129fdf4b104cfa81407c62ca0da708121c47fcb27e2e20cab7d3b"
+  },
+  "x-territorio": "municipio",
+  "x-unidades": [
+    "En millones de bolivianos"
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Economía y Finanzas Públicas (MEFP)."
+  ],
+  "x-notas-generales": [
+    "Nota. En el marco del Art. 19 de la Ley N° 856 de 28 de noviembre de 2016, a partir del 1 de enero de 2017, y habiendo concluido la vigencia del “Fondo Solidario Municipal para la Educación Escolar y Salud Pública” y “Cuenta Especial Diálogo 2000” establecido en la Ley Nº 2235 de 31 de julio de 2001, se dispone el cierre de las mismas."
+  ],
+  "x-modelo": "codigo/modelos/c01030804.yaml",
+  "x-periodo": {
+    "inicio": 2001,
+    "fin": 2016,
+    "frecuencia": "anual"
+  },
+  "x-filas": 27936,
+  "x-reglas": [
+    "Cuadro contable: sus partidas no forman un árbol de sumas. Hay saldos con signo, resultados en cadena y detalles parciales; use las relaciones declaradas en cada tabla.",
+    "Cada tabla tiene su propio archivo parquet. No combine tablas distintas: usan metodologías o estructuras diferentes.",
+    "Cada fila es un valor identificado por `anio`, `variable` y las demás columnas de `primaryKey`. Fije o agrupe todas esas columnas en cada consulta.",
+    "Para sumar o descomponer, use las relaciones de la tabla (expresiones SQL válidas sobre la tabla pivotada por `variable`, como muestran las consultas de ejemplo).",
+    "Tipo de cada variable: «partida» no se descompone en el cuadro; «total o saldo» se obtiene de otras partidas (el paquete guarda el valor publicado); «detalle parcial» cubre solo parte de su total; «indicador» es un cociente o porcentaje y no se suma."
+  ],
+  "x-advertencias": [
+    "En «Transferencias HIPC a gobiernos autónomos municipales», la relación Líquido pagado = Salud + Educación + Infraestructura no se cumple en 2015. Es una diferencia de la fuente; el paquete conserva los valores publicados.",
+    "En «Transferencias HIPC a gobiernos autónomos municipales», la relación Total Bolivia = Chuquisaca + La Paz + Cochabamba + Oruro + Potosí + Tarija + Santa Cruz + Beni + Pando no se cumple en 2015 y 2016. Es una diferencia de la fuente; el paquete conserva los valores publicados."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Líquido pagado» en la tabla «Transferencias HIPC a gobiernos autónomos municipales»",
+      "sql": "select anio, departamento, municipio, valor, preliminar\nfrom 'datos/macroeconomico/fiscal/hipc_transferencias_gobiernos_autonomos_municipales_derivadas_ley/transferencias.parquet'\nwhere variable = 'liquido_pagado'\norder by all;"
+    },
+    {
+      "titulo": "Comprobar la relación Líquido pagado = Salud + Educación + Infraestructura",
+      "sql": "with t as (\n  pivot (select anio, departamento, municipio, variable, valor\n         from 'datos/macroeconomico/fiscal/hipc_transferencias_gobiernos_autonomos_municipales_derivadas_ley/transferencias.parquet')\n  on variable using first(valor)\n)\nselect anio, departamento, municipio, liquido_pagado as publicado, salud + educacion + infraestructura as calculado\nfrom t\norder by anio, departamento, municipio;"
+    }
+  ],
+  "resources": [
+    {
+      "name": "transferencias",
+      "title": "Transferencias HIPC a gobiernos autónomos municipales",
+      "description": "Transferencias de la cuenta del diálogo (HIPC II) a cada gobierno municipal, en millones de bolivianos: líquido pagado y su destino (salud, educación e infraestructura), y comisiones.",
+      "path": "transferencias.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 27455,
+      "hash": "sha256:74bbea1db7460e60d075797dcc6fa50d30815c514e333259be81251fd9a5ad65",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año."
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "description": "Partida del cuadro. Su nombre y tipo están en la lista de partidas (`x-variables`).",
+            "categories": [
+              "liquido_pagado",
+              "salud",
+              "educacion",
+              "infraestructura",
+              "comisiones",
+              "total_transferido"
+            ]
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Desglose de la partida por `departamento`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "chuquisaca",
+                "label": "Chuquisaca"
+              },
+              {
+                "value": "la_paz",
+                "label": "La Paz"
+              },
+              {
+                "value": "cochabamba",
+                "label": "Cochabamba"
+              },
+              {
+                "value": "oruro",
+                "label": "Oruro"
+              },
+              {
+                "value": "potosi",
+                "label": "Potosí"
+              },
+              {
+                "value": "tarija",
+                "label": "Tarija"
+              },
+              {
+                "value": "santa_cruz",
+                "label": "Santa Cruz"
+              },
+              {
+                "value": "beni",
+                "label": "Beni"
+              },
+              {
+                "value": "pando",
+                "label": "Pando"
+              },
+              {
+                "value": "total",
+                "label": "Total Bolivia"
+              }
+            ]
+          },
+          {
+            "name": "municipio",
+            "type": "string",
+            "description": "Desglose de la partida por `municipio`. Sus valores se listan debajo.",
+            "categories": [
+              {
+                "value": "total",
+                "label": "Todos los municipios del departamento"
+              },
+              {
+                "value": "acasio",
+                "label": "Acasio"
+              },
+              {
+                "value": "achacachi",
+                "label": "Achacachi"
+              },
+              {
+                "value": "achocalla",
+                "label": "Achocalla"
+              },
+              {
+                "value": "aiquile",
+                "label": "Aiquile"
+              },
+              {
+                "value": "alalay",
+                "label": "Alalay"
+              },
+              {
+                "value": "alto_beni",
+                "label": "Alto Beni"
+              },
+              {
+                "value": "alto_paz",
+                "label": "El Alto de La Paz"
+              },
+              {
+                "value": "ancoraimes",
+                "label": "Ancoraimes"
+              },
+              {
+                "value": "andamarca_santiago_andamarca",
+                "label": "Andamarca (Santiago de Andamarca)"
+              },
+              {
+                "value": "antequera",
+                "label": "Antequera"
+              },
+              {
+                "value": "anzaldo",
+                "label": "Anzaldo"
+              },
+              {
+                "value": "apolo",
+                "label": "Apolo"
+              },
+              {
+                "value": "arampampa",
+                "label": "Arampampa"
+              },
+              {
+                "value": "arani",
+                "label": "Arani"
+              },
+              {
+                "value": "arbieto",
+                "label": "Arbieto"
+              },
+              {
+                "value": "arque",
+                "label": "Arque"
+              },
+              {
+                "value": "ascension_guarayos",
+                "label": "Ascensión de Guarayos"
+              },
+              {
+                "value": "asunta",
+                "label": "La Asunta"
+              },
+              {
+                "value": "atocha",
+                "label": "Atocha"
+              },
+              {
+                "value": "aucapata",
+                "label": "Aucapata"
+              },
+              {
+                "value": "ayata",
+                "label": "Ayata"
+              },
+              {
+                "value": "ayo_ayo",
+                "label": "Ayo Ayo"
+              },
+              {
+                "value": "ayopaya_villa_independencia",
+                "label": "Ayopaya (Villa de Independencia)"
+              },
+              {
+                "value": "batallas",
+                "label": "Batallas"
+              },
+              {
+                "value": "baures",
+                "label": "Baures"
+              },
+              {
+                "value": "belen_andamarca",
+                "label": "Belén de Andamarca"
+              },
+              {
+                "value": "bella_flor",
+                "label": "Bella Flor"
+              },
+              {
+                "value": "bermejo",
+                "label": "Bermejo"
+              },
+              {
+                "value": "betanzos",
+                "label": "Betanzos"
+              },
+              {
+                "value": "bolivar",
+                "label": "Bolívar"
+              },
+              {
+                "value": "bolpebra",
+                "label": "Bolpebra"
+              },
+              {
+                "value": "boyuibe",
+                "label": "Boyuibe"
+              },
+              {
+                "value": "buena_vista",
+                "label": "Buena Vista"
+              },
+              {
+                "value": "cabezas",
+                "label": "Cabezas"
+              },
+              {
+                "value": "cairoma",
+                "label": "Cairoma"
+              },
+              {
+                "value": "caiza_d",
+                "label": "Caiza \"D\""
+              },
+              {
+                "value": "cajuata",
+                "label": "Cajuata"
+              },
+              {
+                "value": "calacoto",
+                "label": "Calacoto"
+              },
+              {
+                "value": "calamarca",
+                "label": "Calamarca"
+              },
+              {
+                "value": "camargo",
+                "label": "Camargo"
+              },
+              {
+                "value": "camataqui_villa_abecia",
+                "label": "Camataqui (Villa Abecia)"
+              },
+              {
+                "value": "camiri",
+                "label": "Camiri"
+              },
+              {
+                "value": "capinota",
+                "label": "Capinota"
+              },
+              {
+                "value": "caquiaviri",
+                "label": "Caquiaviri"
+              },
+              {
+                "value": "carabuco",
+                "label": "Carabuco"
+              },
+              {
+                "value": "caracollo",
+                "label": "Caracollo"
+              },
+              {
+                "value": "caranavi",
+                "label": "Caranavi"
+              },
+              {
+                "value": "carangas",
+                "label": "Carangas"
+              },
+              {
+                "value": "carapari",
+                "label": "Caraparí"
+              },
+              {
+                "value": "caripuyo",
+                "label": "Caripuyo"
+              },
+              {
+                "value": "carmen_rivero_torrez",
+                "label": "El Carmen Rivero Tórrez"
+              },
+              {
+                "value": "carreras",
+                "label": "Las Carreras"
+              },
+              {
+                "value": "catacora",
+                "label": "Catacora"
+              },
+              {
+                "value": "chacarilla",
+                "label": "Chacarilla"
+              },
+              {
+                "value": "challapata",
+                "label": "Challapata"
+              },
+              {
+                "value": "chaqui",
+                "label": "Chaqui"
+              },
+              {
+                "value": "charagua",
+                "label": "Charagua"
+              },
+              {
+                "value": "charana",
+                "label": "Charaña"
+              },
+              {
+                "value": "chayanta",
+                "label": "Chayanta"
+              },
+              {
+                "value": "chimore",
+                "label": "Chimoré"
+              },
+              {
+                "value": "chipaya",
+                "label": "Chipaya"
+              },
+              {
+                "value": "choque_cota",
+                "label": "Choque Cota"
+              },
+              {
+                "value": "choro",
+                "label": "El Choro"
+              },
+              {
+                "value": "chua_cocani",
+                "label": "Chua Cocani"
+              },
+              {
+                "value": "chulumani_villa_libertad",
+                "label": "Chulumani (Villa de la Libertad)"
+              },
+              {
+                "value": "chuma",
+                "label": "Chuma"
+              },
+              {
+                "value": "chuquiuta_ayllu_jucumani",
+                "label": "Chuquiuta \"Ayllu Jucumani\""
+              },
+              {
+                "value": "ckochas",
+                "label": "Ckochas"
+              },
+              {
+                "value": "cliza",
+                "label": "Cliza"
+              },
+              {
+                "value": "cobija",
+                "label": "Cobija"
+              },
+              {
+                "value": "cocapata",
+                "label": "Cocapata"
+              },
+              {
+                "value": "cochabamba",
+                "label": "Cochabamba"
+              },
+              {
+                "value": "coipasa",
+                "label": "Coipasa"
+              },
+              {
+                "value": "colcapirhua",
+                "label": "Colcapirhua"
+              },
+              {
+                "value": "colcha_k_villamartin",
+                "label": "Colcha \"K\" (VillaMartín)"
+              },
+              {
+                "value": "collana",
+                "label": "Collana"
+              },
+              {
+                "value": "colomi",
+                "label": "Colomi"
+              },
+              {
+                "value": "colpa_belgica",
+                "label": "Colpa Bélgica"
+              },
+              {
+                "value": "colquechaca",
+                "label": "Colquechaca"
+              },
+              {
+                "value": "colquencha",
+                "label": "Colquencha"
+              },
+              {
+                "value": "colquiri",
+                "label": "Colquiri"
+              },
+              {
+                "value": "comanche",
+                "label": "Comanche"
+              },
+              {
+                "value": "comarapa",
+                "label": "Comarapa"
+              },
+              {
+                "value": "combaya",
+                "label": "Combaya"
+              },
+              {
+                "value": "concepcion",
+                "label": "Concepción"
+              },
+              {
+                "value": "copacabana",
+                "label": "Copacabana"
+              },
+              {
+                "value": "coripata",
+                "label": "Coripata"
+              },
+              {
+                "value": "corocoro",
+                "label": "Corocoro"
+              },
+              {
+                "value": "coroico",
+                "label": "Coroico"
+              },
+              {
+                "value": "corque",
+                "label": "Corque"
+              },
+              {
+                "value": "cotagaita",
+                "label": "Cotagaita"
+              },
+              {
+                "value": "cotoca",
+                "label": "Cotoca"
+              },
+              {
+                "value": "cruz_machacamarca",
+                "label": "Cruz de Machacamarca"
+              },
+              {
+                "value": "cuatro_canadas",
+                "label": "Cuatro Cañadas"
+              },
+              {
+                "value": "cuchumuela_villa_gualberto_villarroel",
+                "label": "Cuchumuela (Villa Gualberto Villarroel)"
+              },
+              {
+                "value": "cuevo",
+                "label": "Cuevo"
+              },
+              {
+                "value": "culpina",
+                "label": "Culpina"
+              },
+              {
+                "value": "curahuara_carangas",
+                "label": "Curahuara de Carangas"
+              },
+              {
+                "value": "curva",
+                "label": "Curva"
+              },
+              {
+                "value": "desaguadero",
+                "label": "Desaguadero"
+              },
+              {
+                "value": "entre_rios",
+                "label": "Entre Ríos"
+              },
+              {
+                "value": "escara",
+                "label": "Escara"
+              },
+              {
+                "value": "escoma",
+                "label": "Escoma"
+              },
+              {
+                "value": "esmeralda",
+                "label": "Esmeralda"
+              },
+              {
+                "value": "eucaliptus",
+                "label": "Eucaliptus"
+              },
+              {
+                "value": "exaltacion",
+                "label": "Exaltación"
+              },
+              {
+                "value": "fernandez_alonso",
+                "label": "Fernández Alonso"
+              },
+              {
+                "value": "filadelfia",
+                "label": "Filadelfia"
+              },
+              {
+                "value": "general_agustin_saavedra",
+                "label": "General Agustín Saavedra"
+              },
+              {
+                "value": "general_juan_jose_perez_charazani",
+                "label": "General Juan José Pérez (Charazani)"
+              },
+              {
+                "value": "guanay",
+                "label": "Guanay"
+              },
+              {
+                "value": "guaqui",
+                "label": "Guaqui"
+              },
+              {
+                "value": "guardia",
+                "label": "La Guardia"
+              },
+              {
+                "value": "gutierrez",
+                "label": "Gutiérrez"
+              },
+              {
+                "value": "huacaraje",
+                "label": "Huacaraje"
+              },
+              {
+                "value": "huachacalla",
+                "label": "Huachacalla"
+              },
+              {
+                "value": "huanuni",
+                "label": "Huanuni"
+              },
+              {
+                "value": "huarina",
+                "label": "Huarina"
+              },
+              {
+                "value": "huatajata",
+                "label": "Huatajata"
+              },
+              {
+                "value": "huayllamarca_santiago_huayllamarca",
+                "label": "Huayllamarca (Santiago de Huayllamarca)"
+              },
+              {
+                "value": "humanata",
+                "label": "Humanata"
+              },
+              {
+                "value": "ichoca",
+                "label": "Ichoca"
+              },
+              {
+                "value": "icla",
+                "label": "Icla"
+              },
+              {
+                "value": "incahuasi",
+                "label": "Incahuasi"
+              },
+              {
+                "value": "ingavi_humaita",
+                "label": "Ingavi (Humaita)"
+              },
+              {
+                "value": "inquisivi",
+                "label": "Inquisivi"
+              },
+              {
+                "value": "irupana_villa_lanza",
+                "label": "Irupana (Villa de Lanza)"
+              },
+              {
+                "value": "ixiamas",
+                "label": "Ixiamas"
+              },
+              {
+                "value": "jesus_machaca",
+                "label": "Jesús de Machaca"
+              },
+              {
+                "value": "lagunillas",
+                "label": "Lagunillas"
+              },
+              {
+                "value": "laja",
+                "label": "Laja"
+              },
+              {
+                "value": "licoma_pampa",
+                "label": "Licoma Pampa"
+              },
+              {
+                "value": "llallagua",
+                "label": "Llallagua"
+              },
+              {
+                "value": "llica",
+                "label": "Llica"
+              },
+              {
+                "value": "loreto",
+                "label": "Loreto"
+              },
+              {
+                "value": "luribay",
+                "label": "Luribay"
+              },
+              {
+                "value": "machacamarca",
+                "label": "Machacamarca"
+              },
+              {
+                "value": "machareti",
+                "label": "Machareti"
+              },
+              {
+                "value": "magdalena",
+                "label": "Magdalena"
+              },
+              {
+                "value": "mairana",
+                "label": "Mairana"
+              },
+              {
+                "value": "malla",
+                "label": "Malla"
+              },
+              {
+                "value": "mapiri",
+                "label": "Mapiri"
+              },
+              {
+                "value": "mecapaca",
+                "label": "Mecapaca"
+              },
+              {
+                "value": "mineros",
+                "label": "Mineros"
+              },
+              {
+                "value": "mizque",
+                "label": "Mizque"
+              },
+              {
+                "value": "mocomoco",
+                "label": "Mocomoco"
+              },
+              {
+                "value": "mojinete",
+                "label": "Mojinete"
+              },
+              {
+                "value": "monteagudo",
+                "label": "Monteagudo"
+              },
+              {
+                "value": "montero",
+                "label": "Montero"
+              },
+              {
+                "value": "moro_moro",
+                "label": "Moro Moro"
+              },
+              {
+                "value": "morochata",
+                "label": "Morochata"
+              },
+              {
+                "value": "nazacara_pacajes",
+                "label": "Nazacara de Pacajes"
+              },
+              {
+                "value": "nueva_esperanza",
+                "label": "Nueva Esperanza"
+              },
+              {
+                "value": "ocuri",
+                "label": "Ocurí"
+              },
+              {
+                "value": "okinawa_uno",
+                "label": "Okinawa Uno"
+              },
+              {
+                "value": "omereque",
+                "label": "Omereque"
+              },
+              {
+                "value": "oruro",
+                "label": "Oruro"
+              },
+              {
+                "value": "padcaya",
+                "label": "Padcaya"
+              },
+              {
+                "value": "padilla",
+                "label": "Padilla"
+              },
+              {
+                "value": "pailon",
+                "label": "Pailón"
+              },
+              {
+                "value": "palca",
+                "label": "Palca"
+              },
+              {
+                "value": "palos_blancos",
+                "label": "Palos Blancos"
+              },
+              {
+                "value": "pampa_aullagas",
+                "label": "Pampa Aullagas"
+              },
+              {
+                "value": "pampa_grande",
+                "label": "Pampa Grande"
+              },
+              {
+                "value": "papel_pampa",
+                "label": "Papel Pampa"
+              },
+              {
+                "value": "pasorapa",
+                "label": "Pasorapa"
+              },
+              {
+                "value": "patacamaya",
+                "label": "Patacamaya"
+              },
+              {
+                "value": "paz",
+                "label": "La Paz"
+              },
+              {
+                "value": "pazna",
+                "label": "Pazña"
+              },
+              {
+                "value": "pelechuco",
+                "label": "Pelechuco"
+              },
+              {
+                "value": "pocoata",
+                "label": "Pocoata"
+              },
+              {
+                "value": "pocona",
+                "label": "Pocona"
+              },
+              {
+                "value": "pojo",
+                "label": "Pojo"
+              },
+              {
+                "value": "poopo_villa_poopo",
+                "label": "Poopó (Villa Poopó)"
+              },
+              {
+                "value": "porco",
+                "label": "Porco"
+              },
+              {
+                "value": "poroma",
+                "label": "Poroma"
+              },
+              {
+                "value": "porongo_ayacucho",
+                "label": "Porongo (Ayacucho"
+              },
+              {
+                "value": "portachuelo",
+                "label": "Portachuelo"
+              },
+              {
+                "value": "porvenir",
+                "label": "Porvenir"
+              },
+              {
+                "value": "postrer_valle",
+                "label": "Postrer Valle"
+              },
+              {
+                "value": "potosi",
+                "label": "Potosí"
+              },
+              {
+                "value": "presto",
+                "label": "Presto"
+              },
+              {
+                "value": "pucara",
+                "label": "Pucara"
+              },
+              {
+                "value": "pucarani",
+                "label": "Pucarani"
+              },
+              {
+                "value": "puente",
+                "label": "El Puente"
+              },
+              {
+                "value": "puerto_acosta",
+                "label": "Puerto Acosta"
+              },
+              {
+                "value": "puerto_gonzalo_moreno",
+                "label": "Puerto Gonzalo Moreno"
+              },
+              {
+                "value": "puerto_guayaramerin",
+                "label": "Puerto Guayaramerín"
+              },
+              {
+                "value": "puerto_perez",
+                "label": "Puerto Pérez"
+              },
+              {
+                "value": "puerto_quijarro",
+                "label": "Puerto Quijarro"
+              },
+              {
+                "value": "puerto_rico",
+                "label": "Puerto Rico"
+              },
+              {
+                "value": "puerto_rurrenabaque",
+                "label": "Puerto Rurrenabaque"
+              },
+              {
+                "value": "puerto_siles",
+                "label": "Puerto Siles"
+              },
+              {
+                "value": "puerto_suarez",
+                "label": "Puerto Suárez"
+              },
+              {
+                "value": "puerto_villarroel",
+                "label": "Puerto Villarroel"
+              },
+              {
+                "value": "puna_villa_talavera",
+                "label": "Puna (Villa Talavera)"
+              },
+              {
+                "value": "punata",
+                "label": "Punata"
+              },
+              {
+                "value": "quiabaya",
+                "label": "Quiabaya"
+              },
+              {
+                "value": "quillacollo",
+                "label": "Quillacollo"
+              },
+              {
+                "value": "quime",
+                "label": "Quime"
+              },
+              {
+                "value": "quirusillas",
+                "label": "Quirusillas"
+              },
+              {
+                "value": "ravelo",
+                "label": "Ravelo"
+              },
+              {
+                "value": "reyes",
+                "label": "Reyes"
+              },
+              {
+                "value": "riberalta",
+                "label": "Riberalta"
+              },
+              {
+                "value": "rivera",
+                "label": "La Rivera"
+              },
+              {
+                "value": "robore",
+                "label": "Roboré"
+              },
+              {
+                "value": "sabaya",
+                "label": "Sabaya"
+              },
+              {
+                "value": "sacaba",
+                "label": "Sacaba"
+              },
+              {
+                "value": "sacabamba",
+                "label": "Sacabamba"
+              },
+              {
+                "value": "sacaca_villa_sacaca",
+                "label": "Sacaca (Villa de Sacaca)"
+              },
+              {
+                "value": "saipina",
+                "label": "Saipina"
+              },
+              {
+                "value": "salinas_g_mendoza",
+                "label": "Salinas de G.Mendoza"
+              },
+              {
+                "value": "samaipata",
+                "label": "Samaipata"
+              },
+              {
+                "value": "san_agustin",
+                "label": "San Agustín"
+              },
+              {
+                "value": "san_andres",
+                "label": "San Andrés"
+              },
+              {
+                "value": "san_andres_machaca",
+                "label": "San Andrés de Machaca"
+              },
+              {
+                "value": "san_antonio_esmoruco",
+                "label": "San Antonio de Esmoruco"
+              },
+              {
+                "value": "san_antonio_lomerio",
+                "label": "San Antonio de Lomerio"
+              },
+              {
+                "value": "san_benito_villa_jose_quintinmendoza",
+                "label": "San Benito (Villa José QuintínMendoza)"
+              },
+              {
+                "value": "san_borja",
+                "label": "San Borja"
+              },
+              {
+                "value": "san_buenaventura",
+                "label": "San Buenaventura"
+              },
+              {
+                "value": "san_carlos",
+                "label": "San Carlos"
+              },
+              {
+                "value": "san_ignacio",
+                "label": "San Ignacio"
+              },
+              {
+                "value": "san_ignacio_san_ignacio_velasco",
+                "label": "San Ignacio (San Ignacio de Velasco)"
+              },
+              {
+                "value": "san_javier",
+                "label": "San Javier"
+              },
+              {
+                "value": "san_joaquin",
+                "label": "San Joaquín"
+              },
+              {
+                "value": "san_jose",
+                "label": "San José"
+              },
+              {
+                "value": "san_juan",
+                "label": "San Juan"
+              },
+              {
+                "value": "san_julian",
+                "label": "San Julián"
+              },
+              {
+                "value": "san_lorenzo",
+                "label": "San Lorenzo"
+              },
+              {
+                "value": "san_lucas",
+                "label": "San Lucas"
+              },
+              {
+                "value": "san_matias",
+                "label": "San Matías"
+              },
+              {
+                "value": "san_miguel_san_miguel_velasco",
+                "label": "San Miguel (San Miguel de Velasco)"
+              },
+              {
+                "value": "san_pablo_huacareta",
+                "label": "San Pablo de Huacareta"
+              },
+              {
+                "value": "san_pablo_lipez",
+                "label": "San Pablo de Lípez"
+              },
+              {
+                "value": "san_pedro",
+                "label": "San Pedro"
+              },
+              {
+                "value": "san_pedro_curahuara",
+                "label": "San Pedro de Curahuara"
+              },
+              {
+                "value": "san_pedro_quemes",
+                "label": "San Pedro de Quemes"
+              },
+              {
+                "value": "san_pedro_tiquina",
+                "label": "San Pedro de Tiquina"
+              },
+              {
+                "value": "san_rafael",
+                "label": "San Rafael"
+              },
+              {
+                "value": "san_ramon",
+                "label": "San Ramón"
+              },
+              {
+                "value": "santa_ana",
+                "label": "Santa Ana"
+              },
+              {
+                "value": "santa_cruz_sierra",
+                "label": "Santa Cruz de La Sierra"
+              },
+              {
+                "value": "santa_rosa",
+                "label": "Santa Rosa"
+              },
+              {
+                "value": "santa_rosa_abuna",
+                "label": "Santa Rosa del Abuná"
+              },
+              {
+                "value": "santa_rosa_sara",
+                "label": "Santa Rosa del Sara"
+              },
+              {
+                "value": "santiago_callapa",
+                "label": "Santiago de Callapa"
+              },
+              {
+                "value": "santiago_huari",
+                "label": "Santiago de Huari"
+              },
+              {
+                "value": "santiago_huata",
+                "label": "Santiago de Huata"
+              },
+              {
+                "value": "santiago_machaca",
+                "label": "Santiago de Machaca"
+              },
+              {
+                "value": "santivanez",
+                "label": "Santivañez"
+              },
+              {
+                "value": "santos_mercado",
+                "label": "Santos Mercado"
+              },
+              {
+                "value": "santuario_quillacas",
+                "label": "Santuario de Quillacas"
+              },
+              {
+                "value": "sapahaqui",
+                "label": "Sapahaqui"
+              },
+              {
+                "value": "sena",
+                "label": "Sena"
+              },
+              {
+                "value": "shinahota",
+                "label": "Shinahota"
+              },
+              {
+                "value": "sica_sica_villa_aroma",
+                "label": "Sica Sica (Villa Aroma)"
+              },
+              {
+                "value": "sicaya",
+                "label": "Sicaya"
+              },
+              {
+                "value": "sipe_sipe",
+                "label": "Sipe Sipe"
+              },
+              {
+                "value": "sopachuy",
+                "label": "Sopachuy"
+              },
+              {
+                "value": "soracachi",
+                "label": "Soracachi"
+              },
+              {
+                "value": "sorata",
+                "label": "Sorata"
+              },
+              {
+                "value": "sucre",
+                "label": "Sucre"
+              },
+              {
+                "value": "tacachi",
+                "label": "Tacachi"
+              },
+              {
+                "value": "tacacoma",
+                "label": "Tacacoma"
+              },
+              {
+                "value": "tacobamba",
+                "label": "Tacobamba"
+              },
+              {
+                "value": "tacopaya",
+                "label": "Tacopaya"
+              },
+              {
+                "value": "tahua",
+                "label": "Tahua"
+              },
+              {
+                "value": "tapacari",
+                "label": "Tapacarí"
+              },
+              {
+                "value": "tarabuco",
+                "label": "Tarabuco"
+              },
+              {
+                "value": "taraco",
+                "label": "Taraco"
+              },
+              {
+                "value": "tarata",
+                "label": "Tarata"
+              },
+              {
+                "value": "tarija",
+                "label": "Tarija"
+              },
+              {
+                "value": "tarvita_villa_orias",
+                "label": "Tarvita (Villa Orías)"
+              },
+              {
+                "value": "teoponte",
+                "label": "Teoponte"
+              },
+              {
+                "value": "tiahuanacu",
+                "label": "Tiahuanacu"
+              },
+              {
+                "value": "tinguipaya",
+                "label": "Tinguipaya"
+              },
+              {
+                "value": "tipuani",
+                "label": "Tipuani"
+              },
+              {
+                "value": "tiquipaya",
+                "label": "Tiquipaya"
+              },
+              {
+                "value": "tiraque",
+                "label": "Tiraque"
+              },
+              {
+                "value": "tito_yupanqui",
+                "label": "Tito Yupanqui"
+              },
+              {
+                "value": "toco",
+                "label": "Toco"
+              },
+              {
+                "value": "todos_santos",
+                "label": "Todos Santos"
+              },
+              {
+                "value": "tolata",
+                "label": "Tolata"
+              },
+              {
+                "value": "toledo",
+                "label": "Toledo"
+              },
+              {
+                "value": "tomave",
+                "label": "Tomave"
+              },
+              {
+                "value": "tomina",
+                "label": "Tomina"
+              },
+              {
+                "value": "torno",
+                "label": "El Torno"
+              },
+              {
+                "value": "toro_toro",
+                "label": "Toro Toro"
+              },
+              {
+                "value": "totora",
+                "label": "Totora"
+              },
+              {
+                "value": "trigal",
+                "label": "Trigal"
+              },
+              {
+                "value": "trinidad",
+                "label": "Trinidad"
+              },
+              {
+                "value": "tupiza",
+                "label": "Tupiza"
+              },
+              {
+                "value": "turco",
+                "label": "Turco"
+              },
+              {
+                "value": "umala",
+                "label": "Umala"
+              },
+              {
+                "value": "uncia",
+                "label": "Uncía"
+              },
+              {
+                "value": "uriondo_concepcion",
+                "label": "Uriondo (Concepción)"
+              },
+              {
+                "value": "urmiri",
+                "label": "Urmiri"
+              },
+              {
+                "value": "urubicha",
+                "label": "Urubicha"
+              },
+              {
+                "value": "uyuni",
+                "label": "Uyuni"
+              },
+              {
+                "value": "vacas",
+                "label": "Vacas"
+              },
+              {
+                "value": "vallegrande",
+                "label": "Vallegrande"
+              },
+              {
+                "value": "viacha",
+                "label": "Viacha"
+              },
+              {
+                "value": "vila_vila",
+                "label": "Vila Vila"
+              },
+              {
+                "value": "villa_alcala",
+                "label": "Villa Alcalá"
+              },
+              {
+                "value": "villa_azurduy",
+                "label": "Villa Azurduy"
+              },
+              {
+                "value": "villa_charcas",
+                "label": "Villa Charcas"
+              },
+              {
+                "value": "villa_huacaya",
+                "label": "Villa de Huacaya"
+              },
+              {
+                "value": "villa_nueva_loma_alta",
+                "label": "Villa Nueva (Loma Alta)"
+              },
+              {
+                "value": "villa_rivero",
+                "label": "Villa Rivero"
+              },
+              {
+                "value": "villa_serrano",
+                "label": "Villa Serrano"
+              },
+              {
+                "value": "villa_tunari",
+                "label": "Villa Tunari"
+              },
+              {
+                "value": "villa_vaca_guzman",
+                "label": "Villa Vaca Guzmán"
+              },
+              {
+                "value": "villa_zudanez_tacopaya",
+                "label": "Villa Zudañez (Tacopaya)"
+              },
+              {
+                "value": "villamojocoya",
+                "label": "VillaMojocoya"
+              },
+              {
+                "value": "villamontes",
+                "label": "Villamontes"
+              },
+              {
+                "value": "villar",
+                "label": "El Villar"
+              },
+              {
+                "value": "villazon",
+                "label": "Villazón"
+              },
+              {
+                "value": "vinto",
+                "label": "Vinto"
+              },
+              {
+                "value": "vitichi",
+                "label": "Vitichi"
+              },
+              {
+                "value": "waldo_ballivian",
+                "label": "Waldo Ballivián"
+              },
+              {
+                "value": "warnes",
+                "label": "Warnes"
+              },
+              {
+                "value": "yaco",
+                "label": "Yaco"
+              },
+              {
+                "value": "yacuiba",
+                "label": "Yacuiba"
+              },
+              {
+                "value": "yamparaez",
+                "label": "Yamparáez"
+              },
+              {
+                "value": "yanacachi",
+                "label": "Yanacachi"
+              },
+              {
+                "value": "yapacani",
+                "label": "Yapacaní"
+              },
+              {
+                "value": "yocalla",
+                "label": "Yocalla"
+              },
+              {
+                "value": "yotala",
+                "label": "Yotala"
+              },
+              {
+                "value": "yunchara",
+                "label": "Yunchara"
+              },
+              {
+                "value": "yunguyo_litoral",
+                "label": "Yunguyo de Litoral"
+              }
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "La fuente marca el año como preliminar."
+          }
+        ],
+        "primaryKey": [
+          "anio",
+          "variable",
+          "departamento",
+          "municipio"
+        ]
+      },
+      "x-periodo": {
+        "inicio": 2001,
+        "fin": 2016,
+        "frecuencia": "anual"
+      },
+      "x-filas": 27936,
+      "x-variables": [
+        {
+          "nombre": "liquido_pagado",
+          "rotulo": "Líquido pagado",
+          "rotulo_fuente": "Municipalidad de Sucre",
+          "tipo": "compuesta",
+          "valores_departamento": [
+            "chuquisaca",
+            "la_paz",
+            "cochabamba",
+            "oruro",
+            "potosi",
+            "tarija",
+            "santa_cruz",
+            "beni",
+            "pando",
+            "total"
+          ],
+          "valores_municipio": [
+            "sucre",
+            "camargo",
+            "camataqui_villa_abecia",
+            "culpina",
+            "villar",
+            "icla",
+            "incahuasi",
+            "carreras",
+            "machareti",
+            "monteagudo",
+            "padilla",
+            "poroma",
+            "presto",
+            "san_lucas",
+            "san_pablo_huacareta",
+            "sopachuy",
+            "tarabuco",
+            "tarvita_villa_orias",
+            "tomina",
+            "villa_alcala",
+            "villa_azurduy",
+            "villa_huacaya",
+            "villa_serrano",
+            "villa_vaca_guzman",
+            "villa_zudanez_tacopaya",
+            "villamojocoya",
+            "yamparaez",
+            "yotala",
+            "villa_charcas",
+            "total",
+            "paz",
+            "achacachi",
+            "achocalla",
+            "alto_beni",
+            "ancoraimes",
+            "apolo",
+            "aucapata",
+            "ayata",
+            "ayo_ayo",
+            "batallas",
+            "cairoma",
+            "cajuata",
+            "calacoto",
+            "calamarca",
+            "caquiaviri",
+            "carabuco",
+            "caranavi",
+            "catacora",
+            "chacarilla",
+            "charana",
+            "chulumani_villa_libertad",
+            "chuma",
+            "collana",
+            "colquencha",
+            "colquiri",
+            "comanche",
+            "combaya",
+            "copacabana",
+            "coripata",
+            "corocoro",
+            "coroico",
+            "curva",
+            "desaguadero",
+            "alto_paz",
+            "escoma",
+            "general_juan_jose_perez_charazani",
+            "guanay",
+            "guaqui",
+            "huarina",
+            "humanata",
+            "ichoca",
+            "inquisivi",
+            "irupana_villa_lanza",
+            "ixiamas",
+            "jesus_machaca",
+            "asunta",
+            "laja",
+            "licoma_pampa",
+            "luribay",
+            "malla",
+            "mapiri",
+            "mecapaca",
+            "mocomoco",
+            "nazacara_pacajes",
+            "palca",
+            "palos_blancos",
+            "papel_pampa",
+            "patacamaya",
+            "pelechuco",
+            "pucarani",
+            "puerto_acosta",
+            "puerto_perez",
+            "quiabaya",
+            "quime",
+            "san_andres_machaca",
+            "san_buenaventura",
+            "san_pedro_curahuara",
+            "san_pedro_tiquina",
+            "santiago_callapa",
+            "santiago_huata",
+            "santiago_machaca",
+            "sapahaqui",
+            "sica_sica_villa_aroma",
+            "sorata",
+            "tacacoma",
+            "taraco",
+            "teoponte",
+            "tiahuanacu",
+            "tipuani",
+            "tito_yupanqui",
+            "umala",
+            "viacha",
+            "waldo_ballivian",
+            "yaco",
+            "yanacachi",
+            "huatajata",
+            "chua_cocani",
+            "cochabamba",
+            "aiquile",
+            "alalay",
+            "anzaldo",
+            "arani",
+            "arbieto",
+            "arque",
+            "ayopaya_villa_independencia",
+            "bolivar",
+            "capinota",
+            "chimore",
+            "cliza",
+            "cocapata",
+            "colcapirhua",
+            "colomi",
+            "cuchumuela_villa_gualberto_villarroel",
+            "entre_rios",
+            "mizque",
+            "morochata",
+            "omereque",
+            "pasorapa",
+            "pocona",
+            "pojo",
+            "puerto_villarroel",
+            "punata",
+            "quillacollo",
+            "sacaba",
+            "sacabamba",
+            "san_benito_villa_jose_quintinmendoza",
+            "santivanez",
+            "shinahota",
+            "sicaya",
+            "sipe_sipe",
+            "tacachi",
+            "tacopaya",
+            "tapacari",
+            "tarata",
+            "tiquipaya",
+            "tiraque",
+            "toco",
+            "tolata",
+            "totora",
+            "vacas",
+            "vila_vila",
+            "villa_rivero",
+            "villa_tunari",
+            "vinto",
+            "oruro",
+            "andamarca_santiago_andamarca",
+            "antequera",
+            "belen_andamarca",
+            "caracollo",
+            "carangas",
+            "challapata",
+            "chipaya",
+            "choque_cota",
+            "coipasa",
+            "corque",
+            "cruz_machacamarca",
+            "curahuara_carangas",
+            "choro",
+            "escara",
+            "esmeralda",
+            "eucaliptus",
+            "huachacalla",
+            "huanuni",
+            "huayllamarca_santiago_huayllamarca",
+            "rivera",
+            "machacamarca",
+            "pampa_aullagas",
+            "pazna",
+            "poopo_villa_poopo",
+            "sabaya",
+            "salinas_g_mendoza",
+            "santiago_huari",
+            "santuario_quillacas",
+            "soracachi",
+            "todos_santos",
+            "toledo",
+            "turco",
+            "yunguyo_litoral",
+            "potosi",
+            "acasio",
+            "arampampa",
+            "atocha",
+            "betanzos",
+            "caiza_d",
+            "caripuyo",
+            "chaqui",
+            "chayanta",
+            "chuquiuta_ayllu_jucumani",
+            "ckochas",
+            "colcha_k_villamartin",
+            "colquechaca",
+            "cotagaita",
+            "llallagua",
+            "llica",
+            "mojinete",
+            "ocuri",
+            "pocoata",
+            "porco",
+            "puna_villa_talavera",
+            "ravelo",
+            "sacaca_villa_sacaca",
+            "san_agustin",
+            "san_antonio_esmoruco",
+            "san_pablo_lipez",
+            "san_pedro",
+            "san_pedro_quemes",
+            "tacobamba",
+            "tahua",
+            "tinguipaya",
+            "tomave",
+            "toro_toro",
+            "tupiza",
+            "uncia",
+            "urmiri",
+            "uyuni",
+            "villazon",
+            "vitichi",
+            "yocalla",
+            "tarija",
+            "bermejo",
+            "carapari",
+            "puente",
+            "padcaya",
+            "san_lorenzo",
+            "uriondo_concepcion",
+            "villamontes",
+            "yacuiba",
+            "yunchara",
+            "santa_cruz_sierra",
+            "ascension_guarayos",
+            "boyuibe",
+            "buena_vista",
+            "cabezas",
+            "camiri",
+            "charagua",
+            "colpa_belgica",
+            "comarapa",
+            "concepcion",
+            "cotoca",
+            "cuatro_canadas",
+            "cuevo",
+            "carmen_rivero_torrez",
+            "torno",
+            "fernandez_alonso",
+            "general_agustin_saavedra",
+            "gutierrez",
+            "guardia",
+            "lagunillas",
+            "mairana",
+            "mineros",
+            "montero",
+            "moro_moro",
+            "okinawa_uno",
+            "pailon",
+            "pampa_grande",
+            "porongo_ayacucho",
+            "portachuelo",
+            "postrer_valle",
+            "pucara",
+            "puerto_quijarro",
+            "puerto_suarez",
+            "quirusillas",
+            "robore",
+            "saipina",
+            "samaipata",
+            "san_antonio_lomerio",
+            "san_carlos",
+            "san_ignacio_san_ignacio_velasco",
+            "san_javier",
+            "san_jose",
+            "san_juan",
+            "san_julian",
+            "san_matias",
+            "san_miguel_san_miguel_velasco",
+            "san_rafael",
+            "san_ramon",
+            "santa_rosa_sara",
+            "trigal",
+            "urubicha",
+            "vallegrande",
+            "warnes",
+            "yapacani",
+            "trinidad",
+            "baures",
+            "exaltacion",
+            "huacaraje",
+            "loreto",
+            "magdalena",
+            "puerto_guayaramerin",
+            "puerto_rurrenabaque",
+            "puerto_siles",
+            "reyes",
+            "riberalta",
+            "san_andres",
+            "san_borja",
+            "san_ignacio",
+            "san_joaquin",
+            "santa_ana",
+            "santa_rosa",
+            "cobija",
+            "bella_flor",
+            "bolpebra",
+            "filadelfia",
+            "ingavi_humaita",
+            "nueva_esperanza",
+            "porvenir",
+            "puerto_gonzalo_moreno",
+            "puerto_rico",
+            "santa_rosa_abuna",
+            "santos_mercado",
+            "sena",
+            "villa_nueva_loma_alta"
+          ]
+        },
+        {
+          "nombre": "salud",
+          "rotulo": "Salud",
+          "rotulo_fuente": "Salud",
+          "tipo": "basica",
+          "valores_departamento": [
+            "chuquisaca",
+            "la_paz",
+            "cochabamba",
+            "oruro",
+            "potosi",
+            "tarija",
+            "santa_cruz",
+            "beni",
+            "pando",
+            "total"
+          ],
+          "valores_municipio": [
+            "sucre",
+            "camargo",
+            "camataqui_villa_abecia",
+            "culpina",
+            "villar",
+            "icla",
+            "incahuasi",
+            "carreras",
+            "machareti",
+            "monteagudo",
+            "padilla",
+            "poroma",
+            "presto",
+            "san_lucas",
+            "san_pablo_huacareta",
+            "sopachuy",
+            "tarabuco",
+            "tarvita_villa_orias",
+            "tomina",
+            "villa_alcala",
+            "villa_azurduy",
+            "villa_huacaya",
+            "villa_serrano",
+            "villa_vaca_guzman",
+            "villa_zudanez_tacopaya",
+            "villamojocoya",
+            "yamparaez",
+            "yotala",
+            "villa_charcas",
+            "total",
+            "paz",
+            "achacachi",
+            "achocalla",
+            "alto_beni",
+            "ancoraimes",
+            "apolo",
+            "aucapata",
+            "ayata",
+            "ayo_ayo",
+            "batallas",
+            "cairoma",
+            "cajuata",
+            "calacoto",
+            "calamarca",
+            "caquiaviri",
+            "carabuco",
+            "caranavi",
+            "catacora",
+            "chacarilla",
+            "charana",
+            "chulumani_villa_libertad",
+            "chuma",
+            "collana",
+            "colquencha",
+            "colquiri",
+            "comanche",
+            "combaya",
+            "copacabana",
+            "coripata",
+            "corocoro",
+            "coroico",
+            "curva",
+            "desaguadero",
+            "alto_paz",
+            "escoma",
+            "general_juan_jose_perez_charazani",
+            "guanay",
+            "guaqui",
+            "huarina",
+            "humanata",
+            "ichoca",
+            "inquisivi",
+            "irupana_villa_lanza",
+            "ixiamas",
+            "jesus_machaca",
+            "asunta",
+            "laja",
+            "licoma_pampa",
+            "luribay",
+            "malla",
+            "mapiri",
+            "mecapaca",
+            "mocomoco",
+            "nazacara_pacajes",
+            "palca",
+            "palos_blancos",
+            "papel_pampa",
+            "patacamaya",
+            "pelechuco",
+            "pucarani",
+            "puerto_acosta",
+            "puerto_perez",
+            "quiabaya",
+            "quime",
+            "san_andres_machaca",
+            "san_buenaventura",
+            "san_pedro_curahuara",
+            "san_pedro_tiquina",
+            "santiago_callapa",
+            "santiago_huata",
+            "santiago_machaca",
+            "sapahaqui",
+            "sica_sica_villa_aroma",
+            "sorata",
+            "tacacoma",
+            "taraco",
+            "teoponte",
+            "tiahuanacu",
+            "tipuani",
+            "tito_yupanqui",
+            "umala",
+            "viacha",
+            "waldo_ballivian",
+            "yaco",
+            "yanacachi",
+            "huatajata",
+            "chua_cocani",
+            "cochabamba",
+            "aiquile",
+            "alalay",
+            "anzaldo",
+            "arani",
+            "arbieto",
+            "arque",
+            "ayopaya_villa_independencia",
+            "bolivar",
+            "capinota",
+            "chimore",
+            "cliza",
+            "cocapata",
+            "colcapirhua",
+            "colomi",
+            "cuchumuela_villa_gualberto_villarroel",
+            "entre_rios",
+            "mizque",
+            "morochata",
+            "omereque",
+            "pasorapa",
+            "pocona",
+            "pojo",
+            "puerto_villarroel",
+            "punata",
+            "quillacollo",
+            "sacaba",
+            "sacabamba",
+            "san_benito_villa_jose_quintinmendoza",
+            "santivanez",
+            "shinahota",
+            "sicaya",
+            "sipe_sipe",
+            "tacachi",
+            "tacopaya",
+            "tapacari",
+            "tarata",
+            "tiquipaya",
+            "tiraque",
+            "toco",
+            "tolata",
+            "totora",
+            "vacas",
+            "vila_vila",
+            "villa_rivero",
+            "villa_tunari",
+            "vinto",
+            "oruro",
+            "andamarca_santiago_andamarca",
+            "antequera",
+            "belen_andamarca",
+            "caracollo",
+            "carangas",
+            "challapata",
+            "chipaya",
+            "choque_cota",
+            "coipasa",
+            "corque",
+            "cruz_machacamarca",
+            "curahuara_carangas",
+            "choro",
+            "escara",
+            "esmeralda",
+            "eucaliptus",
+            "huachacalla",
+            "huanuni",
+            "huayllamarca_santiago_huayllamarca",
+            "rivera",
+            "machacamarca",
+            "pampa_aullagas",
+            "pazna",
+            "poopo_villa_poopo",
+            "sabaya",
+            "salinas_g_mendoza",
+            "santiago_huari",
+            "santuario_quillacas",
+            "soracachi",
+            "todos_santos",
+            "toledo",
+            "turco",
+            "yunguyo_litoral",
+            "potosi",
+            "acasio",
+            "arampampa",
+            "atocha",
+            "betanzos",
+            "caiza_d",
+            "caripuyo",
+            "chaqui",
+            "chayanta",
+            "chuquiuta_ayllu_jucumani",
+            "ckochas",
+            "colcha_k_villamartin",
+            "colquechaca",
+            "cotagaita",
+            "llallagua",
+            "llica",
+            "mojinete",
+            "ocuri",
+            "pocoata",
+            "porco",
+            "puna_villa_talavera",
+            "ravelo",
+            "sacaca_villa_sacaca",
+            "san_agustin",
+            "san_antonio_esmoruco",
+            "san_pablo_lipez",
+            "san_pedro",
+            "san_pedro_quemes",
+            "tacobamba",
+            "tahua",
+            "tinguipaya",
+            "tomave",
+            "toro_toro",
+            "tupiza",
+            "uncia",
+            "urmiri",
+            "uyuni",
+            "villazon",
+            "vitichi",
+            "yocalla",
+            "tarija",
+            "bermejo",
+            "carapari",
+            "puente",
+            "padcaya",
+            "san_lorenzo",
+            "uriondo_concepcion",
+            "villamontes",
+            "yacuiba",
+            "yunchara",
+            "santa_cruz_sierra",
+            "ascension_guarayos",
+            "boyuibe",
+            "buena_vista",
+            "cabezas",
+            "camiri",
+            "charagua",
+            "colpa_belgica",
+            "comarapa",
+            "concepcion",
+            "cotoca",
+            "cuatro_canadas",
+            "cuevo",
+            "carmen_rivero_torrez",
+            "torno",
+            "fernandez_alonso",
+            "general_agustin_saavedra",
+            "gutierrez",
+            "guardia",
+            "lagunillas",
+            "mairana",
+            "mineros",
+            "montero",
+            "moro_moro",
+            "okinawa_uno",
+            "pailon",
+            "pampa_grande",
+            "porongo_ayacucho",
+            "portachuelo",
+            "postrer_valle",
+            "pucara",
+            "puerto_quijarro",
+            "puerto_suarez",
+            "quirusillas",
+            "robore",
+            "saipina",
+            "samaipata",
+            "san_antonio_lomerio",
+            "san_carlos",
+            "san_ignacio_san_ignacio_velasco",
+            "san_javier",
+            "san_jose",
+            "san_juan",
+            "san_julian",
+            "san_matias",
+            "san_miguel_san_miguel_velasco",
+            "san_rafael",
+            "san_ramon",
+            "santa_rosa_sara",
+            "trigal",
+            "urubicha",
+            "vallegrande",
+            "warnes",
+            "yapacani",
+            "trinidad",
+            "baures",
+            "exaltacion",
+            "huacaraje",
+            "loreto",
+            "magdalena",
+            "puerto_guayaramerin",
+            "puerto_rurrenabaque",
+            "puerto_siles",
+            "reyes",
+            "riberalta",
+            "san_andres",
+            "san_borja",
+            "san_ignacio",
+            "san_joaquin",
+            "santa_ana",
+            "santa_rosa",
+            "cobija",
+            "bella_flor",
+            "bolpebra",
+            "filadelfia",
+            "ingavi_humaita",
+            "nueva_esperanza",
+            "porvenir",
+            "puerto_gonzalo_moreno",
+            "puerto_rico",
+            "santa_rosa_abuna",
+            "santos_mercado",
+            "sena",
+            "villa_nueva_loma_alta"
+          ]
+        },
+        {
+          "nombre": "educacion",
+          "rotulo": "Educación",
+          "rotulo_fuente": "Educación",
+          "tipo": "basica",
+          "valores_departamento": [
+            "chuquisaca",
+            "la_paz",
+            "cochabamba",
+            "oruro",
+            "potosi",
+            "tarija",
+            "santa_cruz",
+            "beni",
+            "pando",
+            "total"
+          ],
+          "valores_municipio": [
+            "sucre",
+            "camargo",
+            "camataqui_villa_abecia",
+            "culpina",
+            "villar",
+            "icla",
+            "incahuasi",
+            "carreras",
+            "machareti",
+            "monteagudo",
+            "padilla",
+            "poroma",
+            "presto",
+            "san_lucas",
+            "san_pablo_huacareta",
+            "sopachuy",
+            "tarabuco",
+            "tarvita_villa_orias",
+            "tomina",
+            "villa_alcala",
+            "villa_azurduy",
+            "villa_huacaya",
+            "villa_serrano",
+            "villa_vaca_guzman",
+            "villa_zudanez_tacopaya",
+            "villamojocoya",
+            "yamparaez",
+            "yotala",
+            "villa_charcas",
+            "total",
+            "paz",
+            "achacachi",
+            "achocalla",
+            "alto_beni",
+            "ancoraimes",
+            "apolo",
+            "aucapata",
+            "ayata",
+            "ayo_ayo",
+            "batallas",
+            "cairoma",
+            "cajuata",
+            "calacoto",
+            "calamarca",
+            "caquiaviri",
+            "carabuco",
+            "caranavi",
+            "catacora",
+            "chacarilla",
+            "charana",
+            "chulumani_villa_libertad",
+            "chuma",
+            "collana",
+            "colquencha",
+            "colquiri",
+            "comanche",
+            "combaya",
+            "copacabana",
+            "coripata",
+            "corocoro",
+            "coroico",
+            "curva",
+            "desaguadero",
+            "alto_paz",
+            "escoma",
+            "general_juan_jose_perez_charazani",
+            "guanay",
+            "guaqui",
+            "huarina",
+            "humanata",
+            "ichoca",
+            "inquisivi",
+            "irupana_villa_lanza",
+            "ixiamas",
+            "jesus_machaca",
+            "asunta",
+            "laja",
+            "licoma_pampa",
+            "luribay",
+            "malla",
+            "mapiri",
+            "mecapaca",
+            "mocomoco",
+            "nazacara_pacajes",
+            "palca",
+            "palos_blancos",
+            "papel_pampa",
+            "patacamaya",
+            "pelechuco",
+            "pucarani",
+            "puerto_acosta",
+            "puerto_perez",
+            "quiabaya",
+            "quime",
+            "san_andres_machaca",
+            "san_buenaventura",
+            "san_pedro_curahuara",
+            "san_pedro_tiquina",
+            "santiago_callapa",
+            "santiago_huata",
+            "santiago_machaca",
+            "sapahaqui",
+            "sica_sica_villa_aroma",
+            "sorata",
+            "tacacoma",
+            "taraco",
+            "teoponte",
+            "tiahuanacu",
+            "tipuani",
+            "tito_yupanqui",
+            "umala",
+            "viacha",
+            "waldo_ballivian",
+            "yaco",
+            "yanacachi",
+            "huatajata",
+            "chua_cocani",
+            "cochabamba",
+            "aiquile",
+            "alalay",
+            "anzaldo",
+            "arani",
+            "arbieto",
+            "arque",
+            "ayopaya_villa_independencia",
+            "bolivar",
+            "capinota",
+            "chimore",
+            "cliza",
+            "cocapata",
+            "colcapirhua",
+            "colomi",
+            "cuchumuela_villa_gualberto_villarroel",
+            "entre_rios",
+            "mizque",
+            "morochata",
+            "omereque",
+            "pasorapa",
+            "pocona",
+            "pojo",
+            "puerto_villarroel",
+            "punata",
+            "quillacollo",
+            "sacaba",
+            "sacabamba",
+            "san_benito_villa_jose_quintinmendoza",
+            "santivanez",
+            "shinahota",
+            "sicaya",
+            "sipe_sipe",
+            "tacachi",
+            "tacopaya",
+            "tapacari",
+            "tarata",
+            "tiquipaya",
+            "tiraque",
+            "toco",
+            "tolata",
+            "totora",
+            "vacas",
+            "vila_vila",
+            "villa_rivero",
+            "villa_tunari",
+            "vinto",
+            "oruro",
+            "andamarca_santiago_andamarca",
+            "antequera",
+            "belen_andamarca",
+            "caracollo",
+            "carangas",
+            "challapata",
+            "chipaya",
+            "choque_cota",
+            "coipasa",
+            "corque",
+            "cruz_machacamarca",
+            "curahuara_carangas",
+            "choro",
+            "escara",
+            "esmeralda",
+            "eucaliptus",
+            "huachacalla",
+            "huanuni",
+            "huayllamarca_santiago_huayllamarca",
+            "rivera",
+            "machacamarca",
+            "pampa_aullagas",
+            "pazna",
+            "poopo_villa_poopo",
+            "sabaya",
+            "salinas_g_mendoza",
+            "santiago_huari",
+            "santuario_quillacas",
+            "soracachi",
+            "todos_santos",
+            "toledo",
+            "turco",
+            "yunguyo_litoral",
+            "potosi",
+            "acasio",
+            "arampampa",
+            "atocha",
+            "betanzos",
+            "caiza_d",
+            "caripuyo",
+            "chaqui",
+            "chayanta",
+            "chuquiuta_ayllu_jucumani",
+            "ckochas",
+            "colcha_k_villamartin",
+            "colquechaca",
+            "cotagaita",
+            "llallagua",
+            "llica",
+            "mojinete",
+            "ocuri",
+            "pocoata",
+            "porco",
+            "puna_villa_talavera",
+            "ravelo",
+            "sacaca_villa_sacaca",
+            "san_agustin",
+            "san_antonio_esmoruco",
+            "san_pablo_lipez",
+            "san_pedro",
+            "san_pedro_quemes",
+            "tacobamba",
+            "tahua",
+            "tinguipaya",
+            "tomave",
+            "toro_toro",
+            "tupiza",
+            "uncia",
+            "urmiri",
+            "uyuni",
+            "villazon",
+            "vitichi",
+            "yocalla",
+            "tarija",
+            "bermejo",
+            "carapari",
+            "puente",
+            "padcaya",
+            "san_lorenzo",
+            "uriondo_concepcion",
+            "villamontes",
+            "yacuiba",
+            "yunchara",
+            "santa_cruz_sierra",
+            "ascension_guarayos",
+            "boyuibe",
+            "buena_vista",
+            "cabezas",
+            "camiri",
+            "charagua",
+            "colpa_belgica",
+            "comarapa",
+            "concepcion",
+            "cotoca",
+            "cuatro_canadas",
+            "cuevo",
+            "carmen_rivero_torrez",
+            "torno",
+            "fernandez_alonso",
+            "general_agustin_saavedra",
+            "gutierrez",
+            "guardia",
+            "lagunillas",
+            "mairana",
+            "mineros",
+            "montero",
+            "moro_moro",
+            "okinawa_uno",
+            "pailon",
+            "pampa_grande",
+            "porongo_ayacucho",
+            "portachuelo",
+            "postrer_valle",
+            "pucara",
+            "puerto_quijarro",
+            "puerto_suarez",
+            "quirusillas",
+            "robore",
+            "saipina",
+            "samaipata",
+            "san_antonio_lomerio",
+            "san_carlos",
+            "san_ignacio_san_ignacio_velasco",
+            "san_javier",
+            "san_jose",
+            "san_juan",
+            "san_julian",
+            "san_matias",
+            "san_miguel_san_miguel_velasco",
+            "san_rafael",
+            "san_ramon",
+            "santa_rosa_sara",
+            "trigal",
+            "urubicha",
+            "vallegrande",
+            "warnes",
+            "yapacani",
+            "trinidad",
+            "baures",
+            "exaltacion",
+            "huacaraje",
+            "loreto",
+            "magdalena",
+            "puerto_guayaramerin",
+            "puerto_rurrenabaque",
+            "puerto_siles",
+            "reyes",
+            "riberalta",
+            "san_andres",
+            "san_borja",
+            "san_ignacio",
+            "san_joaquin",
+            "santa_ana",
+            "santa_rosa",
+            "cobija",
+            "bella_flor",
+            "bolpebra",
+            "filadelfia",
+            "ingavi_humaita",
+            "nueva_esperanza",
+            "porvenir",
+            "puerto_gonzalo_moreno",
+            "puerto_rico",
+            "santa_rosa_abuna",
+            "santos_mercado",
+            "sena",
+            "villa_nueva_loma_alta"
+          ]
+        },
+        {
+          "nombre": "infraestructura",
+          "rotulo": "Infraestructura",
+          "rotulo_fuente": "Infraestructura",
+          "tipo": "basica",
+          "valores_departamento": [
+            "chuquisaca",
+            "la_paz",
+            "cochabamba",
+            "oruro",
+            "potosi",
+            "tarija",
+            "santa_cruz",
+            "beni",
+            "pando",
+            "total"
+          ],
+          "valores_municipio": [
+            "sucre",
+            "camargo",
+            "camataqui_villa_abecia",
+            "culpina",
+            "villar",
+            "icla",
+            "incahuasi",
+            "carreras",
+            "machareti",
+            "monteagudo",
+            "padilla",
+            "poroma",
+            "presto",
+            "san_lucas",
+            "san_pablo_huacareta",
+            "sopachuy",
+            "tarabuco",
+            "tarvita_villa_orias",
+            "tomina",
+            "villa_alcala",
+            "villa_azurduy",
+            "villa_huacaya",
+            "villa_serrano",
+            "villa_vaca_guzman",
+            "villa_zudanez_tacopaya",
+            "villamojocoya",
+            "yamparaez",
+            "yotala",
+            "villa_charcas",
+            "total",
+            "paz",
+            "achacachi",
+            "achocalla",
+            "alto_beni",
+            "ancoraimes",
+            "apolo",
+            "aucapata",
+            "ayata",
+            "ayo_ayo",
+            "batallas",
+            "cairoma",
+            "cajuata",
+            "calacoto",
+            "calamarca",
+            "caquiaviri",
+            "carabuco",
+            "caranavi",
+            "catacora",
+            "chacarilla",
+            "charana",
+            "chulumani_villa_libertad",
+            "chuma",
+            "collana",
+            "colquencha",
+            "colquiri",
+            "comanche",
+            "combaya",
+            "copacabana",
+            "coripata",
+            "corocoro",
+            "coroico",
+            "curva",
+            "desaguadero",
+            "alto_paz",
+            "escoma",
+            "general_juan_jose_perez_charazani",
+            "guanay",
+            "guaqui",
+            "huarina",
+            "humanata",
+            "ichoca",
+            "inquisivi",
+            "irupana_villa_lanza",
+            "ixiamas",
+            "jesus_machaca",
+            "asunta",
+            "laja",
+            "licoma_pampa",
+            "luribay",
+            "malla",
+            "mapiri",
+            "mecapaca",
+            "mocomoco",
+            "nazacara_pacajes",
+            "palca",
+            "palos_blancos",
+            "papel_pampa",
+            "patacamaya",
+            "pelechuco",
+            "pucarani",
+            "puerto_acosta",
+            "puerto_perez",
+            "quiabaya",
+            "quime",
+            "san_andres_machaca",
+            "san_buenaventura",
+            "san_pedro_curahuara",
+            "san_pedro_tiquina",
+            "santiago_callapa",
+            "santiago_huata",
+            "santiago_machaca",
+            "sapahaqui",
+            "sica_sica_villa_aroma",
+            "sorata",
+            "tacacoma",
+            "taraco",
+            "teoponte",
+            "tiahuanacu",
+            "tipuani",
+            "tito_yupanqui",
+            "umala",
+            "viacha",
+            "waldo_ballivian",
+            "yaco",
+            "yanacachi",
+            "huatajata",
+            "chua_cocani",
+            "cochabamba",
+            "aiquile",
+            "alalay",
+            "anzaldo",
+            "arani",
+            "arbieto",
+            "arque",
+            "ayopaya_villa_independencia",
+            "bolivar",
+            "capinota",
+            "chimore",
+            "cliza",
+            "cocapata",
+            "colcapirhua",
+            "colomi",
+            "cuchumuela_villa_gualberto_villarroel",
+            "entre_rios",
+            "mizque",
+            "morochata",
+            "omereque",
+            "pasorapa",
+            "pocona",
+            "pojo",
+            "puerto_villarroel",
+            "punata",
+            "quillacollo",
+            "sacaba",
+            "sacabamba",
+            "san_benito_villa_jose_quintinmendoza",
+            "santivanez",
+            "shinahota",
+            "sicaya",
+            "sipe_sipe",
+            "tacachi",
+            "tacopaya",
+            "tapacari",
+            "tarata",
+            "tiquipaya",
+            "tiraque",
+            "toco",
+            "tolata",
+            "totora",
+            "vacas",
+            "vila_vila",
+            "villa_rivero",
+            "villa_tunari",
+            "vinto",
+            "oruro",
+            "andamarca_santiago_andamarca",
+            "antequera",
+            "belen_andamarca",
+            "caracollo",
+            "carangas",
+            "challapata",
+            "chipaya",
+            "choque_cota",
+            "coipasa",
+            "corque",
+            "cruz_machacamarca",
+            "curahuara_carangas",
+            "choro",
+            "escara",
+            "esmeralda",
+            "eucaliptus",
+            "huachacalla",
+            "huanuni",
+            "huayllamarca_santiago_huayllamarca",
+            "rivera",
+            "machacamarca",
+            "pampa_aullagas",
+            "pazna",
+            "poopo_villa_poopo",
+            "sabaya",
+            "salinas_g_mendoza",
+            "santiago_huari",
+            "santuario_quillacas",
+            "soracachi",
+            "todos_santos",
+            "toledo",
+            "turco",
+            "yunguyo_litoral",
+            "potosi",
+            "acasio",
+            "arampampa",
+            "atocha",
+            "betanzos",
+            "caiza_d",
+            "caripuyo",
+            "chaqui",
+            "chayanta",
+            "chuquiuta_ayllu_jucumani",
+            "ckochas",
+            "colcha_k_villamartin",
+            "colquechaca",
+            "cotagaita",
+            "llallagua",
+            "llica",
+            "mojinete",
+            "ocuri",
+            "pocoata",
+            "porco",
+            "puna_villa_talavera",
+            "ravelo",
+            "sacaca_villa_sacaca",
+            "san_agustin",
+            "san_antonio_esmoruco",
+            "san_pablo_lipez",
+            "san_pedro",
+            "san_pedro_quemes",
+            "tacobamba",
+            "tahua",
+            "tinguipaya",
+            "tomave",
+            "toro_toro",
+            "tupiza",
+            "uncia",
+            "urmiri",
+            "uyuni",
+            "villazon",
+            "vitichi",
+            "yocalla",
+            "tarija",
+            "bermejo",
+            "carapari",
+            "puente",
+            "padcaya",
+            "san_lorenzo",
+            "uriondo_concepcion",
+            "villamontes",
+            "yacuiba",
+            "yunchara",
+            "santa_cruz_sierra",
+            "ascension_guarayos",
+            "boyuibe",
+            "buena_vista",
+            "cabezas",
+            "camiri",
+            "charagua",
+            "colpa_belgica",
+            "comarapa",
+            "concepcion",
+            "cotoca",
+            "cuatro_canadas",
+            "cuevo",
+            "carmen_rivero_torrez",
+            "torno",
+            "fernandez_alonso",
+            "general_agustin_saavedra",
+            "gutierrez",
+            "guardia",
+            "lagunillas",
+            "mairana",
+            "mineros",
+            "montero",
+            "moro_moro",
+            "okinawa_uno",
+            "pailon",
+            "pampa_grande",
+            "porongo_ayacucho",
+            "portachuelo",
+            "postrer_valle",
+            "pucara",
+            "puerto_quijarro",
+            "puerto_suarez",
+            "quirusillas",
+            "robore",
+            "saipina",
+            "samaipata",
+            "san_antonio_lomerio",
+            "san_carlos",
+            "san_ignacio_san_ignacio_velasco",
+            "san_javier",
+            "san_jose",
+            "san_juan",
+            "san_julian",
+            "san_matias",
+            "san_miguel_san_miguel_velasco",
+            "san_rafael",
+            "san_ramon",
+            "santa_rosa_sara",
+            "trigal",
+            "urubicha",
+            "vallegrande",
+            "warnes",
+            "yapacani",
+            "trinidad",
+            "baures",
+            "exaltacion",
+            "huacaraje",
+            "loreto",
+            "magdalena",
+            "puerto_guayaramerin",
+            "puerto_rurrenabaque",
+            "puerto_siles",
+            "reyes",
+            "riberalta",
+            "san_andres",
+            "san_borja",
+            "san_ignacio",
+            "san_joaquin",
+            "santa_ana",
+            "santa_rosa",
+            "cobija",
+            "bella_flor",
+            "bolpebra",
+            "filadelfia",
+            "ingavi_humaita",
+            "nueva_esperanza",
+            "porvenir",
+            "puerto_gonzalo_moreno",
+            "puerto_rico",
+            "santa_rosa_abuna",
+            "santos_mercado",
+            "sena",
+            "villa_nueva_loma_alta"
+          ]
+        },
+        {
+          "nombre": "comisiones",
+          "rotulo": "Comisiones",
+          "rotulo_fuente": "Comisiones",
+          "tipo": "basica",
+          "valores_departamento": [
+            "chuquisaca",
+            "la_paz",
+            "cochabamba",
+            "oruro",
+            "potosi",
+            "tarija",
+            "santa_cruz",
+            "beni",
+            "pando",
+            "total"
+          ],
+          "valores_municipio": [
+            "sucre",
+            "camargo",
+            "camataqui_villa_abecia",
+            "culpina",
+            "villar",
+            "icla",
+            "incahuasi",
+            "carreras",
+            "machareti",
+            "monteagudo",
+            "padilla",
+            "poroma",
+            "presto",
+            "san_lucas",
+            "san_pablo_huacareta",
+            "sopachuy",
+            "tarabuco",
+            "tarvita_villa_orias",
+            "tomina",
+            "villa_alcala",
+            "villa_azurduy",
+            "villa_huacaya",
+            "villa_serrano",
+            "villa_vaca_guzman",
+            "villa_zudanez_tacopaya",
+            "villamojocoya",
+            "yamparaez",
+            "yotala",
+            "villa_charcas",
+            "total",
+            "paz",
+            "achacachi",
+            "achocalla",
+            "alto_beni",
+            "ancoraimes",
+            "apolo",
+            "aucapata",
+            "ayata",
+            "ayo_ayo",
+            "batallas",
+            "cairoma",
+            "cajuata",
+            "calacoto",
+            "calamarca",
+            "caquiaviri",
+            "carabuco",
+            "caranavi",
+            "catacora",
+            "chacarilla",
+            "charana",
+            "chulumani_villa_libertad",
+            "chuma",
+            "collana",
+            "colquencha",
+            "colquiri",
+            "comanche",
+            "combaya",
+            "copacabana",
+            "coripata",
+            "corocoro",
+            "coroico",
+            "curva",
+            "desaguadero",
+            "alto_paz",
+            "escoma",
+            "general_juan_jose_perez_charazani",
+            "guanay",
+            "guaqui",
+            "huarina",
+            "humanata",
+            "ichoca",
+            "inquisivi",
+            "irupana_villa_lanza",
+            "ixiamas",
+            "jesus_machaca",
+            "asunta",
+            "laja",
+            "licoma_pampa",
+            "luribay",
+            "malla",
+            "mapiri",
+            "mecapaca",
+            "mocomoco",
+            "nazacara_pacajes",
+            "palca",
+            "palos_blancos",
+            "papel_pampa",
+            "patacamaya",
+            "pelechuco",
+            "pucarani",
+            "puerto_acosta",
+            "puerto_perez",
+            "quiabaya",
+            "quime",
+            "san_andres_machaca",
+            "san_buenaventura",
+            "san_pedro_curahuara",
+            "san_pedro_tiquina",
+            "santiago_callapa",
+            "santiago_huata",
+            "santiago_machaca",
+            "sapahaqui",
+            "sica_sica_villa_aroma",
+            "sorata",
+            "tacacoma",
+            "taraco",
+            "teoponte",
+            "tiahuanacu",
+            "tipuani",
+            "tito_yupanqui",
+            "umala",
+            "viacha",
+            "waldo_ballivian",
+            "yaco",
+            "yanacachi",
+            "huatajata",
+            "chua_cocani",
+            "cochabamba",
+            "aiquile",
+            "alalay",
+            "anzaldo",
+            "arani",
+            "arbieto",
+            "arque",
+            "ayopaya_villa_independencia",
+            "bolivar",
+            "capinota",
+            "chimore",
+            "cliza",
+            "cocapata",
+            "colcapirhua",
+            "colomi",
+            "cuchumuela_villa_gualberto_villarroel",
+            "entre_rios",
+            "mizque",
+            "morochata",
+            "omereque",
+            "pasorapa",
+            "pocona",
+            "pojo",
+            "puerto_villarroel",
+            "punata",
+            "quillacollo",
+            "sacaba",
+            "sacabamba",
+            "san_benito_villa_jose_quintinmendoza",
+            "santivanez",
+            "shinahota",
+            "sicaya",
+            "sipe_sipe",
+            "tacachi",
+            "tacopaya",
+            "tapacari",
+            "tarata",
+            "tiquipaya",
+            "tiraque",
+            "toco",
+            "tolata",
+            "totora",
+            "vacas",
+            "vila_vila",
+            "villa_rivero",
+            "villa_tunari",
+            "vinto",
+            "oruro",
+            "andamarca_santiago_andamarca",
+            "antequera",
+            "belen_andamarca",
+            "caracollo",
+            "carangas",
+            "challapata",
+            "chipaya",
+            "choque_cota",
+            "coipasa",
+            "corque",
+            "cruz_machacamarca",
+            "curahuara_carangas",
+            "choro",
+            "escara",
+            "esmeralda",
+            "eucaliptus",
+            "huachacalla",
+            "huanuni",
+            "huayllamarca_santiago_huayllamarca",
+            "rivera",
+            "machacamarca",
+            "pampa_aullagas",
+            "pazna",
+            "poopo_villa_poopo",
+            "sabaya",
+            "salinas_g_mendoza",
+            "santiago_huari",
+            "santuario_quillacas",
+            "soracachi",
+            "todos_santos",
+            "toledo",
+            "turco",
+            "yunguyo_litoral",
+            "potosi",
+            "acasio",
+            "arampampa",
+            "atocha",
+            "betanzos",
+            "caiza_d",
+            "caripuyo",
+            "chaqui",
+            "chayanta",
+            "chuquiuta_ayllu_jucumani",
+            "ckochas",
+            "colcha_k_villamartin",
+            "colquechaca",
+            "cotagaita",
+            "llallagua",
+            "llica",
+            "mojinete",
+            "ocuri",
+            "pocoata",
+            "porco",
+            "puna_villa_talavera",
+            "ravelo",
+            "sacaca_villa_sacaca",
+            "san_agustin",
+            "san_antonio_esmoruco",
+            "san_pablo_lipez",
+            "san_pedro",
+            "san_pedro_quemes",
+            "tacobamba",
+            "tahua",
+            "tinguipaya",
+            "tomave",
+            "toro_toro",
+            "tupiza",
+            "uncia",
+            "urmiri",
+            "uyuni",
+            "villazon",
+            "vitichi",
+            "yocalla",
+            "tarija",
+            "bermejo",
+            "carapari",
+            "puente",
+            "padcaya",
+            "san_lorenzo",
+            "uriondo_concepcion",
+            "villamontes",
+            "yacuiba",
+            "yunchara",
+            "santa_cruz_sierra",
+            "ascension_guarayos",
+            "boyuibe",
+            "buena_vista",
+            "cabezas",
+            "camiri",
+            "charagua",
+            "colpa_belgica",
+            "comarapa",
+            "concepcion",
+            "cotoca",
+            "cuatro_canadas",
+            "cuevo",
+            "carmen_rivero_torrez",
+            "torno",
+            "fernandez_alonso",
+            "general_agustin_saavedra",
+            "gutierrez",
+            "guardia",
+            "lagunillas",
+            "mairana",
+            "mineros",
+            "montero",
+            "moro_moro",
+            "okinawa_uno",
+            "pailon",
+            "pampa_grande",
+            "porongo_ayacucho",
+            "portachuelo",
+            "postrer_valle",
+            "pucara",
+            "puerto_quijarro",
+            "puerto_suarez",
+            "quirusillas",
+            "robore",
+            "saipina",
+            "samaipata",
+            "san_antonio_lomerio",
+            "san_carlos",
+            "san_ignacio_san_ignacio_velasco",
+            "san_javier",
+            "san_jose",
+            "san_juan",
+            "san_julian",
+            "san_matias",
+            "san_miguel_san_miguel_velasco",
+            "san_rafael",
+            "san_ramon",
+            "santa_rosa_sara",
+            "trigal",
+            "urubicha",
+            "vallegrande",
+            "warnes",
+            "yapacani",
+            "trinidad",
+            "baures",
+            "exaltacion",
+            "huacaraje",
+            "loreto",
+            "magdalena",
+            "puerto_guayaramerin",
+            "puerto_rurrenabaque",
+            "puerto_siles",
+            "reyes",
+            "riberalta",
+            "san_andres",
+            "san_borja",
+            "san_ignacio",
+            "san_joaquin",
+            "santa_ana",
+            "santa_rosa",
+            "cobija",
+            "bella_flor",
+            "bolpebra",
+            "filadelfia",
+            "ingavi_humaita",
+            "nueva_esperanza",
+            "porvenir",
+            "puerto_gonzalo_moreno",
+            "puerto_rico",
+            "santa_rosa_abuna",
+            "santos_mercado",
+            "sena",
+            "villa_nueva_loma_alta"
+          ]
+        },
+        {
+          "nombre": "total_transferido",
+          "rotulo": "Total transferido (líquido pagado más comisiones)",
+          "rotulo_fuente": "Municipalidades Total Bolivia",
+          "tipo": "compuesta",
+          "valores_departamento": [
+            "total"
+          ],
+          "valores_municipio": [
+            "total"
+          ]
+        }
+      ],
+      "x-identidades": [
+        {
+          "formula": "liquido_pagado = salud + educacion + infraestructura",
+          "comprobada_en": 5584,
+          "no_cumple": [
+            {
+              "anio": 2015,
+              "departamento": "cochabamba",
+              "municipio": "total",
+              "publicado": 44.7,
+              "calculado": 44.1,
+              "diferencia": 0.6
+            },
+            {
+              "anio": 2015,
+              "departamento": "cochabamba",
+              "municipio": "vacas",
+              "publicado": 0.6,
+              "calculado": 0.0,
+              "diferencia": 0.6
+            },
+            {
+              "anio": 2015,
+              "departamento": "tarija",
+              "municipio": "entre_rios",
+              "publicado": 1.9,
+              "calculado": 0.0,
+              "diferencia": 1.9
+            },
+            {
+              "anio": 2015,
+              "departamento": "tarija",
+              "municipio": "total",
+              "publicado": 14.9,
+              "calculado": 13.0,
+              "diferencia": 1.9
+            }
+          ],
+          "texto": "Líquido pagado = Salud + Educación + Infraestructura"
+        },
+        {
+          "formula": "total_transferido = liquido_pagado + comisiones",
+          "comprobada_en": 16,
+          "no_cumple": [],
+          "texto": "Total transferido (líquido pagado más comisiones) = Líquido pagado + Comisiones"
+        },
+        {
+          "formula": "total = chuquisaca + la_paz + cochabamba + oruro + potosi + tarija + santa_cruz + beni + pando",
+          "entre": "departamento",
+          "donde": {
+            "municipio": "total"
+          },
+          "comprobada_en": 80,
+          "no_cumple": [
+            {
+              "anio": 2015,
+              "variable": "infraestructura",
+              "publicado": 203.3,
+              "calculado": 200.8,
+              "diferencia": 2.5
+            },
+            {
+              "anio": 2015,
+              "variable": "liquido_pagado",
+              "publicado": 290.4,
+              "calculado": 291.0,
+              "diferencia": -0.6
+            },
+            {
+              "anio": 2016,
+              "variable": "liquido_pagado",
+              "publicado": 315.0,
+              "calculado": 315.6,
+              "diferencia": -0.6
+            }
+          ],
+          "texto": "Total Bolivia = Chuquisaca + La Paz + Cochabamba + Oruro + Potosí + Tarija + Santa Cruz + Beni + Pando"
+        }
+      ]
+    }
+  ]
+}

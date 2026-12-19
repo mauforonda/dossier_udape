@@ -1,0 +1,121 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "sector_productivo_cartera_creditos_sectores_economicos",
+  "title": "Sector productivo - cartera de créditos por sectores económicos",
+  "description": "Datos anuales de 2005 a 2025, en millones de bolivianos. Desagregado por `sector`.",
+  "keywords": [
+    "macroeconomico",
+    "financiero",
+    "creditos_productivos"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c01060601.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c01060601",
+    "area": "macroeconomico",
+    "subarea": "financiero",
+    "actividad": "CRÉDITOS PRODUCTIVOS",
+    "titulo_fuente": "SECTOR PRODUCTIVO - CARTERA DE CRÉDITOS POR SECTORES ECONÓMICOS",
+    "detalle_fuente": "(En millones de bolivianos) (2005 - 2025)",
+    "actualizado_en_fuente": "2026-11-18",
+    "descargado": "2026-11-29T18:48:24Z",
+    "sha256_htm": "4b881a509f8684a1367f27977fb8fe62868835533efc4b9a0b07964bbafd13a5"
+  },
+  "x-periodo": {
+    "inicio": 2005,
+    "fin": 2025,
+    "frecuencia": "anual"
+  },
+  "x-territorio": "nacional",
+  "x-unidades": [
+    "En millones de bolivianos"
+  ],
+  "x-filas": 231,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `sector`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Total»",
+      "sql": "select anio, valor\nfrom 'datos/macroeconomico/financiero/sector_productivo_cartera_creditos_sectores_economicos/datos.parquet'\nwhere sector = 'Total'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `sector` en 2025",
+      "sql": "select sector, valor\nfrom 'datos/macroeconomico/financiero/sector_productivo_cartera_creditos_sectores_economicos/datos.parquet'\nwhere not es_agregado\n  and sector is not null\n  and anio = 2025\norder by valor desc;"
+    },
+    {
+      "titulo": "Listar valores de `sector`",
+      "sql": "select distinct sector\nfrom 'datos/macroeconomico/financiero/sector_productivo_cartera_creditos_sectores_economicos/datos.parquet'\norder by 1;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Autoridad de Supervisión del Sistema Financiero (ASFI)."
+  ],
+  "x-notas": [
+    {
+      "id": "*",
+      "texto": "A partir de 07.2015, se consideran como crédito productivo, los créditos al sector turismo y a la producción intelectual.",
+      "marca_filas": true
+    }
+  ],
+  "x-notas-generales": [
+    "Nota: A partir de 04.2023, no se considera al ex Banco Fassil S.A. considerando que fue intervenido según lo dispuesto en la Resolución ASFI/539/2023 de 25.04.2023."
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2786,
+      "hash": "sha256:075deef93b7e66b94dd38946d0251a2954042b8557ad872cf3b4365a80ef45a7",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "sector",
+            "type": "string",
+            "description": "Sector de la fila.",
+            "categories": [
+              "Agricultura y Ganadería",
+              "Caza, Silvicultura y Pesca",
+              "Extracción de Petróleo Crudo y Gas Natural",
+              "Minerales Metálicos y No Metálicos",
+              "Industria Manufacturera",
+              "Producción y Distribución de Energía Eléctrica y Gas",
+              "Construcción",
+              "Turismo",
+              "Producción Intelectual",
+              "Maquinaria agrícola y vehículos automotores eléctricos e híbridos",
+              "Total"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Valor publicado (en millones de bolivianos). Nulo si la fuente no da un número."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}

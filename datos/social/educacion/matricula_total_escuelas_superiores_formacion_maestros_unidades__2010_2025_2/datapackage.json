@@ -1,0 +1,176 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "matricula_total_escuelas_superiores_formacion_maestros_unidades__2010_2025_2",
+  "title": "Matricula total en escuelas superiores de formación de maestros y unidades académicas, según municipio de ubicación",
+  "description": "Datos anuales de 2010 a 2025. Desagregado por `departamento`, `municipio`.",
+  "keywords": [
+    "social",
+    "educacion",
+    "educacion_superior"
+  ],
+  "sources": [
+    {
+      "title": "UDAPE, Dossier de Estadísticas Sociales y Económicas",
+      "path": "https://dossier.udape.gob.bo/assets/htms/c03030521.htm"
+    }
+  ],
+  "x-cuadro": {
+    "codigo": "c03030521",
+    "area": "social",
+    "subarea": "educacion",
+    "actividad": "EDUCACIÓN SUPERIOR",
+    "titulo_fuente": "MATRICULA TOTAL EN ESCUELAS SUPERIORES DE FORMACIÓN DE MAESTROS Y UNIDADES ACADÉMICAS, SEGÚN MUNICIPIO DE UBICACIÓN",
+    "detalle_fuente": "(2010 - 2025)",
+    "actualizado_en_fuente": "2026-09-30",
+    "descargado": "2026-11-29T18:48:53Z",
+    "sha256_htm": "7980511beffd2865f4922205eb178d3f13812577572103b4c9b300e7b47fd3ce"
+  },
+  "x-periodo": {
+    "inicio": 2010,
+    "fin": 2025,
+    "frecuencia": "anual",
+    "anios_preliminares": [
+      2025
+    ]
+  },
+  "x-territorio": "municipio",
+  "x-filas": 864,
+  "x-reglas": [
+    "Cada fila es un valor del cuadro, identificado por: `anio`, `departamento`, `municipio`. Fije o agrupe todas estas columnas en una consulta; si omite una, mezcla valores distintos.",
+    "Para sumar, filtre `es_agregado = false`.",
+    "Las filas con `departamento` nulo son del ámbito nacional (total o promedio publicado por la fuente); no las sume con las de los departamentos.",
+    "Algunos departamentos tienen fila de total (`municipio` nulo, `es_agregado = true`) porque la fuente no coincide con la suma de sus municipios; los demás se obtienen sumando."
+  ],
+  "x-consultas": [
+    {
+      "titulo": "Serie de «Cochabamba»",
+      "sql": "select anio, valor, preliminar\nfrom 'datos/social/educacion/matricula_total_escuelas_superiores_formacion_maestros_unidades__2010_2025_2/datos.parquet'\nwhere departamento is null\n  and municipio = 'Cochabamba'\n  and es_agregado = true\norder by anio;"
+    },
+    {
+      "titulo": "Comparar por `departamento` en 2025",
+      "sql": "select departamento, valor\nfrom 'datos/social/educacion/matricula_total_escuelas_superiores_formacion_maestros_unidades__2010_2025_2/datos.parquet'\nwhere municipio is null\n  and departamento is not null\n  and anio = 2025\norder by valor desc;"
+    }
+  ],
+  "x-fuentes-citadas": [
+    "Fuente: Ministerio de Educación (ME)."
+  ],
+  "x-notas": [
+    {
+      "id": "p",
+      "texto": "Preliminar.",
+      "marca_filas": false
+    },
+    {
+      "id": "1",
+      "texto": "Territorio Indígena Originario Campesino - TIOC.",
+      "marca_filas": true
+    }
+  ],
+  "resources": [
+    {
+      "name": "datos",
+      "path": "datos.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4854,
+      "hash": "sha256:9686fbcb203892c7e0f80865136dd5882de4907f4a1081a1c2c61c13513d364f",
+      "schema": {
+        "fields": [
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año (gestión)."
+          },
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Departamento de Bolivia.",
+            "categories": [
+              "Chuquisaca",
+              "La Paz",
+              "Cochabamba",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Santa Cruz",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "municipio",
+            "type": "string",
+            "description": "Municipio o autonomía indígena, con el nombre que usa la fuente.",
+            "categories": [
+              "Sucre",
+              "Tarabuco",
+              "Villa Serrano",
+              "Nuestra Señora de La Paz",
+              "El Alto",
+              "Achacachi",
+              "Santiago de Huata",
+              "Jesús de Machaka",
+              "Pucarani",
+              "Sicasica",
+              "Caranavi",
+              "Cochabamba",
+              "Tarata",
+              "Vacas",
+              "Quillacollo",
+              "Sacaba",
+              "Villa Tunari",
+              "San Benito",
+              "Oruro",
+              "Caracollo",
+              "Corque",
+              "Machacamarca",
+              "Pampa Aullagas",
+              "Potosí",
+              "Chayanta",
+              "Sacaca",
+              "Atocha",
+              "Caiza D",
+              "Llica",
+              "Tarija",
+              "Yacuiba",
+              "San Lorenzo",
+              "Santa Cruz de la Sierra",
+              "Portachuelo",
+              "Charagua Iyambae",
+              "Camiri",
+              "Vallegrande",
+              "Concepción",
+              "San Julián",
+              "Trinidad",
+              "Riberalta",
+              "San Ignacio",
+              "Cobija",
+              "Puerto Rico",
+              "Filadelfia"
+            ]
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado. Nulo si la fuente no da un número."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si la fuente marca el dato como preliminar y puede revisarlo."
+          },
+          {
+            "name": "es_agregado",
+            "type": "boolean",
+            "description": "Verdadero en totales, subtotales, resultados y desgloses parciales («del cual»)."
+          },
+          {
+            "name": "notas",
+            "type": "string",
+            "description": "Identificadores de las notas al pie que se aplican a la fila, separados por comas."
+          }
+        ]
+      }
+    }
+  ]
+}
